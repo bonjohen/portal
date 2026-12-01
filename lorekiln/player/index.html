@@ -480,7 +480,7 @@ setTimeout(lkFail, 8000);
     // Audio first: on a locked phone the next chapter has to start inside the "ended" handler,
     // before any network wait, or the browser may refuse to play.
     if (chapter.audio) {
-      audio.src = chapter.audio;
+      audio.src = audioSource(chapter.audio);
       audio.defaultPlaybackRate = audio.playbackRate = Number($("speed").value);
       const saved = store.get("pos." + key, 0);
       audio.addEventListener("loadedmetadata", () => {
@@ -490,7 +490,10 @@ setTimeout(lkFail, 8000);
         else if (opts.frac != null && isFinite(d)) audio.currentTime = Math.min(d - 1, Math.max(0, opts.frac * d));
         else if (saved > 2 && saved < d - 5) audio.currentTime = saved;
       }, { once: true });
-      if (autoplay) audio.play().catch(() => {});
+      // A phone may refuse to start the next episode while the page is in the background: say so.
+      if (autoplay) audio.play().catch(e => {
+        if (token === openToken && e && e.name === "NotAllowedError") notice(`<strong>${esc(chapter.title || chapter.id)}</strong> is ready. Press play to continue.`, "resume");
+      });
       if (opts.resumeLine && (opts.at != null || saved > 2)) {
         notice(`Resume: <strong>${esc(chapter.title || chapter.id)}</strong> at ${fmt(opts.at ?? saved)}. Press play to continue.`, "resume");
       }
@@ -533,6 +536,25 @@ setTimeout(lkFail, 8000);
   function step(delta, autoplay) {
     const i = index + delta;
     if (book && i >= 0 && i < book.chapters.length) openChapter(book, i, autoplay);
+  }
+  // Near the end, download the next episode into memory, so "ended" can start it with no network wait.
+  // A phone may freeze a background page as soon as its audio stops. (Not the HTTP cache: the
+  // series sites send "Vary: Accept-Encoding", and <audio> asks for a different encoding than fetch.)
+  let warm = null, blobInUse = null;                    // warm: { url, href } for the next episode
+  function warmNext() {
+    const next = book && book.chapters[index + 1];
+    if (!next || !next.audio || (warm && warm.url === next.audio)) return;
+    if (warm && warm.href && warm.href !== blobInUse) URL.revokeObjectURL(warm.href);
+    const w = warm = { url: next.audio, href: null };
+    fetch(next.audio).then(r => r.ok ? r.blob() : null)
+      .then(b => { if (b && warm === w) w.href = URL.createObjectURL(b); })
+      .catch(() => { if (warm === w) warm = null; });
+  }
+  function audioSource(url) {
+    const href = warm && warm.url === url && warm.href ? warm.href : url;
+    if (blobInUse && blobInUse !== href) URL.revokeObjectURL(blobInUse);
+    blobInUse = href.startsWith("blob:") ? href : null;
+    return href;
   }
   function seekBy(sec) {
     if (!audio.duration) return;
@@ -626,6 +648,7 @@ setTimeout(lkFail, 8000);
     if (audio.duration) $("seek").value = Math.round((audio.currentTime / audio.duration) * 1000);
     if (mode !== "none" && words.length) highlight(wordAt(audio.currentTime));
     if (++saveTick % 20 === 0) { savePos(); positionState(); }
+    if (audio.duration - audio.currentTime < 120 && !audio.paused) warmNext();
   });
   audio.addEventListener("ended", () => {
     store.set("pos." + chapterKey(book, chapter), 0);
