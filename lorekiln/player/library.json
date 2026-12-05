@@ -1,4 +1,4 @@
 {"max_episode": 20, "homeReady": true,
- "sources": ["https://bonjohen.github.io/lorekiln-roa/", "https://bonjohen.github.io/lorekiln-roa-muse/", "https://bonjohen.github.io/lorekiln-qsg/", "https://bonjohen.github.io/lorekiln-tat/", "https://bonjohen.github.io/lorekiln-ear/", "https://bonjohen.github.io/lorekiln-min/"],
- "overview": ["https://bonjohen.github.io/lorekiln-overview/"],
+ "sources": ["https://media.lorekiln.com/roa/", "https://media.lorekiln.com/roa-muse/", "https://media.lorekiln.com/qsg/", "https://media.lorekiln.com/tat/", "https://media.lorekiln.com/ear/", "https://media.lorekiln.com/min/", "https://media.lorekiln.com/roa-power/", "https://media.lorekiln.com/pol/", "https://media.lorekiln.com/nat/", "https://media.lorekiln.com/qsg-owed/", "https://media.lorekiln.com/tat-keeping/", "https://media.lorekiln.com/ear-degree-1/", "https://media.lorekiln.com/ais/", "https://media.lorekiln.com/tvc/", "https://media.lorekiln.com/min-jix/", "https://media.lorekiln.com/ear-degree-2/"],
+ "overview": ["https://media.lorekiln.com/overview/"],
  "sections": {}}
