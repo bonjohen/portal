@@ -1,0 +1,1104 @@
+{
+ "generated": "2026-12-12",
+ "quarters": [
+  "2023-Q1",
+  "2023-Q2",
+  "2023-Q3",
+  "2023-Q4",
+  "2024-Q1",
+  "2024-Q2",
+  "2024-Q3",
+  "2024-Q4",
+  "2025-Q1",
+  "2025-Q2",
+  "2025-Q3",
+  "2025-Q4",
+  "2026-Q1",
+  "2026-Q2",
+  "2026-Q3",
+  "2026-Q4"
+ ],
+ "units": "percent correct; best score released on or before each quarter end",
+ "series": [
+  {
+   "id": "humanity-s-last-exam",
+   "name": "Humanity's Last Exam",
+   "status": "active",
+   "note": "No tools. Answer-key errors are known; HLE-Diamond is the cleaned successor.",
+   "first_quarter": "2024-Q3",
+   "last_record_quarter": "2026-Q3",
+   "best": {
+    "q": "2026-Q3",
+    "value": 56.9,
+    "model": "Claude Sonnet 5.5",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2024-Q3",
+     "value": 5.3,
+     "model": "GPT-4o (2024-08-06)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 5.3,
+     "model": "GPT-4o (2024-08-06)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 18.8,
+     "model": "Gemini 2.5 Pro (Mar exp)",
+     "lab": "Google"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 21.6,
+     "model": "Gemini 2.5 Pro (06-05 GA)",
+     "lab": "Google"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 24.8,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 37.5,
+     "model": "Gemini 3 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 44.4,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 46.9,
+     "model": "Claude Opus 4.7",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 56.9,
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 56.9,
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic"
+    }
+   ]
+  },
+  {
+   "id": "humanity-s-last-exam-with-tools",
+   "name": "Humanity's Last Exam (with tools)",
+   "status": "active",
+   "note": "Search and code allowed; labs set up tools differently.",
+   "first_quarter": "2025-Q2",
+   "last_record_quarter": "2026-Q4",
+   "best": {
+    "q": "2026-Q4",
+    "value": 74.2,
+    "model": "Claude Fable 5.2",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2025-Q2",
+     "value": 24.3,
+     "model": "o3",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 50.7,
+     "model": "Grok-4 Heavy",
+     "lab": "xAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 50.7,
+     "model": "Grok-4 Heavy",
+     "lab": "xAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 53.0,
+     "model": "Claude Opus 4.6",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 64.5,
+     "model": "Claude Fable 5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 67.7,
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 74.2,
+     "model": "Claude Fable 5.2",
+     "lab": "Anthropic"
+    }
+   ]
+  },
+  {
+   "id": "swe-bench-pro",
+   "name": "SWE-bench Pro",
+   "status": "active",
+   "note": "Main 2026 coding benchmark, but audits estimate 30% or more of public tasks are broken.",
+   "first_quarter": "2025-Q4",
+   "last_record_quarter": "2026-Q4",
+   "best": {
+    "q": "2026-Q4",
+    "value": 93.0,
+    "model": "Claude Fable 5.2",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2025-Q4",
+     "value": 55.6,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 58.1,
+     "model": "Claude Sonnet 4.6",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 80.3,
+     "model": "Claude Fable 5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 89.9,
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 93.0,
+     "model": "Claude Fable 5.2",
+     "lab": "Anthropic"
+    }
+   ]
+  },
+  {
+   "id": "arc-agi-3",
+   "name": "ARC-AGI-3",
+   "status": "active",
+   "note": "Lab headline uses a provider-specific harness; ARC Prize's standard harness gives much lower scores.",
+   "first_quarter": "2026-Q1",
+   "last_record_quarter": "2026-Q3",
+   "best": {
+    "q": "2026-Q3",
+    "value": 99.9,
+    "model": "GPT-6 Astra",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2026-Q1",
+     "value": 0.42,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 1.5,
+     "model": "Claude Opus 4.8",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 99.9,
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 99.9,
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "frontiermath-tier-4",
+   "name": "FrontierMath Tier 4",
+   "status": "active",
+   "note": "OpenAI owns most FrontierMath problems; a 50-problem holdout is independent.",
+   "first_quarter": "2026-Q1",
+   "last_record_quarter": "2026-Q3",
+   "best": {
+    "q": "2026-Q3",
+    "value": 97.6,
+    "model": "GPT-6 Astra",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2026-Q1",
+     "value": 27.1,
+     "model": "GPT-5.4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 35.4,
+     "model": "GPT-5.5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 97.6,
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 97.6,
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "terminal-bench-4-0",
+   "name": "Terminal-Bench 4.0",
+   "status": "active",
+   "note": "Scores depend heavily on the agent harness.",
+   "first_quarter": "2026-Q2",
+   "last_record_quarter": "2026-Q3",
+   "best": {
+    "q": "2026-Q3",
+    "value": 70.6,
+    "model": "Claude Sonnet 5.5",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2026-Q2",
+     "value": 42.0,
+     "model": "Claude Fable 5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 70.6,
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 70.6,
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic"
+    }
+   ]
+  },
+  {
+   "id": "hle-diamond",
+   "name": "HLE-Diamond",
+   "status": "active",
+   "note": "Cleaned 1,000-question subset released September 2026; values here are Artificial Analysis runs.",
+   "first_quarter": "2026-Q3",
+   "last_record_quarter": "2026-Q4",
+   "best": {
+    "q": "2026-Q4",
+    "value": 71.3,
+    "model": "Gemini 4 Neon",
+    "lab": "Google"
+   },
+   "points": [
+    {
+     "q": "2026-Q3",
+     "value": 67.9,
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 71.3,
+     "model": "Gemini 4 Neon",
+     "lab": "Google"
+    }
+   ]
+  },
+  {
+   "id": "mmlu",
+   "name": "MMLU",
+   "status": "saturated",
+   "note": "Labs stopped reporting it after 2025; top scores sit above 90%.",
+   "first_quarter": "2023-Q1",
+   "last_record_quarter": "2025-Q3",
+   "best": {
+    "q": "2025-Q3",
+    "value": 92.5,
+    "model": "GPT-5",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2023-Q1",
+     "value": 86.4,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q2",
+     "value": 86.4,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q3",
+     "value": 86.4,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q4",
+     "value": 90.0,
+     "model": "Gemini 1.0 Ultra",
+     "lab": "Google"
+    },
+    {
+     "q": "2024-Q1",
+     "value": 90.0,
+     "model": "Gemini 1.0 Ultra",
+     "lab": "Google"
+    },
+    {
+     "q": "2024-Q2",
+     "value": 90.4,
+     "model": "Claude 3.5 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q3",
+     "value": 90.8,
+     "model": "o1-preview",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 91.8,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 91.8,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 91.8,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 92.5,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "gpqa-diamond-where-stated",
+   "name": "GPQA (Diamond where stated)",
+   "status": "saturated",
+   "note": "Epoch puts the practical ceiling at 97.5%; best scores are near it.",
+   "first_quarter": "2023-Q1",
+   "last_record_quarter": "2026-Q1",
+   "best": {
+    "q": "2026-Q1",
+    "value": 94.3,
+    "model": "Gemini 3.1 Pro",
+    "lab": "Google"
+   },
+   "points": [
+    {
+     "q": "2023-Q1",
+     "value": 35.7,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q2",
+     "value": 35.7,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q3",
+     "value": 35.7,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q4",
+     "value": 42.5,
+     "model": "GPT-4 Turbo preview (1106)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q1",
+     "value": 50.4,
+     "model": "Claude 3 Opus",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q2",
+     "value": 59.4,
+     "model": "Claude 3.5 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q3",
+     "value": 73.3,
+     "model": "o1-preview",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 79.0,
+     "model": "o1-pro",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 84.8,
+     "model": "Claude 3.7 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 86.4,
+     "model": "Gemini 2.5 Pro (06-05 GA)",
+     "lab": "Google"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 88.4,
+     "model": "Grok-4 Heavy",
+     "lab": "xAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 92.4,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 94.3,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 94.3,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 94.3,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 94.3,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "name": "MATH",
+   "status": "saturated",
+   "note": "Competition math; near 98% by early 2025.",
+   "first_quarter": "2023-Q1",
+   "last_record_quarter": "2025-Q1",
+   "best": {
+    "q": "2025-Q1",
+    "value": 97.9,
+    "model": "o3-mini",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2023-Q1",
+     "value": 43.1,
+     "model": "GPT-3.5 Turbo",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q2",
+     "value": 43.1,
+     "model": "GPT-3.5 Turbo",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q3",
+     "value": 43.1,
+     "model": "GPT-3.5 Turbo",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q4",
+     "value": 64.3,
+     "model": "GPT-4 Turbo preview (1106)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q1",
+     "value": 64.3,
+     "model": "GPT-4 Turbo preview (1106)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q2",
+     "value": 76.6,
+     "model": "GPT-4o",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q3",
+     "value": 86.5,
+     "model": "Gemini 1.5 Pro (002)",
+     "lab": "Google"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 96.4,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 97.9,
+     "model": "o3-mini",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "gsm8k",
+   "name": "GSM8K",
+   "status": "saturated",
+   "note": "Grade-school math; above 95% since 2024.",
+   "first_quarter": "2023-Q1",
+   "last_record_quarter": "2024-Q4",
+   "best": {
+    "q": "2024-Q4",
+    "value": 97.1,
+    "model": "o1",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2023-Q1",
+     "value": 92.0,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q2",
+     "value": 92.0,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q3",
+     "value": 92.0,
+     "model": "GPT-4",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q4",
+     "value": 94.4,
+     "model": "Gemini 1.0 Ultra",
+     "lab": "Google"
+    },
+    {
+     "q": "2024-Q1",
+     "value": 95.0,
+     "model": "Claude 3 Opus",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q2",
+     "value": 96.4,
+     "model": "Claude 3.5 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q3",
+     "value": 96.8,
+     "model": "Llama 3.1 405B Instruct",
+     "lab": "Meta"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 97.1,
+     "model": "o1",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "humaneval",
+   "name": "HumanEval",
+   "status": "saturated",
+   "note": "Short coding puzzles; above 90% since mid-2024.",
+   "first_quarter": "2023-Q1",
+   "last_record_quarter": "2024-Q4",
+   "best": {
+    "q": "2024-Q4",
+    "value": 93.7,
+    "model": "Claude 3.5 Sonnet (new)",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2023-Q1",
+     "value": 68.0,
+     "model": "GPT-3.5 Turbo",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q2",
+     "value": 68.0,
+     "model": "GPT-3.5 Turbo",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2023-Q3",
+     "value": 70.0,
+     "model": "Claude 2",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2023-Q4",
+     "value": 83.7,
+     "model": "GPT-4 Turbo preview (1106)",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q1",
+     "value": 84.9,
+     "model": "Claude 3 Opus",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q2",
+     "value": 92.0,
+     "model": "Claude 3.5 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2024-Q3",
+     "value": 92.4,
+     "model": "o1-mini",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 93.7,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    }
+   ]
+  },
+  {
+   "id": "aime-2025",
+   "name": "AIME 2025",
+   "status": "saturated",
+   "note": "Reached 100% without tools in December 2025.",
+   "first_quarter": "2025-Q1",
+   "last_record_quarter": "2025-Q4",
+   "best": {
+    "q": "2025-Q4",
+    "value": 100.0,
+    "model": "GPT-5.2",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2025-Q1",
+     "value": 93.3,
+     "model": "Grok-3",
+     "lab": "xAI"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 93.3,
+     "model": "Grok-3",
+     "lab": "xAI"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 94.6,
+     "model": "GPT-5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 100.0,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 100.0,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 100.0,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 100.0,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 100.0,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "arc-agi-2",
+   "name": "ARC-AGI-2",
+   "status": "saturated",
+   "note": "Reached 85% in April 2026; labs moved to ARC-AGI-3.",
+   "first_quarter": "2025-Q2",
+   "last_record_quarter": "2026-Q2",
+   "best": {
+    "q": "2026-Q2",
+    "value": 85.0,
+    "model": "GPT-5.5",
+    "lab": "OpenAI"
+   },
+   "points": [
+    {
+     "q": "2025-Q2",
+     "value": 8.6,
+     "model": "Claude Opus 4",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 15.9,
+     "model": "Grok-4",
+     "lab": "xAI"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 52.9,
+     "model": "GPT-5.2",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 77.1,
+     "model": "Gemini 3.1 Pro",
+     "lab": "Google"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 85.0,
+     "model": "GPT-5.5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 85.0,
+     "model": "GPT-5.5",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 85.0,
+     "model": "GPT-5.5",
+     "lab": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "swe-bench-verified",
+   "name": "SWE-bench Verified",
+   "status": "retired",
+   "note": "OpenAI stopped reporting it in February 2026 because models had seen the problems in training.",
+   "first_quarter": "2024-Q3",
+   "last_record_quarter": "2026-Q3",
+   "best": {
+    "q": "2026-Q3",
+    "value": 96.0,
+    "model": "Claude Opus 5",
+    "lab": "Anthropic"
+   },
+   "points": [
+    {
+     "q": "2024-Q3",
+     "value": 41.3,
+     "model": "o1-preview",
+     "lab": "OpenAI"
+    },
+    {
+     "q": "2024-Q4",
+     "value": 49.0,
+     "model": "Claude 3.5 Sonnet (new)",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q1",
+     "value": 70.3,
+     "model": "Claude 3.7 Sonnet",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q2",
+     "value": 72.7,
+     "model": "Claude Sonnet 4",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q3",
+     "value": 77.2,
+     "model": "Claude Sonnet 4.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2025-Q4",
+     "value": 80.9,
+     "model": "Claude Opus 4.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q1",
+     "value": 80.9,
+     "model": "Claude Opus 4.5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q2",
+     "value": 95.0,
+     "model": "Claude Fable 5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q3",
+     "value": 96.0,
+     "model": "Claude Opus 5",
+     "lab": "Anthropic"
+    },
+    {
+     "q": "2026-Q4",
+     "value": 96.0,
+     "model": "Claude Opus 5",
+     "lab": "Anthropic"
+    }
+   ]
+  }
+ ]
+}

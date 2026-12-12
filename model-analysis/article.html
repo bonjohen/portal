@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article — Model Analysis</title>
+    <meta name="description" content="AI news ranked by importance to an AI engineer, frontier benchmark trends, and why benchmark scores drift.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="ma.css">
+</head>
+<body>
+    <header id="home">
+        <nav id="navbar">
+            <div class="container nav-container">
+                <a href="/" class="nav-logo">JB</a>
+                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
+                    <li><a href="/model-analysis/" class="nav-link">Model Analysis</a></li>
+                    <li><a href="https://github.com/bonjohen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub<span class="external-icon" aria-hidden="true"> &#8599;</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="ma-main">
+      <div class="ma-wrap">
+        <a class="ma-back" href="./">← Model Analysis</a>
+        <p class="ma-banner" id="banner" hidden>Prototype: this article is sample data.</p>
+        <div id="article" style="margin-top:var(--space-lg)"><p class="ma-note">Loading…</p></div>
+      </div>
+    </main>
+
+    <footer id="footer">
+        <div class="container footer-content">
+            <p class="footer-note">Scores are vendor-reported unless marked otherwise. Articles are original syntheses that link every source.</p>
+            <p class="footer-copy">&copy; 2026 johnboen.com</p>
+        </div>
+    </footer>
+    <script src="/js/main.js"></script>
+    <script src="ma.js"></script>
+    <script>ModelAnalysis.article();</script>
+</body>
+</html>

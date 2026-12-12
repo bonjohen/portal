@@ -4,116 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Model Analysis — John Boen</title>
-    <meta name="description" content="Frontier AI model releases and launch benchmark scores, 2023 to 2026, from six labs.">
-    <meta property="og:title" content="Model Analysis — John Boen">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://johnboen.com/model-analysis/">
+    <meta name="description" content="AI news ranked by importance to an AI engineer, frontier benchmark trends, and why benchmark scores drift.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="ma.css">
 </head>
 <body>
-
     <header id="home">
         <nav id="navbar">
             <div class="container nav-container">
                 <a href="/" class="nav-logo">JB</a>
                 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
                 </button>
                 <ul class="nav-links">
                     <li><a href="/" class="nav-link">Home</a></li>
                     <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
-                    <li><a href="/#projects" class="nav-link">Projects</a></li>
+                    <li><a href="/model-analysis/" class="nav-link">Model Analysis</a></li>
                     <li><a href="https://github.com/bonjohen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub<span class="external-icon" aria-hidden="true"> &#8599;</span></a></li>
                 </ul>
             </div>
         </nav>
     </header>
 
-    <main>
-        <section id="hero" class="section">
-            <div class="container hero-content">
-                <h1 class="hero-title">Model Analysis</h1>
-                <p class="hero-subtitle">Frontier model releases and launch benchmarks, 2023 to 2026</p>
-                <p class="hero-body">153 model releases from Anthropic, OpenAI, Google, xAI, Meta and DeepSeek, with about 720 benchmark scores as reported at launch. Every score carries a link to its source. A daily-refreshing version with news, charts and notes on benchmark reliability is in development.</p>
-            </div>
+    <main class="ma-main">
+      <div class="ma-wrap">
+        <p class="ma-kicker">Model Analysis · updated <span id="updated">…</span></p>
+        <h1 class="ma-title">What matters in AI this week</h1>
+        <p class="ma-sub">News ranked by how much an AI engineer needs to understand or act on it, the benchmark frontier over time, and why those numbers drift.</p>
+        <p class="ma-banner" id="banner" hidden>Prototype: the articles and topics below are sample data.</p>
+
+        <section class="ma-section" aria-labelledby="h-important">
+          <h2 class="ma-h2" id="h-important">Important now</h2>
+          <div id="important"><p class="ma-note">Loading…</p></div>
         </section>
 
-        <section id="data" class="section section-tight">
-            <div class="container">
-                <h2 class="section-heading">Data</h2>
-                <div class="projects-grid">
-
-                    <article class="card">
-                        <div class="card-content">
-                            <h3 class="card-title">Releases</h3>
-                            <p class="card-description">One row per model: lab, release date, whether it was the lab's flagship, open weights, benchmark scores, notes and sources.</p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="data/releases_wide.csv" class="btn btn-card">Download CSV</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-content">
-                            <h3 class="card-title">Frontier by quarter</h3>
-                            <p class="card-description">The best score any lab had reached on each benchmark at the end of each quarter, with the model that held it.</p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="data/frontier_by_quarter.csv" class="btn btn-card">Download CSV</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-content">
-                            <h3 class="card-title">Lab best by year</h3>
-                            <p class="card-description">Each lab's top score per benchmark per year, and how many models it released.</p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="data/lab_best_by_year.csv" class="btn btn-card">Download CSV</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-content">
-                            <h3 class="card-title">All scores</h3>
-                            <p class="card-description">Every score in a long list, with the test method and source link. Also available as one workbook.</p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="data/scores_long.csv" class="btn btn-card">Download CSV</a>
-                                <a href="data/llm-releases-and-benchmarks-2023-2026.xlsx" class="btn btn-card-alt">Workbook (.xlsx)</a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
+        <section class="ma-section" aria-labelledby="h-topics">
+          <h2 class="ma-h2" id="h-topics">Topics</h2>
+          <p class="ma-note">★ marks topics followed for all news. Struck-through topics are muted.</p>
+          <div class="ma-chips" id="topic-chips"></div>
+          <div id="followed"></div>
         </section>
+
+        <section class="ma-section" aria-labelledby="h-bench">
+          <h2 class="ma-h2" id="h-bench">Benchmark frontier</h2>
+          <p class="ma-note">Best score released on or before each quarter end, across Anthropic, OpenAI, Google, xAI, Meta and DeepSeek. Dots mark new records.</p>
+          <div class="ma-chips" id="bench-chips"></div>
+          <div id="bench-line"></div>
+          <p class="ma-caption" id="bench-caption"></p>
+          <h3 class="ma-h2" style="font-size:var(--text-lg)">Benchmark lifespans</h3>
+          <p class="ma-note">From the first reported score to the last new record. Tests stop being useful as they saturate or leak into training data.</p>
+          <div id="bench-life"></div>
+          <div class="ma-legend"><span><i style="background:var(--color-accent)"></i>active</span><span><i style="background:#8a8aa0"></i>saturated</span><span><i style="background:#c07070"></i>retired</span></div>
+        </section>
+
+        <section class="ma-section" aria-labelledby="h-trust">
+          <h2 class="ma-h2" id="h-trust">Why benchmarks drift</h2>
+          <p class="ma-note" id="trust-lead"></p>
+          <div class="ma-trust" id="trust"></div>
+        </section>
+
+        <section class="ma-section" aria-labelledby="h-data">
+          <h2 class="ma-h2" id="h-data">Data</h2>
+          <p class="ma-note">153 releases from six labs, 2023 to 2026, with about 720 launch scores and a source for each.</p>
+          <div class="ma-dl">
+            <a class="btn btn-card" href="data/releases_wide.csv">Releases (CSV)</a>
+            <a class="btn btn-card" href="data/frontier_by_quarter.csv">Frontier by quarter (CSV)</a>
+            <a class="btn btn-card" href="data/lab_best_by_year.csv">Lab best by year (CSV)</a>
+            <a class="btn btn-card" href="data/scores_long.csv">All scores (CSV)</a>
+            <a class="btn btn-card-alt" href="data/llm-releases-and-benchmarks-2023-2026.xlsx">Workbook (.xlsx)</a>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer id="footer">
         <div class="container footer-content">
-            <p class="footer-note">Scores are vendor-reported unless the method column says otherwise. Main source: the llm-stats community dataset, plus lab launch posts, papers and system cards.</p>
-            <div class="footer-links">
-                <a href="https://github.com/bonjohen" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <span class="footer-sep">|</span>
-                <a href="https://www.linkedin.com/in/john-boen-4665104/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
+            <p class="footer-note">Scores are vendor-reported unless marked otherwise. Articles are original syntheses that link every source.</p>
             <p class="footer-copy">&copy; 2026 johnboen.com</p>
         </div>
     </footer>
-
     <script src="/js/main.js"></script>
+    <script src="ma.js"></script>
+    <script>ModelAnalysis.index();</script>
 </body>
 </html>

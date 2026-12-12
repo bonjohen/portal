@@ -1,0 +1,42 @@
+{
+  "updated": "2026-12-12",
+  "lead": "Benchmark scores rise for reasons other than ability. These are the ones that matter most for reading the charts above.",
+  "items": [
+    {
+      "id": "contamination",
+      "title": "Models see the test in training",
+      "summary": "Public test questions end up in training data. OpenAI stopped reporting SWE-bench Verified in February 2026 because every frontier model it checked had seen some problems and their solutions.",
+      "evidence": [{"publisher": "OpenAI", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"}]
+    },
+    {
+      "id": "saturation",
+      "title": "Tests run out of room",
+      "summary": "Once the best scores near a test's ceiling, gains stop meaning much. Epoch puts GPQA Diamond's practical ceiling at 97.5%, and the best scores are already close to it.",
+      "evidence": [{"publisher": "Epoch AI", "url": "https://epoch.ai/benchmarks/gpqa-diamond/review"}]
+    },
+    {
+      "id": "harness",
+      "title": "The harness changes the score",
+      "summary": "On agent tests, the software around the model can matter as much as the model. GPT-6 Astra scored 62.7% on ARC-AGI-3 with ARC Prize's standard harness and 99.9% with a provider-specific one.",
+      "evidence": [{"publisher": "ARC Prize", "url": "https://arcprize.org/blog/astra"}, {"publisher": "ICML 2026", "url": "https://icml.cc/virtual/2026/82793"}]
+    },
+    {
+      "id": "answer-keys",
+      "title": "Answer keys are wrong",
+      "summary": "Some tests grade against wrong answers. Humanity's Last Exam's own team found about 18% of a chemistry and biology subset problematic; audits of SWE-bench Pro estimate 30% or more of public tasks are broken.",
+      "evidence": [{"publisher": "FutureHouse", "url": "https://www.futurehouse.org/research/hle-exam"}, {"publisher": "Epoch AI", "url": "https://epoch.ai/benchmarks/swe-bench-pro/review"}]
+    },
+    {
+      "id": "fallbacks",
+      "title": "Refusals counted as passes",
+      "summary": "Models with safety filters can hand a refused question to an older model. Counting those refusals as failures cut Claude Fable 5's published GPQA score from 93.18% to 55.56%.",
+      "evidence": [{"publisher": "Vals AI", "url": "https://www.vals.ai/benchmarks/gpqa-03-11-2025"}]
+    },
+    {
+      "id": "best-case",
+      "title": "Launch scores are best-case runs",
+      "summary": "Labs report scores at maximum effort, sometimes with many attempts per question. Grok 3's 93.3% on AIME 2025 used 64 attempts per problem.",
+      "evidence": [{"publisher": "TechCrunch", "url": "https://techcrunch.com/2025/02/22/did-xai-lie-about-grok-3s-benchmarks"}]
+    }
+  ]
+}

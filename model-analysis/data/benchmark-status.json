@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-12",
+  "benchmarks": {
+    "MMLU": {"status": "saturated", "note": "Labs stopped reporting it after 2025; top scores sit above 90%."},
+    "GSM8K": {"status": "saturated", "note": "Grade-school math; above 95% since 2024."},
+    "HumanEval": {"status": "saturated", "note": "Short coding puzzles; above 90% since mid-2024."},
+    "MATH": {"status": "saturated", "note": "Competition math; near 98% by early 2025."},
+    "GPQA (Diamond where stated)": {"status": "saturated", "note": "Epoch puts the practical ceiling at 97.5%; best scores are near it."},
+    "SWE-bench Verified": {"status": "retired", "note": "OpenAI stopped reporting it in February 2026 because models had seen the problems in training."},
+    "ARC-AGI-2": {"status": "saturated", "note": "Reached 85% in April 2026; labs moved to ARC-AGI-3."},
+    "AIME 2025": {"status": "saturated", "note": "Reached 100% without tools in December 2025."},
+    "SWE-bench Pro": {"status": "active", "note": "Main 2026 coding benchmark, but audits estimate 30% or more of public tasks are broken."},
+    "Humanity's Last Exam": {"status": "active", "note": "No tools. Answer-key errors are known; HLE-Diamond is the cleaned successor."},
+    "Humanity's Last Exam (with tools)": {"status": "active", "note": "Search and code allowed; labs set up tools differently."},
+    "HLE-Diamond": {"status": "active", "note": "Cleaned 1,000-question subset released September 2026; values here are Artificial Analysis runs."},
+    "Terminal-Bench 4.0": {"status": "active", "note": "Scores depend heavily on the agent harness."},
+    "ARC-AGI-3": {"status": "active", "note": "Lab headline uses a provider-specific harness; ARC Prize's standard harness gives much lower scores."},
+    "FrontierMath Tier 4": {"status": "active", "note": "OpenAI owns most FrontierMath problems; a 50-problem holdout is independent."}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "updated": "2026-12-12",
+  "sample": true,
+  "window_days": 10,
+  "articles": [
+    {
+      "id": "2026-11-17-arc-agi-3-harness",
+      "title": "ARC-AGI-3 is effectively solved, but only with the right harness",
+      "date": "2026-11-17",
+      "topics": ["benchmark-integrity", "agent-harnesses"],
+      "score": 9,
+      "score_reason": "Shows that the software around a model now moves scores more than the model does, which changes how to read every agent benchmark.",
+      "paragraphs": [
+        "ARC Prize verified GPT-6.2 Astra at 100% on ARC-AGI-3, the interactive puzzle benchmark that frontier models scored near zero on in the spring. The result came through ARC Prize's Provider Adapter harness, which lets a model carry its own reasoning state between steps.",
+        "Through ARC Prize's standard harness, the same family scores far lower. When GPT-6 Astra launched in September it scored 62.7% on the standard harness and 99.9% with the adapter, on the same semi-private tasks.",
+        "The gap is the story. On agent benchmarks the harness now decides a large share of the score, so a launch headline and an independent run can both be accurate and still differ by 30 points or more.",
+        "ARC Prize now tests every new model both ways and publishes both numbers. That makes ARC-AGI-3 one of the few agent benchmarks where a like-for-like comparison is available."
+      ],
+      "sources": [
+        {"publisher": "ARC Prize", "title": "OpenAI's GPT-6 Astra on ARC-AGI-3", "url": "https://arcprize.org/blog/astra", "date": "2026-09-03"},
+        {"publisher": "FourWeekMBA", "title": "OpenAI's GPT-6.2 Astra Is First to 100% on ARC-AGI-3", "url": "https://fourweekmba.com/ai-openais-gpt-6-2-astra-is-first-to-100-on-arc-agi-3-4-1k/", "date": "2026-11-17"},
+        {"publisher": "The Next Web", "title": "OpenAI's AGI number came from a harness, not the model", "url": "https://thenextweb.com/news/openai-astra-arc-agi-3-harness-62-7-vs-99-9-benchmark-revisions", "date": "2026-09-04"}
+      ]
+    },
+    {
+      "id": "2026-11-09-fable-5-2",
+      "title": "Claude Fable 5.2 leads on coding and science at 20% lower prices",
+      "date": "2026-11-09",
+      "topics": ["frontier-models", "price-performance"],
+      "score": 8,
+      "score_reason": "A price cut on the top model plus large gains on long agent work; worth testing as a default for hard coding jobs.",
+      "paragraphs": [
+        "Anthropic released Claude Fable 5.2 on November 9 at $8 per million input tokens and $40 per million output, 20% below Fable 5.1. Its sibling Claude Mythos 5.2 is the same model with fewer safeguards, offered only to vetted organizations.",
+        "Anthropic's launch table has Fable 5.2 ahead of Fable 5.1, Opus 5.5, GPT-6 Astra and Gemini 4 Carbon on 10 of 12 rows. The biggest gains are on Terminal-Bench-Science, at 74.6%, and Humanity's Last Exam with tools, at 74.2%.",
+        "All of these are vendor-reported, and Fable-line scores can count safety-filter fallbacks as passes. Independent testers who score refusals as failures have reported much lower numbers for earlier Fable models."
+      ],
+      "sources": [
+        {"publisher": "Layer3Labs", "title": "Claude Fable 5.2 Benchmarks", "url": "https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks", "date": "2026-11-09"},
+        {"publisher": "computingforgeeks", "title": "Claude Fable 5.2 released: features and benchmarks", "url": "https://computingforgeeks.com/claude-fable-5-2-released-features-benchmarks/", "date": "2026-11-10"},
+        {"publisher": "Vals AI", "title": "GPQA Diamond (fallback correction)", "url": "https://www.vals.ai/benchmarks/gpqa-03-11-2025", "date": "2026-08-12"}
+      ]
+    },
+    {
+      "id": "2026-11-16-gpqa-saturated",
+      "title": "Epoch declares GPQA Diamond effectively saturated",
+      "date": "2026-11-16",
+      "topics": ["benchmark-integrity"],
+      "score": 7,
+      "score_reason": "Retires a benchmark used in almost every launch since 2024; future GPQA gains say little.",
+      "paragraphs": [
+        "Epoch AI's review of GPQA Diamond found 8.1% of its 198 questions flawed and put the practical ceiling at 97.5%. The best current scores nearly match that, so Epoch calls the benchmark effectively saturated.",
+        "Vals AI has already stopped running GPQA on new models for the same reason. Launch posts that still lead with a GPQA number are reporting a test that can no longer separate frontier models."
+      ],
+      "sources": [
+        {"publisher": "Epoch AI", "title": "GPQA Diamond benchmark review", "url": "https://epoch.ai/benchmarks/gpqa-diamond/review", "date": "2026-11-16"},
+        {"publisher": "Vals AI", "title": "GPQA Diamond (archived)", "url": "https://www.vals.ai/benchmarks/gpqa-03-13-2025", "date": "2026-09-01"}
+      ]
+    },
+    {
+      "id": "2026-11-18-gemini-4-neon",
+      "title": "Gemini 4 Neon completes Google's four-model Gemini 4 lineup",
+      "date": "2026-11-18",
+      "topics": ["frontier-models", "price-performance"],
+      "score": 6,
+      "score_reason": "Fills in Google's lineup and leads on science benchmarks; pricing matters if you route work by cost.",
+      "paragraphs": [
+        "Google released Gemini 4 Neon on November 18, after Argon, Carbon and Hydrogen. Neon sits between Hydrogen and Carbon, with the same 1 million-token context window and four thinking levels.",
+        "Google reports Neon as best in class on HLE-Diamond at 71.3% and Terminal-Bench-Science at 70.5%. It costs $3 per million input tokens and $15 per million output, twice the price of Hydrogen."
+      ],
+      "sources": [
+        {"publisher": "9to5Google", "title": "Gemini 4 Neon", "url": "https://9to5google.com/2026/11/18/gemini-4-neon/", "date": "2026-11-18"},
+        {"publisher": "Crypto Briefing", "title": "Google Gemini 4: Carbon, Neon, Hydrogen", "url": "https://cryptobriefing.com/google-gemini-4-carbon-neon-hydrogen/", "date": "2026-11-19"}
+      ]
+    },
+    {
+      "id": "2026-09-01-swe-bench-pro-flawed",
+      "title": "SWE-bench Pro, the industry's new coding test, has broken tasks too",
+      "date": "2026-09-01",
+      "topics": ["benchmark-integrity", "agent-harnesses"],
+      "score": 8,
+      "score_reason": "Labs now lead with SWE-bench Pro; if 30% of tasks are broken, the 2026 coding trend line is less solid than it looks.",
+      "paragraphs": [
+        "Epoch AI rates SWE-bench Pro as flawed. Audits of its 731-task public set estimate that 30% or more of tasks are broken, and OpenAI's own July review reached about the same figure.",
+        "SWE-bench Pro replaced SWE-bench Verified after OpenAI stopped reporting Verified in February, citing contamination. Launch scores on Pro climbed from the mid-50s to the low 90s during 2026, and labs rarely say which subset or scaffold they used."
+      ],
+      "sources": [
+        {"publisher": "Epoch AI", "title": "SWE-Bench Pro benchmark review", "url": "https://epoch.ai/benchmarks/swe-bench-pro/review", "date": "2026-09-01"},
+        {"publisher": "OpenAI", "title": "Why SWE-bench Verified no longer measures frontier coding capabilities", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "date": "2026-02-23"}
+      ]
+    }
+  ]
+}

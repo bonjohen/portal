@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-12",
+  "sample": true,
+  "topics": [
+    {"id": "benchmark-integrity", "name": "Benchmark integrity", "follow": "all", "origin": "john", "keywords": ["contamination", "saturation", "harness", "answer key", "leaderboard"], "last_seen": "2026-11-17"},
+    {"id": "agent-harnesses", "name": "Agent harnesses and tooling", "follow": "all", "origin": "john", "keywords": ["harness", "Claude Code", "Codex CLI", "scaffold", "agent"], "last_seen": "2026-11-17"},
+    {"id": "mcp", "name": "Model Context Protocol", "follow": "all", "origin": "john", "keywords": ["MCP", "Model Context Protocol", "connector"], "last_seen": "2026-11-02"},
+    {"id": "frontier-models", "name": "Frontier model releases", "follow": "normal", "origin": "found", "keywords": ["release", "launch", "system card"], "last_seen": "2026-11-18"},
+    {"id": "price-performance", "name": "Price and performance", "follow": "normal", "origin": "found", "keywords": ["price", "tokens per dollar", "cost per task"], "last_seen": "2026-11-18"},
+    {"id": "open-weights", "name": "Open-weight models", "follow": "normal", "origin": "found", "keywords": ["open weights", "DeepSeek", "Llama", "Muse Spark Open"], "last_seen": "2026-10-12"},
+    {"id": "acquisitions", "name": "Acquisitions and funding", "follow": "muted", "origin": "john", "keywords": ["acquisition", "funding round", "valuation", "IPO"], "last_seen": "2026-11-30"}
+  ]
+}
