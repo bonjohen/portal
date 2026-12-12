@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — John Boen</title>
+    <meta name="description" content="AI engineering portfolio work by John Boen: research, data and working systems.">
+    <meta property="og:title" content="Portfolio — John Boen">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://johnboen.com/portfolio/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <header id="home">
+        <nav id="navbar">
+            <div class="container nav-container">
+                <a href="/" class="nav-logo">JB</a>
+                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/portfolio/" class="nav-link active">Portfolio</a></li>
+                    <li><a href="/#projects" class="nav-link">Projects</a></li>
+                    <li><a href="/#about" class="nav-link">About</a></li>
+                    <li><a href="https://github.com/bonjohen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub<span class="external-icon" aria-hidden="true"> &#8599;</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="section">
+            <div class="container hero-content">
+                <h1 class="hero-title">Portfolio</h1>
+                <p class="hero-subtitle">AI engineering work</p>
+                <p class="hero-body">Research, data and working systems that show how I approach AI engineering problems.</p>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section section-tight">
+            <div class="container">
+                <h2 class="section-heading">Work</h2>
+                <div class="projects-grid">
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Model Analysis</h3>
+                            <p class="card-value">Four years of frontier model releases and their benchmark scores, and how far those scores can be trusted</p>
+                            <p class="card-why">Built to project where AI models will be next year, starting from what six labs actually reported at each launch.</p>
+                            <p class="card-description">Covers 153 releases from Anthropic, OpenAI, Google, xAI, Meta and DeepSeek between January 2023 and December 2026, with about 720 launch scores. Each score links to its source. The analysis also tracks the best score reached each quarter, and where benchmarks stop being useful because of saturation, contamination or differences in test setup.</p>
+                            <div class="card-tags">
+                                <span class="tag">AI Benchmarks</span>
+                                <span class="tag">Data Analysis</span>
+                                <span class="tag">Research</span>
+                            </div>
+                            <p class="card-freshness">Last updated Dec 12, 2026</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="/model-analysis/" class="btn btn-card">Open the Analysis</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container footer-content">
+            <p class="footer-note">This site and its projects are built with AI assistance — Claude, agentic workflows, and local model infrastructure.</p>
+            <div class="footer-links">
+                <a href="https://github.com/bonjohen" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="footer-sep">|</span>
+                <a href="https://www.linkedin.com/in/john-boen-4665104/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 johnboen.com</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

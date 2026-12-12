@@ -1,0 +1,529 @@
+Benchmark,Quarter,Best to date,Leader
+MMLU,2023-Q1,86.4,GPT-4 (OpenAI)
+MMLU,2023-Q2,86.4,GPT-4 (OpenAI)
+MMLU,2023-Q3,86.4,GPT-4 (OpenAI)
+MMLU,2023-Q4,90.0,Gemini 1.0 Ultra (Google)
+MMLU,2024-Q1,90.0,Gemini 1.0 Ultra (Google)
+MMLU,2024-Q2,90.4,Claude 3.5 Sonnet (Anthropic)
+MMLU,2024-Q3,90.8,o1-preview (OpenAI)
+MMLU,2024-Q4,91.8,o1 (OpenAI)
+MMLU,2025-Q1,91.8,o1 (OpenAI)
+MMLU,2025-Q2,91.8,o1 (OpenAI)
+MMLU,2025-Q3,92.5,GPT-5 (OpenAI)
+MMLU,2025-Q4,92.5,GPT-5 (OpenAI)
+MMLU,2026-Q1,92.5,GPT-5 (OpenAI)
+MMLU,2026-Q2,92.5,GPT-5 (OpenAI)
+MMLU,2026-Q3,92.5,GPT-5 (OpenAI)
+MMLU,2026-Q4,92.5,GPT-5 (OpenAI)
+MMMLU,2023-Q1,,
+MMMLU,2023-Q2,,
+MMMLU,2023-Q3,,
+MMMLU,2023-Q4,,
+MMMLU,2024-Q1,,
+MMMLU,2024-Q2,,
+MMMLU,2024-Q3,81.4,GPT-4o (2024-08-06) (OpenAI)
+MMMLU,2024-Q4,87.7,o1 (OpenAI)
+MMMLU,2025-Q1,87.7,o1 (OpenAI)
+MMMLU,2025-Q2,88.8,Claude Opus 4 (Anthropic)
+MMMLU,2025-Q3,89.5,Claude Opus 4.1 (Anthropic)
+MMMLU,2025-Q4,90.8,Claude Opus 4.5 (Anthropic)
+MMMLU,2026-Q1,92.6,Gemini 3.1 Pro (Google)
+MMMLU,2026-Q2,92.6,Gemini 3.1 Pro (Google)
+MMMLU,2026-Q3,92.6,Gemini 3.1 Pro (Google)
+MMMLU,2026-Q4,92.6,Gemini 3.1 Pro (Google)
+MMLU-Pro,2023-Q1,,
+MMLU-Pro,2023-Q2,,
+MMLU-Pro,2023-Q3,,
+MMLU-Pro,2023-Q4,,
+MMLU-Pro,2024-Q1,68.5,Claude 3 Opus (Anthropic)
+MMLU-Pro,2024-Q2,76.1,Claude 3.5 Sonnet (Anthropic)
+MMLU-Pro,2024-Q3,76.1,Claude 3.5 Sonnet (Anthropic)
+MMLU-Pro,2024-Q4,77.6,Claude 3.5 Sonnet (new) (Anthropic)
+MMLU-Pro,2025-Q1,84.0,DeepSeek-R1 (DeepSeek)
+MMLU-Pro,2025-Q2,85.0,DeepSeek-R1-0528 (DeepSeek)
+MMLU-Pro,2025-Q3,85.0,DeepSeek-R1-0528 (DeepSeek)
+MMLU-Pro,2025-Q4,90.1,Gemini 3 Pro (Google)
+MMLU-Pro,2026-Q1,90.1,Gemini 3 Pro (Google)
+MMLU-Pro,2026-Q2,90.1,Gemini 3 Pro (Google)
+MMLU-Pro,2026-Q3,90.1,Gemini 3 Pro (Google)
+MMLU-Pro,2026-Q4,90.1,Gemini 3 Pro (Google)
+GPQA (Diamond where stated),2023-Q1,35.7,GPT-4 (OpenAI)
+GPQA (Diamond where stated),2023-Q2,35.7,GPT-4 (OpenAI)
+GPQA (Diamond where stated),2023-Q3,35.7,GPT-4 (OpenAI)
+GPQA (Diamond where stated),2023-Q4,42.5,GPT-4 Turbo preview (1106) (OpenAI)
+GPQA (Diamond where stated),2024-Q1,50.4,Claude 3 Opus (Anthropic)
+GPQA (Diamond where stated),2024-Q2,59.4,Claude 3.5 Sonnet (Anthropic)
+GPQA (Diamond where stated),2024-Q3,73.3,o1-preview (OpenAI)
+GPQA (Diamond where stated),2024-Q4,79.0,o1-pro (OpenAI)
+GPQA (Diamond where stated),2025-Q1,84.8,Claude 3.7 Sonnet (Anthropic)
+GPQA (Diamond where stated),2025-Q2,86.4,Gemini 2.5 Pro (06-05 GA) (Google)
+GPQA (Diamond where stated),2025-Q3,88.4,Grok-4 Heavy (xAI)
+GPQA (Diamond where stated),2025-Q4,92.4,GPT-5.2 (OpenAI)
+GPQA (Diamond where stated),2026-Q1,94.3,Gemini 3.1 Pro (Google)
+GPQA (Diamond where stated),2026-Q2,94.3,Gemini 3.1 Pro (Google)
+GPQA (Diamond where stated),2026-Q3,94.3,Gemini 3.1 Pro (Google)
+GPQA (Diamond where stated),2026-Q4,94.3,Gemini 3.1 Pro (Google)
+MATH,2023-Q1,43.1,GPT-3.5 Turbo (OpenAI)
+MATH,2023-Q2,43.1,GPT-3.5 Turbo (OpenAI)
+MATH,2023-Q3,43.1,GPT-3.5 Turbo (OpenAI)
+MATH,2023-Q4,64.3,GPT-4 Turbo preview (1106) (OpenAI)
+MATH,2024-Q1,64.3,GPT-4 Turbo preview (1106) (OpenAI)
+MATH,2024-Q2,76.6,GPT-4o (OpenAI)
+MATH,2024-Q3,86.5,Gemini 1.5 Pro (002) (Google)
+MATH,2024-Q4,96.4,o1 (OpenAI)
+MATH,2025-Q1,97.9,o3-mini (OpenAI)
+MATH,2025-Q2,97.9,o3-mini (OpenAI)
+MATH,2025-Q3,97.9,o3-mini (OpenAI)
+MATH,2025-Q4,97.9,o3-mini (OpenAI)
+MATH,2026-Q1,97.9,o3-mini (OpenAI)
+MATH,2026-Q2,97.9,o3-mini (OpenAI)
+MATH,2026-Q3,97.9,o3-mini (OpenAI)
+MATH,2026-Q4,97.9,o3-mini (OpenAI)
+MATH-500,2023-Q1,,
+MATH-500,2023-Q2,,
+MATH-500,2023-Q3,,
+MATH-500,2023-Q4,,
+MATH-500,2024-Q1,,
+MATH-500,2024-Q2,,
+MATH-500,2024-Q3,90.0,o1-mini (OpenAI)
+MATH-500,2024-Q4,90.2,DeepSeek-V3 (DeepSeek)
+MATH-500,2025-Q1,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2025-Q2,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2025-Q3,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2025-Q4,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2026-Q1,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2026-Q2,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2026-Q3,97.3,DeepSeek-R1 (DeepSeek)
+MATH-500,2026-Q4,97.3,DeepSeek-R1 (DeepSeek)
+GSM8K,2023-Q1,92.0,GPT-4 (OpenAI)
+GSM8K,2023-Q2,92.0,GPT-4 (OpenAI)
+GSM8K,2023-Q3,92.0,GPT-4 (OpenAI)
+GSM8K,2023-Q4,94.4,Gemini 1.0 Ultra (Google)
+GSM8K,2024-Q1,95.0,Claude 3 Opus (Anthropic)
+GSM8K,2024-Q2,96.4,Claude 3.5 Sonnet (Anthropic)
+GSM8K,2024-Q3,96.8,Llama 3.1 405B Instruct (Meta)
+GSM8K,2024-Q4,97.1,o1 (OpenAI)
+GSM8K,2025-Q1,97.1,o1 (OpenAI)
+GSM8K,2025-Q2,97.1,o1 (OpenAI)
+GSM8K,2025-Q3,97.1,o1 (OpenAI)
+GSM8K,2025-Q4,97.1,o1 (OpenAI)
+GSM8K,2026-Q1,97.1,o1 (OpenAI)
+GSM8K,2026-Q2,97.1,o1 (OpenAI)
+GSM8K,2026-Q3,97.1,o1 (OpenAI)
+GSM8K,2026-Q4,97.1,o1 (OpenAI)
+HumanEval,2023-Q1,68.0,GPT-3.5 Turbo (OpenAI)
+HumanEval,2023-Q2,68.0,GPT-3.5 Turbo (OpenAI)
+HumanEval,2023-Q3,70.0,Claude 2 (Anthropic)
+HumanEval,2023-Q4,83.7,GPT-4 Turbo preview (1106) (OpenAI)
+HumanEval,2024-Q1,84.9,Claude 3 Opus (Anthropic)
+HumanEval,2024-Q2,92.0,Claude 3.5 Sonnet (Anthropic)
+HumanEval,2024-Q3,92.4,o1-mini (OpenAI)
+HumanEval,2024-Q4,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2025-Q1,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2025-Q2,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2025-Q3,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2025-Q4,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2026-Q1,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2026-Q2,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2026-Q3,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+HumanEval,2026-Q4,93.7,Claude 3.5 Sonnet (new) (Anthropic)
+LiveCodeBench,2023-Q1,,
+LiveCodeBench,2023-Q2,,
+LiveCodeBench,2023-Q3,,
+LiveCodeBench,2023-Q4,,
+LiveCodeBench,2024-Q1,,
+LiveCodeBench,2024-Q2,,
+LiveCodeBench,2024-Q3,,
+LiveCodeBench,2024-Q4,37.6,DeepSeek-V3 (DeepSeek)
+LiveCodeBench,2025-Q1,80.4,Grok-3 Mini (xAI)
+LiveCodeBench,2025-Q2,80.4,Grok-3 Mini (xAI)
+LiveCodeBench,2025-Q3,80.4,Grok-3 Mini (xAI)
+LiveCodeBench,2025-Q4,88.7,DeepSeek-V3.2-Speciale (DeepSeek)
+LiveCodeBench,2026-Q1,88.7,DeepSeek-V3.2-Speciale (DeepSeek)
+LiveCodeBench,2026-Q2,93.5,DeepSeek-V4-Pro (DeepSeek)
+LiveCodeBench,2026-Q3,93.5,DeepSeek-V4-Pro (DeepSeek)
+LiveCodeBench,2026-Q4,93.5,DeepSeek-V4-Pro (DeepSeek)
+SWE-bench Verified,2023-Q1,,
+SWE-bench Verified,2023-Q2,,
+SWE-bench Verified,2023-Q3,,
+SWE-bench Verified,2023-Q4,,
+SWE-bench Verified,2024-Q1,,
+SWE-bench Verified,2024-Q2,,
+SWE-bench Verified,2024-Q3,41.3,o1-preview (OpenAI)
+SWE-bench Verified,2024-Q4,49.0,Claude 3.5 Sonnet (new) (Anthropic)
+SWE-bench Verified,2025-Q1,70.3,Claude 3.7 Sonnet (Anthropic)
+SWE-bench Verified,2025-Q2,72.7,Claude Sonnet 4 (Anthropic)
+SWE-bench Verified,2025-Q3,77.2,Claude Sonnet 4.5 (Anthropic)
+SWE-bench Verified,2025-Q4,80.9,Claude Opus 4.5 (Anthropic)
+SWE-bench Verified,2026-Q1,80.9,Claude Opus 4.5 (Anthropic)
+SWE-bench Verified,2026-Q2,95.0,Claude Fable 5 (Anthropic)
+SWE-bench Verified,2026-Q3,96.0,Claude Opus 5 (Anthropic)
+SWE-bench Verified,2026-Q4,96.0,Claude Opus 5 (Anthropic)
+SWE-bench Pro,2023-Q1,,
+SWE-bench Pro,2023-Q2,,
+SWE-bench Pro,2023-Q3,,
+SWE-bench Pro,2023-Q4,,
+SWE-bench Pro,2024-Q1,,
+SWE-bench Pro,2024-Q2,,
+SWE-bench Pro,2024-Q3,,
+SWE-bench Pro,2024-Q4,,
+SWE-bench Pro,2025-Q1,,
+SWE-bench Pro,2025-Q2,,
+SWE-bench Pro,2025-Q3,,
+SWE-bench Pro,2025-Q4,55.6,GPT-5.2 (OpenAI)
+SWE-bench Pro,2026-Q1,58.1,Claude Sonnet 4.6 (Anthropic)
+SWE-bench Pro,2026-Q2,80.3,Claude Fable 5 (Anthropic)
+SWE-bench Pro,2026-Q3,89.9,Claude Opus 5.5 (Anthropic)
+SWE-bench Pro,2026-Q4,93.0,Claude Fable 5.2 (Anthropic)
+Terminal-Bench 1,2023-Q1,,
+Terminal-Bench 1,2023-Q2,,
+Terminal-Bench 1,2023-Q3,,
+Terminal-Bench 1,2023-Q4,,
+Terminal-Bench 1,2024-Q1,,
+Terminal-Bench 1,2024-Q2,,
+Terminal-Bench 1,2024-Q3,,
+Terminal-Bench 1,2024-Q4,,
+Terminal-Bench 1,2025-Q1,35.2,Claude 3.7 Sonnet (Anthropic)
+Terminal-Bench 1,2025-Q2,39.2,Claude Opus 4 (Anthropic)
+Terminal-Bench 1,2025-Q3,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 1,2025-Q4,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 1,2026-Q1,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 1,2026-Q2,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 1,2026-Q3,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 1,2026-Q4,50.0,Claude Sonnet 4.5 (Anthropic)
+Terminal-Bench 2.0,2023-Q1,,
+Terminal-Bench 2.0,2023-Q2,,
+Terminal-Bench 2.0,2023-Q3,,
+Terminal-Bench 2.0,2023-Q4,,
+Terminal-Bench 2.0,2024-Q1,,
+Terminal-Bench 2.0,2024-Q2,,
+Terminal-Bench 2.0,2024-Q3,,
+Terminal-Bench 2.0,2024-Q4,,
+Terminal-Bench 2.0,2025-Q1,,
+Terminal-Bench 2.0,2025-Q2,,
+Terminal-Bench 2.0,2025-Q3,,
+Terminal-Bench 2.0,2025-Q4,59.3,Claude Opus 4.5 (Anthropic)
+Terminal-Bench 2.0,2026-Q1,75.1,GPT-5.4 (OpenAI)
+Terminal-Bench 2.0,2026-Q2,82.7,GPT-5.5 (OpenAI)
+Terminal-Bench 2.0,2026-Q3,82.7,GPT-5.5 (OpenAI)
+Terminal-Bench 2.0,2026-Q4,82.7,GPT-5.5 (OpenAI)
+AIME 2024,2023-Q1,,
+AIME 2024,2023-Q2,,
+AIME 2024,2023-Q3,,
+AIME 2024,2023-Q4,,
+AIME 2024,2024-Q1,,
+AIME 2024,2024-Q2,,
+AIME 2024,2024-Q3,42.0,o1-preview (OpenAI)
+AIME 2024,2024-Q4,86.0,o1-pro (OpenAI)
+AIME 2024,2025-Q1,95.8,Grok-3 Mini (xAI)
+AIME 2024,2025-Q2,95.8,Grok-3 Mini (xAI)
+AIME 2024,2025-Q3,95.8,Grok-3 Mini (xAI)
+AIME 2024,2025-Q4,95.8,Grok-3 Mini (xAI)
+AIME 2024,2026-Q1,95.8,Grok-3 Mini (xAI)
+AIME 2024,2026-Q2,95.8,Grok-3 Mini (xAI)
+AIME 2024,2026-Q3,95.8,Grok-3 Mini (xAI)
+AIME 2024,2026-Q4,95.8,Grok-3 Mini (xAI)
+AIME 2025,2023-Q1,,
+AIME 2025,2023-Q2,,
+AIME 2025,2023-Q3,,
+AIME 2025,2023-Q4,,
+AIME 2025,2024-Q1,,
+AIME 2025,2024-Q2,,
+AIME 2025,2024-Q3,,
+AIME 2025,2024-Q4,,
+AIME 2025,2025-Q1,93.3,Grok-3 (xAI)
+AIME 2025,2025-Q2,93.3,Grok-3 (xAI)
+AIME 2025,2025-Q3,94.6,GPT-5 (OpenAI)
+AIME 2025,2025-Q4,100.0,GPT-5.2 (OpenAI)
+AIME 2025,2026-Q1,100.0,GPT-5.2 (OpenAI)
+AIME 2025,2026-Q2,100.0,GPT-5.2 (OpenAI)
+AIME 2025,2026-Q3,100.0,GPT-5.2 (OpenAI)
+AIME 2025,2026-Q4,100.0,GPT-5.2 (OpenAI)
+Humanity's Last Exam,2023-Q1,,
+Humanity's Last Exam,2023-Q2,,
+Humanity's Last Exam,2023-Q3,,
+Humanity's Last Exam,2023-Q4,,
+Humanity's Last Exam,2024-Q1,,
+Humanity's Last Exam,2024-Q2,,
+Humanity's Last Exam,2024-Q3,5.3,GPT-4o (2024-08-06) (OpenAI)
+Humanity's Last Exam,2024-Q4,5.3,GPT-4o (2024-08-06) (OpenAI)
+Humanity's Last Exam,2025-Q1,18.8,Gemini 2.5 Pro (Mar exp) (Google)
+Humanity's Last Exam,2025-Q2,21.6,Gemini 2.5 Pro (06-05 GA) (Google)
+Humanity's Last Exam,2025-Q3,24.8,GPT-5 (OpenAI)
+Humanity's Last Exam,2025-Q4,37.5,Gemini 3 Pro (Google)
+Humanity's Last Exam,2026-Q1,44.4,Gemini 3.1 Pro (Google)
+Humanity's Last Exam,2026-Q2,46.9,Claude Opus 4.7 (Anthropic)
+Humanity's Last Exam,2026-Q3,56.9,Claude Sonnet 5.5 (Anthropic)
+Humanity's Last Exam,2026-Q4,56.9,Claude Sonnet 5.5 (Anthropic)
+ARC-AGI-1,2023-Q1,,
+ARC-AGI-1,2023-Q2,,
+ARC-AGI-1,2023-Q3,,
+ARC-AGI-1,2023-Q4,,
+ARC-AGI-1,2024-Q1,,
+ARC-AGI-1,2024-Q2,,
+ARC-AGI-1,2024-Q3,,
+ARC-AGI-1,2024-Q4,,
+ARC-AGI-1,2025-Q1,,
+ARC-AGI-1,2025-Q2,88.0,o3 (OpenAI)
+ARC-AGI-1,2025-Q3,88.0,o3 (OpenAI)
+ARC-AGI-1,2025-Q4,88.0,o3 (OpenAI)
+ARC-AGI-1,2026-Q1,88.0,o3 (OpenAI)
+ARC-AGI-1,2026-Q2,88.0,o3 (OpenAI)
+ARC-AGI-1,2026-Q3,88.0,o3 (OpenAI)
+ARC-AGI-1,2026-Q4,88.0,o3 (OpenAI)
+ARC-AGI-2,2023-Q1,,
+ARC-AGI-2,2023-Q2,,
+ARC-AGI-2,2023-Q3,,
+ARC-AGI-2,2023-Q4,,
+ARC-AGI-2,2024-Q1,,
+ARC-AGI-2,2024-Q2,,
+ARC-AGI-2,2024-Q3,,
+ARC-AGI-2,2024-Q4,,
+ARC-AGI-2,2025-Q1,,
+ARC-AGI-2,2025-Q2,8.6,Claude Opus 4 (Anthropic)
+ARC-AGI-2,2025-Q3,15.9,Grok-4 (xAI)
+ARC-AGI-2,2025-Q4,52.9,GPT-5.2 (OpenAI)
+ARC-AGI-2,2026-Q1,77.1,Gemini 3.1 Pro (Google)
+ARC-AGI-2,2026-Q2,85.0,GPT-5.5 (OpenAI)
+ARC-AGI-2,2026-Q3,85.0,GPT-5.5 (OpenAI)
+ARC-AGI-2,2026-Q4,85.0,GPT-5.5 (OpenAI)
+FrontierMath T1-3,2023-Q1,,
+FrontierMath T1-3,2023-Q2,,
+FrontierMath T1-3,2023-Q3,,
+FrontierMath T1-3,2023-Q4,,
+FrontierMath T1-3,2024-Q1,,
+FrontierMath T1-3,2024-Q2,,
+FrontierMath T1-3,2024-Q3,,
+FrontierMath T1-3,2024-Q4,,
+FrontierMath T1-3,2025-Q1,,
+FrontierMath T1-3,2025-Q2,,
+FrontierMath T1-3,2025-Q3,,
+FrontierMath T1-3,2025-Q4,40.3,GPT-5.2 (OpenAI)
+FrontierMath T1-3,2026-Q1,40.3,GPT-5.2 (OpenAI)
+FrontierMath T1-3,2026-Q2,40.3,GPT-5.2 (OpenAI)
+FrontierMath T1-3,2026-Q3,40.3,GPT-5.2 (OpenAI)
+FrontierMath T1-3,2026-Q4,40.3,GPT-5.2 (OpenAI)
+MMMU,2023-Q1,,
+MMMU,2023-Q2,,
+MMMU,2023-Q3,,
+MMMU,2023-Q4,47.9,Gemini 1.0 Pro (Google)
+MMMU,2024-Q1,53.6,Grok-1.5 (xAI)
+MMMU,2024-Q2,53.6,Grok-1.5 (xAI)
+MMMU,2024-Q3,72.2,GPT-4o (2024-08-06) (OpenAI)
+MMMU,2024-Q4,77.6,o1 (OpenAI)
+MMMU,2025-Q1,78.0,Grok-3 (xAI)
+MMMU,2025-Q2,82.9,o3 (OpenAI)
+MMMU,2025-Q3,84.2,GPT-5 (OpenAI)
+MMMU,2025-Q4,84.2,GPT-5 (OpenAI)
+MMMU,2026-Q1,84.2,GPT-5 (OpenAI)
+MMMU,2026-Q2,84.2,GPT-5 (OpenAI)
+MMMU,2026-Q3,84.2,GPT-5 (OpenAI)
+MMMU,2026-Q4,84.2,GPT-5 (OpenAI)
+MMMU-Pro,2023-Q1,,
+MMMU-Pro,2023-Q2,,
+MMMU-Pro,2023-Q3,,
+MMMU-Pro,2023-Q4,,
+MMMU-Pro,2024-Q1,,
+MMMU-Pro,2024-Q2,,
+MMMU-Pro,2024-Q3,59.9,GPT-4o (2024-08-06) (OpenAI)
+MMMU-Pro,2024-Q4,59.9,GPT-4o (2024-08-06) (OpenAI)
+MMMU-Pro,2025-Q1,59.9,GPT-4o (2024-08-06) (OpenAI)
+MMMU-Pro,2025-Q2,76.4,o3 (OpenAI)
+MMMU-Pro,2025-Q3,78.4,GPT-5 (OpenAI)
+MMMU-Pro,2025-Q4,81.2,Gemini 3 Flash (Google)
+MMMU-Pro,2026-Q1,81.2,Gemini 3 Flash (Google)
+MMMU-Pro,2026-Q2,81.2,Gemini 3 Flash (Google)
+MMMU-Pro,2026-Q3,81.2,Gemini 3 Flash (Google)
+MMMU-Pro,2026-Q4,81.2,Gemini 3 Flash (Google)
+SimpleQA,2023-Q1,,
+SimpleQA,2023-Q2,,
+SimpleQA,2023-Q3,,
+SimpleQA,2023-Q4,,
+SimpleQA,2024-Q1,,
+SimpleQA,2024-Q2,,
+SimpleQA,2024-Q3,42.4,o1-preview (OpenAI)
+SimpleQA,2024-Q4,47.0,o1 (OpenAI)
+SimpleQA,2025-Q1,62.5,GPT-4.5 (OpenAI)
+SimpleQA,2025-Q2,92.3,DeepSeek-R1-0528 (DeepSeek)
+SimpleQA,2025-Q3,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA,2025-Q4,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA,2026-Q1,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA,2026-Q2,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA,2026-Q3,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA,2026-Q4,97.1,DeepSeek-V3.2-Exp (DeepSeek)
+SimpleQA Verified,2023-Q1,,
+SimpleQA Verified,2023-Q2,,
+SimpleQA Verified,2023-Q3,,
+SimpleQA Verified,2023-Q4,,
+SimpleQA Verified,2024-Q1,,
+SimpleQA Verified,2024-Q2,,
+SimpleQA Verified,2024-Q3,,
+SimpleQA Verified,2024-Q4,,
+SimpleQA Verified,2025-Q1,,
+SimpleQA Verified,2025-Q2,,
+SimpleQA Verified,2025-Q3,,
+SimpleQA Verified,2025-Q4,72.1,Gemini 3 Pro (Google)
+SimpleQA Verified,2026-Q1,72.1,Gemini 3 Pro (Google)
+SimpleQA Verified,2026-Q2,72.1,Gemini 3 Pro (Google)
+SimpleQA Verified,2026-Q3,72.1,Gemini 3 Pro (Google)
+SimpleQA Verified,2026-Q4,72.1,Gemini 3 Pro (Google)
+LMArena text Elo,2023-Q1,,
+LMArena text Elo,2023-Q2,,
+LMArena text Elo,2023-Q3,,
+LMArena text Elo,2023-Q4,,
+LMArena text Elo,2024-Q1,,
+LMArena text Elo,2024-Q2,,
+LMArena text Elo,2024-Q3,,
+LMArena text Elo,2024-Q4,,
+LMArena text Elo,2025-Q1,,
+LMArena text Elo,2025-Q2,,
+LMArena text Elo,2025-Q3,,
+LMArena text Elo,2025-Q4,1483.0,Grok 4.1 (xAI)
+LMArena text Elo,2026-Q1,1483.0,Grok 4.1 (xAI)
+LMArena text Elo,2026-Q2,1483.0,Grok 4.1 (xAI)
+LMArena text Elo,2026-Q3,1483.0,Grok 4.1 (xAI)
+LMArena text Elo,2026-Q4,1483.0,Grok 4.1 (xAI)
+Humanity's Last Exam (with tools),2023-Q1,,
+Humanity's Last Exam (with tools),2023-Q2,,
+Humanity's Last Exam (with tools),2023-Q3,,
+Humanity's Last Exam (with tools),2023-Q4,,
+Humanity's Last Exam (with tools),2024-Q1,,
+Humanity's Last Exam (with tools),2024-Q2,,
+Humanity's Last Exam (with tools),2024-Q3,,
+Humanity's Last Exam (with tools),2024-Q4,,
+Humanity's Last Exam (with tools),2025-Q1,,
+Humanity's Last Exam (with tools),2025-Q2,24.3,o3 (OpenAI)
+Humanity's Last Exam (with tools),2025-Q3,50.7,Grok-4 Heavy (xAI)
+Humanity's Last Exam (with tools),2025-Q4,50.7,Grok-4 Heavy (xAI)
+Humanity's Last Exam (with tools),2026-Q1,53.0,Claude Opus 4.6 (Anthropic)
+Humanity's Last Exam (with tools),2026-Q2,64.5,Claude Fable 5 (Anthropic)
+Humanity's Last Exam (with tools),2026-Q3,67.7,Claude Opus 5.5 (Anthropic)
+Humanity's Last Exam (with tools),2026-Q4,74.2,Claude Fable 5.2 (Anthropic)
+HLE-Diamond,2023-Q1,,
+HLE-Diamond,2023-Q2,,
+HLE-Diamond,2023-Q3,,
+HLE-Diamond,2023-Q4,,
+HLE-Diamond,2024-Q1,,
+HLE-Diamond,2024-Q2,,
+HLE-Diamond,2024-Q3,,
+HLE-Diamond,2024-Q4,,
+HLE-Diamond,2025-Q1,,
+HLE-Diamond,2025-Q2,,
+HLE-Diamond,2025-Q3,,
+HLE-Diamond,2025-Q4,,
+HLE-Diamond,2026-Q1,,
+HLE-Diamond,2026-Q2,,
+HLE-Diamond,2026-Q3,67.9,Claude Opus 5.5 (Anthropic)
+HLE-Diamond,2026-Q4,71.3,Gemini 4 Neon (Google)
+Terminal-Bench 2.1,2023-Q1,,
+Terminal-Bench 2.1,2023-Q2,,
+Terminal-Bench 2.1,2023-Q3,,
+Terminal-Bench 2.1,2023-Q4,,
+Terminal-Bench 2.1,2024-Q1,,
+Terminal-Bench 2.1,2024-Q2,,
+Terminal-Bench 2.1,2024-Q3,,
+Terminal-Bench 2.1,2024-Q4,,
+Terminal-Bench 2.1,2025-Q1,,
+Terminal-Bench 2.1,2025-Q2,,
+Terminal-Bench 2.1,2025-Q3,,
+Terminal-Bench 2.1,2025-Q4,,
+Terminal-Bench 2.1,2026-Q1,,
+Terminal-Bench 2.1,2026-Q2,88.0,Claude Fable 5 (Anthropic)
+Terminal-Bench 2.1,2026-Q3,88.8,GPT-5.6 Sol (OpenAI)
+Terminal-Bench 2.1,2026-Q4,88.8,GPT-5.6 Sol (OpenAI)
+Terminal-Bench 4.0,2023-Q1,,
+Terminal-Bench 4.0,2023-Q2,,
+Terminal-Bench 4.0,2023-Q3,,
+Terminal-Bench 4.0,2023-Q4,,
+Terminal-Bench 4.0,2024-Q1,,
+Terminal-Bench 4.0,2024-Q2,,
+Terminal-Bench 4.0,2024-Q3,,
+Terminal-Bench 4.0,2024-Q4,,
+Terminal-Bench 4.0,2025-Q1,,
+Terminal-Bench 4.0,2025-Q2,,
+Terminal-Bench 4.0,2025-Q3,,
+Terminal-Bench 4.0,2025-Q4,,
+Terminal-Bench 4.0,2026-Q1,,
+Terminal-Bench 4.0,2026-Q2,42.0,Claude Fable 5 (Anthropic)
+Terminal-Bench 4.0,2026-Q3,70.6,Claude Sonnet 5.5 (Anthropic)
+Terminal-Bench 4.0,2026-Q4,70.6,Claude Sonnet 5.5 (Anthropic)
+Terminal-Bench-Science 0.1,2023-Q1,,
+Terminal-Bench-Science 0.1,2023-Q2,,
+Terminal-Bench-Science 0.1,2023-Q3,,
+Terminal-Bench-Science 0.1,2023-Q4,,
+Terminal-Bench-Science 0.1,2024-Q1,,
+Terminal-Bench-Science 0.1,2024-Q2,,
+Terminal-Bench-Science 0.1,2024-Q3,,
+Terminal-Bench-Science 0.1,2024-Q4,,
+Terminal-Bench-Science 0.1,2025-Q1,,
+Terminal-Bench-Science 0.1,2025-Q2,,
+Terminal-Bench-Science 0.1,2025-Q3,,
+Terminal-Bench-Science 0.1,2025-Q4,,
+Terminal-Bench-Science 0.1,2026-Q1,,
+Terminal-Bench-Science 0.1,2026-Q2,24.7,Claude Fable 5 (Anthropic)
+Terminal-Bench-Science 0.1,2026-Q3,64.6,GPT-6 Astra (OpenAI)
+Terminal-Bench-Science 0.1,2026-Q4,74.6,Claude Fable 5.2 (Anthropic)
+OSWorld-Verified,2023-Q1,,
+OSWorld-Verified,2023-Q2,,
+OSWorld-Verified,2023-Q3,,
+OSWorld-Verified,2023-Q4,,
+OSWorld-Verified,2024-Q1,,
+OSWorld-Verified,2024-Q2,,
+OSWorld-Verified,2024-Q3,,
+OSWorld-Verified,2024-Q4,,
+OSWorld-Verified,2025-Q1,,
+OSWorld-Verified,2025-Q2,,
+OSWorld-Verified,2025-Q3,,
+OSWorld-Verified,2025-Q4,,
+OSWorld-Verified,2026-Q1,75.0,GPT-5.4 (OpenAI)
+OSWorld-Verified,2026-Q2,83.4,Claude Opus 4.8 (Anthropic)
+OSWorld-Verified,2026-Q3,83.4,Claude Opus 4.8 (Anthropic)
+OSWorld-Verified,2026-Q4,83.4,Claude Opus 4.8 (Anthropic)
+ARC-AGI-3,2023-Q1,,
+ARC-AGI-3,2023-Q2,,
+ARC-AGI-3,2023-Q3,,
+ARC-AGI-3,2023-Q4,,
+ARC-AGI-3,2024-Q1,,
+ARC-AGI-3,2024-Q2,,
+ARC-AGI-3,2024-Q3,,
+ARC-AGI-3,2024-Q4,,
+ARC-AGI-3,2025-Q1,,
+ARC-AGI-3,2025-Q2,,
+ARC-AGI-3,2025-Q3,,
+ARC-AGI-3,2025-Q4,,
+ARC-AGI-3,2026-Q1,0.42,Gemini 3.1 Pro (Google)
+ARC-AGI-3,2026-Q2,1.5,Claude Opus 4.8 (Anthropic)
+ARC-AGI-3,2026-Q3,99.9,GPT-6 Astra (OpenAI)
+ARC-AGI-3,2026-Q4,99.9,GPT-6 Astra (OpenAI)
+FrontierMath Tier 4,2023-Q1,,
+FrontierMath Tier 4,2023-Q2,,
+FrontierMath Tier 4,2023-Q3,,
+FrontierMath Tier 4,2023-Q4,,
+FrontierMath Tier 4,2024-Q1,,
+FrontierMath Tier 4,2024-Q2,,
+FrontierMath Tier 4,2024-Q3,,
+FrontierMath Tier 4,2024-Q4,,
+FrontierMath Tier 4,2025-Q1,,
+FrontierMath Tier 4,2025-Q2,,
+FrontierMath Tier 4,2025-Q3,,
+FrontierMath Tier 4,2025-Q4,,
+FrontierMath Tier 4,2026-Q1,27.1,GPT-5.4 (OpenAI)
+FrontierMath Tier 4,2026-Q2,35.4,GPT-5.5 (OpenAI)
+FrontierMath Tier 4,2026-Q3,97.6,GPT-6 Astra (OpenAI)
+FrontierMath Tier 4,2026-Q4,97.6,GPT-6 Astra (OpenAI)
+AIME 2025 (with tools),2023-Q1,,
+AIME 2025 (with tools),2023-Q2,,
+AIME 2025 (with tools),2023-Q3,,
+AIME 2025 (with tools),2023-Q4,,
+AIME 2025 (with tools),2024-Q1,,
+AIME 2025 (with tools),2024-Q2,,
+AIME 2025 (with tools),2024-Q3,,
+AIME 2025 (with tools),2024-Q4,,
+AIME 2025 (with tools),2025-Q1,,
+AIME 2025 (with tools),2025-Q2,,
+AIME 2025 (with tools),2025-Q3,100.0,Grok-4 Heavy (xAI)
+AIME 2025 (with tools),2025-Q4,100.0,Grok-4 Heavy (xAI)
+AIME 2025 (with tools),2026-Q1,100.0,Grok-4 Heavy (xAI)
+AIME 2025 (with tools),2026-Q2,100.0,Grok-4 Heavy (xAI)
+AIME 2025 (with tools),2026-Q3,100.0,Grok-4 Heavy (xAI)
+AIME 2025 (with tools),2026-Q4,100.0,Grok-4 Heavy (xAI)

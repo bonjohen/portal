@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analysis — John Boen</title>
+    <meta name="description" content="Frontier AI model releases and launch benchmark scores, 2023 to 2026, from six labs.">
+    <meta property="og:title" content="Model Analysis — John Boen">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://johnboen.com/model-analysis/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <header id="home">
+        <nav id="navbar">
+            <div class="container nav-container">
+                <a href="/" class="nav-logo">JB</a>
+                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
+                    <li><a href="/#projects" class="nav-link">Projects</a></li>
+                    <li><a href="https://github.com/bonjohen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub<span class="external-icon" aria-hidden="true"> &#8599;</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="section">
+            <div class="container hero-content">
+                <h1 class="hero-title">Model Analysis</h1>
+                <p class="hero-subtitle">Frontier model releases and launch benchmarks, 2023 to 2026</p>
+                <p class="hero-body">153 model releases from Anthropic, OpenAI, Google, xAI, Meta and DeepSeek, with about 720 benchmark scores as reported at launch. Every score carries a link to its source. A daily-refreshing version with news, charts and notes on benchmark reliability is in development.</p>
+            </div>
+        </section>
+
+        <section id="data" class="section section-tight">
+            <div class="container">
+                <h2 class="section-heading">Data</h2>
+                <div class="projects-grid">
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Releases</h3>
+                            <p class="card-description">One row per model: lab, release date, whether it was the lab's flagship, open weights, benchmark scores, notes and sources.</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="data/releases_wide.csv" class="btn btn-card">Download CSV</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Frontier by quarter</h3>
+                            <p class="card-description">The best score any lab had reached on each benchmark at the end of each quarter, with the model that held it.</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="data/frontier_by_quarter.csv" class="btn btn-card">Download CSV</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Lab best by year</h3>
+                            <p class="card-description">Each lab's top score per benchmark per year, and how many models it released.</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="data/lab_best_by_year.csv" class="btn btn-card">Download CSV</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">All scores</h3>
+                            <p class="card-description">Every score in a long list, with the test method and source link. Also available as one workbook.</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="data/scores_long.csv" class="btn btn-card">Download CSV</a>
+                                <a href="data/llm-releases-and-benchmarks-2023-2026.xlsx" class="btn btn-card-alt">Workbook (.xlsx)</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container footer-content">
+            <p class="footer-note">Scores are vendor-reported unless the method column says otherwise. Main source: the llm-stats community dataset, plus lab launch posts, papers and system cards.</p>
+            <div class="footer-links">
+                <a href="https://github.com/bonjohen" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="footer-sep">|</span>
+                <a href="https://www.linkedin.com/in/john-boen-4665104/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 johnboen.com</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

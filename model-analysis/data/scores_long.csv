@@ -1,0 +1,722 @@
+lab,model,release_date,benchmark,score,method,origin,source
+OpenAI,GPT-3.5 Turbo,2023-03-01,GPQA (Diamond where stated),30.8,Accuracy,llm-stats,https://example.com/benchmark-image
+OpenAI,GPT-3.5 Turbo,2023-03-01,HumanEval,68.0,Accuracy,llm-stats,https://example.com/benchmark-image
+OpenAI,GPT-3.5 Turbo,2023-03-01,MATH,43.1,Accuracy,llm-stats,https://example.com/benchmark-image
+OpenAI,GPT-3.5 Turbo,2023-03-01,MMLU,69.8,Accuracy,llm-stats,https://example.com/benchmark-image
+OpenAI,GPT-4,2023-03-14,GPQA (Diamond where stated),35.7,"5-shot, Commonsense reasoning",llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+OpenAI,GPT-4,2023-03-14,GSM8K,92.0,5-shot CoT,web/repo (this research),https://arxiv.org/abs/2312.11805
+OpenAI,GPT-4,2023-03-14,HumanEval,67.0,"0-shot, Python coding tasks",llm-stats (vendor-reported),https://openai.com/research/gpt-4
+OpenAI,GPT-4,2023-03-14,MATH,42.0,Mathematics problem-solving,llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+OpenAI,GPT-4,2023-03-14,MMLU,86.4,"5-shot, Multiple-choice questions in 57 subjects (professional & academic)",llm-stats (vendor-reported),https://openai.com/research/gpt-4
+Google,PaLM 2,2023-05-10,GSM8K,80.0,5-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,PaLM 2,2023-05-10,MATH,34.4,4-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,PaLM 2,2023-05-10,MMLU,78.4,5-shot (PaLM 2-L),web/repo (this research),https://arxiv.org/abs/2312.11805
+Anthropic,Claude 2,2023-07-11,GSM8K,88.0,0-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Anthropic,Claude 2,2023-07-11,HumanEval,70.0,0-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Anthropic,Claude 2,2023-07-11,MMLU,78.5,5-shot CoT,web/repo (this research),https://arxiv.org/abs/2312.11805
+Meta,Llama 2 70B Chat,2023-07-18,GPQA (Diamond where stated),21.0,0-shot (Meta re-eval),web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 2 70B Chat,2023-07-18,GSM8K,57.5,8-shot CoT (Meta re-eval),web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 2 70B Chat,2023-07-18,HumanEval,25.6,0-shot (Meta re-eval),web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 2 70B Chat,2023-07-18,MATH,11.6,4-shot CoT (Meta re-eval),web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 2 70B Chat,2023-07-18,MMLU,52.9,5-shot (Meta re-eval in Llama 3 card),web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+xAI,Grok-1,2023-11-03,GSM8K,62.9,8-shot,web/repo (this research),https://x.ai/news/grok
+xAI,Grok-1,2023-11-03,HumanEval,63.2,0-shot,web/repo (this research),https://x.ai/news/grok
+xAI,Grok-1,2023-11-03,MATH,23.9,4-shot,web/repo (this research),https://x.ai/news/grok
+xAI,Grok-1,2023-11-03,MMLU,73.0,5-shot,web/repo (this research),https://x.ai/news/grok
+OpenAI,GPT-4 Turbo preview (1106),2023-11-06,GPQA (Diamond where stated),42.5,OpenAI simple-evals (run later),web/repo (this research),https://github.com/openai/simple-evals
+OpenAI,GPT-4 Turbo preview (1106),2023-11-06,HumanEval,83.7,OpenAI simple-evals (run later),web/repo (this research),https://github.com/openai/simple-evals
+OpenAI,GPT-4 Turbo preview (1106),2023-11-06,MATH,64.3,OpenAI simple-evals (run later),web/repo (this research),https://github.com/openai/simple-evals
+OpenAI,GPT-4 Turbo preview (1106),2023-11-06,MMLU,84.7,OpenAI simple-evals (run later),web/repo (this research),https://github.com/openai/simple-evals
+DeepSeek,DeepSeek LLM 67B Chat,2023-11-29,GSM8K,84.1,0-shot,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-LLM
+DeepSeek,DeepSeek LLM 67B Chat,2023-11-29,HumanEval,73.8,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-LLM
+DeepSeek,DeepSeek LLM 67B Chat,2023-11-29,MATH,32.6,(V2 README V1 Chat column),web/repo (this research),https://github.com/deepseek-ai/DeepSeek-V2
+DeepSeek,DeepSeek LLM 67B Chat,2023-11-29,MMLU,71.1,0-shot,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-LLM
+Google,Gemini 1.0 Pro,2023-12-06,GPQA (Diamond where stated),27.9,Accuracy,llm-stats,https://example.com/benchmark-image
+Google,Gemini 1.0 Pro,2023-12-06,GSM8K,86.5,Maj1@32,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,Gemini 1.0 Pro,2023-12-06,HumanEval,67.7,0-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,Gemini 1.0 Pro,2023-12-06,MATH,32.6,Accuracy,llm-stats,https://example.com/benchmark-image
+Google,Gemini 1.0 Pro,2023-12-06,MMLU,71.8,Accuracy,llm-stats (vendor-reported),https://example.com/benchmark-image
+Google,Gemini 1.0 Pro,2023-12-06,MMMU,47.9,Accuracy,llm-stats,https://example.com/benchmark-image
+Google,Gemini 1.0 Ultra,2023-12-06,GSM8K,94.4,Maj1@32,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,Gemini 1.0 Ultra,2023-12-06,HumanEval,74.4,0-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,Gemini 1.0 Ultra,2023-12-06,MATH,53.2,4-shot,web/repo (this research),https://arxiv.org/abs/2312.11805
+Google,Gemini 1.0 Ultra,2023-12-06,MMLU,90.0,CoT@32 (83.7 at 5-shot),web/repo (this research),https://arxiv.org/abs/2312.11805
+Anthropic,Claude 3 Opus,2024-03-04,GPQA (Diamond where stated),50.4,0-shot CoT - Diamond,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Opus,2024-03-04,GSM8K,95.0,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Opus,2024-03-04,HumanEval,84.9,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Opus,2024-03-04,MATH,60.1,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Opus,2024-03-04,MMLU,86.8,5-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Opus,2024-03-04,MMLU-Pro,68.5,0-shot CoT,llm-stats (vendor-reported),https://arxiv.org/pdf/2406.01574
+Anthropic,Claude 3 Sonnet,2024-03-04,GPQA (Diamond where stated),40.4,0-shot CoT - Diamond,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Sonnet,2024-03-04,GSM8K,92.3,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Sonnet,2024-03-04,HumanEval,73.0,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Sonnet,2024-03-04,MATH,43.1,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Sonnet,2024-03-04,MMLU,79.0,5-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-family
+Anthropic,Claude 3 Sonnet,2024-03-04,MMLU-Pro,56.8,0-shot CoT,llm-stats (vendor-reported),https://arxiv.org/pdf/2406.01574
+Anthropic,Claude 3 Haiku,2024-03-13,GPQA (Diamond where stated),33.3,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-haiku
+Anthropic,Claude 3 Haiku,2024-03-13,GSM8K,88.9,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-haiku
+Anthropic,Claude 3 Haiku,2024-03-13,HumanEval,75.9,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-haiku
+Anthropic,Claude 3 Haiku,2024-03-13,MATH,38.9,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-haiku
+Anthropic,Claude 3 Haiku,2024-03-13,MMLU,75.2,5-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-haiku
+xAI,Grok-1.5,2024-03-28,GPQA (Diamond where stated),35.9,0-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-1.5,2024-03-28,GSM8K,90.0,8-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-1.5
+xAI,Grok-1.5,2024-03-28,HumanEval,74.1,0-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-1.5
+xAI,Grok-1.5,2024-03-28,MATH,50.6,4-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-1.5
+xAI,Grok-1.5,2024-03-28,MMLU,81.3,5-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-1.5
+xAI,Grok-1.5,2024-03-28,MMLU-Pro,51.0,0-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-1.5,2024-03-28,MMMU,53.6,0-shot,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+OpenAI,GPT-4 Turbo (2024-04-09),2024-04-09,GPQA (Diamond where stated),48.0,General-Purpose Question Answering,llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+OpenAI,GPT-4 Turbo (2024-04-09),2024-04-09,HumanEval,87.1,Python coding tasks,llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+OpenAI,GPT-4 Turbo (2024-04-09),2024-04-09,MATH,72.6,Mathematics problem-solving,llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+OpenAI,GPT-4 Turbo (2024-04-09),2024-04-09,MMLU,86.5,Multiple-choice questions in 57 subjects (professional & academic),llm-stats (vendor-reported),https://openai.com/index/hello-gpt-4o/
+xAI,Grok-1.5V,2024-04-12,MMMU,53.6,zero-shot evaluation,llm-stats (vendor-reported),https://x.ai/blog/grok-1.5v
+Meta,Llama 3 70B Instruct,2024-04-18,GPQA (Diamond where stated),39.5,0-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 70B Instruct,2024-04-18,GSM8K,93.0,8-shot CoT,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 70B Instruct,2024-04-18,HumanEval,81.7,0-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 70B Instruct,2024-04-18,MATH,50.4,4-shot CoT,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 70B Instruct,2024-04-18,MMLU,82.0,5-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 8B Instruct,2024-04-18,GPQA (Diamond where stated),34.2,0-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 8B Instruct,2024-04-18,GSM8K,79.6,8-shot CoT,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 8B Instruct,2024-04-18,HumanEval,62.2,0-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 8B Instruct,2024-04-18,MATH,30.0,4-shot CoT,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+Meta,Llama 3 8B Instruct,2024-04-18,MMLU,68.4,5-shot,web/repo (this research),https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+DeepSeek,DeepSeek-V2 Chat (RL),2024-05-06,GSM8K,92.2,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-V2
+DeepSeek,DeepSeek-V2 Chat (RL),2024-05-06,HumanEval,81.1,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-V2
+DeepSeek,DeepSeek-V2 Chat (RL),2024-05-06,MATH,53.9,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-V2
+DeepSeek,DeepSeek-V2 Chat (RL),2024-05-06,MMLU,77.8,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-V2
+OpenAI,GPT-4o,2024-05-13,GPQA (Diamond where stated),53.6,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o
+OpenAI,GPT-4o,2024-05-13,HumanEval,90.2,Pass@1,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o
+OpenAI,GPT-4o,2024-05-13,MATH,76.6,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o
+OpenAI,GPT-4o,2024-05-13,MMLU,88.7,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o
+OpenAI,GPT-4o,2024-05-13,MMLU-Pro,72.6,0-shot CoT,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o
+Google,Gemini 1.5 Pro (May 2024),2024-05-14,HumanEval,71.9,as listed in OpenAI simple-evals (Google-reported),web/repo (this research),https://github.com/openai/simple-evals
+Google,Gemini 1.5 Pro (May 2024),2024-05-14,MATH,58.5,as listed in OpenAI simple-evals (Google-reported),web/repo (this research),https://github.com/openai/simple-evals
+Google,Gemini 1.5 Pro (May 2024),2024-05-14,MMLU,81.9,as listed in OpenAI simple-evals (Google-reported),web/repo (this research),https://github.com/openai/simple-evals
+Anthropic,Claude 3.5 Sonnet,2024-06-20,GPQA (Diamond where stated),59.4,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-sonnet
+Anthropic,Claude 3.5 Sonnet,2024-06-20,GSM8K,96.4,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-sonnet
+Anthropic,Claude 3.5 Sonnet,2024-06-20,HumanEval,92.0,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-sonnet
+Anthropic,Claude 3.5 Sonnet,2024-06-20,MATH,71.1,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-sonnet
+Anthropic,Claude 3.5 Sonnet,2024-06-20,MMLU,90.4,5-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-sonnet
+Anthropic,Claude 3.5 Sonnet,2024-06-20,MMLU-Pro,76.1,5-shot,llm-stats (vendor-reported),https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro
+Google,Gemma 2 27B,2024-06-27,GSM8K,74.0,"5-shot, maj@1",llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 27B,2024-06-27,HumanEval,51.8,pass@1,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 27B,2024-06-27,MATH,42.3,4-shot,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 27B,2024-06-27,MMLU,75.2,"5-shot, top-1",llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 9B,2024-06-27,GSM8K,68.6,5-shot majority@1,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 9B,2024-06-27,HumanEval,40.2,pass@1,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 9B,2024-06-27,MATH,36.6,4-shot evaluation,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+Google,Gemma 2 9B,2024-06-27,MMLU,71.3,5-shot evaluation,llm-stats (vendor-reported),https://huggingface.co/blog/gemma2
+OpenAI,GPT-4o mini,2024-07-18,GPQA (Diamond where stated),40.2,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o-mini-announcement
+OpenAI,GPT-4o mini,2024-07-18,HumanEval,87.2,Pass@1,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o-mini-announcement
+OpenAI,GPT-4o mini,2024-07-18,MATH,70.2,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o-mini-announcement
+OpenAI,GPT-4o mini,2024-07-18,MMLU,82.0,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o-mini-announcement
+OpenAI,GPT-4o mini,2024-07-18,MMMU,59.4,Accuracy,llm-stats (vendor-reported),https://openai.com/blog/gpt-4o-mini-announcement
+OpenAI,GPT-4o mini,2024-07-18,SWE-bench Verified,8.7,Pass Rate,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+Meta,Llama 3.1 405B Instruct,2024-07-23,GPQA (Diamond where stated),50.7,0-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 405B Instruct,2024-07-23,GSM8K,96.8,"8-shot, CoT, em_maj1@1",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 405B Instruct,2024-07-23,HumanEval,89.0,"0-shot, pass@1",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 405B Instruct,2024-07-23,MATH,73.8,"0-shot, CoT, final_em",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 405B Instruct,2024-07-23,MMLU,87.3,"5-shot, macro_avg/acc",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 405B Instruct,2024-07-23,MMLU-Pro,73.3,"5-shot, CoT, micro_avg/acc_char",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-405B-Instruct
+Meta,Llama 3.1 70B Instruct,2024-07-23,GPQA (Diamond where stated),41.7,0-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct
+Meta,Llama 3.1 70B Instruct,2024-07-23,HumanEval,80.5,0-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct
+Meta,Llama 3.1 70B Instruct,2024-07-23,MMLU,83.6,5-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct
+Meta,Llama 3.1 70B Instruct,2024-07-23,MMLU-Pro,66.4,5-shot Chain-of-Thought,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct
+Meta,Llama 3.1 8B Instruct,2024-07-23,GPQA (Diamond where stated),30.4,0-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
+Meta,Llama 3.1 8B Instruct,2024-07-23,HumanEval,72.6,0-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
+Meta,Llama 3.1 8B Instruct,2024-07-23,MMLU,69.4,5-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
+Meta,Llama 3.1 8B Instruct,2024-07-23,MMLU-Pro,48.3,5-shot,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
+OpenAI,GPT-4o (2024-08-06),2024-08-06,AIME 2024,13.1,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,GPQA (Diamond where stated),70.1,GPT-4o - Diamond no thinking no tools,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,Humanity's Last Exam,5.3,GPT-4o without thinking mode (no tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,MMLU,85.7,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,MMLU-Pro,74.7,0-shot CoT,llm-stats (vendor-reported),https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro
+OpenAI,GPT-4o (2024-08-06),2024-08-06,MMMLU,81.4,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,MMMU,72.2,GPT-4o without thinking mode - College-level visual problem-solving with multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,MMMU-Pro,59.9,GPT-4o without thinking mode - Graduate-level visual problem-solving with advanced multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,SWE-bench Verified,33.2,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4o (2024-08-06),2024-08-06,SimpleQA,38.2,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+xAI,Grok-2,2024-08-13,GPQA (Diamond where stated),56.0,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2,2024-08-13,HumanEval,88.4,pass@1,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2,2024-08-13,MATH,76.1,maj@1,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2,2024-08-13,MMLU,87.5,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2,2024-08-13,MMLU-Pro,75.5,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2,2024-08-13,MMMU,66.1,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,GPQA (Diamond where stated),51.0,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,HumanEval,85.7,pass@1,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,MATH,73.0,maj@1,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,MMLU,86.2,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,MMLU-Pro,72.0,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+xAI,Grok-2 mini,2024-08-13,MMMU,63.2,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-2
+DeepSeek,DeepSeek-V2.5,2024-09-05,GSM8K,95.1,Score,llm-stats (vendor-reported),https://www.deepseek.com/
+DeepSeek,DeepSeek-V2.5,2024-09-05,HumanEval,89.0,Pass@1,llm-stats (vendor-reported),https://www.deepseek.com/
+DeepSeek,DeepSeek-V2.5,2024-09-05,MATH,74.7,Score,llm-stats (vendor-reported),https://www.deepseek.com/
+DeepSeek,DeepSeek-V2.5,2024-09-05,MMLU,80.4,Score,llm-stats (vendor-reported),https://www.deepseek.com/
+DeepSeek,DeepSeek-V2.5,2024-09-05,SWE-bench Verified,16.8,Score,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+OpenAI,o1-mini,2024-09-12,GPQA (Diamond where stated),60.0,"Diamond, 0-shot Chain of Thought",llm-stats (vendor-reported),https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+OpenAI,o1-mini,2024-09-12,HumanEval,92.4,Pass@1 accuracy,llm-stats (vendor-reported),https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+OpenAI,o1-mini,2024-09-12,MATH-500,90.0,0-shot Chain of Thought,llm-stats (vendor-reported),https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+OpenAI,o1-mini,2024-09-12,MMLU,85.2,0-shot Chain of Thought,llm-stats (vendor-reported),https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+OpenAI,o1-preview,2024-09-12,AIME 2024,42.0,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1-preview,2024-09-12,GPQA (Diamond where stated),73.3,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1-preview,2024-09-12,MATH,85.5,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms
+OpenAI,o1-preview,2024-09-12,MMLU,90.8,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms
+OpenAI,o1-preview,2024-09-12,SWE-bench Verified,41.3,Verified,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1-preview,2024-09-12,SimpleQA,42.4,Factuality,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+Google,Gemini 1.5 Flash (002),2024-09-24,GPQA (Diamond where stated),51.0,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash (002),2024-09-24,GSM8K,86.2,Accuracy (11-shot),llm-stats (vendor-reported),https://arxiv.org/abs/2110.14168
+Google,Gemini 1.5 Flash (002),2024-09-24,HumanEval,74.3,Pass Rate,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash (002),2024-09-24,MATH,77.9,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash (002),2024-09-24,MMLU,78.9,Accuracy,llm-stats (vendor-reported),https://arxiv.org/abs/2403.05530
+Google,Gemini 1.5 Flash (002),2024-09-24,MMLU-Pro,67.3,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash (002),2024-09-24,MMMU,62.3,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Pro (002),2024-09-24,GPQA (Diamond where stated),59.1,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/pro/
+Google,Gemini 1.5 Pro (002),2024-09-24,GSM8K,90.8,11-shot,llm-stats (vendor-reported),https://arxiv.org/pdf/2403.05530
+Google,Gemini 1.5 Pro (002),2024-09-24,HumanEval,84.1,0-shot,llm-stats (vendor-reported),https://arxiv.org/pdf/2403.05530
+Google,Gemini 1.5 Pro (002),2024-09-24,MATH,86.5,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/pro/
+Google,Gemini 1.5 Pro (002),2024-09-24,MMLU,85.9,5-shot,llm-stats (vendor-reported),https://arxiv.org/pdf/2403.05530
+Google,Gemini 1.5 Pro (002),2024-09-24,MMLU-Pro,75.8,0-shot CoT,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/pro/
+Google,Gemini 1.5 Pro (002),2024-09-24,MMMU,65.9,Accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/pro/
+Meta,Llama 3.2 11B Instruct,2024-09-25,GPQA (Diamond where stated),32.8,"0-shot, CoT",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct
+Meta,Llama 3.2 11B Instruct,2024-09-25,MATH,51.9,"0-shot, CoT",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct
+Meta,Llama 3.2 11B Instruct,2024-09-25,MMLU,73.0,Macro average accuracy,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct
+Meta,Llama 3.2 11B Instruct,2024-09-25,MMMU,50.7,"Val, 0-shot CoT, micro avg accuracy",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct
+Meta,Llama 3.2 11B Instruct,2024-09-25,MMMU-Pro,33.0,Test accuracy,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct
+Meta,Llama 3.2 3B Instruct,2024-09-25,GPQA (Diamond where stated),32.8,"0-shot, acc",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
+Meta,Llama 3.2 3B Instruct,2024-09-25,GSM8K,77.7,"8-shot, em_maj1@1",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
+Meta,Llama 3.2 3B Instruct,2024-09-25,MATH,48.0,"0-shot, final_em",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
+Meta,Llama 3.2 3B Instruct,2024-09-25,MMLU,63.4,"5-shot, macro_avg/acc",llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
+Meta,Llama 3.2 90B Instruct,2024-09-25,GPQA (Diamond where stated),46.7,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+Meta,Llama 3.2 90B Instruct,2024-09-25,MATH,68.0,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+Meta,Llama 3.2 90B Instruct,2024-09-25,MMLU,86.0,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+Meta,Llama 3.2 90B Instruct,2024-09-25,MMMU,60.3,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+Meta,Llama 3.2 90B Instruct,2024-09-25,MMMU-Pro,45.2,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+Google,Gemini 1.5 Flash 8B,2024-10-03,GPQA (Diamond where stated),38.4,Accuracy on expert-written science questions,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash 8B,2024-10-03,MATH,58.7,Accuracy on mathematical problem-solving tasks,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash 8B,2024-10-03,MMLU-Pro,58.7,Multiple choice accuracy across enhanced MMLU dataset with higher difficulty tasks,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Google,Gemini 1.5 Flash 8B,2024-10-03,MMMU,53.7,Multimodal understanding accuracy,llm-stats (vendor-reported),https://deepmind.google/technologies/gemini/flash/
+Anthropic,Claude 3.5 Haiku,2024-10-22,GPQA (Diamond where stated),41.6,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-haiku
+Anthropic,Claude 3.5 Haiku,2024-10-22,HumanEval,88.1,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-haiku
+Anthropic,Claude 3.5 Haiku,2024-10-22,MATH,69.4,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-haiku
+Anthropic,Claude 3.5 Haiku,2024-10-22,MMLU-Pro,65.0,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-haiku
+Anthropic,Claude 3.5 Haiku,2024-10-22,SWE-bench Verified,40.6,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-5-haiku
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,GPQA (Diamond where stated),67.2,Maj@32 5-shot CoT,llm-stats (vendor-reported),https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,GSM8K,96.4,0-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/3-5-models-and-computer-use
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,HumanEval,93.7,0-shot,llm-stats (vendor-reported),https://www.anthropic.com/news/3-5-models-and-computer-use
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,MATH,78.3,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/3-5-models-and-computer-use
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,MMLU,90.4,5-shot CoT,llm-stats (vendor-reported),https://www.anthropic.com/news/3-5-models-and-computer-use
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,MMLU-Pro,77.6,5-shot,llm-stats (vendor-reported),https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,MMMU,68.3,validation,llm-stats (vendor-reported),https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
+Anthropic,Claude 3.5 Sonnet (new),2024-10-22,SWE-bench Verified,49.0,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/3-5-models-and-computer-use
+Meta,Llama 3.3 70B Instruct,2024-12-06,GPQA (Diamond where stated),50.5,0-shot CoT,llm-stats (vendor-reported),https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Meta,Llama 3.3 70B Instruct,2024-12-06,HumanEval,88.4,-,llm-stats (vendor-reported),https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Meta,Llama 3.3 70B Instruct,2024-12-06,MATH,77.0,0-shot CoT,llm-stats (vendor-reported),https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Meta,Llama 3.3 70B Instruct,2024-12-06,MMLU,86.0,0-shot CoT,llm-stats (vendor-reported),https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Meta,Llama 3.3 70B Instruct,2024-12-06,MMLU-Pro,68.9,0-shot CoT,llm-stats (vendor-reported),https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Google,Gemini 2.0 Flash,2024-12-11,GPQA (Diamond where stated),62.1,"Challenging dataset of questions written by domain experts in biology, physics, and chemistry",llm-stats (vendor-reported),https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+Google,Gemini 2.0 Flash,2024-12-11,LiveCodeBench,35.1,Code generation in Python. Code Generation subset covering more recent examples: 06/01/2024 - 10/05/2024,llm-stats (vendor-reported),https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+Google,Gemini 2.0 Flash,2024-12-11,MATH,89.7,"Challenging math problems including algebra, geometry, pre-calculus, and others",llm-stats (vendor-reported),https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+Google,Gemini 2.0 Flash,2024-12-11,MMLU-Pro,76.4,Enhanced version of MMLU dataset evaluation,llm-stats (vendor-reported),https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+Google,Gemini 2.0 Flash,2024-12-11,MMMU,70.7,Multi-discipline college-level multimodal understanding and reasoning problems,llm-stats (vendor-reported),https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+DeepSeek,DeepSeek VL2,2024-12-13,MMMU,51.1,val,llm-stats (vendor-reported),https://arxiv.org/pdf/2412.10302
+DeepSeek,DeepSeek VL2 Small,2024-12-13,MMMU,48.0,val,llm-stats (vendor-reported),https://arxiv.org/pdf/2412.10302
+DeepSeek,DeepSeek VL2 Tiny,2024-12-13,MMMU,40.7,val,llm-stats (vendor-reported),https://arxiv.org/pdf/2412.10302
+OpenAI,o1,2024-12-17,AIME 2024,74.3,accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o1,2024-12-17,GPQA (Diamond where stated),78.0,accuracy,llm-stats (vendor-reported),https://openai.com/index/openai-o3-mini/
+OpenAI,o1,2024-12-17,GSM8K,97.1,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1,2024-12-17,HumanEval,88.1,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1,2024-12-17,MATH,96.4,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1,2024-12-17,MMLU,91.8,pass@1,llm-stats (vendor-reported),https://openai.com/index/learning-to-reason-with-llms/
+OpenAI,o1,2024-12-17,MMMLU,87.7,accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o1,2024-12-17,MMMU,77.6,pass@1,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o1,2024-12-17,SWE-bench Verified,41.0,verified,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o1,2024-12-17,SimpleQA,47.0,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+OpenAI,o1-pro,2024-12-17,AIME 2024,86.0,Pass@1 accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-chatgpt-pro/
+OpenAI,o1-pro,2024-12-17,GPQA (Diamond where stated),79.0,"Diamond, Pass@1 accuracy",llm-stats (vendor-reported),https://openai.com/index/introducing-chatgpt-pro/
+DeepSeek,DeepSeek-V3,2024-12-26,AIME 2024,39.2,Pass@1,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,GPQA (Diamond where stated),59.1,Pass@1,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,LiveCodeBench,37.6,Pass@1,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,MATH-500,90.2,Exact Match,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,MMLU,88.5,Exact Match,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,MMLU-Pro,75.9,Exact Match,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,SWE-bench Verified,42.0,Resolved,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek-V3,2024-12-26,SimpleQA,24.9,Correct,llm-stats (vendor-reported),https://github.com/deepseek-ai/DeepSeek-V3
+DeepSeek,DeepSeek R1 Distill Llama 70B,2025-01-20,AIME 2024,86.7,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+DeepSeek,DeepSeek R1 Distill Llama 70B,2025-01-20,GPQA (Diamond where stated),65.2,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+DeepSeek,DeepSeek R1 Distill Llama 70B,2025-01-20,LiveCodeBench,57.5,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+DeepSeek,DeepSeek R1 Distill Llama 70B,2025-01-20,MATH-500,94.5,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+DeepSeek,DeepSeek R1 Distill Llama 8B,2025-01-20,AIME 2024,80.0,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+DeepSeek,DeepSeek R1 Distill Llama 8B,2025-01-20,GPQA (Diamond where stated),49.0,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+DeepSeek,DeepSeek R1 Distill Llama 8B,2025-01-20,LiveCodeBench,39.6,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+DeepSeek,DeepSeek R1 Distill Llama 8B,2025-01-20,MATH-500,89.1,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+DeepSeek,DeepSeek R1 Distill Qwen 1.5B,2025-01-20,AIME 2024,52.7,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+DeepSeek,DeepSeek R1 Distill Qwen 1.5B,2025-01-20,GPQA (Diamond where stated),33.8,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+DeepSeek,DeepSeek R1 Distill Qwen 1.5B,2025-01-20,LiveCodeBench,16.9,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+DeepSeek,DeepSeek R1 Distill Qwen 1.5B,2025-01-20,MATH-500,83.9,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+DeepSeek,DeepSeek R1 Distill Qwen 14B,2025-01-20,AIME 2024,80.0,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+DeepSeek,DeepSeek R1 Distill Qwen 14B,2025-01-20,GPQA (Diamond where stated),59.1,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+DeepSeek,DeepSeek R1 Distill Qwen 14B,2025-01-20,LiveCodeBench,53.1,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+DeepSeek,DeepSeek R1 Distill Qwen 14B,2025-01-20,MATH-500,93.9,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+DeepSeek,DeepSeek R1 Distill Qwen 32B,2025-01-20,AIME 2024,83.3,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+DeepSeek,DeepSeek R1 Distill Qwen 32B,2025-01-20,GPQA (Diamond where stated),62.1,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+DeepSeek,DeepSeek R1 Distill Qwen 32B,2025-01-20,LiveCodeBench,57.2,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+DeepSeek,DeepSeek R1 Distill Qwen 32B,2025-01-20,MATH-500,94.3,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+DeepSeek,DeepSeek R1 Distill Qwen 7B,2025-01-20,AIME 2024,83.3,Cons@64,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+DeepSeek,DeepSeek R1 Distill Qwen 7B,2025-01-20,GPQA (Diamond where stated),49.1,"Diamond, Pass@1",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+DeepSeek,DeepSeek R1 Distill Qwen 7B,2025-01-20,LiveCodeBench,37.6,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+DeepSeek,DeepSeek R1 Distill Qwen 7B,2025-01-20,MATH-500,92.8,Pass@1,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+DeepSeek,DeepSeek R1 Zero,2025-01-20,AIME 2024,86.7,Cons@64,llm-stats (vendor-reported),https://arxiv.org/abs/2501.12948
+DeepSeek,DeepSeek R1 Zero,2025-01-20,GPQA (Diamond where stated),73.3,Pass@1 Diamond,llm-stats (vendor-reported),https://arxiv.org/abs/2501.12948
+DeepSeek,DeepSeek R1 Zero,2025-01-20,LiveCodeBench,50.0,Pass@1,llm-stats (vendor-reported),https://arxiv.org/abs/2501.12948
+DeepSeek,DeepSeek R1 Zero,2025-01-20,MATH-500,95.9,Pass@1,llm-stats (vendor-reported),https://arxiv.org/abs/2501.12948
+DeepSeek,DeepSeek-R1,2025-01-20,AIME 2024,79.8,Pass@1,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,GPQA (Diamond where stated),71.5,Diamond Pass@1,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,LiveCodeBench,65.9,Pass@1-CoT,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,MATH-500,97.3,Pass@1,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,MMLU,90.8,Pass@1,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,MMLU-Pro,84.0,EM,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,SWE-bench Verified,49.2,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+DeepSeek,DeepSeek-R1,2025-01-20,SimpleQA,30.1,,web/repo (this research),https://github.com/deepseek-ai/DeepSeek-R1
+Google,Gemini 2.0 Flash Thinking (01-21),2025-01-21,AIME 2024,73.3,Enhanced reasoning on competition-level math prompts,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models/gemini#evaluation
+Google,Gemini 2.0 Flash Thinking (01-21),2025-01-21,GPQA (Diamond where stated),74.2,Challenging science questions requiring chain-of-thought reasoning,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models/gemini#evaluation
+Google,Gemini 2.0 Flash Thinking (01-21),2025-01-21,MMMU,75.4,Image-text QA across various domains,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models/gemini#evaluation
+OpenAI,o3-mini,2025-01-30,AIME 2024,87.3,test set evaluation,llm-stats (vendor-reported),https://openai.com/index/openai-o3-mini/
+OpenAI,o3-mini,2025-01-30,GPQA (Diamond where stated),77.2,diamond,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o3-mini,2025-01-30,MATH,97.9,o3-mini high,llm-stats (vendor-reported),https://openai.com/index/openai-o3-mini/
+OpenAI,o3-mini,2025-01-30,MMLU,86.9,o3-mini high,llm-stats (vendor-reported),https://openai.com/index/openai-o3-mini/
+OpenAI,o3-mini,2025-01-30,SWE-bench Verified,49.3,verified,llm-stats (vendor-reported),https://openai.com/index/openai-o3-mini/
+OpenAI,o3-mini,2025-01-30,SimpleQA,15.0,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+Google,Gemini 2.0 Flash-Lite,2025-02-05,GPQA (Diamond where stated),51.5,Diamond,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models
+Google,Gemini 2.0 Flash-Lite,2025-02-05,MATH,86.8,standard,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models
+Google,Gemini 2.0 Flash-Lite,2025-02-05,MMLU-Pro,71.6,Chain-of-Thought accuracy,llm-stats (vendor-reported),https://developers.googleblog.com/en/gemini-2-family-expands/
+Google,Gemini 2.0 Flash-Lite,2025-02-05,MMMU,68.0,Multi-discipline college-level multimodal understanding and reasoning problems,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models
+Google,Gemini 2.0 Flash-Lite,2025-02-05,SimpleQA,21.7,Factuality,llm-stats (vendor-reported),https://ai.google.dev/gemini-api/docs/models
+xAI,Grok-3,2025-02-17,AIME 2024,93.3,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3,2025-02-17,AIME 2025,93.3,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3,2025-02-17,GPQA (Diamond where stated),84.6,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3,2025-02-17,LiveCodeBench,79.4,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3,2025-02-17,MMMU,78.0,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3 Mini,2025-02-17,AIME 2024,95.8,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3 Mini,2025-02-17,AIME 2025,90.8,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3 Mini,2025-02-17,GPQA (Diamond where stated),84.0,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+xAI,Grok-3 Mini,2025-02-17,LiveCodeBench,80.4,accuracy,llm-stats (vendor-reported),https://x.ai/blog/grok-3
+Anthropic,Claude 3.7 Sonnet,2025-02-24,AIME 2024,80.0,,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,AIME 2025,54.8,"Parallel test-time compute (footnotes 4, 5)",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude 3.7 Sonnet,2025-02-24,GPQA (Diamond where stated),84.8,Diamond,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,MATH-500,96.2,,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,MMMLU,86.1,Average over 14 non-English languages (footnote 3),llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,MMMU,75.0,validation,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,SWE-bench Verified,70.3,With multiple parallel attempts and advanced scaffolding,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-3-7-sonnet
+Anthropic,Claude 3.7 Sonnet,2025-02-24,Terminal-Bench 1,35.2,"Parallel test-time compute, Claude Code agent framework (footnotes 2, 5)",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+OpenAI,GPT-4.5,2025-02-27,AIME 2024,36.7,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,GPQA (Diamond where stated),69.5,Accuracy (Diamond),llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,GSM8K,97.0,Answer accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+OpenAI,GPT-4.5,2025-02-27,HumanEval,88.0,Pass@1,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+OpenAI,GPT-4.5,2025-02-27,MMLU,90.8,Multiple-choice accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,MMMLU,85.1,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,MMMU,75.2,Accuracy,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,SWE-bench Verified,38.0,Success rate,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.5,2025-02-27,SimpleQA,62.5,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-4-5/
+Google,Gemma 3 12B,2025-03-12,GPQA (Diamond where stated),40.9,0-shot evaluation diamond,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,GSM8K,94.4,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,HumanEval,85.4,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,LiveCodeBench,24.6,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,MATH,83.8,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,MMLU-Pro,60.6,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 12B,2025-03-12,SimpleQA,6.3,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,GPQA (Diamond where stated),19.2,0-shot evaluation diamond,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,GSM8K,62.8,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,HumanEval,41.5,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,LiveCodeBench,1.9,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,MATH,48.0,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,MMLU-Pro,14.7,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 1B,2025-03-12,SimpleQA,2.2,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,GPQA (Diamond where stated),42.4,0-shot evaluation diamond,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,GSM8K,95.9,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,HumanEval,87.8,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,LiveCodeBench,29.7,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,MATH,89.0,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,MMLU-Pro,67.5,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 27B,2025-03-12,SimpleQA,10.0,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,GPQA (Diamond where stated),30.8,0-shot evaluation diamond,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,GSM8K,89.2,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,HumanEval,71.3,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,LiveCodeBench,12.6,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,MATH,75.6,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,MMLU-Pro,43.6,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+Google,Gemma 3 4B,2025-03-12,SimpleQA,4.0,0-shot evaluation,llm-stats (vendor-reported),https://ai.google.dev/gemma/docs/core/model_card_3
+DeepSeek,DeepSeek-V3 0324,2025-03-25,AIME 2024,59.4,Pass@1,llm-stats (vendor-reported),https://api-docs.deepseek.com/news/news250325
+DeepSeek,DeepSeek-V3 0324,2025-03-25,GPQA (Diamond where stated),68.4,Pass@1,llm-stats (vendor-reported),https://api-docs.deepseek.com/news/news250325
+DeepSeek,DeepSeek-V3 0324,2025-03-25,LiveCodeBench,49.2,Pass@1,llm-stats (vendor-reported),https://api-docs.deepseek.com/news/news250325
+DeepSeek,DeepSeek-V3 0324,2025-03-25,MATH-500,94.0,Pass@1,llm-stats (vendor-reported),https://api-docs.deepseek.com/news/news250325
+DeepSeek,DeepSeek-V3 0324,2025-03-25,MMLU-Pro,81.2,Exact Match,llm-stats (vendor-reported),https://api-docs.deepseek.com/news/news250325
+Google,Gemini 2.5 Pro (Mar exp),2025-03-25,Humanity's Last Exam,18.8,no tools,web/repo (this research),https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/
+Meta,Llama 4 Maverick,2025-04-05,GPQA (Diamond where stated),69.8,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Maverick,2025-04-05,LiveCodeBench,43.4,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Maverick,2025-04-05,MATH,61.2,4-shot em_maj1@1,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Maverick,2025-04-05,MMLU,85.5,5-shot macro_avg/acc_char,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Maverick,2025-04-05,MMLU-Pro,80.5,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Maverick,2025-04-05,MMMU,73.4,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Maverick,2025-04-05,MMMU-Pro,59.6,0-shot CoT,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Scout,2025-04-05,GPQA (Diamond where stated),57.2,0-shot (accuracy),llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Scout,2025-04-05,LiveCodeBench,32.8,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Scout,2025-04-05,MATH,50.3,4-shot em_maj1@1,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Scout,2025-04-05,MMLU,79.6,5-shot macro_avg/acc_char,llm-stats (vendor-reported),https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+Meta,Llama 4 Scout,2025-04-05,MMLU-Pro,74.3,0-shot (macro_avg/acc),llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+Meta,Llama 4 Scout,2025-04-05,MMMU,69.4,0-shot CoT,llm-stats (vendor-reported),https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+OpenAI,GPT-4.1,2025-04-14,AIME 2024,48.1,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,AIME 2025,46.4,GPT-4.1 with no tools - Competition mathematics (AIME 2025).,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,GPQA (Diamond where stated),66.3,Diamond,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,Humanity's Last Exam,5.4,GPT-4.1 with no tools - Expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,MMLU,90.2,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,MMMLU,87.3,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,MMMU,74.8,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1,2025-04-14,SWE-bench Verified,54.6,"Internal methodology, see source footnote [2]",llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,AIME 2024,49.6,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,AIME 2025,40.2,GPT-4.1 mini with no tools - Competition mathematics (AIME 2025).,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,GPQA (Diamond where stated),65.0,Diamond,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,Humanity's Last Exam,3.7,GPT-4.1 mini with no tools - Expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,MMLU,87.5,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,MMMLU,78.5,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,MMMU,72.7,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 mini,2025-04-14,SWE-bench Verified,23.6,"Internal methodology, see source footnote [2]",llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-5-for-developers/
+OpenAI,GPT-4.1 nano,2025-04-14,AIME 2024,29.4,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.1 nano,2025-04-14,GPQA (Diamond where stated),50.3,Diamond,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.1 nano,2025-04-14,MMLU,80.1,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.1 nano,2025-04-14,MMMLU,66.9,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,GPT-4.1 nano,2025-04-14,MMMU,55.4,Standard benchmark,llm-stats (vendor-reported),https://openai.com/index/gpt-4-1/
+OpenAI,o3,2025-04-16,AIME 2024,91.6,accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o3,2025-04-16,AIME 2025,86.4,pass@1 (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o3,2025-04-16,ARC-AGI-1,88.0,test set evaluation,llm-stats (vendor-reported),https://www.youtube.com/live/SKBG1sqdyIU?si=lWccKHt8bnttuYta
+OpenAI,o3,2025-04-16,ARC-AGI-2,6.5,accuracy,llm-stats,https://x.com/xai/status/1943158495588815072
+OpenAI,o3,2025-04-16,GPQA (Diamond where stated),83.3,OpenAI o3 - Diamond thinking no tools,llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o3,2025-04-16,Humanity's Last Exam,20.2,accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o3,2025-04-16,Humanity's Last Exam,14.7,OpenAI o3 with thinking mode enabled (no tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,o3,2025-04-16,Humanity's Last Exam (with tools),24.3,OpenAI o3 with thinking mode enabled (Python + browser tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,o3,2025-04-16,MMMU,82.9,OpenAI o3 with thinking mode - College-level visual problem-solving with multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,o3,2025-04-16,MMMU-Pro,76.4,OpenAI o3 with thinking mode - Graduate-level visual problem-solving with advanced multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,o3,2025-04-16,SWE-bench Verified,69.1,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,AIME 2024,93.4,accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,AIME 2025,92.7,accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,GPQA (Diamond where stated),81.4,diamond accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,Humanity's Last Exam,14.7,accuracy (no tools),llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,MMMU,81.6,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+OpenAI,o4-mini,2025-04-16,SWE-bench Verified,68.1,accuracy,llm-stats (vendor-reported),https://openai.com/index/introducing-o3-and-o4-mini/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,AIME 2024,92.0,Pass@1,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,AIME 2025,83.0,Pass@1,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,ARC-AGI-2,4.9,accuracy,llm-stats,https://x.com/xai/status/1943158495588815072
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,GPQA (Diamond where stated),83.0,Pass@1,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,Humanity's Last Exam,17.8,Accuracy,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,MMMU,79.6,Pass@1,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,SWE-bench Verified,63.2,Accuracy,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Pro (05-06 preview),2025-05-06,SimpleQA,50.8,Accuracy,llm-stats (vendor-reported),https://deepmind.google/models/gemini/pro/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,AIME 2024,88.0,Pass@1,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,AIME 2025,72.0,Pass@1,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,GPQA (Diamond where stated),82.8,Pass@1,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,Humanity's Last Exam,11.0,Accuracy,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,MMMU,79.7,Pass@1,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,SWE-bench Verified,60.4,Accuracy,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini 2.5 Flash (05-20),2025-05-20,SimpleQA,26.9,Accuracy,llm-stats (vendor-reported),https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+Google,Gemini Diffusion,2025-05-20,AIME 2025,23.3,pass @1,llm-stats (vendor-reported),https://deepmind.google/models/gemini-diffusion/
+Google,Gemini Diffusion,2025-05-20,GPQA (Diamond where stated),40.4,pass @1,llm-stats (vendor-reported),https://deepmind.google/models/gemini-diffusion/
+Google,Gemini Diffusion,2025-05-20,HumanEval,89.6,pass @1,llm-stats (vendor-reported),https://deepmind.google/models/gemini-diffusion/
+Google,Gemini Diffusion,2025-05-20,LiveCodeBench,30.9,pass @1,llm-stats (vendor-reported),https://deepmind.google/models/gemini-diffusion/
+Google,Gemini Diffusion,2025-05-20,SWE-bench Verified,22.9,"pass @1, Non-agentic evaluation (single turn edit only), max prompt length of 32K",llm-stats (vendor-reported),https://deepmind.google/models/gemini-diffusion/
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,AIME 2025,6.7,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,GPQA (Diamond where stated),24.8,"Diamond, 0-shot RelaxedAccuracy/accuracy",llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,HumanEval,66.5,0-shot pass@1,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,LiveCodeBench,13.2,0-shot pass@1,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,MMLU,60.1,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E2B Instructed LiteRT (Preview),2025-05-20,MMLU-Pro,40.5,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,AIME 2025,11.6,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,GPQA (Diamond where stated),23.7,"Diamond, 0-shot RelaxedAccuracy/accuracy",llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,HumanEval,75.0,0-shot pass@1,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,LiveCodeBench,13.2,0-shot pass@1,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,MMLU,64.9,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Google,Gemma 3n E4B Instructed LiteRT Preview,2025-05-20,MMLU-Pro,50.6,0-shot Accuracy,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it-litert-preview
+Anthropic,Claude Opus 4,2025-05-22,AIME 2025,75.5,"Extended thinking (up to 64K tokens) with parallel test-time compute (multiple attempts, internal scoring model selection). Nucleus sampling (top_p 0.95). Based on footnotes 4, 5 and blog appendix.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Opus 4,2025-05-22,ARC-AGI-2,8.6,accuracy,llm-stats,https://x.com/xai/status/1943158495588815072
+Anthropic,Claude Opus 4,2025-05-22,GPQA (Diamond where stated),79.6,"Diamond: Extended thinking (up to 64K tokens) with parallel test-time compute (multiple attempts, internal scoring model selection). Based on footnote 5 and blog appendix.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Opus 4,2025-05-22,MMMLU,88.8,Extended thinking (up to 64K tokens). Average over 14 non-English languages. Based on blog appendix and footnote 3.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Opus 4,2025-05-22,SWE-bench Verified,72.5,"Parallel test-time compute (multiple attempts, internal scoring model selection). No extended thinking. Based on footnote 5 and SWE-bench methodology for high compute.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Opus 4,2025-05-22,Terminal-Bench 1,39.2,"Parallel test-time compute (multiple attempts, internal scoring model selection). No extended thinking. Claude Code as agent framework. Based on footnotes 2 and 5.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,AIME 2025,70.5,"Extended thinking (up to 64K tokens) with parallel test-time compute (multiple attempts, internal scoring model selection). Nucleus sampling (top_p 0.95). Based on footnotes 4, 5 and blog appendix.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,GPQA (Diamond where stated),75.4,"Diamond: Extended thinking (up to 64K tokens) with parallel test-time compute (multiple attempts, internal scoring model selection). Based on footnote 5 and blog appendix.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,MMMLU,86.5,Extended thinking (up to 64K tokens). Average over 14 non-English languages. Based on blog appendix and footnote 3.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,MMMU,74.4,Extended thinking (up to 64K tokens). Based on blog appendix.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,SWE-bench Verified,72.7,"Parallel test-time compute (multiple attempts, internal scoring model selection). No extended thinking. Based on footnote 5 and SWE-bench methodology for high compute.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+Anthropic,Claude Sonnet 4,2025-05-22,Terminal-Bench 1,35.5,"Parallel test-time compute (multiple attempts, internal scoring model selection). No extended thinking. Claude Code as agent framework. Based on footnotes 2 and 5.",llm-stats (vendor-reported),https://www.anthropic.com/news/claude-4
+DeepSeek,DeepSeek-R1-0528,2025-05-28,AIME 2024,91.4,"Pass@1, Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,AIME 2025,87.5,"Pass@1, Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,GPQA (Diamond where stated),81.0,"Pass@1, Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,Humanity's Last Exam,17.7,"Pass@1, Thinking mode, text-only subset",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,LiveCodeBench,73.3,"Pass@1, 2408-2505, Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,MMLU-Pro,85.0,Thinking mode,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,SWE-bench Verified,44.6,Agent mode,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,SimpleQA,92.3,Search agent evaluation,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-R1-0528,2025-05-28,Terminal-Bench 1,5.7,Terminus 1 framework,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,AIME 2025,88.0,Single attempt,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,GPQA (Diamond where stated),86.4,Single attempt Diamond,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,Humanity's Last Exam,21.6,No tools,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,LiveCodeBench,69.0,Single attempt (1/1/2025-5/1/2025),llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,MMMU,82.0,Single attempt,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,SWE-bench Verified,67.2,Multiple attempts,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Pro (06-05 GA),2025-06-05,SimpleQA,54.0,Factuality,llm-stats (vendor-reported),https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,AIME 2025,49.8,Mathematics,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,GPQA (Diamond where stated),64.6,Diamond,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,Humanity's Last Exam,5.1,No tools,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,LiveCodeBench,33.7,Code generation,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,MMMU,72.9,Visual reasoning,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,SWE-bench Verified,31.6,Agentic coding single attempt,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemini 2.5 Flash-Lite,2025-06-17,SimpleQA,10.7,Factuality,llm-stats (vendor-reported),https://deepmind.google/models/gemini/flash-lite/
+Google,Gemma 3n E2B Instructed,2025-06-26,AIME 2025,6.7,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E2B Instructed,2025-06-26,GPQA (Diamond where stated),24.8,Diamond. 0-shot,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E2B Instructed,2025-06-26,HumanEval,66.5,pass@1. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E2B Instructed,2025-06-26,LiveCodeBench,13.2,pass@1. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E2B Instructed,2025-06-26,MMLU,60.1,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E2B Instructed,2025-06-26,MMLU-Pro,40.5,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E2B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,AIME 2025,11.6,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,GPQA (Diamond where stated),23.7,Diamond. 0-shot,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,HumanEval,75.0,pass@1. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,LiveCodeBench,13.2,pass@1. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,MMLU,64.9,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+Google,Gemma 3n E4B Instructed,2025-06-26,MMLU-Pro,50.6,Accuracy. 0-shot.,llm-stats (vendor-reported),https://huggingface.co/google/gemma-3n-E4B-it
+xAI,Grok-4,2025-07-09,AIME 2025,91.7,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4,2025-07-09,ARC-AGI-2,15.9,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4,2025-07-09,GPQA (Diamond where stated),87.5,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4,2025-07-09,Humanity's Last Exam (with tools),40.0,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4,2025-07-09,LiveCodeBench,79.0,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4 Heavy,2025-07-09,AIME 2025 (with tools),100.0,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4 Heavy,2025-07-09,GPQA (Diamond where stated),88.4,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4 Heavy,2025-07-09,Humanity's Last Exam (with tools),50.7,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+xAI,Grok-4 Heavy,2025-07-09,LiveCodeBench,79.4,accuracy,llm-stats (vendor-reported),https://x.com/xai/status/1943158495588815072
+Anthropic,Claude Opus 4.1,2025-08-05,AIME 2025,78.0,Extended thinking (up to 64K tokens). AIME 2025 using nucleus sampling with a top_p of 0.95.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-opus-4-1
+Anthropic,Claude Opus 4.1,2025-08-05,GPQA (Diamond where stated),80.9,Diamond: Extended thinking (up to 64K tokens),llm-stats (vendor-reported),https://www.anthropic.com/news/claude-opus-4-1
+Anthropic,Claude Opus 4.1,2025-08-05,MMMLU,89.5,Extended thinking (up to 64K tokens). Average over 14 non-English languages.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-opus-4-1
+Anthropic,Claude Opus 4.1,2025-08-05,SWE-bench Verified,74.5,No extended thinking. Simple scaffold with bash tool and file editing tool via string replacements. Scores reported out of full 500 problems.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-opus-4-1
+Anthropic,Claude Opus 4.1,2025-08-05,Terminal-Bench 1,43.3,No extended thinking. Terminus 1 averaged over 5 trials.,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-opus-4-1
+OpenAI,GPT OSS 120B,2025-08-05,GPQA (Diamond where stated),80.1,Without tools,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 120B,2025-08-05,Humanity's Last Exam,14.9,Accuracy (without tools),llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 120B,2025-08-05,Humanity's Last Exam (with tools),19.0,Accuracy (with tools),llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 120B,2025-08-05,MMLU,90.0,Without tools,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 20B,2025-08-05,GPQA (Diamond where stated),71.5,Diamond (without tools),llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 20B,2025-08-05,Humanity's Last Exam,10.9,Accuracy (without tools),llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 20B,2025-08-05,Humanity's Last Exam (with tools),17.3,Accuracy (with tools),llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT OSS 20B,2025-08-05,MMLU,85.3,Without tools,llm-stats (vendor-reported),https://openai.com/index/introducing-gpt-oss/
+OpenAI,GPT-5,2025-08-07,AIME 2025,94.6,GPT-5 standard with thinking mode enabled (no tools) - competition mathematics.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,GPQA (Diamond where stated),85.7,GPT-5 - Diamond thinking no tools,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,HumanEval,93.4,Code generation benchmark with function completion tasks in Python.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,Humanity's Last Exam,24.8,GPT-5 standard with thinking mode (no tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,MATH,84.7,Thinking mode enabled with step-by-step mathematical problem solving and verification.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,MMLU,92.5,Standard benchmark across multiple academic subjects with comprehensive knowledge evaluation.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,MMMU,84.2,GPT-5 with thinking mode - College-level visual problem-solving with multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,MMMU-Pro,78.4,GPT-5 with thinking mode - Graduate-level visual problem-solving with advanced multimodal reasoning.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5,2025-08-07,SWE-bench Verified,74.9,Thinking mode enabled (up to 128K tokens) with enhanced reasoning capabilities and iterative problem-solving approach.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 mini,2025-08-07,AIME 2025,91.1,GPT-5 mini with thinking mode enabled (no tools) - competition mathematics.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 mini,2025-08-07,GPQA (Diamond where stated),82.3,GPT-5 mini - Diamond thinking no tools,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 mini,2025-08-07,Humanity's Last Exam,16.7,GPT-5 mini with thinking mode (no tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 nano,2025-08-07,AIME 2025,85.2,GPT-5 nano with thinking mode enabled (no tools) - competition mathematics.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 nano,2025-08-07,GPQA (Diamond where stated),71.2,GPT-5 nano - Diamond thinking no tools,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+OpenAI,GPT-5 nano,2025-08-07,Humanity's Last Exam,8.7,GPT-5 nano with thinking mode (no tools) - Full set of expert-level questions across subjects.,llm-stats (vendor-reported),https://openai.com/index/gpt-5/
+DeepSeek,DeepSeek-V3.1,2025-08-21,AIME 2024,66.3,"Pass@1, Non-Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,AIME 2025,49.8,"Pass@1, Non-Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,GPQA (Diamond where stated),74.9,"Pass@1, Non-Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,Humanity's Last Exam,15.9,"Pass@1, Thinking mode, text-only subset",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,LiveCodeBench,56.4,"Pass@1, 2408-2505, Non-Thinking mode",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,MMLU-Pro,83.7,Non-Thinking mode,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,SWE-bench Verified,66.0,"Agent mode, Non-Thinking",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,SimpleQA,93.4,Thinking mode with search agent,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+DeepSeek,DeepSeek-V3.1,2025-08-21,Terminal-Bench 1,31.3,"Terminus 1 framework, Non-Thinking",llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+xAI,Grok 4 Fast,2025-08-28,AIME 2025,92.0,accuracy,llm-stats (vendor-reported),https://x.ai/news/grok-4-fast
+xAI,Grok 4 Fast,2025-08-28,GPQA (Diamond where stated),85.7,accuracy,llm-stats (vendor-reported),https://x.ai/news/grok-4-fast
+xAI,Grok 4 Fast,2025-08-28,LiveCodeBench,80.0,accuracy,llm-stats (vendor-reported),https://x.ai/news/grok-4-fast
+xAI,Grok 4 Fast,2025-08-28,SimpleQA,95.0,accuracy,llm-stats (vendor-reported),https://x.ai/news/grok-4-fast
+xAI,Grok Code Fast 1,2025-08-28,SWE-bench Verified,70.8,"full subset, internal harness",llm-stats (vendor-reported),https://x.ai/blog/grok-code-fast-1
+OpenAI,GPT-5 Codex,2025-09-15,SWE-bench Verified,74.5,GPT-5 Codex specialized for code review and critical flaw detection with enhanced agentic coding capabilities.,llm-stats (vendor-reported),https://openai.com/index/introducing-upgrades-to-codex/
+Anthropic,Claude Sonnet 4.5,2025-09-29,AIME 2025,87.0,High school math competition,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-sonnet-4-5
+Anthropic,Claude Sonnet 4.5,2025-09-29,ARC-AGI-2,13.6,ARC Prize verified,web/repo (this research),https://deepmind.google/technologies/gemini
+Anthropic,Claude Sonnet 4.5,2025-09-29,GPQA (Diamond where stated),83.4,Graduate-level reasoning,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-sonnet-4-5
+Anthropic,Claude Sonnet 4.5,2025-09-29,Humanity's Last Exam,13.7,no tools (as reported in Gemini 3 table),web/repo (this research),https://deepmind.google/technologies/gemini
+Anthropic,Claude Sonnet 4.5,2025-09-29,MMMLU,89.1,Multilingual Q&A,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-sonnet-4-5
+Anthropic,Claude Sonnet 4.5,2025-09-29,SWE-bench Verified,77.2,single attempt,web/repo (this research),https://deepmind.google/technologies/gemini
+Anthropic,Claude Sonnet 4.5,2025-09-29,Terminal-Bench 1,50.0,Agentic terminal coding,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-sonnet-4-5
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,AIME 2025,89.3,Pass@1 (Reasoning Mode w/o Tool Use),llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,GPQA (Diamond where stated),79.9,Reasoning Mode (w/o Tool Use),llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,Humanity's Last Exam,19.8,Reasoning Mode (w/o Tool Use),llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,LiveCodeBench,74.1,Pass@1 (Reasoning Mode w/o Tool Use),llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,MMLU-Pro,85.0,Reasoning Mode (w/o Tool Use),llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,SWE-bench Verified,67.8,Agentic Tool Use,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,SimpleQA,97.1,Agentic Tool Use,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+DeepSeek,DeepSeek-V3.2-Exp,2025-09-29,Terminal-Bench 1,37.7,Agentic Tool Use,llm-stats (vendor-reported),https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+Anthropic,Claude Haiku 4.5,2025-10-15,AIME 2025,80.7,no tools,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+Anthropic,Claude Haiku 4.5,2025-10-15,AIME 2025 (with tools),96.3,python,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+Anthropic,Claude Haiku 4.5,2025-10-15,GPQA (Diamond where stated),73.0,Diamond subset,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+Anthropic,Claude Haiku 4.5,2025-10-15,MMMLU,83.0,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+Anthropic,Claude Haiku 4.5,2025-10-15,SWE-bench Verified,73.3,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+Anthropic,Claude Haiku 4.5,2025-10-15,Terminal-Bench 1,41.0,standard,llm-stats (vendor-reported),https://www.anthropic.com/news/claude-haiku-4-5
+OpenAI,GPT-5.1,2025-11-12,AIME 2025,94.0,no tools,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.1,2025-11-12,ARC-AGI-2,17.6,verified,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.1,2025-11-12,GPQA (Diamond where stated),88.1,Diamond no tools,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.1,2025-11-12,Humanity's Last Exam,26.5,no tools (as reported in Gemini 3 table),web/repo (this research),https://deepmind.google/technologies/gemini
+OpenAI,GPT-5.1,2025-11-12,SWE-bench Verified,76.3,,web/repo (this research),https://openai.com/index/gpt-5-1-for-developers/
+OpenAI,GPT-5.1,2025-11-12,Terminal-Bench 2.0,47.6,Terminus-2 (as reported in Gemini 3 table),web/repo (this research),https://deepmind.google/technologies/gemini
+xAI,Grok 4.1,2025-11-17,LMArena text Elo,1483.0,Thinking mode at launch,web/repo (this research),https://x.ai/news/grok-4-1
+Google,Gemini 3 Pro,2025-11-18,AIME 2025,95.0,no tools,web/repo (this research),https://deepmind.google/technologies/gemini
+Google,Gemini 3 Pro,2025-11-18,ARC-AGI-2,31.1,ARC Prize verified,web/repo (this research),https://deepmind.google/technologies/gemini
+Google,Gemini 3 Pro,2025-11-18,GPQA (Diamond where stated),91.9,Diamond no tools,web/repo (this research),https://deepmind.google/technologies/gemini
+Google,Gemini 3 Pro,2025-11-18,Humanity's Last Exam,37.5,no tools,web/repo (this research),https://deepmind.google/technologies/gemini
+Google,Gemini 3 Pro,2025-11-18,MMLU-Pro,90.1,as reported in DeepSeek-V3.2 paper,web/repo (this research),https://arxiv.org/abs/2512.02556
+Google,Gemini 3 Pro,2025-11-18,MMMU-Pro,81.0,,web/repo (this research),https://theresanaiforthat.com/benchmarks/model/gemini-3-pro/
+Google,Gemini 3 Pro,2025-11-18,SWE-bench Verified,76.2,single attempt,web/repo (this research),https://deepmind.google/technologies/gemini
+Google,Gemini 3 Pro,2025-11-18,SimpleQA Verified,72.1,,web/repo (this research),https://theresanaiforthat.com/benchmarks/model/gemini-3-pro/
+Google,Gemini 3 Pro,2025-11-18,Terminal-Bench 2.0,54.2,Terminus-2,web/repo (this research),https://deepmind.google/technologies/gemini
+Anthropic,Claude Opus 4.5,2025-11-24,ARC-AGI-2,37.6,,web/repo (this research),https://www.vellum.ai/blog/claude-opus-4-5-benchmarks
+Anthropic,Claude Opus 4.5,2025-11-24,GPQA (Diamond where stated),87.0,Diamond,web/repo (this research),https://www.vellum.ai/blog/claude-opus-4-5-benchmarks
+Anthropic,Claude Opus 4.5,2025-11-24,MMMLU,90.8,,web/repo (this research),https://techinformed.com/anthropic-releases-claude-opus-4-5-for-autonomous-coding-and-enterprise-workflows/
+Anthropic,Claude Opus 4.5,2025-11-24,MMMU,80.7,,web/repo (this research),https://techinformed.com/anthropic-releases-claude-opus-4-5-for-autonomous-coding-and-enterprise-workflows/
+Anthropic,Claude Opus 4.5,2025-11-24,SWE-bench Verified,80.9,,web/repo (this research),https://techinformed.com/anthropic-releases-claude-opus-4-5-for-autonomous-coding-and-enterprise-workflows/
+Anthropic,Claude Opus 4.5,2025-11-24,Terminal-Bench 2.0,59.3,,web/repo (this research),https://techinformed.com/anthropic-releases-claude-opus-4-5-for-autonomous-coding-and-enterprise-workflows/
+DeepSeek,DeepSeek-V3.2,2025-12-01,AIME 2025,93.1,,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,GPQA (Diamond where stated),82.4,Diamond,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,Humanity's Last Exam,25.1,text-only subset,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,LiveCodeBench,83.3,,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,MMLU-Pro,85.0,Thinking,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,SWE-bench Verified,73.1,,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2,2025-12-01,Terminal-Bench 2.0,46.4,,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2-Speciale,2025-12-01,AIME 2025,96.0,,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2-Speciale,2025-12-01,GPQA (Diamond where stated),85.7,Diamond,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2-Speciale,2025-12-01,Humanity's Last Exam,30.6,text-only subset,web/repo (this research),https://arxiv.org/abs/2512.02556
+DeepSeek,DeepSeek-V3.2-Speciale,2025-12-01,LiveCodeBench,88.7,,web/repo (this research),https://arxiv.org/abs/2512.02556
+OpenAI,GPT-5.2,2025-12-11,AIME 2025,100.0,no tools,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,ARC-AGI-1,86.2,verified,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,ARC-AGI-2,52.9,verified,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,FrontierMath T1-3,40.3,,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,GPQA (Diamond where stated),92.4,Diamond no tools,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,SWE-bench Pro,55.6,Thinking,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+OpenAI,GPT-5.2,2025-12-11,SWE-bench Verified,80.0,Thinking,web/repo (this research),https://openai.com/index/introducing-gpt-5-2/
+Google,Gemini 3 Flash,2025-12-17,GPQA (Diamond where stated),90.4,Diamond,web/repo (this research),https://blog.google/technology/developers/build-with-gemini-3-flash/
+Google,Gemini 3 Flash,2025-12-17,Humanity's Last Exam,33.7,no tools,web/repo (this research),https://blog.google/technology/developers/build-with-gemini-3-flash/
+Google,Gemini 3 Flash,2025-12-17,MMMU-Pro,81.2,,web/repo (this research),https://blog.google/products/gemini/gemini-3-flash
+Google,Gemini 3 Flash,2025-12-17,SWE-bench Verified,78.0,,web/repo (this research),https://blog.google/products/gemini/gemini-3-flash
+Anthropic,Claude Opus 4.6,2026-02-05,ARC-AGI-2,68.8,,web/repo (this research),https://rits.shanghai.nyu.edu/ai/anthropic-releases-claude-opus-4-6-with-1m-token-context-window/
+Anthropic,Claude Opus 4.6,2026-02-05,Humanity's Last Exam,40.0,no tools,web/repo (this research),https://serenitiesai.com/articles/google-gemini-3-1-pro-review-benchmarks-2026
+Anthropic,Claude Opus 4.6,2026-02-05,Humanity's Last Exam (with tools),53.0,with tools (system card revised),web/repo (this research),https://www-cdn.anthropic.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf
+Anthropic,Claude Opus 4.6,2026-02-05,OSWorld-Verified,72.7,,web/repo (this research),https://www.anthropic.com/claude/opus
+Anthropic,Claude Opus 4.6,2026-02-05,SWE-bench Pro,53.4,as reported in Opus 4.7 launch,web/repo (this research),https://thenextweb.com/news/anthropic-claude-opus-4-7-coding-agentic-benchmarks-release
+Anthropic,Claude Opus 4.6,2026-02-05,SWE-bench Verified,80.8,,web/repo (this research),https://venturebeat.com/orchestration/anthropics-sonnet-4-6-matches-flagship-ai-performance-at-one-fifth-the-cost
+Anthropic,Claude Opus 4.6,2026-02-05,Terminal-Bench 2.0,65.4,,web/repo (this research),https://www.anthropic.com/news/claude-opus-4-6
+Anthropic,Claude Sonnet 4.6,2026-02-17,ARC-AGI-2,58.3,,web/repo (this research),https://www.eweek.com/news/claude-sonnet-4-6-explained-neuron/
+Anthropic,Claude Sonnet 4.6,2026-02-17,Humanity's Last Exam,33.2,no tools,web/repo (this research),https://serenitiesai.com/articles/google-gemini-3-1-pro-review-benchmarks-2026
+Anthropic,Claude Sonnet 4.6,2026-02-17,OSWorld-Verified,72.5,,web/repo (this research),https://venturebeat.com/orchestration/anthropics-sonnet-4-6-matches-flagship-ai-performance-at-one-fifth-the-cost
+Anthropic,Claude Sonnet 4.6,2026-02-17,SWE-bench Pro,58.1,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Sonnet 4.6,2026-02-17,SWE-bench Verified,79.6,,web/repo (this research),https://venturebeat.com/orchestration/anthropics-sonnet-4-6-matches-flagship-ai-performance-at-one-fifth-the-cost
+xAI,Grok 4.20,2026-02-17,GPQA (Diamond where stated),89.0,Epoch AI run (independent),web/repo (this research),https://epoch.ai/models/grok-4-20
+xAI,Grok 4.20,2026-02-17,Terminal-Bench 2.0,57.0,Epoch AI run (independent),web/repo (this research),https://epoch.ai/models/grok-4-20
+Google,Gemini 3.1 Pro,2026-02-19,ARC-AGI-2,77.1,ARC Prize verified,web/repo (this research),https://omcircle.ai/radar/ai-models/gemini-3-1-pro
+Google,Gemini 3.1 Pro,2026-02-19,ARC-AGI-3,0.42,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Google,Gemini 3.1 Pro,2026-02-19,GPQA (Diamond where stated),94.3,Diamond no tools,web/repo (this research),https://omcircle.ai/radar/ai-models/gemini-3-1-pro
+Google,Gemini 3.1 Pro,2026-02-19,Humanity's Last Exam,44.4,no tools,web/repo (this research),https://omcircle.ai/radar/ai-models/gemini-3-1-pro
+Google,Gemini 3.1 Pro,2026-02-19,Humanity's Last Exam (with tools),51.4,search + code,web/repo (this research),https://omcircle.ai/radar/ai-models/gemini-3-1-pro
+Google,Gemini 3.1 Pro,2026-02-19,MMMLU,92.6,,web/repo (this research),https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/
+Google,Gemini 3.1 Pro,2026-02-19,SWE-bench Pro,54.2,as reported in Opus 4.7 launch,web/repo (this research),https://thenextweb.com/news/anthropic-claude-opus-4-7-coding-agentic-benchmarks-release
+Google,Gemini 3.1 Pro,2026-02-19,SWE-bench Verified,80.6,,web/repo (this research),https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/
+Google,Gemini 3.1 Pro,2026-02-19,Terminal-Bench 2.0,68.5,,web/repo (this research),https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/
+OpenAI,GPT-5.4,2026-03-05,ARC-AGI-2,73.3,as reported in GPT-5.5 launch,web/repo (this research),https://dev.to/_46ea277e677b888e0cd13/gpt-55-released-what-the-marketing-headlines-dont-tell-you-3keg
+OpenAI,GPT-5.4,2026-03-05,FrontierMath Tier 4,27.1,as reported in GPT-5.5 launch,web/repo (this research),https://dev.to/_46ea277e677b888e0cd13/gpt-55-released-what-the-marketing-headlines-dont-tell-you-3keg
+OpenAI,GPT-5.4,2026-03-05,OSWorld-Verified,75.0,,web/repo (this research),https://openai.com/index/introducing-gpt-5-4/
+OpenAI,GPT-5.4,2026-03-05,SWE-bench Pro,57.7,public set,web/repo (this research),https://openai.com/index/introducing-gpt-5-4/
+OpenAI,GPT-5.4,2026-03-05,Terminal-Bench 2.0,75.1,as reported in GPT-5.5 launch,web/repo (this research),https://openai.com/index/introducing-gpt-5-5/
+Meta,Muse Spark,2026-04-08,GPQA (Diamond where stated),89.5,Diamond,web/repo (this research),https://finance.yahoo.com/sectors/technology/articles/meta-unveils-muse-spark-first-170548543.html
+Meta,Muse Spark,2026-04-08,Humanity's Last Exam,39.9,Artificial Analysis run,web/repo (this research),https://kr.linkedin.com/in/2kanghee
+Meta,Muse Spark,2026-04-08,Humanity's Last Exam (with tools),58.0,Contemplating mode (multi-agent),web/repo (this research),https://venturebeat.com/technology/goodbye-llama-meta-launches-new-proprietary-ai-model-muse-spark-first-since
+Anthropic,Claude Opus 4.7,2026-04-16,ARC-AGI-2,75.8,as reported in GPT-5.5 comparison,web/repo (this research),https://dev.to/projedefteri/gpt-55-unveiled-a-new-standard-in-coding-science-and-security-proje-defteri-clo
+Anthropic,Claude Opus 4.7,2026-04-16,FrontierMath Tier 4,22.9,as reported in GPT-5.5 comparison,web/repo (this research),https://dev.to/_46ea277e677b888e0cd13/gpt-55-released-what-the-marketing-headlines-dont-tell-you-3keg
+Anthropic,Claude Opus 4.7,2026-04-16,GPQA (Diamond where stated),94.2,Diamond,web/repo (this research),https://hackernoon.com/claude-opus-47-is-here-and-it-changes-the-coding-model-race
+Anthropic,Claude Opus 4.7,2026-04-16,Humanity's Last Exam,46.9,as reported in GPT-5.5 comparison,web/repo (this research),https://dev.to/projedefteri/gpt-55-unveiled-a-new-standard-in-coding-science-and-security-proje-defteri-clo
+Anthropic,Claude Opus 4.7,2026-04-16,OSWorld-Verified,78.0,as reported in GPT-5.5 launch table,web/repo (this research),https://openai.com/index/introducing-gpt-5-5/
+Anthropic,Claude Opus 4.7,2026-04-16,SWE-bench Pro,64.3,,web/repo (this research),https://thenextweb.com/news/anthropic-claude-opus-4-7-coding-agentic-benchmarks-release
+Anthropic,Claude Opus 4.7,2026-04-16,SWE-bench Verified,87.6,,web/repo (this research),https://thenextweb.com/news/anthropic-claude-opus-4-7-coding-agentic-benchmarks-release
+Anthropic,Claude Opus 4.7,2026-04-16,Terminal-Bench 2.0,69.4,,web/repo (this research),https://llm-stats.com/blog/research/claude-opus-4-7-launch
+OpenAI,GPT-5.5,2026-04-23,ARC-AGI-2,85.0,,web/repo (this research),https://dev.to/_46ea277e677b888e0cd13/gpt-55-released-what-the-marketing-headlines-dont-tell-you-3keg
+OpenAI,GPT-5.5,2026-04-23,ARC-AGI-3,0.43,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.5,2026-04-23,FrontierMath Tier 4,35.4,,web/repo (this research),https://dev.to/_46ea277e677b888e0cd13/gpt-55-released-what-the-marketing-headlines-dont-tell-you-3keg
+OpenAI,GPT-5.5,2026-04-23,GPQA (Diamond where stated),93.6,Diamond,web/repo (this research),https://dev.to/projedefteri/gpt-55-unveiled-a-new-standard-in-coding-science-and-security-proje-defteri-clo
+OpenAI,GPT-5.5,2026-04-23,Humanity's Last Exam,41.4,no tools,web/repo (this research),https://dev.to/projedefteri/gpt-55-unveiled-a-new-standard-in-coding-science-and-security-proje-defteri-clo
+OpenAI,GPT-5.5,2026-04-23,Humanity's Last Exam (with tools),52.2,with tools (as reported in Fable 5 launch),web/repo (this research),https://www.datacamp.com/blog/claude-fable-5
+OpenAI,GPT-5.5,2026-04-23,OSWorld-Verified,78.7,,web/repo (this research),https://openai.com/index/introducing-gpt-5-5/
+OpenAI,GPT-5.5,2026-04-23,SWE-bench Pro,58.6,,web/repo (this research),https://openai.com/index/introducing-gpt-5-5/
+OpenAI,GPT-5.5,2026-04-23,Terminal-Bench 2.0,82.7,,web/repo (this research),https://openai.com/index/introducing-gpt-5-5/
+DeepSeek,DeepSeek-V4-Flash,2026-04-24,LiveCodeBench,91.6,Max,web/repo (this research),https://dev.to/owen_fox/deepseek-v4-released-open-source-16t-moe-1m-context-apache-20-and-its-already-on-the-api-14d6
+DeepSeek,DeepSeek-V4-Flash,2026-04-24,MMLU-Pro,86.2,Max,web/repo (this research),https://dev.to/owen_fox/deepseek-v4-released-open-source-16t-moe-1m-context-apache-20-and-its-already-on-the-api-14d6
+DeepSeek,DeepSeek-V4-Flash,2026-04-24,SWE-bench Pro,52.6,Max,web/repo (this research),https://dev.to/owen_fox/deepseek-v4-released-open-source-16t-moe-1m-context-apache-20-and-its-already-on-the-api-14d6
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,GPQA (Diamond where stated),90.1,Diamond,web/repo (this research),https://handyai.substack.com/p/model-drop-deepseek-v4
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,Humanity's Last Exam,37.7,no tools,web/repo (this research),https://handyai.substack.com/p/model-drop-deepseek-v4
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,Humanity's Last Exam (with tools),48.2,with tools,web/repo (this research),https://dev.to/owen_fox/deepseek-v4-released-open-source-16t-moe-1m-context-apache-20-and-its-already-on-the-api-14d6
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,LiveCodeBench,93.5,Max,web/repo (this research),https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,MMLU-Pro,87.5,Max,web/repo (this research),https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,SWE-bench Pro,55.4,Max,web/repo (this research),https://inferencex.semianalysis.com/model/deepseek-v4
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,SWE-bench Verified,80.6,Max,web/repo (this research),https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,SimpleQA Verified,57.9,,web/repo (this research),https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,Terminal-Bench 2.0,67.9,,web/repo (this research),https://handyai.substack.com/p/model-drop-deepseek-v4
+Anthropic,Claude Opus 4.8,2026-05-28,ARC-AGI-3,1.5,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Opus 4.8,2026-05-28,GPQA (Diamond where stated),93.6,Diamond,web/repo (this research),https://www.llm-stats.com/blog/research/claude-opus-4-8-launch
+Anthropic,Claude Opus 4.8,2026-05-28,Humanity's Last Exam (with tools),57.9,with tools,web/repo (this research),https://dev.to/tonyspiro/claude-opus-48-is-out-what-it-means-for-ai-native-development-teams-3j8h
+Anthropic,Claude Opus 4.8,2026-05-28,OSWorld-Verified,83.4,,web/repo (this research),https://dev.to/tonyspiro/claude-opus-48-is-out-what-it-means-for-ai-native-development-teams-3j8h
+Anthropic,Claude Opus 4.8,2026-05-28,SWE-bench Pro,69.2,,web/repo (this research),https://rits.shanghai.nyu.edu/ai/anthropic-releases-claude-opus-4-8-for-longer-agentic-coding/
+Anthropic,Claude Opus 4.8,2026-05-28,SWE-bench Verified,88.6,,web/repo (this research),https://www.vellum.ai/blog/claude-opus-4-8-benchmarks-explained
+Anthropic,Claude Opus 4.8,2026-05-28,Terminal-Bench 2.1,74.6,Terminus-2,web/repo (this research),https://www.vellum.ai/blog/claude-opus-4-8-benchmarks-explained
+Anthropic,Claude Fable 5,2026-06-09,Humanity's Last Exam (with tools),64.5,with tools,web/repo (this research),https://www.datacamp.com/blog/claude-fable-5
+Anthropic,Claude Fable 5,2026-06-09,SWE-bench Pro,80.3,,web/repo (this research),https://www.datacamp.com/blog/claude-fable-5
+Anthropic,Claude Fable 5,2026-06-09,SWE-bench Verified,95.0,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Fable 5,2026-06-09,Terminal-Bench 2.1,88.0,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Fable 5,2026-06-09,Terminal-Bench 4.0,42.0,as reported in Fable 5.1 launch,web/repo (this research),https://decrypt.co/377078/anthropic-claude-fable-5
+Anthropic,Claude Fable 5,2026-06-09,Terminal-Bench-Science 0.1,24.7,as reported in Fable 5.1 launch,web/repo (this research),https://decrypt.co/377078/anthropic-claude-fable-5
+Anthropic,Claude Sonnet 5,2026-06-30,Humanity's Last Exam,43.1,no tools (Sonnet 5.5 system card),web/repo (this research),https://apidog.com/blog/claude-sonnet-5-5-benchmarks/
+Anthropic,Claude Sonnet 5,2026-06-30,SWE-bench Pro,63.2,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Sonnet 5,2026-06-30,Terminal-Bench 2.1,80.4,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.6 Sol,2026-07-09,ARC-AGI-3,7.78,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.6 Sol,2026-07-09,SWE-bench Pro,64.6,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.6 Sol,2026-07-09,Terminal-Bench 2.1,88.8,xhigh (91.9 in ultra mode),web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.6 Sol,2026-07-09,Terminal-Bench 4.0,37.3,as reported in Fable 5.1 launch,web/repo (this research),https://xenospectrum.com/en/claude-fable-mythos-5-1-release/
+OpenAI,GPT-5.6 Sol,2026-07-09,Terminal-Bench-Science 0.1,22.4,as reported in Fable 5.1 launch,web/repo (this research),https://xenospectrum.com/en/claude-fable-mythos-5-1-release/
+OpenAI,GPT-5.6 Terra,2026-07-09,SWE-bench Pro,63.4,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+OpenAI,GPT-5.6 Terra,2026-07-09,Terminal-Bench 2.1,87.4,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Opus 5,2026-07-24,ARC-AGI-3,30.2,ARC Prize verified,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Opus 5,2026-07-24,SWE-bench Pro,79.2,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Opus 5,2026-07-24,SWE-bench Verified,96.0,,web/repo (this research),https://www.datacamp.com/blog/claude-opus-5
+Anthropic,Claude Opus 5,2026-07-24,Terminal-Bench 4.0,52.3,as reported in Fable 5.1 launch,web/repo (this research),https://xenospectrum.com/en/claude-fable-mythos-5-1-release/
+Anthropic,Claude Opus 5,2026-07-24,Terminal-Bench-Science 0.1,29.0,as reported in Fable 5.1 launch,web/repo (this research),https://xenospectrum.com/en/claude-fable-mythos-5-1-release/
+DeepSeek,DeepSeek-V4-Flash (0731 GA),2026-07-31,Terminal-Bench 2.1,82.7,,web/repo (this research),https://www.morphllm.com/deepseek-v4
+DeepSeek,DeepSeek-V4-Pro (0813 GA),2026-08-13,Terminal-Bench 2.1,87.9,,web/repo (this research),https://www.morphllm.com/deepseek-v4
+Anthropic,Claude Fable 5.1,2026-09-01,FrontierMath Tier 4,87.8,as reported in GPT-6 Astra launch,web/repo (this research),https://rits.shanghai.nyu.edu/ai/openai-gpt-6-astra-critical-cyber/
+Anthropic,Claude Fable 5.1,2026-09-01,Humanity's Last Exam (with tools),65.6,with tools (Fable 5.2 launch table),web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+Anthropic,Claude Fable 5.1,2026-09-01,SWE-bench Pro,81.2,,web/repo (this research),https://xenospectrum.com/en/claude-fable-mythos-5-1-release/
+Anthropic,Claude Fable 5.1,2026-09-01,Terminal-Bench 4.0,55.8,,web/repo (this research),https://decrypt.co/377078/anthropic-claude-fable-5
+Anthropic,Claude Fable 5.1,2026-09-01,Terminal-Bench-Science 0.1,52.6,,web/repo (this research),https://decrypt.co/377078/anthropic-claude-fable-5
+OpenAI,GPT-6 Astra,2026-09-03,ARC-AGI-3,99.9,,web/repo (this research),https://openai.com/index/gpt-6-astra/
+OpenAI,GPT-6 Astra,2026-09-03,FrontierMath Tier 4,97.6,v2,web/repo (this research),https://rits.shanghai.nyu.edu/ai/openai-gpt-6-astra-critical-cyber/
+OpenAI,GPT-6 Astra,2026-09-03,Humanity's Last Exam (with tools),57.2,with tools (Fable 5.2 launch table),web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+OpenAI,GPT-6 Astra,2026-09-03,Terminal-Bench 4.0,57.7,OpenAI launch table,web/repo (this research),https://the-decoder.com/gpt-6-astra-is-the-first-model-making-openai-willing-to-declare-the-agi-era/
+OpenAI,GPT-6 Astra,2026-09-03,Terminal-Bench-Science 0.1,64.6,,web/repo (this research),https://rits.shanghai.nyu.edu/ai/openai-gpt-6-astra-critical-cyber/
+xAI,Grok 4.7,2026-09-21,GPQA (Diamond where stated),93.0,Epoch AI run (independent),web/repo (this research),https://epoch.ai/models/grok-4-7
+xAI,Grok 4.7,2026-09-21,Terminal-Bench 4.0,38.0,xAI-reported,web/repo (this research),https://technews.tw/2026/09/22/spacexai-grok-4-7/
+Anthropic,Claude Opus 5.5,2026-09-22,HLE-Diamond,67.9,Artificial Analysis run (max),web/repo (this research),https://xenospectrum.com/en/gemini-4-carbon-benchmark-comparison/
+Anthropic,Claude Opus 5.5,2026-09-22,Humanity's Last Exam (with tools),67.7,with tools (Fable 5.2 launch table),web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+Anthropic,Claude Opus 5.5,2026-09-22,SWE-bench Pro,89.9,system card max effort,web/repo (this research),https://apidog.com/blog/claude-sonnet-5-5-benchmarks/
+Anthropic,Claude Opus 5.5,2026-09-22,Terminal-Bench 4.0,66.4,xhigh,web/repo (this research),https://decrypt.co/379482/anthropic-claude-sonnet-5-5-release
+Anthropic,Claude Opus 5.5,2026-09-22,Terminal-Bench-Science 0.1,58.7,Fable 5.2 launch table,web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+Anthropic,Claude Sonnet 5.5,2026-09-28,Humanity's Last Exam,56.9,no tools,web/repo (this research),https://apidog.com/blog/claude-sonnet-5-5-benchmarks/
+Anthropic,Claude Sonnet 5.5,2026-09-28,SWE-bench Pro,81.3,system card max effort,web/repo (this research),https://apidog.com/blog/claude-sonnet-5-5-benchmarks/
+Anthropic,Claude Sonnet 5.5,2026-09-28,Terminal-Bench 4.0,70.6,,web/repo (this research),https://decrypt.co/379482/anthropic-claude-sonnet-5-5-release
+Meta,Muse Wonder,2026-10-12,Terminal-Bench 4.0,52.0,Artificial Analysis run,web/repo (this research),https://artificialanalysis.ai/es/articles/muse-wonder
+Google,Gemini 4 Carbon,2026-10-28,HLE-Diamond,69.1,Artificial Analysis run,web/repo (this research),https://xenospectrum.com/en/gemini-4-carbon-benchmark-comparison/
+Google,Gemini 4 Carbon,2026-10-28,Terminal-Bench 4.0,65.2,Artificial Analysis run (Google table),web/repo (this research),https://benchmarklist.com/models/google-gemini-4-carbon/
+Google,Gemini 4 Carbon,2026-10-28,Terminal-Bench-Science 0.1,64.8,Artificial Analysis run (Google table),web/repo (this research),https://benchmarklist.com/models/google-gemini-4-carbon/
+Anthropic,Claude Fable 5.2,2026-11-09,Humanity's Last Exam (with tools),74.2,with tools,web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+Anthropic,Claude Fable 5.2,2026-11-09,SWE-bench Pro,93.0,system card (via BenchLM),web/repo (this research),https://benchlm.ai/models/claude-fable-5-2
+Anthropic,Claude Fable 5.2,2026-11-09,Terminal-Bench 4.0,67.6,system card (via BenchLM),web/repo (this research),https://benchlm.ai/models/claude-fable-5-2
+Anthropic,Claude Fable 5.2,2026-11-09,Terminal-Bench-Science 0.1,74.6,,web/repo (this research),https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+Google,Gemini 4 Hydrogen,2026-11-12,HLE-Diamond,58.8,,web/repo (this research),https://techjacksolutions.com/?p=109565
+Google,Gemini 4 Hydrogen,2026-11-12,Terminal-Bench-Science 0.1,51.4,,web/repo (this research),https://techjacksolutions.com/?p=109565
+Google,Gemini 4 Neon,2026-11-18,HLE-Diamond,71.3,,web/repo (this research),https://9to5google.com/2026/11/18/gemini-4-neon/
+Google,Gemini 4 Neon,2026-11-18,Terminal-Bench-Science 0.1,70.5,,web/repo (this research),https://9to5google.com/2026/11/18/gemini-4-neon/
