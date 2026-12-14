@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inks&amp;Berry — Handmade in the Pacific Northwest</title>
+<meta name="description" content="Handmade soaps, candles, sewing and crafts from the Pacific Northwest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/config.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top">Inks<span class="amp">&amp;</span>Berry</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#shop" data-filter="soaps">Soaps</a></li>
+      <li><a href="#shop" data-filter="candles">Candles</a></li>
+      <li><a href="#shop" data-filter="sewing">Sewing</a></li>
+      <li><a href="#shop" data-filter="crafts">Crafts</a></li>
+      <li><a href="#maker">About</a></li>
+      <li><a href="#shows">Find Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Small-batch · Handmade</div>
+        <h1>Handmade in the Pacific Northwest</h1>
+        <p>Soaps, candles, sewing and crafts inspired by cedar forests, mossy trails and huckleberry summers.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Shop the collection</a>
+          <a class="btn ghost" href="#shows">Find us at a show</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Hero photo placeholder">
+        <div style="text-align:center">
+          <svg width="120" height="160" viewBox="0 0 120 160" aria-hidden="true">
+            <path d="M60 18c8 14 10 22 0 34c-10-12-8-20 0-34z" fill="#E8B04A"/>
+            <path d="M60 30c4 8 4 12 0 18c-4-6-4-10 0-18z" fill="#FBE3A0"/>
+            <line x1="60" y1="52" x2="60" y2="62" stroke="#1F2A23" stroke-width="2"/>
+            <rect x="28" y="62" width="64" height="86" rx="8" fill="#F5F0E6"/>
+            <rect x="28" y="92" width="64" height="26" fill="#A9C29A"/>
+          </svg>
+          <span>Hero photo — candle on moss</span>
+        </div>
+      </div>
+    </div>
+    <svg class="treeline" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 80V60l30-30 20 20 25-40 25 40 20-20 30 35 25-25 30 30 20-45 25 45 25-20 30 30 25-35 25 35 20-15 30 25 25-40 25 40 25-20 30 30 20-30 25 30 30-45 25 45 20-20 30 25 25-35 25 35 30-20 25 25 20-40 25 40 30-25 25 30 25-20 30 30 20-35 25 35 25-25 30 30 25-40 25 40 20-20 30 30v20z"/>
+    </svg>
+  </section>
+
+  <section id="categories">
+    <div class="wrap">
+      <div class="eyebrow">What I make</div>
+      <h2>Four little workshops, one cabin</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section id="shop" style="padding-top:0">
+    <div class="wrap">
+      <div class="products-head">
+        <div>
+          <div class="eyebrow">Shop</div>
+          <h2 style="margin:0">Fresh from the workbench</h2>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p style="text-align:center;margin-top:32px"><a class="btn ghost" id="shop-all" href="#">See the full shop</a></p>
+    </div>
+  </section>
+
+  <section class="maker" id="maker">
+    <div class="wrap">
+      <div class="maker-art" aria-label="Maker photo placeholder">
+        <span style="font-weight:600">Photo of the maker at her bench</span>
+      </div>
+      <div>
+        <div class="eyebrow">The Maker</div>
+        <h2>Hi, I'm [Name].</h2>
+        <p>[Placeholder bio] I make everything at Inks&amp;Berry by hand in my small studio in Washington. It started with a batch of soap for friends and grew into candles, sewing and whatever craft has my attention that season.</p>
+        <p>Every scent and color starts with something I found outside: wet cedar after rain, wild huckleberries, the moss on an old stump.</p>
+        <div class="values">
+          <div class="value"><strong>Small batches</strong><span>Made a few at a time, never mass-produced.</span></div>
+          <div class="value"><strong>Natural ingredients</strong><span>Plant oils, soy wax, real botanicals.</span></div>
+          <div class="value"><strong>Local roots</strong><span>Sourced in the PNW wherever possible.</span></div>
+          <div class="value"><strong>Thoughtful packaging</strong><span>Recyclable and plastic-light.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shows">
+    <div class="wrap">
+      <div class="eyebrow">Find Us</div>
+      <h2>Upcoming markets &amp; shows</h2>
+      <p style="color:var(--muted);max-width:56ch">Come smell the candles in person. Show-only items and seasonal scents are often at the booth first.</p>
+      <ul class="shows" id="show-list"></ul>
+    </div>
+  </section>
+
+  <section class="news" id="newsletter">
+    <div class="wrap">
+      <h2>Join the Berry Patch</h2>
+      <p>New scents, show dates and the occasional discount. About one email a month.</p>
+      <form id="news-form" novalidate>
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+      <div class="msg" id="news-msg" role="status"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top" style="font-size:1.4rem">Inks<span class="amp">&amp;</span>Berry</a>
+        <p style="margin-top:10px;max-width:30ch">Handmade soaps, candles, sewing and crafts from the Pacific Northwest.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop" data-filter="soaps">Soaps</a></li>
+          <li><a href="#shop" data-filter="candles">Candles</a></li>
+          <li><a href="#shop" data-filter="sewing">Sewing</a></li>
+          <li><a href="#shop" data-filter="crafts">Arts &amp; Crafts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#maker">About</a></li>
+          <li><a href="#shows">Markets &amp; Shows</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Custom Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul id="social"></ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>&copy; <span id="yr"></span> Inks&amp;Berry. All rights reserved.</span>
+      <span>Made with care in Washington State</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
