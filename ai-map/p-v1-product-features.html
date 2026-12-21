@@ -208,7 +208,7 @@ a.src{color:var(--muted)}
         <tr><td>2 Eval set</td><td>Logged real usage, under a flag</td><td>Label expected outputs; run in CI on every prompt or model change</td><td>Eval set and pass rate</td></tr>
         <tr><td>3 Canary</td><td>The flag, a few tenants</td><td>Ship to the canary; compare it with a control group, separately</td><td>Canary against control</td></tr>
         <tr><td>4 Meter</td><td>Traces with tenant and user ids</td><td>Cost per user and tenant by percentile</td><td>p50, p95, p99 cost</td></tr>
-        <tr><td>5 Price</td><td>The percentiles</td><td>Set the allowance, limits or credits from p95</td><td>Pricing and limits</td></tr>
+        <tr><td>5 Price</td><td>The percentiles</td><td>Set the allowance, limits or credits from p95; part of the Meter gate</td><td>Pricing and limits</td></tr>
         <tr><td>6 Release</td><td>All gates passed</td><td>Widen the flag; pin the model; keep a fallback</td><td>Feature live, swap path ready</td></tr>
       </tbody>
     </table>
