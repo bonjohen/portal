@@ -38,6 +38,10 @@ html.rail-closed .snav a b{font-size:13px;color:#ECE8DF}
 html.rail-closed .snav a[aria-current] b{color:#14161A}
 html.rail-closed .snav a.jb b{font-size:12px;color:#14161A}
 html.rail-closed .snav a.jb span{display:none}
+/* playbook tiles: serif italic letter and a dashed edge, so "O4" can't read as sheet 04 */
+.snav a.pb{border-style:dashed}
+.snav a.pb b{font:italic 600 13px/1 "Newsreader",Georgia,serif;letter-spacing:.02em}
+html.rail-closed .snav a.pb b{font-size:14px}
 html.rail-closed .snav .rtog span{display:none}
 html.rail-closed #print::before{content:"⎙";font-size:18px}
 html.rail-closed .snav a.pdf::before{content:"PDF";font:600 10px/1 "Geist Mono",ui-monospace,monospace}
