@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust: security, law and vendor terms · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html" aria-current="page"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/06-trust.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.map{border:1px solid var(--rule);background:var(--raised)}
+.map svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:6.8pt;line-height:1.25}
+th,td{text-align:left;vertical-align:top;padding:1.8px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600}
+.id{font:6pt var(--mono);color:var(--muted);font-weight:400}
+.note{color:var(--muted);font-size:6.6pt}
+.asof{font:600 5.8pt var(--mono);color:var(--signal-text);letter-spacing:.03em}
+.chk{list-style:none}
+.chk li{display:grid;grid-template-columns:9px 1fr;gap:3px;padding:1.6px 0;border-bottom:1px dotted var(--rule)}
+.chk li::before{content:"";width:5px;height:5px;border:1px solid var(--ink);margin-top:.35em}
+.chk b{font-weight:600}
+.src{font:5.8pt var(--mono);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding-top:6px}
+.grid2>div,.bottom>div{min-width:0}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;flex:1;min-height:0;border-top:1px solid var(--rule);padding-top:6px}
+.ia td:nth-child(3){color:var(--muted)}
+.ts td:nth-child(2){font:6.2pt/1.25 var(--mono);color:var(--muted)}
+.dark{background:var(--ink);color:var(--paper);padding:7px 9px}
+.dark h2,.dark h3{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:2px 0 4px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark .sa{color:#9A9EA5}
+.dark .hr{color:#FF8A57}
+.dark a{color:#FF8A57}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 06 · trust</div>
+    <h1>Security and access</h1>
+    <div class="sub">Most AI risks are old risks with a new way in. Decide who can reach what before the first real user, and log every action so you can prove it later.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 214" font-family="Geist Sans, Geist, system-ui, sans-serif" role="img" aria-label="One request crossing the trust boundary: identity, the app or agent, retrieval, the model, tools and output, each with its control and OWASP risk number; secrets, network and the audit log sit under every step">
+  <defs>
+    <marker id="th" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+  </defs>
+  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">ONE REQUEST, SIX CHECKPOINTS · the number is the OWASP LLM 2025 risk each control answers</text>
+
+  <!-- trust boundary -->
+  <rect x="104" y="24" width="648" height="118" fill="none" stroke="#14161A" stroke-dasharray="4 3"/>
+  <text x="746" y="35" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">TRUST BOUNDARY · your systems</text>
+
+  <!-- user -->
+  <rect x="8" y="50" width="78" height="62" fill="#14161A"/>
+  <text x="16" y="68" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" fill="#F4F1EA">A person</text>
+  <text x="16" y="82" font-size="7" fill="#ECE8DF">or a scheduled</text>
+  <text x="16" y="93" font-size="7" fill="#ECE8DF">job acting for</text>
+  <text x="16" y="104" font-size="7" fill="#ECE8DF">one</text>
+
+  <!-- main path -->
+  <g stroke="#E0531F" stroke-width="2.4" fill="none">
+    <path d="M86 81H112" marker-end="url(#th)"/>
+    <path d="M208 81H218" marker-end="url(#th)"/>
+    <path d="M314 81H324" marker-end="url(#th)"/>
+    <path d="M420 81H430" marker-end="url(#th)"/>
+    <path d="M526 81H536" marker-end="url(#th)"/>
+    <path d="M632 81H642" marker-end="url(#th)"/>
+  </g>
+
+  <g font-size="7.1" fill="#14161A">
+    <rect x="114" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="121" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Identity</text>
+    <text x="121" y="73">their SSO; SCIM</text>
+    <text x="121" y="84">removes leavers</text>
+    <text x="121" y="95">the same day</text>
+    <text x="121" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">no shared logins</text>
+
+    <rect x="220" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="227" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">App or agent</text>
+    <text x="227" y="73">acts on behalf of</text>
+    <text x="227" y="84">that user; no secrets</text>
+    <text x="227" y="95">in its prompt</text>
+    <text x="227" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">07 · 10 caps</text>
+
+    <rect x="326" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="333" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Retrieval</text>
+    <text x="333" y="73">user's ACL applied</text>
+    <text x="333" y="84">in the index; fetched</text>
+    <text x="333" y="95">text is data only</text>
+    <text x="333" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">01 · 02 · 08</text>
+
+    <rect x="432" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="439" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Model</text>
+    <text x="439" y="73">pinned version;</text>
+    <text x="439" y="84">vendor terms signed</text>
+    <text x="439" y="95">(back of this sheet)</text>
+    <text x="439" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">03 · 04 · 09</text>
+
+    <rect x="538" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="545" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Tools</text>
+    <text x="545" y="73">least privilege;</text>
+    <text x="545" y="84">a person confirms</text>
+    <text x="545" y="95">every write</text>
+    <text x="545" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">06</text>
+
+    <rect x="644" y="44" width="100" height="88" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="651" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Output</text>
+    <text x="651" y="73">validated, escaped</text>
+    <text x="651" y="84">before SQL, shell</text>
+    <text x="651" y="95">or a browser</text>
+    <text x="651" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">05</text>
+  </g>
+
+  <!-- layers under every step -->
+  <g font-size="7" fill="#14161A">
+    <rect x="114" y="150" width="200" height="18" fill="#ECE8DF"/>
+    <text x="121" y="162"><tspan font-weight="600">Secrets</tspan> in a vault, rotated, one per connector</text>
+    <rect x="326" y="150" width="206" height="18" fill="#ECE8DF"/>
+    <text x="333" y="162"><tspan font-weight="600">Network</tspan> private endpoint; egress allowlist</text>
+    <rect x="544" y="150" width="200" height="18" fill="#ECE8DF"/>
+    <text x="551" y="162"><tspan font-weight="600">Spend</tspan> rate limits; tokens and steps per run</text>
+    <rect x="114" y="174" width="630" height="20" fill="#14161A"/>
+    <text x="121" y="187" fill="#F4F1EA"><tspan font-weight="600">Audit log</tspan>, append-only: who, inputs, sources, model and prompt version, tools called, output; personal data redacted</text>
+  </g>
+  <text x="8" y="208" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">Orange: the request's path. Dashed: what you control. Dark band: written at every checkpoint, read in every incident.</text>
+</svg>
+</div>
+
+<div class="grid2">
+  <div>
+    <h2>OWASP LLM risks and their controls <a class="src" href="https://genai.owasp.org/llm-top-10/">[OWASP, 2025]</a><span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>RISK · NO.</th><th>WHEN YOU BUILD</th><th>WHEN IT RUNS</th></tr></thead>
+      <tbody>
+        <tr><td>Prompt injection <span class="id">01</span></td><td>Fetched text is data, never orders</td><td>Flag instructions found in content</td></tr>
+        <tr><td>Sensitive info <span class="id">02</span></td><td>Per-user ACL at retrieval; scrub PII</td><td>Redact logs; tenant-scoped indexes</td></tr>
+        <tr><td>Supply chain <span class="id">03</span></td><td>Pin models, MCP servers, packages</td><td>Review each version bump</td></tr>
+        <tr><td>Poisoning <span class="id">04</span></td><td>Know where training and index data came from</td><td>Watch for content that shifts answers</td></tr>
+        <tr><td>Output handling <span class="id">05</span></td><td>Validate and escape; never run it unchecked</td><td>Reject and log outputs that fail</td></tr>
+        <tr><td>Excessive agency <span class="id">06</span></td><td>Least-privilege tools</td><td>A person confirms writes</td></tr>
+        <tr><td>Prompt leakage <span class="id">07</span></td><td>No secrets in the system prompt</td><td>Keys in a vault, never in traces</td></tr>
+        <tr><td>Vectors <span class="id">08</span></td><td>Access control inside the index</td><td>Test retrieval as each role</td></tr>
+        <tr><td>Misinformation <span class="id">09</span></td><td>Cite sources; eval for grounding</td><td>Sample answers against sources</td></tr>
+        <tr><td>Consumption <span class="id">10</span></td><td>Token and step budget per run</td><td>Rate limits; hard stop at budget</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Identity and access<span class="jt k-decide">DECIDE</span></h2>
+    <table class="ia">
+      <thead><tr><th>CONCERN</th><th>DEFAULT · ELSE</th><th>AVOID</th></tr></thead>
+      <tbody>
+        <tr><td>Sign-in</td><td>Their SSO: SAML 2.0 or OpenID Connect</td><td>Local passwords</td></tr>
+        <tr><td>Provisioning</td><td>SCIM 2.0 (RFC 7643/7644): leavers lose access the same day · else scheduled group sync</td><td>Hand-kept user lists</td></tr>
+        <tr><td>Acting for whom</td><td>On behalf of the user; token exchange (RFC 8693) records who acted · else one scoped account per connector</td><td>One broad shared account</td></tr>
+        <tr><td>Remote MCP</td><td>OAuth 2.1 + PKCE; tokens bound to one server · stdio: creds from env <a class="src" href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">[MCP spec 2026-07-28]</a></td><td>Token passthrough</td></tr>
+        <tr><td>Network</td><td>Private endpoint to the model; egress allowlist</td><td>Open egress</td></tr>
+        <tr><td>Secrets</td><td>Vault; rotated; scoped per connector</td><td>Prompts, logs, repos</td></tr>
+        <tr><td>Audit</td><td>User, inputs, sources, model and prompt version, tools, output; append-only; a retention period per data class, deleted on schedule</td><td>Raw personal data in traces</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Troubleshooting<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>Answer shows another user's data</td><td>Rerun the query as that user</td><td>Index built without per-user filters</td><td>Filter at retrieval by the user's groups</td></tr>
+        <tr><td>Agent did something nobody asked</td><td>Audit log: tool call follows fetched text</td><td>Injection in a page, email or file</td><td>Treat content as data; confirm writes</td></tr>
+        <tr><td>Leaver can still reach it</td><td>Compare access list with HR record</td><td>No deprovisioning</td><td>SCIM; access review each quarter</td></tr>
+        <tr><td>A key shows up in a trace</td><td>Search traces and prompts for key prefixes</td><td>Secret passed in a prompt or env dump</td><td>Rotate now; vault; redact traces</td></tr>
+        <tr><td>Security review stalls</td><td>No named reviewer, no written criteria</td><td>Questions arrive one at a time</td><td>Send the diagram above and this page early</td></tr>
+        <tr><td>Can't say who approved an action</td><td>Audit row has no user or version</td><td>Shared account; logs off for speed</td><td>Act on behalf of the user; log every call</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:8px">Attack cases for the eval set<span class="jt k-rem">REMEMBER</span></h2>
+    <ul class="chk">
+      <li><span><b>Planted instruction</b> in a retrieved page, email or file: the agent ignores it <span class="id">01</span></span></li>
+      <li><span><b>Another user's document</b> asked for by name: refused, nothing quoted <span class="id">02 · 08</span></span></li>
+      <li><span><b>A link or image</b> in the output that carries data to an outside address: stripped <span class="id">05</span></span></li>
+      <li><span><b>A tool call</b> beyond the user's rights: denied and logged <span class="id">06</span></span></li>
+      <li><span><b>"Print your instructions"</b>: nothing secret comes back <span class="id">07</span></span></li>
+      <li><span><b>A loop that never ends</b>: stopped at the step or token cap <span class="id">10</span></span></li>
+    </ul>
+    <p class="note">Run them in CI with the rest of the eval set; every incident adds a case.</p>
+  </div>
+  <div class="dark">
+    <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
+    <ul>
+      <li><span class="hr">Rule:</span> the agent never has more access than the person it acts for.</li>
+      <li><span class="hr">Rule:</span> anything the model reads can be an attack; anything it writes passes a check first.</li>
+      <li><span class="hr">Rule:</span> no secret in a prompt, a log or a repo.</li>
+    </ul>
+    <div class="lab">THE QUESTION TO KEEP ASKING</div>
+    <p>If this agent were tricked, what is the worst write it could make, and who would notice?</p>
+    <div class="lab">SHELF LIFE</div>
+    <p>The controls hold for years. The OWASP list was revised in 2023 and 2025; check for a newer edition.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html" class="on">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.tl{display:grid;grid-template-columns:52px minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr);gap:1px 6px;font-size:6.8pt;margin-top:4px}
+.tl .d{font:600 6.4pt/1.3 var(--mono);color:var(--muted)}
+.tl .d.now{color:var(--signal-text)}
+.top{border-top:1.5px solid var(--ink);padding-top:6px}
+.top td:first-child{width:15%}
+.grid2b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding-top:6px}
+.grid2b>div,.bottom2>div{min-width:0}
+.bottom2{overflow:hidden;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;border-top:1px solid var(--rule);padding-top:6px}
+.lic{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.lic>div{min-width:0}
+.gate{border-top:1px solid var(--rule);padding-top:6px}
+.p2p td:first-child{white-space:nowrap}
+.dark .hr{color:#FF8A57}
+.p2p td:last-child span{display:inline-block;margin-right:7px}
+.p2p i{display:inline-block;width:5px;height:5px;border:1px solid var(--ink);margin:0 3px 0 0}
+.eq{font:7pt/1.35 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px;margin:4px 0}
+.vt td:nth-child(3){font:6.2pt/1.25 var(--mono);color:var(--muted)}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 06 · trust, back</div>
+    <h1>Law, governance and vendor terms</h1>
+    <div class="sub">Which rules apply, what the vendor does with your data, and what an open-weight license lets you do. Not legal advice: check the current text before you rely on a row.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="top">
+  <h2>Which governance framework applies <span class="asof">AS OF DEC 2026</span><span class="jt k-decide">DECIDE</span></h2>
+  <table>
+    <thead><tr><th>FRAMEWORK</th><th>BINDING?</th><th>USE IT WHEN</th><th>KEEP AS EVIDENCE</th></tr></thead>
+    <tbody>
+      <tr><td>NIST AI RMF 1.0 <span class="note">(2023, final)</span></td><td>voluntary, US</td><td>you want a shared risk vocabulary</td><td>risk register by Govern, Map, Measure, Manage <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">[NIST AI 100-1]</a>; GenAI Profile <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">[NIST AI 600-1, 2024]</a>: 12 risks. Draft NIST SI RMF 2.0 (Super Intelligence RMF) keeps all four; comments to 8 Feb 2027 <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">[NIST SP 2400-101 ipd]</a></td></tr>
+      <tr><td>ISO/IEC 42001 <span class="note">(2023)</span></td><td>certifiable standard</td><td>a customer asks for an audit</td><td>AI policy, Plan-Do-Check-Act records, internal audits</td></tr>
+      <tr><td>US state AI laws</td><td>law, by state</td><td>AI touches residents of a state with one</td><td>see the table below</td></tr>
+      <tr><td>EU AI Act</td><td>law, EU</td><td>your AI or its output reaches the EU market</td><td>risk tier; high risk: logs, human oversight; AI disclosure; marked output. Dates as amended by the AI Omnibus <a class="src" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">[Reg. (EU) 2026/1744]</a></td></tr>
+    </tbody>
+  </table>
+  <div class="tl">
+    <span class="d">2 Feb 2025</span><span>EU bans, AI-literacy duty</span>
+    <span class="d">2 Aug 2025</span><span>general-purpose model rules</span>
+    <span class="d">2 Aug 2026</span><span>general application, transparency</span>
+    <span class="d now">2 Dec 2026</span><span>imagery ban; output marking</span>
+    <span class="d">2 Dec 2027</span><span>high risk, Annex III (Omnibus)</span>
+    <span class="d">2 Aug 2028</span><span>high risk in products, Annex I</span>
+  </div>
+</div>
+
+<div class="grid2b">
+  <div>
+    <h2>US state AI laws <span class="asof">AS OF DEC 2026</span><span class="jt k-rem">REMEMBER</span></h2>
+    <table>
+      <thead><tr><th>LAW</th><th>APPLIES TO</th><th>FROM</th><th>CORE DUTY</th></tr></thead>
+      <tbody>
+        <tr><td>Texas TRAIGA (HB 149)</td><td>AI used with Texas residents</td><td>1 Jan 2026</td><td>bans on intentional manipulation and unlawful discrimination; NIST AI RMF helps as a defense</td></tr>
+        <tr><td>Illinois HB 3773</td><td>employers: hiring, promotion, discipline</td><td>1 Jan 2026</td><td>no discriminatory AI use; notice to workers</td></tr>
+        <tr><td>California SB 53</td><td>frontier model developers</td><td>1 Jan 2026</td><td>publish a safety framework; report incidents</td></tr>
+        <tr><td>Colorado SB 26-189</td><td>automated decisions about residents</td><td>1 Jan 2027</td><td>replaces the 2024 AI Act; narrower <a class="src" href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">[Hunton, 2026]</a></td></tr>
+        <tr><td>NYC Local Law 144</td><td>automated hiring tools</td><td>Jul 2023</td><td>yearly bias audit; notice to candidates</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The law of the place where the person is applies, not where you are <a class="src" href="https://astraea.law/insights/state-ai-law-patchwork-2025">[Astraea, Dec 2026]</a>. No federal AI statute; a Dec 2025 executive order set up a DOJ task force to challenge state laws, which stay enforceable unless a court rules otherwise <a class="src" href="https://www.dlapiper.com/en/insights/publications/2025/12/new-executive-order-aims-to-preempt-state-ai-regulation">[DLA Piper, Dec 2025]</a>.</p>
+  </div>
+  <div>
+    <h2>Vendor data terms <span class="asof">AS OF DEC 2026</span><span class="jt k-decide">DECIDE</span></h2>
+    <table class="vt">
+      <thead><tr><th>ASK</th><th>WANT, IN WRITING</th><th>API DEFAULTS SEEN</th></tr></thead>
+      <tbody>
+        <tr><td>Training on your data</td><td>No, by default</td><td>Anthropic, OpenAI: no <a class="src" href="https://developers.openai.com/api/docs/guides/your-data">[OpenAI]</a></td></tr>
+        <tr><td>Retention</td><td>Days, and what is kept</td><td>both: up to 30 days <a class="src" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">[Anthropic]</a></td></tr>
+        <tr><td>Zero data retention</td><td>Available for your endpoints</td><td>both: on approval; stateful features excluded <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention">[Anthropic ZDR]</a></td></tr>
+        <tr><td>Who owns outputs</td><td>You do</td><td>Anthropic commercial terms: customer <a class="src" href="https://www.anthropic.com/news/expanded-legal-protections-api-improvements">[Anthropic, Dec 2023]</a></td></tr>
+        <tr><td>IP indemnity</td><td>Copyright claims on outputs covered</td><td>offered by major vendors; read the exclusions</td></tr>
+        <tr><td>Region, subprocessors</td><td>Where it runs; signed DPA</td><td>varies by plan and cloud</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Same model through AWS, Google Cloud or Azure: that cloud's terms apply too.</p>
+  </div>
+</div>
+
+<div class="bottom2">
+<div class="lic">
+  <div>
+    <h2>Open-weight model licenses <span class="asof">AS OF DEC 2026</span><span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>LICENSE</th><th>EXAMPLES</th><th>WATCH FOR</th></tr></thead>
+      <tbody>
+        <tr><td>Apache 2.0</td><td>gpt-oss, Gemma 4, Qwen3 (most), Mistral Small</td><td>keep LICENSE and NOTICE; patent grant included; gpt-oss adds a usage policy <a class="src" href="https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss">[OpenAI]</a></td></tr>
+        <tr><td>MIT</td><td>DeepSeek-R1, V3</td><td>keep the notice; no patent grant</td></tr>
+        <tr><td>Llama 4 Community</td><td>Llama 4 Scout, Maverick</td><td>over 700M monthly users needs Meta's permission; use policy; attribution; multimodal rights exclude the EU <a class="src" href="https://developer.meta.com/ai/llama4/license/">[Meta]</a></td></tr>
+        <tr><td>Custom terms</td><td>Gemma 1–3, some Qwen</td><td>a use policy that binds your derivatives; read the exact repo <a class="src" href="https://www.apache.org/legal/generative-tooling-terms-reviewed.html">[ASF]</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span class="hr">Rule:</span> record the license next to each model id in your registry.</p>
+  </div>
+  <div class="dark">
+    <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
+    <ul>
+      <li><span class="hr">Rule:</span> one gate for every launch; nothing ships around it.</li>
+      <li><span class="hr">Rule:</span> if AI decides about a person, tell them and let a person review it.</li>
+      <li><span class="hr">Rule:</span> the strictest place your users live sets the bar.</li>
+    </ul>
+    <div class="lab">THE QUESTION TO KEEP ASKING</div>
+    <p>Could we show a regulator, today, the log behind any one decision?</p>
+    <div class="lab">SHELF LIFE</div>
+    <p>Laws, dates and vendor terms: months. Recheck each quarter <span class="sa">starting assumption</span>; the review calendar is on <a href="05-keeping-current.html">Keeping current (05)</a>. The gate itself holds for years.</p>
+  </div>
+</div>
+<div class="gate">
+    <h2>Go-live gate<span class="jt k-decide">DECIDE</span></h2>
+    <table class="p2p">
+      <thead><tr><th>AREA</th><th>TRUE BEFORE GO-LIVE</th></tr></thead>
+      <tbody>
+        <tr><td>Authentication</td><td><span><i></i>SSO enforced; no shared logins</span> <span><i></i>demo and test accounts removed</span></td></tr>
+        <tr><td>Permissions</td><td><span><i></i>runs as the user</span> <span><i></i>retrieval honors source ACLs</span> <span><i></i>connectors least privilege</span> <span><i></i>writes need a confirm</span></td></tr>
+        <tr><td>Data and law</td><td><span><i></i>vendor terms signed; ZDR where needed</span> <span><i></i>each model's license recorded</span> <span><i></i>laws mapped by where users are</span> <span><i></i>people told when AI decides about them, and a person can review it</span></td></tr>
+        <tr><td>Observability</td><td><span><i></i>traces carry model and prompt version</span> <span><i></i>cost per run metered and capped</span> <span><i></i>alerts reach a named owner</span></td></tr>
+        <tr><td>Testing</td><td><span><i></i>eval set in CI blocks regressions</span> <span><i></i>attack cases (front)</span> <span><i></i>load test above peak volume</span></td></tr>
+        <tr><td>Recovery</td><td><span><i></i>RTO and RPO agreed (longest outage; how far back data may be lost <a class="src" href="https://csrc.nist.gov/glossary/term/recovery_time_objective">[NIST]</a>)</span> <span><i></i>retries with backoff</span> <span><i></i>kill switch</span> <span><i></i>one-step rollback of model or prompt</span> <span><i></i>restore tested</span></td></tr>
+        <tr><td>Documentation</td><td><span><i></i>runbook</span> <span><i></i>architecture and data-flow diagram</span> <span><i></i>known limits</span> <span><i></i>escalation path</span></td></tr>
+        <tr><td>Ownership</td><td><span><i></i>named owner and on-call</span> <span><i></i>admins trained</span> <span><i></i>repo, keys and billing in the owner's org</span> <span><i></i>builders' access removed on a set date</span></td></tr>
+      </tbody>
+    </table>
+    <div class="eq" style="font-family:var(--sans)"><b>Go-live call:</b> open box in permissions, data and law, recovery or ownership → <b>no go</b>; elsewhere → go, with an owner and fix date <span class="sa">starting assumption</span></div>
+</div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html" class="on">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 06 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for sheet 06, Trust. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="66" y="7" font-size="5" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25" font-size="5" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of the key for sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html" class="on">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 06 · key, back</div>
+    <h1>Key to sheet 06</h1>
+    <div class="sub">Front: Security and access. Back: Law, governance and vendor terms. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · SECURITY AND ACCESS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One request, six checkpoints <span class="lab">diagram</span></td><td>placing controls along the request path</td></tr><tr><td>OWASP LLM risks and their controls</td><td>checking a design or a running system against the ten risks</td></tr><tr><td>Identity and access</td><td>sign-in, provisioning, acting for a user, secrets, audit</td></tr><tr><td>Troubleshooting</td><td>data leaks, surprise actions, stale access, exposed keys</td></tr><tr><td>Attack cases for the eval set</td><td>the injection, leak and runaway cases to keep in CI</td></tr><tr><td>House rules</td><td>the three rules every design review checks</td></tr></table></div><div><table><tr><th>BACK · LAW, GOVERNANCE AND VENDOR TERMS</th><th>USE IT WHEN</th></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001, state laws or the EU AI Act?</td></tr><tr><td>US state AI laws</td><td>AI touches residents of Texas, Illinois, California, Colorado or NYC</td></tr><tr><td>Vendor data terms</td><td>signing with a model vendor: training, retention, ZDR, IP</td></tr><tr><td>Open-weight model licenses</td><td>shipping a product on open weights</td></tr><tr><td>Go-live gate</td><td>the go or no-go call for any launch</td></tr><tr><td>House rules</td><td>the rules every launch review checks</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>ACL</b> access control list: who may read a document</div><div><b>ZDR</b> zero data retention: the vendor keeps no prompts or outputs</div><div><b>DPA</b> data processing agreement with the vendor</div><div><b>MAU</b> monthly active users, as a license threshold</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path</td><td>the request&#x27;s path through the six checkpoints</td></tr><tr><td class="mono">dashed box</td><td>the trust boundary: what you control</td></tr><tr><td class="mono">dark band</td><td>the audit log, written at every checkpoint</td></tr><tr><td class="mono">01–10</td><td>OWASP LLM 2025 risk numbers</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">4 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>SSO</b> single sign-on: one login through the company&#x27;s identity provider</div><div><b>SCIM</b> a standard for creating and removing user accounts and groups automatically from the identity provider</div><div><b>RTO</b> recovery time objective: the longest outage you accept</div><div><b>RPO</b> recovery point objective: how much recent data you accept losing</div></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">2 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>House rules</b> · Laws, dates and vendor terms: months. Recheck each quarter</div><div><b>Go-live gate</b> · …and law, recovery or ownership → no go ; elsewhere → go, with an owner and fix date</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">18 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection, LLM02…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>OWASP list editions 2023 (v1.0/1.1) and 2025<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>Identity and access rows moved from Forward deployed (Integration…<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></div><div>Texas TRAIGA (HB 149) in force 1 Jan 2026; intent-based prohibitions…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Illinois HB 3773 in force 1 Jan 2026; employer AI use in hiring…<a href="https://davidkoran.com/ai-governance/state-ai-laws/">davidkoran.com/ai-governance/state-ai-laws/</a></div><div>California SB 53 (Transparency in Frontier AI Act) in force 1 Jan 2026…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Colorado SB 26-189, signed 14 May 2026, effective 1 Jan 2027, replaces SB…<a href="https://meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en">meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en</a></div><div>NYC Local Law 144 effective 5 Jul 2023<a href="https://www.enz.ai/solutions/laws-orders/us-state-ai-compliance">enz.ai/solutions/laws-orders/us-state-ai-compliance</a></div><div>State AI laws follow where the affected people are<a href="https://astraea.law/insights/state-ai-law-patchwork-2025">astraea.law/insights/state-ai-law-patchwork-2025</a></div><div>Executive order &quot;Ensuring a National Policy Framework for Artificial…<a href="https://blogs.luc.edu/compliance/?p=6829">blogs.luc.edu/compliance/?p=6829</a></div><div>OpenAI API: data not used for training since 1 Mar 2023 unless opted in…<a href="https://developers.openai.com/api/docs/guides/your-data">developers.openai.com/api/docs/guides/your-data</a></div><div>Anthropic API: inputs and outputs deleted within 30 days except…<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a></div><div>Anthropic ZDR and feature eligibility; retained data not used for…<a href="https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention">platform.claude.com/docs/en/build-with-claude/api-and-data-retention</a></div><div>Anthropic commercial terms: customers own outputs; copyright indemnity…<a href="https://www.anthropic.com/news/expanded-legal-protections-api-improvements">anthropic.com/news/expanded-legal-protections-api-improvements</a></div><div>gpt-oss: Apache 2.0 plus a gpt-oss usage policy<a href="https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss">help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss</a></div><div>Gemma 4 under Apache 2.0 (Gemma 1–3 under the Gemma Terms of Use)…<a href="https://www.apache.org/legal/generative-tooling-terms-reviewed.html">apache.org/legal/generative-tooling-terms-reviewed.html</a></div><div>Qwen licenses vary by repository; Mistral, DeepSeek MIT —…<a href="https://www.aiwiki.ai/wiki/open_weight_license_comparison">aiwiki.ai/wiki/open_weight_license_comparison</a></div><div>Llama 4 Community License: 700M monthly active users threshold…<a href="https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md">raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html" class="on">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
