@@ -96,6 +96,7 @@ a.src{color:var(--muted,#62666D)}
 .xbtn{display:none}
 @media screen and (max-width:820px){
   .tap{position:relative}
+  .xbtn::after{content:"";position:absolute;inset:-5px}  /* 26 px tap target around the 16 px button (WCAG 2.5.8) */
   .tap h2 .jt{margin-right:20px}
   .xbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;z-index:2;
     width:16px;height:16px;padding:0;border:1px solid rgba(20,22,26,.55);background:rgba(251,249,244,.85);color:#14161A;cursor:pointer;
