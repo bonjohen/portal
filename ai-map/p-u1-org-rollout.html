@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook U1: moving an organization's work into pipelines · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb" aria-current="page"><b>U1</b>Org-wide rollout</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/p-u1-org-rollout.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.3in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.hero svg{display:block;width:100%;height:auto}
+.hpanel{border-left:1px solid var(--rule);padding:6px 8px;font-size:6.8pt;line-height:1.25}
+.hpanel h2{margin-bottom:2px}
+.rq{list-style:none;counter-reset:q}
+.rq li{counter-increment:q;display:grid;grid-template-columns:11px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.rq li::before{content:counter(q);font:600 6.8pt var(--mono);color:var(--signal-text)}
+.rq .no{color:var(--muted)}
+.rq .no b{color:var(--ink)}
+.eq{font:7.2pt/1.38 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+table{border-collapse:collapse;width:100%}
+table{font-size:6.7pt;line-height:1.24}th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.tl{list-style:none}
+.tl li{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.tl li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--ink)}
+.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+a.src{color:var(--muted)}
+.dark .sa{color:#9A9EA5}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.lower > div{font-size:7pt;line-height:1.28}
+.dark{background:var(--ink);color:var(--paper);padding:8px 9px}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:3px 0 5px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark a.xref{color:#FF8A57}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook U1 · across the organization</div>
+    <h1>Moving an organization's work into pipelines</h1>
+    <div class="sub">For leaders and builders moving a large share of their people's repeatable work into pipelines and agents. The people keep the judgment, the review and the ownership.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+<svg viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="uh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+    <marker id="uk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#62666D"/></marker>
+  </defs>
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Where each task goes</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Every task in the work inventory takes the first lane whose question it passes. The risk gate applies in every lane.</text>
+
+  <!-- start -->
+  <rect x="10" y="46" width="96" height="40" fill="#14161A"/>
+  <text x="16" y="60" font-size="8" font-weight="600" fill="#F4F1EA">A task from the</text>
+  <text x="16" y="71" font-size="8" font-weight="600" fill="#F4F1EA">work inventory</text>
+  <text x="16" y="81" font-size="6.2" fill="#9A9EA5">hours, repeats, risk</text>
+
+  <!-- questions -->
+  <g font-size="6.6" fill="#14161A">
+    <rect x="132" y="46" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="138" y="59" font-weight="600">Q1 Can code check the</text>
+    <text x="138" y="69" font-weight="600">right answer?</text>
+    <text x="138" y="80" font-size="6" fill="#62666D">totals, schemas, lookups, rules</text>
+
+    <rect x="132" y="120" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="138" y="133" font-weight="600">Q2 Can a person check the</text>
+    <text x="138" y="143" font-weight="600">output faster than doing it?</text>
+    <text x="138" y="154" font-size="6" fill="#62666D">drafts, summaries, research</text>
+  </g>
+  <line x1="106" y1="66" x2="130" y2="66" stroke="#E0531F" stroke-width="2.2" marker-end="url(#uh)"/>
+  <line x1="196" y1="86" x2="196" y2="118" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
+  <text x="200" y="105" font-size="6.4" fill="#62666D">no</text>
+  <line x1="196" y1="160" x2="196" y2="192" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
+  <text x="200" y="179" font-size="6.4" fill="#62666D">no</text>
+
+  <!-- lanes -->
+  <g font-size="6.4" fill="#62666D">
+    <rect x="300" y="42" width="210" height="48" fill="#FBF9F4" stroke="#5E7036" stroke-width="1.6"/>
+    <text x="306" y="55" font-size="8" font-weight="600" fill="#14161A">PIPELINE</text>
+    <text x="306" y="66">Code plus one model call; exceptions to a person.</text>
+    <text x="306" y="76">Measured in minutes and cost per case.</text>
+    <text x="306" y="86" font-family="Geist Mono, monospace" font-size="5.6" fill="#5E7036">PLAYBOOK O4 · AI ENGINEERING (02)</text>
+
+    <rect x="300" y="116" width="210" height="48" fill="#FBF9F4" stroke="#2E6B66" stroke-width="1"/>
+    <text x="306" y="129" font-size="8" font-weight="600" fill="#14161A">ASSIST</text>
+    <text x="306" y="140">An agent drafts; a person edits and approves.</text>
+    <text x="306" y="150">Measured in edit rate and time per item.</text>
+    <text x="306" y="160" font-family="Geist Mono, monospace" font-size="5.6" fill="#2E6B66">RAG &amp; AGENTS (02) · EVALS (01)</text>
+
+    <rect x="300" y="190" width="210" height="48" fill="#FBF9F4" stroke="#14161A" stroke-width="1"/>
+    <text x="306" y="203" font-size="8" font-weight="600" fill="#14161A">KEEP WITH PEOPLE</text>
+    <text x="306" y="214">Judgment, relationships, novel work.</text>
+    <text x="306" y="224">Give them search and drafting tools, not a pipeline.</text>
+    <text x="306" y="234" font-family="Geist Mono, monospace" font-size="5.6" fill="#14161A">REVISIT AT EACH PORTFOLIO REVIEW</text>
+  </g>
+  <line x1="260" y1="66" x2="298" y2="66" stroke="#E0531F" stroke-width="2.2" marker-end="url(#uh)"/>
+  <text x="266" y="61" font-size="6.4" font-weight="600" fill="#C2410C">yes</text>
+  <line x1="260" y1="140" x2="298" y2="140" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
+  <text x="266" y="135" font-size="6.4" fill="#62666D">yes</text>
+  <rect x="132" y="194" width="128" height="40" fill="none" stroke="none"/>
+  <path d="M196 194 V214 H298" fill="none" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
+
+  <!-- risk gate -->
+  <rect x="10" y="252" width="500" height="36" fill="#F4F1EA" stroke="#74506B" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="16" y="265" font-size="8" font-weight="600" fill="#14161A">Risk gate, every lane</text>
+  <text x="16" y="277" font-size="6.4" fill="#62666D">Consequential to a customer, an employee or a regulator? A person approves each output, and the lane passes the go-live gate first.</text>
+  <text x="504" y="265" font-family="Geist Mono, monospace" font-size="5.6" fill="#74506B" text-anchor="end">TRUST (06)</text>
+  <text x="10" y="110" font-size="6.2" fill="#62666D">First yes wins.</text>
+  <text x="10" y="119" font-size="6.2" fill="#62666D">Rank pipeline tasks</text>
+  <text x="10" y="128" font-size="6.2" fill="#62666D">by hours × readiness.</text>
+</svg>
+<div class="hpanel">
+  <h2>Readiness check<span class="jt k-decide">DECIDE</span></h2>
+  <p>One question per layer, asked of the whole organization. A <b>no</b> is the first piece of work.</p>
+  <ol class="rq">
+    <li><span><b>Data.</b> Does each system of record have an owner who can grant read access? <span class="no">No: <b>name owners first.</b></span></span></li>
+    <li><span><b>Models.</b> Is there an approved vendor with data terms you accept? <span class="no">No: <b>settle them</b> (<a class="xref" href="06-trust.html">Trust (06)</a>).</span></span></li>
+    <li><span><b>Systems.</b> Is there one team that can build and evaluate? <span class="no">No: <b>hire or contract it before wave 1.</b></span></span></li>
+    <li><span><b>Operations.</b> Tracing, budgets, an on-call owner? <span class="no">No: <b>build them with the platform.</b></span></span></li>
+    <li><span><b>Business.</b> Is there a sponsor who owns the freed hours and the people plan? <span class="no">No: <b>stop.</b> Nobody owns the outcome.</span></span></li>
+  </ol>
+  <div class="lab" style="margin:5px 0 2px">WHO THIS IS FOR</div>
+  <p>An organization above a single team that wants more than pilots. The other playbooks are the routes for single processes inside it.</p>
+  <div class="lab" style="margin:4px 0 2px">USES</div>
+  <ul class="tl">
+    <li><a class="xref" href="p-o4-back-office.html">Playbook O4</a> for each pipeline</li>
+    <li><a class="xref" href="index.html">Overview (00)</a>: roles and the work loop</li>
+    <li><a class="xref" href="06-trust.html">Trust (06)</a>: the go-live gate</li>
+  </ul>
+</div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:13%"><col style="width:22%"><col style="width:38%"><col style="width:27%"></colgroup>
+      <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
+      <tbody>
+        <tr><td>1 Inventory</td><td>Each team's tasks; a month of time data</td><td>List every task with hours a month, how often it repeats, whether code can check it, and its risk</td><td>Work inventory, hours per task</td></tr>
+        <tr><td>2 Sort</td><td>The inventory</td><td>Run each task through the diagram; rank pipeline tasks by hours × readiness</td><td>Ranked portfolio</td></tr>
+        <tr><td>3 Platform</td><td>Vendor terms, the ranked list</td><td>Build once: gateway, eval harness, cost log, trust controls</td><td>Shared platform</td></tr>
+        <tr><td>4 Wave 1</td><td>Top two tasks</td><td>Build each with playbook O4: record, specify, build, shadow, switch</td><td>Two pipelines live and measured</td></tr>
+        <tr><td>5 Open up</td><td>Platform, playbooks, wave 1 numbers</td><td>Teams bring ranked tasks; the platform team reviews each spec and check set</td><td>Pipelines in waves</td></tr>
+        <tr><td>6 Review</td><td>Measures per pipeline</td><td>Quarterly <span class="sa">starting assumption</span>: keep, fix or retire each; move steps down the ladder</td><td>Updated portfolio</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:7px">Operating model: who owns what<span class="jt k-decide">DECIDE</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+      <thead><tr><th>OWNER</th><th>OWNS</th><th>DOESN'T OWN</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#14161A"></span>Sponsor</td><td>The portfolio, the freed hours, the people plan</td><td>Model or tool choices</td></tr>
+        <tr><td><span class="dot" style="background:#5E7036"></span>Platform team</td><td>Gateway, eval harness, cost log, budgets, on-call; reviews every spec</td><td>Each team's process and exceptions</td></tr>
+        <tr><td><span class="dot" style="background:#A07A22"></span>Process owners</td><td>Their process, its check set, its exceptions, the switch-over call</td><td>Shared infrastructure</td></tr>
+        <tr><td><span class="dot" style="background:#74506B"></span>Trust owners</td><td>Security, legal, compliance; sign the go-live gate</td><td>Which tasks go first</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Roles as on <a class="xref" href="index.html">Overview (00)</a>. AI engineering and AI operations sit in the platform team; data science owns the shared eval practice.</p>
+    <h2 style="margin-top:7px">Sorting tasks: worked examples<span class="jt k-decide">DECIDE</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:30%"><col style="width:12%"><col style="width:12%"><col style="width:20%"><col style="width:26%"></colgroup>
+      <thead><tr><th>TASK</th><th>Q1 CODE</th><th>Q2 PERSON</th><th>LANE</th><th>RISK GATE</th></tr></thead>
+      <tbody>
+        <tr><td>Invoice intake and posting</td><td>yes</td><td>·</td><td>Pipeline</td><td>no</td></tr>
+        <tr><td>Support ticket triage</td><td>yes</td><td>·</td><td>Pipeline</td><td>no</td></tr>
+        <tr><td>First draft of a contract clause</td><td>no</td><td>yes</td><td>Assist</td><td>yes: a lawyer approves</td></tr>
+        <tr><td>Weekly account summary</td><td>no</td><td>yes</td><td>Assist</td><td>no</td></tr>
+        <tr><td>Deciding a hire</td><td>no</td><td>no</td><td>Keep with people</td><td>yes</td></tr>
+        <tr><td>Handling an angry escalation</td><td>no</td><td>no</td><td>Keep with people</td><td>yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
+    <ul>
+      <li><span class="hr">Rule:</span> inventory the work before buying tools.</li>
+      <li><span class="hr">Rule:</span> one platform; every pipeline goes through it.</li>
+      <li><span class="hr">Rule:</span> the people who do the work today write the check sets.</li>
+      <li><span class="hr">Rule:</span> say where freed hours go before wave 1 starts.</li>
+      <li><span class="hr">Rule:</span> a workflow before an agent <a class="src" href="https://www.anthropic.com/engineering/building-effective-agents" style="color:#9A9EA5">[Anthropic, Dec 2024]</a>.</li>
+    </ul>
+    <div class="lab">FIRST 30 DAYS</div>
+    <p style="margin:2px 0 4px">Sponsor named, inventory done, portfolio ranked, vendor terms settled.</p>
+    <div class="lab">FIRST 90 DAYS</div>
+    <p style="margin:2px 0 4px">Platform in place; two pipelines live through it; people plan published.</p>
+    <div class="lab">THEN REVISIT</div>
+    <p style="margin-top:2px">Quarterly portfolio review <span class="sa">starting assumption</span>, with the review cadence from <a class="xref" href="05-keeping-current.html">Keeping current (05)</a>.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.route svg{display:block;width:100%;height:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.cols3 > div{font-size:6.9pt;line-height:1.28}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.bottom > div{font-size:7pt;line-height:1.28}
+.ts td:first-child{white-space:normal}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook U1 · across the organization, back</div>
+    <h1>Count the hours, plan for the people</h1>
+    <div class="sub">Work out how many hours a rollout can free before anyone builds, decide where those hours go, and watch the signs that it has stalled.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="route">
+<svg viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Where the hours go, one month</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Worked example: 200 people, 160 hours each. Bar heights to scale.</text>
+  <!-- base y=250, scale 1px=125h: 32000->256 too tall; use 1px=160h: 32000->200 -->
+  <g font-size="6.6">
+    <line x1="20" y1="250" x2="510" y2="250" stroke="#14161A" stroke-width="1"/>
+    <!-- total -->
+    <rect x="30" y="50" width="66" height="200" fill="#14161A"/>
+    <text x="63" y="44" text-anchor="middle" font-weight="600" fill="#14161A">32,000 h</text>
+    <text x="63" y="262" text-anchor="middle" fill="#62666D">All hours, H</text>
+    <!-- repeatable -->
+    <rect x="126" y="190" width="66" height="60" fill="#8A8D93"/>
+    <text x="159" y="184" text-anchor="middle" font-weight="600" fill="#14161A">9,600 h</text>
+    <text x="159" y="262" text-anchor="middle" fill="#62666D">Repeatable, × r</text>
+    <!-- pipeline handles -->
+    <rect x="222" y="214" width="66" height="36" fill="#5E7036"/>
+    <text x="255" y="208" text-anchor="middle" font-weight="600" fill="#14161A">5,760 h</text>
+    <text x="255" y="262" text-anchor="middle" fill="#62666D">Pipelines run, × a</text>
+    <!-- review -->
+    <rect x="318" y="214" width="66" height="9" fill="#74506B"/>
+    <text x="351" y="208" text-anchor="middle" font-weight="600" fill="#14161A">1,440 h</text>
+    <text x="351" y="262" text-anchor="middle" fill="#62666D">Review, × v</text>
+    <!-- freed -->
+    <rect x="414" y="223" width="66" height="27" fill="#E0531F"/>
+    <text x="447" y="217" text-anchor="middle" font-weight="600" fill="#C2410C">4,320 h freed</text>
+    <text x="447" y="262" text-anchor="middle" fill="#62666D">F, 13.5% of H</text>
+  </g>
+  <g stroke="#D9D4C7" stroke-width=".8" stroke-dasharray="3 2">
+    <line x1="96" y1="190" x2="126" y2="190"/><line x1="192" y1="214" x2="222" y2="214"/><line x1="288" y1="214" x2="318" y2="214"/><line x1="384" y1="223" x2="414" y2="223"/>
+  </g>
+  <text x="126" y="80" font-size="6.6" fill="#14161A">r = 0.30 of hours are repeatable tasks</text>
+  <text x="126" y="91" font-size="6.6" fill="#14161A">a = 0.60 of those run straight through a pipeline</text>
+  <text x="126" y="102" font-size="6.6" fill="#14161A">v = 0.25 of pipeline hours come back as review and exceptions</text>
+  <text x="126" y="116" font-size="6.6" fill="#62666D">All three are <tspan font-family="Geist Mono, monospace" font-weight="600">◇ starting assumptions</tspan>; your inventory replaces them.</text>
+  <text x="126" y="140" font-size="6.6" fill="#62666D">70% of hours never enter a pipeline. Most of the</text>
+  <text x="126" y="150" font-size="6.6" fill="#62666D">organization's value stays in judgment work.</text>
+</svg>
+<div class="hpanel">
+  <h2>Freed hours<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">F = H · r · a · (1 − v)</div>
+  <p>H total hours a month, r repeatable share, a share of repeatable hours a pipeline handles, v share of those hours that come back as review and exceptions.</p>
+  <div class="eq">32,000 · 0.30 · 0.60 · 0.75<br>= <em>4,320 h</em> ≈ 13.5% of H</div>
+  <h2 style="margin-top:5px">What moves the number<span class="jt k-rem">REMEMBER</span></h2>
+  <ul class="tl">
+    <li><b>r</b>: only the inventory tells you; don't guess it from a survey.</li>
+    <li><b>a</b>: rises wave by wave as case types switch over (playbook O4).</li>
+    <li><b>v</b>: falls as check sets grow; if it doesn't, exceptions lack tooling.</li>
+  </ul>
+  <h2 style="margin-top:5px">Value per month<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">V = F · k − C<sub>platform</sub> − Σ C<sub>pipeline</sub></div>
+  <p>k loaded cost of an hour. Price pipelines with <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost, not token cost. Check current pricing.</p>
+</div>
+</div>
+
+<div class="cols3">
+  <div>
+    <h2>People plan<span class="jt k-rem">REMEMBER</span></h2>
+    <ul class="tl">
+      <li>Publish where freed hours go before wave 1: backlog, customer work, judgment work.</li>
+      <li>Reviewer is a role with time budgeted, not extra work on top.</li>
+      <li>Train everyone who uses or oversees the systems. The EU AI Act asks providers and deployers to support their staff's AI literacy, from 2 Feb 2025 <a class="src" href="https://artificialintelligenceact.eu/article/4/">[EU AI Act, Art. 4]</a>.</li>
+      <li>Expect uneven gains. One study of 5,179 support agents found 14% more issues resolved per hour on average and 34% for novice workers <a class="src" href="https://www.nber.org/papers/w31161">[Brynjolfsson et al., 2023]</a>.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
+    <table>
+      <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
+      <tbody>
+        <tr><td>F and V</td><td>sponsor monthly</td></tr>
+        <tr><td>Where F went</td><td>sponsor monthly, from the people plan</td></tr>
+        <tr><td>Cost per accepted output</td><td>platform team weekly, per pipeline</td></tr>
+        <tr><td>Adoption</td><td>process owners weekly: intended users who used it</td></tr>
+        <tr><td>Incidents, audit findings</td><td>trust owners monthly</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>.</p>
+  </div>
+  <div>
+    <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>BUILD OR BUY</th><th>WHAT</th></tr></thead>
+      <tbody>
+        <tr><td>Build in-house</td><td>Process ownership, check sets, the people plan, the portfolio</td></tr>
+        <tr><td>Hire or grow</td><td>AI engineering and AI operations for the platform team</td></tr>
+        <tr><td>Contract</td><td>The first platform build, if nobody has done it before</td></tr>
+        <tr><td>Buy</td><td>Tools that do one whole process end to end</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Troubleshooting<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>Licenses up, hours unchanged</td><td>Inventory hours before and after</td><td>Chat use only; no process changed</td><td>Pick processes from the inventory; measure each</td></tr>
+        <tr><td>Every team has its own stack</td><td>Count gateways, keys, eval tools</td><td>No platform before teams started</td><td>One gateway and eval harness; route new work through them</td></tr>
+        <tr><td>Reviewers approve everything</td><td>Approval time near zero; spot-check errors</td><td>Review load too high</td><td>Budget reviewer time; spot-check the approvals</td></tr>
+        <tr><td>Teams route around it</td><td>Adoption falls after launch</td><td>No say in the design; fear for jobs</td><td>Process owners write the check sets; publish the people plan</td></tr>
+        <tr><td>Spend grows faster than F</td><td>Cost per accepted output by pipeline</td><td>Agents where a workflow would do; no budgets</td><td>Budgets per pipeline; move steps down the ladder (<a class="xref" href="index.html">00</a>)</td></tr>
+        <tr><td>Pilots never ship</td><td>Weeks since pilot; open trust items</td><td>No go-live gate until the end</td><td>Trust owners in from step 3; the gate on <a class="xref" href="06-trust.html">Trust (06)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>Common failure<span class="jt k-rem">REMEMBER</span></h2>
+    <p>Buying tools for everyone and calling it a rollout: licenses up, hours unchanged.</p>
+    <div class="lab" style="margin-top:4px">SHEETS USED</div>
+    <ul>
+      <li><a class="xref" href="index.html">Overview (00)</a>: roles, work loop</li>
+      <li><a class="xref" href="01-data-science.html">Data science (01)</a>: eval sets</li>
+      <li><a class="xref" href="03-ai-operations.html">AI operations (03)</a>: monitoring</li>
+      <li><a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost</li>
+      <li><a class="xref" href="06-trust.html">Trust (06)</a>: go-live gate</li>
+    </ul>
+    <div class="lab">SHELF LIFE</div>
+    <p style="margin-top:2px">The inventory, the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months <span class="sa">starting assumption</span>; re-sort at each portfolio review.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook U1 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for playbook U1, Playbook U1: org-wide rollout. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="66" y="7" font-size="5" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25" font-size="5" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook U1 · key, back</div>
+    <h1>Key to playbook U1</h1>
+    <div class="sub">Front: Moving an organization&#x27;s work into pipelines. Back: Count the hours, plan for the people. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · MOVING AN ORGANIZATION&#x27;S WORK INTO PIPELINES</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where each task goes <span class="lab">diagram</span></td><td>sorting a task into pipeline, assist or keep with people</td></tr><tr><td>Readiness check</td><td>is the organization ready to start, and what to fix first</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of a rollout, from inventory to portfolio review</td></tr><tr><td>Operating model</td><td>who owns what between sponsor, platform, process and trust owners</td></tr><tr><td>Sorting tasks: worked examples</td><td>checking your own sort against six common tasks</td></tr><tr><td>House rules</td><td>the rules this playbook holds to, and the 30/90-day goals</td></tr></table></div><div><table><tr><th>BACK · COUNT THE HOURS, PLAN FOR THE PEOPLE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where the hours go <span class="lab">diagram</span></td><td>how many hours a rollout can free</td></tr><tr><td>Freed hours</td><td>F from the inventory, and what moves it</td></tr><tr><td>What moves the number</td><td>which lever to work on next</td></tr><tr><td>Value per month</td><td>freed hours against platform and pipeline cost</td></tr><tr><td>People plan</td><td>what to tell people and how to train them</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>what to build, hire, contract or buy</td></tr><tr><td>Troubleshooting</td><td>a rollout has stalled: confirm, cause, fix</td></tr><tr><td>Common failure</td><td>the usual way this goes wrong, the sheets used, shelf life</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>H</b> total staff hours a month</div><div><b>r</b> share of hours that are repeatable tasks</div><div><b>a</b> share of repeatable hours a pipeline handles</div><div><b>v</b> share of pipeline hours that come back as review and exceptions</div><div><b>F</b> freed hours a month</div><div><b>V, k</b> value a month; loaded cost of an hour</div><div><b>C<sub>platform</sub>, C<sub>pipeline</sub></b> monthly cost of the shared platform and of each pipeline</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path, arrowheads</td><td>first yes: the task becomes a pipeline</td></tr><tr><td class="mono">green, teal, black boxes</td><td>the three lanes: pipeline, assist, keep with people</td></tr><tr><td class="mono">dashed purple box</td><td>the risk gate that applies in every lane</td></tr><tr><td class="mono">bars</td><td>hours a month, to scale; orange is freed hours</td></tr></table></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Steps: inputs, process, outputs</b> · Quarterly</div><div><b>House rules</b> · Quarterly portfolio review</div><div><b>Count the hours, plan for the people, diagram</b> · All three are</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>Common failure</b> · …the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">3 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Providers and deployers of AI systems shall take measures to support the…<a href="https://artificialintelligenceact.eu/article/4/">artificialintelligenceact.eu/article/4/</a></div><div>A generative AI assistant rolled out to 5,179 customer support agents…<a href="https://www.nber.org/papers/w31161">nber.org/papers/w31161</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>

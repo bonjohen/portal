@@ -42,7 +42,7 @@ b{font-weight:600}
 </head>
 <body>
 <script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
-<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a></span><span class="tools"><a href="#key-00" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/keys.pdf" class="pdf" aria-label="PDF of all key cards" title="PDF">PDF</a></span></nav>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a></span><span class="tools"><a href="#key-00" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/keys.pdf" class="pdf" aria-label="PDF of all key cards" title="PDF">PDF</a></span></nav>
 <div class="wrap" id="wrap">
 <section class="sheet key" id="key-00">
 <style>
@@ -685,7 +685,42 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 <div class="k-srcs"><div>Structured outputs: the schema is enforced on a normal stop; a refusal or…<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">platform.claude.com/docs/en/build-with-claude/structured-outputs</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div><div>Dead-letter queue: messages that aren&#x27;t processed successfully are moved…<a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html">docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html</a></div><div>Idempotency-Key header for retried POST/PATCH requests, so a retry…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Exponential backoff with jitter for retries under contention — Marc…<a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/</a></div></div>
 </div>
 <footer class="foot">
-  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-o4-back-office.html" class="on">O4 Back office to pipeline</a></div>
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">U1 Org-wide rollout</a><a href="p-o4-back-office.html" class="on">O4 Back office to pipeline</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-p-u1-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook U1 · key, back</div>
+    <h1>Key to playbook U1</h1>
+    <div class="sub">Front: Moving an organization&#x27;s work into pipelines. Back: Count the hours, plan for the people. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · MOVING AN ORGANIZATION&#x27;S WORK INTO PIPELINES</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where each task goes <span class="lab">diagram</span></td><td>sorting a task into pipeline, assist or keep with people</td></tr><tr><td>Readiness check</td><td>is the organization ready to start, and what to fix first</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of a rollout, from inventory to portfolio review</td></tr><tr><td>Operating model</td><td>who owns what between sponsor, platform, process and trust owners</td></tr><tr><td>Sorting tasks: worked examples</td><td>checking your own sort against six common tasks</td></tr><tr><td>House rules</td><td>the rules this playbook holds to, and the 30/90-day goals</td></tr></table></div><div><table><tr><th>BACK · COUNT THE HOURS, PLAN FOR THE PEOPLE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where the hours go <span class="lab">diagram</span></td><td>how many hours a rollout can free</td></tr><tr><td>Freed hours</td><td>F from the inventory, and what moves it</td></tr><tr><td>What moves the number</td><td>which lever to work on next</td></tr><tr><td>Value per month</td><td>freed hours against platform and pipeline cost</td></tr><tr><td>People plan</td><td>what to tell people and how to train them</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>what to build, hire, contract or buy</td></tr><tr><td>Troubleshooting</td><td>a rollout has stalled: confirm, cause, fix</td></tr><tr><td>Common failure</td><td>the usual way this goes wrong, the sheets used, shelf life</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>H</b> total staff hours a month</div><div><b>r</b> share of hours that are repeatable tasks</div><div><b>a</b> share of repeatable hours a pipeline handles</div><div><b>v</b> share of pipeline hours that come back as review and exceptions</div><div><b>F</b> freed hours a month</div><div><b>V, k</b> value a month; loaded cost of an hour</div><div><b>C<sub>platform</sub>, C<sub>pipeline</sub></b> monthly cost of the shared platform and of each pipeline</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path, arrowheads</td><td>first yes: the task becomes a pipeline</td></tr><tr><td class="mono">green, teal, black boxes</td><td>the three lanes: pipeline, assist, keep with people</td></tr><tr><td class="mono">dashed purple box</td><td>the risk gate that applies in every lane</td></tr><tr><td class="mono">bars</td><td>hours a month, to scale; orange is freed hours</td></tr></table></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Steps: inputs, process, outputs</b> · Quarterly</div><div><b>House rules</b> · Quarterly portfolio review</div><div><b>Count the hours, plan for the people, diagram</b> · All three are</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>Common failure</b> · …the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">3 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Providers and deployers of AI systems shall take measures to support the…<a href="https://artificialintelligenceact.eu/article/4/">artificialintelligenceact.eu/article/4/</a></div><div>A generative AI assistant rolled out to 5,179 customer support agents…<a href="https://www.nber.org/papers/w31161">nber.org/papers/w31161</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
   <div class="lab">key</div>
 </footer>
 </section>
