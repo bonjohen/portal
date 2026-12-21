@@ -441,7 +441,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 .tl .d.now{color:var(--signal-text)}
 .flow{margin-top:4px;font-size:6.8pt;line-height:1.4}
 .flow b{font-family:var(--mono);font-size:6.6pt;color:var(--ops);margin-right:4px}
-.ts td:nth-child(3){font:6.2pt/1.25 var(--mono);color:var(--muted)}
+.ts td:nth-child(2){font:6.2pt/1.25 var(--mono);color:var(--muted)}
 </style>
 
 <header class="mast">
@@ -563,15 +563,15 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
   <div>
     <h2>Troubleshooting by symptom<span class="jt k-diag">DIAGNOSE</span></h2>
     <table class="ts">
-      <thead><tr><th style="width:15%">SYMPTOM</th><th style="width:30%">LIKELY CAUSES</th><th style="width:24%">CONFIRM IN</th><th>FIRST MOVE</th></tr></thead>
+      <thead><tr><th style="width:15%">SYMPTOM</th><th style="width:30%">CONFIRM</th><th style="width:24%">CAUSE</th><th>FIX</th></tr></thead>
       <tbody>
-        <tr><td>p95 up, errors flat</td><td>slow provider; longer outputs; queue backlog</td><td>longest span · out tokens · queue age</td><td>fail over the slow hop; cap output; add workers</td></tr>
-        <tr><td>Bursts of 429</td><td>shared key; backfill on live key; lockstep retries</td><td>429s by key · retries per call</td><td>split keys; add jitter; backfill to batch</td></tr>
-        <tr><td>Cost per run jumps</td><td>agent loop; cache misses; alias moved</td><td>tokens/step · cache_read · model id</td><td>step cap; restore cached prefix; pin the id</td></tr>
-        <tr><td>Quality drops, no deploy</td><td>silent model update; input drift; stale index</td><td>model id · input PSI · sampled evals</td><td>pin or roll back; refresh index; add eval cases</td></tr>
-        <tr><td>Schema failures up</td><td>new model version; prompt edit; output cut off</td><td>finish reason length · prompt hash</td><td>roll back prompt; raise max tokens; strict mode</td></tr>
-        <tr><td>Dead letters grow</td><td>poison input; tool down; expired credential</td><td>DLQ by error.type · tool spans</td><td>fix, reprocess idempotently; rotate the key</td></tr>
-        <tr><td>Spend, no traffic</td><td>runaway agent; leaked key</td><td>spend by key · calls/h z-score</td><td class="sig"><b>kill switch; revoke the key</b></td></tr>
+        <tr><td>p95 up, errors flat</td><td>longest span · out tokens · queue age</td><td>slow provider; longer outputs; queue backlog</td><td>fail over the slow hop; cap output; add workers</td></tr>
+        <tr><td>Bursts of 429</td><td>429s by key · retries per call</td><td>shared key; backfill on live key; lockstep retries</td><td>split keys; add jitter; backfill to batch</td></tr>
+        <tr><td>Cost per run jumps</td><td>tokens/step · cache_read · model id</td><td>agent loop; cache misses; alias moved</td><td>step cap; restore cached prefix; pin the id</td></tr>
+        <tr><td>Quality drops, no deploy</td><td>model id · input PSI · sampled evals</td><td>silent model update; input drift; stale index</td><td>pin or roll back; refresh index; add eval cases</td></tr>
+        <tr><td>Schema failures up</td><td>finish reason length · prompt hash</td><td>new model version; prompt edit; output cut off</td><td>roll back prompt; raise max tokens; strict mode</td></tr>
+        <tr><td>Dead letters grow</td><td>DLQ by error.type · tool spans</td><td>poison input; tool down; expired credential</td><td>fix, reprocess idempotently; rotate the key</td></tr>
+        <tr><td>Spend, no traffic</td><td>spend by key · calls/h z-score</td><td>runaway agent; leaked key</td><td class="sig"><b>kill switch; revoke the key</b></td></tr>
       </tbody>
     </table>
     <p class="flow"><b>Incident order</b> <span>1 declare an owner and start time</span> → <span>2 scope: pipelines, models, tenants, since when</span> → <span class="sig">3 stop the bleeding: roll back, fail over, shed load</span> → <span>4 check provider status and your own changes</span> → <span>5 on a leak, cut tool scopes, keep logs</span> → <span>6 reprocess dead letters idempotently</span> → <span>7 blameless write-up; the case joins the evals</span></p>

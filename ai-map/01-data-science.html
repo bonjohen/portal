@@ -437,14 +437,14 @@ td:first-child{font-weight:600}
   <div>
     <h2>Failure modes<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
-      <thead><tr><th>FAILURE</th><th>SIGN</th><th>GUARD</th></tr></thead>
+      <thead><tr><th>SYMPTOM</th><th>CAUSE</th><th>FIX</th></tr></thead>
       <tbody>
-        <tr><td>Metric chosen late</td><td>Story fits any result</td><td>Write metric and n before running</td></tr>
-        <tr><td>Eval leaks</td><td>Score jumps, users don't notice</td><td>Hash and dedupe; fresh test split</td></tr>
-        <tr><td>Stale set</td><td>Passes rise, complaints rise</td><td>Sample live traces each cycle</td></tr>
-        <tr><td>Unchecked judge</td><td>Judge and people disagree</td><td>TPR/TNR on human labels</td></tr>
-        <tr><td>Accuracy on rare class</td><td>High score, nothing found</td><td>PR AUC, recall at set precision</td></tr>
-        <tr><td>Overconfident scores</td><td>Bad routing, wasted calls</td><td>Calibrate; track Brier</td></tr>
+        <tr><td>Story fits any result</td><td>Metric chosen late</td><td>Write metric and n before running</td></tr>
+        <tr><td>Score jumps, users don't notice</td><td>Eval leaks</td><td>Hash and dedupe; fresh test split</td></tr>
+        <tr><td>Passes rise, complaints rise</td><td>Stale set</td><td>Sample live traces each cycle</td></tr>
+        <tr><td>Judge and people disagree</td><td>Unchecked judge</td><td>TPR/TNR on human labels</td></tr>
+        <tr><td>High score, nothing found</td><td>Accuracy on rare class</td><td>PR AUC, recall at set precision</td></tr>
+        <tr><td>Bad routing, wasted calls</td><td>Overconfident scores</td><td>Calibrate; track Brier</td></tr>
       </tbody>
     </table>
   </div>

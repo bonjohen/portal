@@ -416,16 +416,16 @@ td:first-child{font-weight:600;white-space:nowrap}
   <div>
     <h2>Troubleshooting: symptom, confirm, guard<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
-      <thead><tr><th>FAILURE</th><th>SYMPTOM</th><th>CONFIRM IT</th><th>GUARD</th></tr></thead>
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
       <tbody>
-        <tr><td>Hallucination</td><td>Confident facts with no source</td><td>Match each claim to a retrieved passage; unmatched = fail</td><td>Answer only from retrieved text; require citations; check them in code</td></tr>
-        <tr><td>Prompt injection</td><td>Data steers the model off task</td><td>Find imperative text in fetched content of failed runs</td><td>Treat fetched content as data; least-privilege tools; confirm side effects</td></tr>
-        <tr><td>Retrieval miss</td><td>"Not found" when the answer exists</td><td>Is the known passage in the top-k results?</td><td>Fix chunking; hybrid search; rerank; log retrieved IDs</td></tr>
-        <tr><td>Silent cost creep</td><td>Same output, rising bill</td><td>Tokens per accepted output, week over week</td><td>Per-run token logs; budgets with alerts; weekly review <span class="sa">starting assumption</span></td></tr>
-        <tr><td>Agent loops</td><td>Many steps, no progress</td><td>Same tool and arguments repeated in one trace</td><td>Step and token limits, no-progress detector, handoff to a person</td></tr>
-        <tr><td>Eval leak</td><td>Eval scores rise, users see no gain</td><td>Score fresh live samples vs the held-out set</td><td>Hold out examples the prompt never saw</td></tr>
-        <tr><td>Stale eval set</td><td>Passes rise, complaints rise</td><td>Compare live failures with the set</td><td>Add real failures to the set monthly <span class="sa">starting assumption</span></td></tr>
-        <tr><td>Model swap breakage</td><td>New version, new format</td><td>Schema failures jump at the version change</td><td>Pin versions; validate outputs; rerun evals before switching</td></tr>
+        <tr><td>Confident facts with no source</td><td>Match each claim to a retrieved passage; unmatched = fail</td><td>Hallucination</td><td>Answer only from retrieved text; require citations; check them in code</td></tr>
+        <tr><td>Data steers the model off task</td><td>Find imperative text in fetched content of failed runs</td><td>Prompt injection</td><td>Treat fetched content as data; least-privilege tools; confirm side effects</td></tr>
+        <tr><td>"Not found" when the answer exists</td><td>Is the known passage in the top-k results?</td><td>Retrieval miss</td><td>Fix chunking; hybrid search; rerank; log retrieved IDs</td></tr>
+        <tr><td>Same output, rising bill</td><td>Tokens per accepted output, week over week</td><td>Silent cost creep</td><td>Per-run token logs; budgets with alerts; weekly review <span class="sa">starting assumption</span></td></tr>
+        <tr><td>Many steps, no progress</td><td>Same tool and arguments repeated in one trace</td><td>Agent loops</td><td>Step and token limits, no-progress detector, handoff to a person</td></tr>
+        <tr><td>Eval scores rise, users see no gain</td><td>Score fresh live samples vs the held-out set</td><td>Eval leak</td><td>Hold out examples the prompt never saw</td></tr>
+        <tr><td>Passes rise, complaints rise</td><td>Compare live failures with the set</td><td>Stale eval set</td><td>Add real failures to the set monthly <span class="sa">starting assumption</span></td></tr>
+        <tr><td>New version, new format</td><td>Schema failures jump at the version change</td><td>Model swap breakage</td><td>Pin versions; validate outputs; rerun evals before switching</td></tr>
       </tbody>
     </table>
   </div>

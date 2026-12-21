@@ -457,12 +457,12 @@ th:first-child{padding-left:0}
     <div>4 All yes, still wrong? <b>→ reasoning</b></div>
   </div>
   <table>
-    <thead><tr><th>FAILURE</th><th>SYMPTOMS</th><th>TEST THAT CONFIRMS IT</th><th>FIX</th></tr></thead>
+    <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
     <tbody>
-      <tr><td>Retrieval</td><td>"Not found" though the answer exists; wrong or missing cites</td><td>Gold chunk not in top-k (recall@k, context recall); paste it in and the answer turns right</td><td>Hybrid BM25 + vector; rewrite query; resize or contextualize chunks; rerank; check ACL and date filters</td></tr>
-      <tr><td>Reasoning</td><td>Right evidence, wrong conclusion; math or multi-hop slips</td><td>Gold context by hand: still wrong. Quotes right, conclusion wrong; low faithfulness</td><td>Quote, then answer; chain the steps; math in code; more thinking budget or a larger model</td></tr>
-      <tr><td>Tool</td><td>Wrong tool; bad args; errors or empty results; same call repeated</td><td>Replay the logged call by hand; validate args against the schema</td><td>Sharper descriptions; fewer, distinct tools; strict schemas; errors that teach</td></tr>
-      <tr><td>Instructions</td><td>Right content, wrong format, length or tone; a rule ignored</td><td>Schema or rule check fails; moving the rule or trimming the prompt fixes it</td><td>Constrained output; no conflicting rules; examples; key rules near the task</td></tr>
+      <tr><td>"Not found" though the answer exists; wrong or missing cites</td><td>Gold chunk not in top-k (recall@k, context recall); paste it in and the answer turns right</td><td>Retrieval</td><td>Hybrid BM25 + vector; rewrite query; resize or contextualize chunks; rerank; check ACL and date filters</td></tr>
+      <tr><td>Right evidence, wrong conclusion; math or multi-hop slips</td><td>Gold context by hand: still wrong. Quotes right, conclusion wrong; low faithfulness</td><td>Reasoning</td><td>Quote, then answer; chain the steps; math in code; more thinking budget or a larger model</td></tr>
+      <tr><td>Wrong tool; bad args; errors or empty results; same call repeated</td><td>Replay the logged call by hand; validate args against the schema</td><td>Tool</td><td>Sharper descriptions; fewer, distinct tools; strict schemas; errors that teach</td></tr>
+      <tr><td>Right content, wrong format, length or tone; a rule ignored</td><td>Schema or rule check fails; moving the rule or trimming the prompt fixes it</td><td>Instructions</td><td>Constrained output; no conflicting rules; examples; key rules near the task</td></tr>
     </tbody>
   </table>
 </div>
