@@ -442,13 +442,19 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 .flow{margin-top:4px;font-size:6.8pt;line-height:1.4}
 .flow b{font-family:var(--mono);font-size:6.6pt;color:var(--ops);margin-right:4px}
 .ts td:nth-child(2){font:6.2pt/1.25 var(--mono);color:var(--muted)}
+.sev td:first-child{font:600 6.6pt var(--mono);white-space:nowrap}
+.mv td:first-child{white-space:nowrap}
+.wu{list-style:none;columns:2;column-gap:10px}
+.wu li{break-inside:avoid;padding:1.5px 0;border-bottom:1px dotted var(--rule)}
+.bottom3{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,0.8fr);gap:12px;flex:1;min-height:0;border-top:1px solid var(--rule);padding-top:6px}
+.bottom3>div{min-width:0}
 </style>
 
 <header class="mast">
   <div>
     <div class="lab">AI / ML engineering reference · sheet 03 · AI operations, back</div>
-    <h1>Changing it safely</h1>
-    <div class="sub">Models, prompts and providers change every few months. Ship each change in steps you can undo, and when something breaks, start from the symptom.</div>
+    <h1>When it breaks</h1>
+    <div class="sub">Production fails in a few known ways. Name the symptom, stop the bleeding with one practiced move, then make sure the same failure gets caught next time.</div>
   </div>
   <div class="meta">
     <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -458,104 +464,64 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 </header>
 
 <div class="rel">
-<svg viewBox="0 0 760 207" font-family="Geist Sans, Geist, system-ui, sans-serif">
-  <defs>
-    <marker id="bh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
-    <marker id="bo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#74506B"/></marker>
-  </defs>
-  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">RELEASE LADDER FOR A MODEL, PROMPT OR PROVIDER CHANGE</text>
-  <text x="752" y="15" text-anchor="end" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">traffic share seen by users ◇ starting assumption →</text>
-
-  <!-- change source -->
-  <rect x="8" y="26" width="96" height="120" fill="#14161A"/>
-  <text x="15" y="42" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" fill="#F4F1EA">A change</text>
-  <g font-size="7.2" fill="#ECE8DF">
-    <text x="15" y="58">new model version</text>
-    <text x="15" y="70">retirement notice</text>
-    <text x="15" y="82">prompt edit</text>
-    <text x="15" y="94">new provider feature</text>
-    <text x="15" y="106">price change</text>
-    <text x="15" y="122" font-family="Geist Mono, monospace" font-size="6.4" fill="#9A9EA5">every 2–3 months</text>
-    <text x="15" y="132" font-family="Geist Mono, monospace" font-size="6.4" fill="#9A9EA5">◇ starting assumption</text>
+<svg viewBox="0 0 760 150" font-family="Geist Sans, Geist, system-ui, sans-serif" role="img" aria-label="An incident in seven steps: detect, declare, scope, stop the bleeding, find the cause, recover, learn; the first four take minutes">
+  <defs><marker id="ih" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker></defs>
+  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">ONE INCIDENT, SEVEN STEPS · one owner from step 2 to step 7</text>
+  <text x="752" y="15" text-anchor="end" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">times are a ◇ starting assumption</text>
+  <g font-size="7.1" fill="#14161A">
+    <rect x="8" y="26" width="96" height="84" fill="#14161A"/>
+    <text x="15" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#9A9EA5">1</text>
+    <text x="15" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" fill="#F4F1EA">Detect</text>
+    <text x="15" y="69" fill="#ECE8DF">an alert from the</text>
+    <text x="15" y="80" fill="#ECE8DF">monitoring matrix,</text>
+    <text x="15" y="91" fill="#ECE8DF">or a user report</text>
+    <rect x="114" y="26" width="96" height="84" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="121" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">2</text>
+    <text x="121" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Declare</text>
+    <text x="121" y="69">one owner, a start</text>
+    <text x="121" y="80">time and a severity;</text>
+    <text x="121" y="91">one channel</text>
+    <rect x="220" y="26" width="96" height="84" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="227" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">3</text>
+    <text x="227" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Scope</text>
+    <text x="227" y="69">pipelines, models,</text>
+    <text x="227" y="80">tenants; since when;</text>
+    <text x="227" y="91">what changed then</text>
+    <rect x="326" y="26" width="104" height="84" fill="#E0531F"/>
+    <text x="333" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#FBF9F4">4</text>
+    <text x="333" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" fill="#FBF9F4">Stop the bleeding</text>
+    <text x="333" y="69" fill="#FBF9F4">roll back, fail over,</text>
+    <text x="333" y="80" fill="#FBF9F4">shed load or kill;</text>
+    <text x="333" y="91" fill="#FBF9F4">before the cause</text>
+    <rect x="440" y="26" width="96" height="84" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="447" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">5</text>
+    <text x="447" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Find the cause</text>
+    <text x="447" y="69">provider status, your</text>
+    <text x="447" y="80">own changes, traces;</text>
+    <text x="447" y="91">the table below</text>
+    <rect x="546" y="26" width="96" height="84" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="553" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">6</text>
+    <text x="553" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Recover</text>
+    <text x="553" y="69">reprocess dead letters</text>
+    <text x="553" y="80">idempotently; rotate</text>
+    <text x="553" y="91">exposed keys</text>
+    <rect x="652" y="26" width="100" height="84" fill="#74506B"/>
+    <text x="659" y="41" font-family="Geist Mono, monospace" font-size="6.6" fill="#E8DCE4">7</text>
+    <text x="659" y="55" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" fill="#FBF9F4">Learn</text>
+    <text x="659" y="69" fill="#FBF9F4">blameless write-up;</text>
+    <text x="659" y="80" fill="#FBF9F4">the failing case</text>
+    <text x="659" y="91" fill="#FBF9F4">joins the eval set</text>
   </g>
-
-  <!-- stages -->
-  <g font-size="7.2" fill="#14161A">
-    <rect x="120" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
-    <text x="127" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">0 · 0%</text>
-    <text x="127" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Register</text>
-    <text x="127" y="66">prompt + model id +</text>
-    <text x="127" y="77">params get one</text>
-    <text x="127" y="88">version number</text>
-    <text x="127" y="104" fill="#62666D">immutable; config</text>
-    <text x="127" y="115" fill="#62666D">picks the version</text>
-
-    <rect x="232" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
-    <text x="239" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">1 · 0%</text>
-    <text x="239" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Offline eval</text>
-    <text x="239" y="66">golden set and</text>
-    <text x="239" y="77">regression cases,</text>
-    <text x="239" y="88">old vs new side by side</text>
-    <text x="239" y="104" fill="#62666D">tokens per task and</text>
-    <text x="239" y="115" fill="#62666D">format errors too</text>
-
-    <rect x="344" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
-    <text x="351" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">2 · 0% (copy)</text>
-    <text x="351" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Shadow</text>
-    <text x="351" y="66">live inputs copied to</text>
-    <text x="351" y="77">the new version; its</text>
-    <text x="351" y="88">output is logged only</text>
-    <text x="351" y="104" fill="#62666D">no side effects; tools</text>
-    <text x="351" y="115" fill="#62666D">stubbed or read-only</text>
-
-    <rect x="456" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
-    <a href="https://sre.google/workbook/canarying-releases/"><text x="463" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">3 · ~5% [SRE workbook]</text></a>
-    <text x="463" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Canary</text>
-    <text x="463" y="66">small slice, time-</text>
-    <text x="463" y="77">limited, one at a time;</text>
-    <text x="463" y="88">compare to control</text>
-    <text x="463" y="104" fill="#62666D">split metrics by group:</text>
-    <text x="463" y="115" fill="#62666D">20% bad on 5% ≈ 1% total</text>
-
-    <rect x="568" y="26" width="90" height="120" fill="#FBF9F4" stroke="#74506B"/>
-    <text x="575" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">4 · 25→50%</text>
-    <text x="575" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">A/B ramp</text>
-    <text x="575" y="66">outcome metric:</text>
-    <text x="575" y="77">acceptance, edits,</text>
-    <text x="575" y="88">cost per accepted</text>
-    <text x="575" y="104" fill="#62666D">enough samples for</text>
-    <text x="575" y="115" fill="#62666D">significance (sheet 01)</text>
-
-    <rect x="672" y="26" width="80" height="120" fill="#74506B"/>
-    <text x="679" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#E8DCE4">5 · 100%</text>
-    <text x="679" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" fill="#FBF9F4">Full</text>
-    <text x="679" y="66" fill="#FBF9F4">old version</text>
-    <text x="679" y="77" fill="#FBF9F4">kept callable</text>
-    <text x="679" y="88" fill="#FBF9F4">for a rollback</text>
-    <text x="679" y="99" fill="#FBF9F4">window</text>
+  <g stroke="#E0531F" stroke-width="2.4" fill="none">
+    <path d="M104 68h8" marker-end="url(#ih)"/><path d="M210 68h8" marker-end="url(#ih)"/><path d="M316 68h8" marker-end="url(#ih)"/>
+    <path d="M430 68h8" marker-end="url(#ih)"/><path d="M536 68h8" marker-end="url(#ih)"/><path d="M642 68h8" marker-end="url(#ih)"/>
   </g>
-
-  <!-- promotion path -->
-  <g stroke="#E0531F" stroke-width="2" fill="none">
-    <path d="M104 60h14" marker-end="url(#bh)"/>
-    <path d="M218 60h12" marker-end="url(#bh)"/>
-    <path d="M330 60h12" marker-end="url(#bh)"/>
-    <path d="M442 60h12" marker-end="url(#bh)"/>
-    <path d="M554 60h12" marker-end="url(#bh)"/>
-    <path d="M658 60h12" marker-end="url(#bh)"/>
+  <g font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">
+    <path d="M8 122h422" stroke="#C2410C" stroke-width="1.2"/><text x="8" y="134" fill="#C2410C">minutes: steps 1–4 for a SEV1</text>
+    <path d="M440 122h96" stroke="#8A8D93" stroke-width="1.2"/><text x="440" y="134">hours</text>
+    <path d="M546 122h206" stroke="#8A8D93" stroke-width="1.2"/><text x="546" y="134">days: write-up within a week</text>
   </g>
-  <!-- gates on the promotion path -->
-  <g fill="#E0531F"><path d="M224 55l4 5-4 5-4-5z"/><path d="M336 55l4 5-4 5-4-5z"/><path d="M448 55l4 5-4 5-4-5z"/><path d="M560 55l4 5-4 5-4-5z"/><path d="M664 55l4 5-4 5-4-5z"/></g>
-
-  <!-- rollback -->
-  <g stroke="#74506B" stroke-width="1.4" stroke-dasharray="4 3" fill="none">
-    <path d="M712 146V166H169V150" marker-end="url(#bo)"/>
-    <path d="M613 146V166M505 146V166M393 146V166"/>
-  </g>
-  <rect x="300" y="159" width="260" height="14" fill="#FBF9F4"/>
-  <text x="430" y="169" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">ROLLBACK = point config at the previous version</text>
-  <text x="8" y="188" font-size="7.3" fill="#14161A"><tspan fill="#C2410C" font-weight="600">◆ Gate</tspan> <tspan font-weight="600">to move right</tspan> ◇ starting assumption: eval quality ≥ baseline · schema-valid ≥ 99.5% · p95 within SLO · cost per accepted output within budget · no new safety flags.</text>
-  <text x="8" y="201" font-size="7.3" fill="#62666D">A failed gate or alert sends traffic back with one config change, not a deploy; the same move for prompts, model ids and routes. Practice it.</text>
+  <text x="8" y="146" font-size="7.1" fill="#62666D">On a leak, cut tool scopes and keep the logs before anything else. A rollback is one config change, not a deploy (the pipeline on Keeping current, 05).</text>
 </svg>
 </div>
 
@@ -574,83 +540,64 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
         <tr><td>Spend, no traffic</td><td>spend by key · calls/h z-score</td><td>runaway agent; leaked key</td><td class="sig"><b>kill switch; revoke the key</b></td></tr>
       </tbody>
     </table>
-    <p class="flow"><b>Incident order</b> <span>1 declare an owner and start time</span> → <span>2 scope: pipelines, models, tenants, since when</span> → <span class="sig">3 stop the bleeding: roll back, fail over, shed load</span> → <span>4 check provider status and your own changes</span> → <span>5 on a leak, cut tool scopes, keep logs</span> → <span>6 reprocess dead letters idempotently</span> → <span>7 blameless write-up; the case joins the evals</span></p>
   </div>
 </div>
 
-<div class="row3">
+<div class="bottom3">
   <div>
-    <h2>Model migration checklist<span class="jt k-rem">REMEMBER</span></h2>
-    <div class="eq">key = name@version<br>hash = sha256(template+model+params)</div>
-    <ol class="num sig">
-      <li><span><b>Pin</b> model id and prompt key; no aliases.</span></li>
-      <li><span><b>Track retirement dates</b>; start on the notice.</span></li>
-      <li><span><b>Diff limits</b>, tool-call format, stop reasons.</span></li>
-      <li><span><b>Re-tune prompts</b>; old wording isn't neutral.</span></li>
-      <li><span><b>Rerun evals</b>; compare tokens per task too.</span></li>
-      <li><span><b>Update prices</b> and budgets first.</span></li>
-      <li><span><b>Climb the ladder</b>; old key is the rollback.</span></li>
-      <li><span><b>Delete</b> the old id when the window closes.</span></li>
-    </ol>
+    <h2>Severity levels <span class="sa">starting assumption</span><span class="jt k-decide">DECIDE</span></h2>
+    <table class="sev">
+      <thead><tr><th>LEVEL</th><th>WHEN</th><th>RESPONSE</th></tr></thead>
+      <tbody>
+        <tr><td>SEV1</td><td>users get no result, wrong writes, or data leaks</td><td>page now; update every 30 min</td></tr>
+        <tr><td>SEV2</td><td>degraded: p95 over SLO, a fallback carrying traffic</td><td>page in hours; daily update</td></tr>
+        <tr><td>SEV3</td><td>cost or quality drift; no user impact yet</td><td>ticket; fix this sprint</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:8px">Blameless write-up<span class="jt k-rem">REMEMBER</span></h2>
+    <p class="note">Written for any user-visible outage past your threshold, data loss, an on-call rollback, a slow fix, or one monitoring missed <a class="src" href="https://sre.google/sre-book/postmortem-culture/">[Google SRE book]</a>.</p>
+    <ul class="wu">
+      <li>Timeline</li><li>Impact: users, cost</li><li>What detected it</li><li>What stopped it</li><li>Causes, not culprits</li><li>The eval case added</li><li>Actions, owners, dates</li><li>Alert to add or tune</li>
+    </ul>
+    <h2 style="margin-top:8px">Game day <span class="sa">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
+    <p>Each quarter, break it on purpose in staging: fail the primary model, revoke a key, flood the queue, return malformed output. Time each move from alert to recovery; slow moves get a ticket.</p>
   </div>
   <div>
-    <h2>Budgets and anomaly alerts<span class="jt k-calc">CALCULATE</span></h2>
-    <div class="eq">budget/day = runs·tokens/run·price·1.2<br>burn = spend / (budget × day elapsed)<br>alert if <em>burn &gt; 1.5</em>; hard stop at 100%</div>
-    <div class="eq">z = (x − μ) / σ <span class="c">same hour, prior 7–14 d</span><br>flag |z| &gt; 3 on tokens/run, calls/h</div>
-    <p class="note">1.2, 1.5 and 3: <span class="sa">starting assumption</span>. Cap each agent run by steps and tokens too. Dated price table: <a class="xref" href="04-tokens-and-cost.html">sheet 04</a>.</p>
+    <h2>Stop-the-bleeding moves<span class="jt k-decide">DECIDE</span></h2>
+    <table class="mv">
+      <thead><tr><th>MOVE</th><th>USE IT WHEN</th><th>HOW</th></tr></thead>
+      <tbody>
+        <tr><td>Roll back</td><td>it started after your change</td><td>point config at the previous version</td></tr>
+        <tr><td>Fail over</td><td>one provider or region is slow or down</td><td>next model in the fallback chain</td></tr>
+        <tr><td>Shed load</td><td>queues grow past the deadline</td><td>pause backfills and batch; keep live traffic</td></tr>
+        <tr><td>Degrade</td><td>the full answer is too slow or costly</td><td>cached or rule-based answer, marked as such</td></tr>
+        <tr><td>Kill switch</td><td>spend with no traffic, or wrong writes</td><td>flag off per pipeline or tenant; revoke the key</td></tr>
+        <tr><td>Cut scopes</td><td>a leak or an injected action</td><td>read-only tools; keep every log</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span class="hr">Rule:</span> every move is a flag or a config line someone has practiced.</p>
+    <h2 style="margin-top:8px">Runbook for each alert<span class="jt k-rem">REMEMBER</span></h2>
+    <ol class="num">
+      <li><span><b>What it means</b>: the SLO or budget it protects.</span></li>
+      <li><span><b>First check</b>: the one query or dashboard to open.</span></li>
+      <li><span><b>The move</b>: which flag or config line, and who may flip it.</span></li>
+      <li><span><b>Escalate</b>: to whom, and after how long.</span></li>
+      <li><span><b>Last time</b>: when it fired and what fixed it.</span></li>
+    </ol>
+    <p class="note">An alert with no runbook gets one, or gets deleted.</p>
   </div>
   <div class="dark">
     <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
-    <p>Most of it: <b>6–12 months</b> <span class="sa">starting assumption</span>. Retry math, SLOs and queueing: years.</p>
+    <p>Most of it: <b>6–12 months</b> <span class="sa">starting assumption</span>. Retry math, SLOs, queueing and incident practice: years.</p>
     <div class="lab">RECHECK EACH QUARTER</div>
     <ul>
       <li>Telemetry names (in development)</li>
       <li>Error codes, retry headers</li>
       <li>Rate limits, batch discounts</li>
-      <li>Model retirement dates</li>
-      <li>EU AI Act dates; NIST SI RMF 2.0 draft</li>
+      <li>Fallback chain still valid</li>
     </ul>
     <div class="lab">THE OPS QUESTION</div>
-    <p style="font:italic 9.5pt/1.2 var(--serif);margin-top:2px">What did it cost last night, and could we undo it in one move?</p>
-  </div>
-</div>
-
-<div class="bottom">
-  <div>
-    <h2>Security operations<span class="jt k-diag">DIAGNOSE</span></h2>
-    <table>
-      <thead><tr><th>RISK <a class="src" href="https://genai.owasp.org/llm-top-10/">[OWASP LLM 2025]</a></th><th>CONTROL IN PRODUCTION</th></tr></thead>
-      <tbody>
-        <tr><td>Prompt injection</td><td>Fetched text is data; flag instructions in it</td></tr>
-        <tr><td>Excessive agency</td><td>Least-privilege tools; a person OKs writes</td></tr>
-        <tr><td>Sensitive info disclosure</td><td>Redact PII; tenant-scoped retrieval</td></tr>
-        <tr><td>Improper output handling</td><td>Validate, escape before SQL or shell</td></tr>
-        <tr><td>System prompt leakage</td><td>No secrets in prompts; vault keys</td></tr>
-        <tr><td>Unbounded consumption</td><td>Rate limits, token caps, hard stops</td></tr>
-        <tr><td>Supply chain</td><td>Pin models, MCP servers, packages</td></tr>
-      </tbody>
-    </table>
-    <p class="note" style="margin-top:3px"><b>Audit:</b> append-only log of who ran what, with which tools; a retention period per data class, deleted on schedule.</p>
-  </div>
-  <div>
-    <h2>Which governance framework applies<span class="jt k-decide">DECIDE</span></h2>
-    <table>
-      <thead><tr><th>FRAMEWORK</th><th>BINDING?</th><th>USE IT WHEN</th><th>KEEP AS EVIDENCE</th></tr></thead>
-      <tbody>
-        <tr><td>NIST AI RMF 1.0 <span class="note">(2023, final)</span></td><td>voluntary, US</td><td>you want a shared risk vocabulary</td><td>risk register by Govern, Map, Measure, Manage <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">[NIST AI 100-1]</a>; GenAI Profile <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">[NIST AI 600-1, 2024]</a>: 12 risks. Draft NIST SI RMF 2.0 (Super Intelligence RMF) keeps all four; comments to 8 Feb 2027 <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">[NIST SP 2400-101 ipd]</a></td></tr>
-        <tr><td>ISO/IEC 42001 <span class="note">(2023)</span></td><td>certifiable standard</td><td>a customer asks for an audit</td><td>AI policy, Plan-Do-Check-Act records, internal audits</td></tr>
-        <tr><td>US state AI laws</td><td>law, by state</td><td>AI decides about residents</td><td>no federal law; e.g. Colorado SB 26-189 from 1 Jan 2027 <a class="src" href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">[Hunton, 2026]</a></td></tr>
-        <tr><td>EU AI Act</td><td>law, EU</td><td>your AI or its output reaches the EU market</td><td>risk tier; high risk: logs, human oversight; AI disclosure; marked output. Dates below as amended by the AI Omnibus <a class="src" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">[Reg. (EU) 2026/1744]</a></td></tr>
-      </tbody>
-    </table>
-   <div class="tl">
-      <span class="d">2 Feb 2025</span><span>EU bans, AI-literacy duty</span>
-      <span class="d">2 Aug 2025</span><span>general-purpose model rules</span>
-      <span class="d">2 Aug 2026</span><span>general application, transparency</span>
-      <span class="d now">2 Dec 2026</span><span>imagery ban; output marking</span>
-      <span class="d">2 Dec 2027</span><span>high risk, Annex III (Omnibus)</span>
-      <span class="d">2 Aug 2028</span><span>high risk in products, Annex I</span>
-    </div>
+    <p style="font:italic 10pt/1.25 var(--serif)">What did it cost last night, and could we undo it in one move?</p>
   </div>
 </div>
 
@@ -923,7 +870,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
   <div>
     <div class="lab">AI / ML engineering reference · sheet 03 · key, back</div>
     <h1>Key to sheet 03</h1>
-    <div class="sub">Front: Running AI after launch. Back: Changing it safely. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+    <div class="sub">Front: Running AI after launch. Back: When it breaks. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
   </div>
   <div class="meta">
     <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -933,23 +880,23 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · CHANGING IT SAFELY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Release ladder <span class="lab">diagram</span></td><td>rolling out a model, prompt or provider change</td></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr><td>Model migration checklist</td><td>moving to a new model version</td></tr><tr><td>Budgets and anomaly alerts</td><td>catching runaway spend early</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr><tr><td>Security operations</td><td>checking controls against the OWASP LLM risks</td></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001 or the EU AI Act?</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · WHEN IT BREAKS</th><th>USE IT WHEN</th></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr class="k-dia"><td>One incident, seven steps <span class="lab">diagram</span></td><td>running an incident from alert to write-up</td></tr><tr><td>Severity levels</td><td>how fast to respond, and who gets paged</td></tr><tr><td>Blameless write-up</td><td>after an outage, a loss or a rollback</td></tr><tr><td>Stop-the-bleeding moves</td><td>roll back, fail over, shed load, degrade or kill?</td></tr><tr><td>Runbook for each alert</td><td>writing what on-call does when an alert fires</td></tr><tr><td>Game day</td><td>practicing the moves before you need them</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr></table></div></div>
 </div>
 <div class="k-two">
-<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>z, μ, σ (alerts)</b> anomaly score; mean and spread of the baseline</div></div></div>
-<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">request path</td><td>one deadline for the whole call; each hop has a timeout inside it</td></tr><tr><td class="mono">observability layer</td><td>OpenTelemetry traces, metrics and logs under every hop</td></tr><tr><td class="mono">failure tree</td><td>outcomes: retry, queue, fall back, escalate, reject</td></tr><tr><td class="mono">ladder percent</td><td>share of traffic users see at each rung</td></tr></table></div>
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>incident steps</b> 1–7 from detect to learn; one owner throughout</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">request path</td><td>one deadline for the whole call; each hop has a timeout inside it</td></tr><tr><td class="mono">observability layer</td><td>OpenTelemetry traces, metrics and logs under every hop</td></tr><tr><td class="mono">failure tree</td><td>outcomes: retry, queue, fall back, escalate, reject</td></tr><tr><td class="mono">SEV1–3</td><td>severity: how fast to respond, who gets paged</td></tr></table></div>
 </div>
 <div>
 <h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
 <div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div><div><b>SLI</b> service level indicator: the measured share of good events</div><div><b>SLO</b> service level objective: the target for an SLI over a window</div><div><b>DLQ</b> dead-letter queue: where items go after their retries run out, for a person or a later job</div></div>
 </div>
 <div>
-<h2>Starting assumptions on this sheet<span class="k-tagline">9 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>Changing it safely, diagram</b> · traffic share seen by users</div><div><b>Changing it safely, diagram</b> · marked values in the diagram</div><div><b>Changing it safely, diagram</b> · …99.5% · p95 within SLO · cost per accepted output within budget · no new safety flags.</div><div><b>Budgets and anomaly alerts</b> · 1.2, 1.5 and 3</div><div><b>Shelf life</b> · Most of it: 6–12 months</div></div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>When it breaks, diagram</b> · times are a</div><div><b>Severity levels</b> · whole block</div><div><b>Game day</b> · whole block</div><div><b>Shelf life</b> · Most of it: 6–12 months</div></div>
 </div>
 <div class="bottom">
-<h2>Sources<span class="k-tagline">33 · ONE LINE PER FACT OR BLOCK</span></h2>
-<div class="k-srcs"><div>OpenTelemetry GenAI semantic conventions moved to their own repo; status…<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/</a></div><div>Error budget = 100% − SLO; SLI = good events / total events; 99.9% over 4…<a href="https://sre.google/workbook/implementing-slos/">sre.google/workbook/implementing-slos/</a></div><div>Burn rate definition; multiwindow multi-burn-rate table (14.4 at 1h/5m =…<a href="https://sre.google/workbook/alerting-on-slos/">sre.google/workbook/alerting-on-slos/</a></div><div>Exponential backoff and jitter formulas (capped exp = min(cap, base·2^n)…<a href="https://jitter.hexdocs.pm/readme.html">jitter.hexdocs.pm/readme.html</a></div><div>Circuit breaker states closed / open / half-open and transitions<a href="https://martinfowler.com/bliki/CircuitBreaker.html">martinfowler.com/bliki/CircuitBreaker.html</a></div><div>Idempotency-Key header: IETF draft-ietf-httpapi-idempotency-key-header-09…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Rate limits as RPM, input tokens/min, output tokens/min; token bucket…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Little&#x27;s law L = λW<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Canary = partial, time-limited deployment plus evaluation against a…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST AI RMF 1.0, January 2023; functions Govern, Map, Measure, Manage<a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></div><div>NIST AI 600-1 Generative AI Profile, July 2024, 12 risk categories (incl.…<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></div><div>NIST draft RMF 2.0 renamed &quot;Super Intelligence RMF&quot; (SP 2400-101 initial…<a href="https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/">foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/</a></div><div>ISO/IEC 42001:2023, AI management system (AIMS), edition 1 Dec 2023…<a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></div><div>EU AI Act four risk levels (unacceptable, high, transparency, minimal)<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a></div><div>EU AI Act timeline: in force Aug 2024; prohibitions + AI literacy 2 Feb…<a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus</a></div><div>AI Omnibus = Regulation (EU) 2026/1744, OJ 24 Jul 2026, in force 27 Jul…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>OWASP Top 10 for LLM Applications 2025 entries used in the security block…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>error.type and gen_ai.response.time_to_first_chunk on the inference span<a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></div><div>Monitoring matrix, infrastructure row = the four golden signals (latency…<a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google/sre-book/monitoring-distributed-systems/</a></div><div>Drift alert &quot;PSI over 0.25&quot;: heuristic bands &lt;0.1 little shift, 0.1–0.25…<a href="https://arize.com/glossary/population-stability-index-psi/">arize.com/glossary/population-stability-index-psi/</a></div><div>Failure tree error classes: 400 invalid_request, 401 authentication, 403…<a href="https://platform.claude.com/docs/en/api/errors">platform.claude.com/docs/en/api/errors</a></div><div>502/503 placed in the transient class as standard gateway/unavailable…<a href="https://www.rfc-editor.org/rfc/rfc9110.html">rfc-editor.org/rfc/rfc9110.html</a></div><div>Retry-After carries either delay-seconds or an HTTP date; used with 503…<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After">developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After</a></div><div>Utilization ρ = λ/(c·μ); queue stable only if ρ &lt; 1<a href="https://en.wikipedia.org/wiki/M/M/c_queue">en.wikipedia.org/wiki/M/M/c_queue</a></div><div>M/M/1 time in system W = 1/(μ − λ) = (1/μ)/(1 − ρ), so ρ = 0.9 gives 10×…<a href="https://en.wikipedia.org/wiki/M/M/1_queue">en.wikipedia.org/wiki/M/M/1_queue</a></div><div>Effective limit λmax = min(RPM, TPMin/T̄in, TPMout/T̄out, c·μ): RPM and…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Queue wait ≈ depth / drain rate — Little&#x27;s law applied to the queue (W =…<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Every bracketed label on the sheet is now a link: [Google SRE book] →…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>SVG links: &quot;SPAN ATTRIBUTES&quot; heading →…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST: AI RMF 1.0 = NIST AI 100-1, Jan 2023, still the version NIST links…<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf</a></div><div>EU AI Act timeline cited to the Digital Omnibus on AI, Regulation (EU)…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>Hunton, May 2026: Colorado SB 26-189, signed May 14 2026, revises the…<a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed</a></div><div>&quot;No federal AI law; track each state&quot;: as of Dec 2026 other states (e.g.…<a href="https://theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence">theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence</a></div></div>
+<h2>Sources<span class="k-tagline">34 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>OpenTelemetry GenAI semantic conventions moved to their own repo; status…<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/</a></div><div>Error budget = 100% − SLO; SLI = good events / total events; 99.9% over 4…<a href="https://sre.google/workbook/implementing-slos/">sre.google/workbook/implementing-slos/</a></div><div>Burn rate definition; multiwindow multi-burn-rate table (14.4 at 1h/5m =…<a href="https://sre.google/workbook/alerting-on-slos/">sre.google/workbook/alerting-on-slos/</a></div><div>Exponential backoff and jitter formulas (capped exp = min(cap, base·2^n)…<a href="https://jitter.hexdocs.pm/readme.html">jitter.hexdocs.pm/readme.html</a></div><div>Circuit breaker states closed / open / half-open and transitions<a href="https://martinfowler.com/bliki/CircuitBreaker.html">martinfowler.com/bliki/CircuitBreaker.html</a></div><div>Idempotency-Key header: IETF draft-ietf-httpapi-idempotency-key-header-09…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Rate limits as RPM, input tokens/min, output tokens/min; token bucket…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Little&#x27;s law L = λW<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Canary = partial, time-limited deployment plus evaluation against a…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST AI RMF 1.0, January 2023; functions Govern, Map, Measure, Manage<a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></div><div>NIST AI 600-1 Generative AI Profile, July 2024, 12 risk categories (incl.…<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></div><div>NIST draft RMF 2.0 renamed &quot;Super Intelligence RMF&quot; (SP 2400-101 initial…<a href="https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/">foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/</a></div><div>ISO/IEC 42001:2023, AI management system (AIMS), edition 1 Dec 2023…<a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></div><div>EU AI Act four risk levels (unacceptable, high, transparency, minimal)<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a></div><div>EU AI Act timeline: in force Aug 2024; prohibitions + AI literacy 2 Feb…<a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus</a></div><div>AI Omnibus = Regulation (EU) 2026/1744, OJ 24 Jul 2026, in force 27 Jul…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>OWASP Top 10 for LLM Applications 2025 entries used in the security block…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>error.type and gen_ai.response.time_to_first_chunk on the inference span<a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></div><div>Monitoring matrix, infrastructure row = the four golden signals (latency…<a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google/sre-book/monitoring-distributed-systems/</a></div><div>Drift alert &quot;PSI over 0.25&quot;: heuristic bands &lt;0.1 little shift, 0.1–0.25…<a href="https://arize.com/glossary/population-stability-index-psi/">arize.com/glossary/population-stability-index-psi/</a></div><div>Failure tree error classes: 400 invalid_request, 401 authentication, 403…<a href="https://platform.claude.com/docs/en/api/errors">platform.claude.com/docs/en/api/errors</a></div><div>502/503 placed in the transient class as standard gateway/unavailable…<a href="https://www.rfc-editor.org/rfc/rfc9110.html">rfc-editor.org/rfc/rfc9110.html</a></div><div>Retry-After carries either delay-seconds or an HTTP date; used with 503…<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After">developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After</a></div><div>Utilization ρ = λ/(c·μ); queue stable only if ρ &lt; 1<a href="https://en.wikipedia.org/wiki/M/M/c_queue">en.wikipedia.org/wiki/M/M/c_queue</a></div><div>M/M/1 time in system W = 1/(μ − λ) = (1/μ)/(1 − ρ), so ρ = 0.9 gives 10×…<a href="https://en.wikipedia.org/wiki/M/M/1_queue">en.wikipedia.org/wiki/M/M/1_queue</a></div><div>Effective limit λmax = min(RPM, TPMin/T̄in, TPMout/T̄out, c·μ): RPM and…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Queue wait ≈ depth / drain rate — Little&#x27;s law applied to the queue (W =…<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Every bracketed label on the sheet is now a link: [Google SRE book] →…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>SVG links: &quot;SPAN ATTRIBUTES&quot; heading →…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST: AI RMF 1.0 = NIST AI 100-1, Jan 2023, still the version NIST links…<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf</a></div><div>EU AI Act timeline cited to the Digital Omnibus on AI, Regulation (EU)…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>Hunton, May 2026: Colorado SB 26-189, signed May 14 2026, revises the…<a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed</a></div><div>&quot;No federal AI law; track each state&quot;: as of Dec 2026 other states (e.g.…<a href="https://theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence">theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence</a></div><div>Blameless postmortem; triggers (user-visible downtime past a threshold…<a href="https://sre.google/sre-book/postmortem-culture/">sre.google/sre-book/postmortem-culture/</a></div></div>
 </div>
 <footer class="foot">
   <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 RAG &amp; agents</a><a href="03-ai-operations.html" class="on">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
