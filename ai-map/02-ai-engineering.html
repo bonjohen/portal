@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval and context · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* shared across both pages of sheet 02 */
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.map{border:1px solid var(--rule);background:var(--raised)}
+.map svg{display:block;width:100%;height:auto}
+.eq{font:7.3pt/1.4 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+.eq .n{display:block;font:6.6pt/1.3 var(--sans);color:var(--muted);margin-top:1px}
+table{border-collapse:collapse;width:100%}
+table{font-size:6.8pt;line-height:1.25}th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.3pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap;padding-left:0}
+th:first-child{padding-left:0}
+.ol{counter-reset:l;list-style:none}
+.ol li{counter-increment:l;display:grid;grid-template-columns:13px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.ol li::before{content:counter(l);font:600 7pt var(--mono);color:var(--aie)}
+.ink{background:var(--ink);color:var(--paper);padding:8px 9px}
+.ink h2{color:var(--paper)}
+.ink .lab{color:#9A9EA5}
+.ink ul{list-style:none;margin:2px 0 5px}
+.ink li{padding:1.4px 0 1.4px 9px;position:relative}
+.ink li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:#ECE8DF}
+.ink li.hot::before{background:var(--signal)}
+.tag{font:600 5.9pt var(--mono);color:var(--aie);letter-spacing:.03em}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<nav class="snav" aria-label="Sheets in this series"><a href="index.html"><b>00</b>Overview</a><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html" aria-current="page"><b>02</b>AI engineering</a><a href="03-forward-deployed.html"><b>03</b>Forward deployed</a><a href="04-gtm-engineering.html"><b>04</b>GTM engineering</a><a href="05-ai-operations.html"><b>05</b>AI operations</a><a href="06-tokens-and-cost.html"><b>06</b>Tokens &amp; cost</a><a href="07-keeping-current.html"><b>07</b>Keeping current</a><span class="tools"><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/02-ai-engineering.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a><a href="https://johnboen.com/" aria-label="johnboen.com" title="johnboen.com">johnboen.com</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.fmid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.95fr);gap:12px}
+.fmid > div{min-width:0}
+.anat{display:grid;gap:2px;margin:3px 0 4px}
+.anat div{display:grid;grid-template-columns:58px 1fr;gap:6px;padding:3px 5px;background:var(--raised);border-left:3px solid var(--aie)}
+.anat div span:first-child{font:600 6.3pt/1.3 var(--mono);color:var(--aie)}
+.anat .q{border-left-color:var(--signal)}
+.anat .q span:first-child{color:var(--signal-text)}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.rcol{display:flex;flex-direction:column;gap:7px}
+.mem td:first-child{white-space:normal;width:15%}
+.brules{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:6.8pt;line-height:1.3}
+.brules b{grid-column:1/-1;font:600 8.2pt/1.3 var(--sans)}
+.brules span{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.brules span::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--aie)}
+.lower > div{min-width:0}
+.vlad{display:grid;gap:2px;margin-top:3px}
+.vlad div{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:baseline;padding:2.5px 0;border-bottom:1px dotted #3a3d44}
+.vlad b{font:600 6.4pt var(--mono);color:#C9D3A8}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 02 · AI engineering</div>
+    <h1>Retrieval and context</h1>
+    <div class="sub">Put the right text in the context window, in the right order, and get a checkable answer back out.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 270" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5E7036"/></marker>
+    <marker id="fs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+    <marker id="fg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8A8D93"/></marker>
+  </defs>
+
+  <!-- ingest lane -->
+  <rect x="0" y="0" width="760" height="112" fill="#EEF0E6"/>
+  <text x="10" y="15" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="#5E7036">INGEST HALF · offline, batch · rerun when sources change</text>
+  <text x="750" y="15" text-anchor="end" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">cost paid once per document version</text>
+  <g font-size="6.9" fill="#14161A">
+    <g transform="translate(10 26)"><rect width="108" height="58" fill="#FBF9F4" stroke="#5E7036"/><text x="7" y="14" font-size="9" font-weight="600">1 Sources</text><text x="7" y="27">docs, tickets, wiki, tables</text><text x="7" y="37">keep owner, date, version</text><text x="7" y="47" fill="#C2410C" font-weight="600">keep access lists (ACLs)</text></g>
+    <g transform="translate(134 26)"><rect width="108" height="58" fill="#FBF9F4" stroke="#5E7036"/><text x="7" y="14" font-size="9" font-weight="600">2 Parse &amp; clean</text><text x="7" y="27">text from PDF, HTML, OCR</text><text x="7" y="37">keep headings, tables</text><text x="7" y="47">drop boilerplate, dedupe</text></g>
+    <g transform="translate(258 26)"><rect width="108" height="58" fill="#FBF9F4" stroke="#5E7036"/><text x="7" y="14" font-size="9" font-weight="600">3 Chunk</text><text x="7" y="27">a few hundred tokens</text><text x="7" y="37">split on structure</text><text x="7" y="47">store parent + position</text></g>
+    <g transform="translate(382 26)"><rect width="108" height="58" fill="#FBF9F4" stroke="#5E7036" stroke-dasharray="3 2"/><text x="7" y="14" font-size="9" font-weight="600">4 Add context</text><text x="7" y="27">optional: model writes</text><text x="7" y="37">50–100 tokens placing the</text><text x="7" y="47">chunk in its document</text></g>
+    <g transform="translate(506 26)"><rect width="108" height="58" fill="#FBF9F4" stroke="#5E7036"/><text x="7" y="14" font-size="9" font-weight="600">5 Embed</text><text x="7" y="27">one vector per chunk</text><text x="7" y="37">same model at query time</text><text x="7" y="47">re-embed all on a swap</text></g>
+    <g transform="translate(630 26)"><rect width="120" height="58" fill="#5E7036"/><text x="7" y="14" font-size="9" font-weight="600" fill="#FBF9F4">6 Index</text><text x="7" y="27" fill="#FBF9F4">vector index (ANN)</text><text x="7" y="37" fill="#FBF9F4">+ BM25 keyword index</text><text x="7" y="47" fill="#FBF9F4">+ metadata: ACL, date</text></g>
+  </g>
+  <g stroke="#5E7036" stroke-width="1.3" marker-end="url(#fa)">
+    <path d="M118 55H132"/><path d="M242 55H256"/><path d="M366 55H380"/><path d="M490 55H504"/><path d="M614 55H628"/>
+  </g>
+  <text x="10" y="102" font-size="7" fill="#62666D">Under ~200k tokens of source (about 500 pages)? Skip this half: put it all in the prompt and cache the prefix.</text>
+
+  <!-- handoff -->
+  <path d="M690 84V128H218V146" fill="none" stroke="#5E7036" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#fa)"/>
+  <text x="456" y="124" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="#5E7036">the index is the only handoff between the halves</text>
+
+  <!-- query lane -->
+  <text x="10" y="140" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="#C2410C">QUERY HALF · online, per request</text>
+  <text x="750" y="140" text-anchor="end" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">cost and latency paid every call</text>
+  <g font-size="6.7" fill="#14161A">
+    <g transform="translate(10 150)"><rect width="84" height="62" fill="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600" fill="#F4F1EA">Question</text><text x="6" y="27" fill="#C9CCD1">text + who is asking</text><text x="6" y="37" fill="#C9CCD1">+ their permissions</text><text x="6" y="47" fill="#C9CCD1">+ chat history</text></g>
+    <g transform="translate(103 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Rewrite</text><text x="6" y="27">resolve "it", "that"</text><text x="6" y="37">split multi-part asks</text><text x="6" y="47">pull out filters</text></g>
+    <g transform="translate(196 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Retrieve</text><text x="6" y="27">vector + BM25 both</text><text x="6" y="37" fill="#C2410C" font-weight="600">ACL filter first</text><text x="6" y="47">wide: ~150 hits</text></g>
+    <g transform="translate(289 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Fuse</text><text x="6" y="27">merge the two lists</text><text x="6" y="37">by rank, not score</text><text x="6" y="47">RRF, k = 60</text></g>
+    <g transform="translate(382 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Rerank</text><text x="6" y="27">cross-encoder scores</text><text x="6" y="37">query + chunk pairs</text><text x="6" y="47">keep top ~20</text></g>
+    <g transform="translate(475 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Assemble</text><text x="6" y="27">docs first, tagged</text><text x="6" y="37">with source ids</text><text x="6" y="47">question last</text></g>
+    <g transform="translate(568 150)"><rect width="84" height="62" fill="#FBF9F4" stroke="#14161A"/><text x="6" y="14" font-size="8.6" font-weight="600">Generate</text><text x="6" y="27">quote, then answer</text><text x="6" y="37">schema-bound</text><text x="6" y="47">"not found" allowed</text></g>
+    <g transform="translate(661 150)"><rect width="89" height="62" fill="#E0531F"/><text x="6" y="14" font-size="8.6" font-weight="600">Validate &amp; cite</text><text x="6" y="27">schema parses?</text><text x="6" y="37">each cite resolves</text><text x="6" y="47">to a fetched chunk?</text></g>
+  </g>
+  <g stroke="#E0531F" stroke-width="1.8" marker-end="url(#fs)">
+    <path d="M94 181H101"/><path d="M187 181H194"/><path d="M280 181H287"/><path d="M373 181H380"/><path d="M466 181H473"/><path d="M559 181H566"/><path d="M652 181H659"/>
+  </g>
+  <!-- retry loop -->
+  <path d="M705 212V226H612V214" fill="none" stroke="#8A8D93" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#fg)"/>
+  <text x="658" y="236" text-anchor="middle" font-size="6.8" fill="#62666D">fail → retry once, then "can't answer"</text>
+  <!-- eval taps -->
+  <path d="M238 212V226" stroke="#8A8D93" stroke-dasharray="2 2"/><path d="M424 212V226" stroke="#8A8D93" stroke-dasharray="2 2"/>
+  <path d="M238 226H424" stroke="#8A8D93"/>
+  <text x="331" y="236" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">score here: recall@k, MRR, nDCG (back)</text>
+  <path d="M520 212V226" stroke="#8A8D93" stroke-dasharray="2 2"/>
+  <text x="520" y="236" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">token count</text>
+  <text x="10" y="224" font-size="7" fill="#62666D">Wrong answer? First check</text>
+  <text x="10" y="234" font-size="7" fill="#C2410C" font-weight="600">retrieval found the evidence.</text>
+  <line x1="0" y1="246" x2="760" y2="246" stroke="#D9D4C7"/>
+  <text x="10" y="260" font-size="7" fill="#62666D">Anthropic's contextual retrieval test (Sep 2024): adding chunk context cut top-20 retrieval misses by 35% with embeddings alone, 49% with BM25 added, 67% with reranking on top. <a class="src" href="https://www.anthropic.com/news/contextual-retrieval"><tspan font-family="Geist Mono, monospace" font-size="6">[Anthropic, contextual retrieval]</tspan></a></text>
+</svg>
+</div>
+
+<div class="fmid">
+  <div>
+    <h2>Chunking choices</h2>
+    <table>
+      <thead><tr><th>STRATEGY</th><th>PICK WHEN</th><th>WATCH</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed-size</td><td>Baseline; fast</td><td>Cuts mid-sentence</td></tr>
+        <tr><td>Recursive</td><td>Prose</td><td>Sizes drift a little</td></tr>
+        <tr><td>Structure</td><td>MD, HTML, code, contracts</td><td>A parser per format</td></tr>
+        <tr><td>Semantic</td><td>Mixed-topic text</td><td>Embed cost; less proven</td></tr>
+        <tr><td>Contextual</td><td>Chunks vague alone</td><td>Model call per chunk</td></tr>
+        <tr><td>Small → expand</td><td>Exact match, full answer</td><td>Store parent id</td></tr>
+      </tbody>
+    </table>
+    <div class="eq">facts 128–256 tok · context 512–1024<span class="n">Start fixed-size; A/B two or three sizes on recall@k. Pass test: a person can read the chunk alone.</span></div>
+  </div>
+  <div>
+    <h2>Retrieval scoring</h2>
+    <div class="eq">cos(q,d) = q·d / (‖q‖ ‖d‖)<span class="n">Dense. With unit-length vectors this is the dot product. Catches paraphrase, misses exact codes.</span></div>
+    <div class="eq">BM25 = Σ<sub>t∈q</sub> log(N/df<sub>t</sub>) · (k<sub>1</sub>+1)tf / (k<sub>1</sub>((1−b)+b·L<sub>d</sub>/L<sub>avg</sub>) + tf)<span class="n">Lexical. Rare terms weigh more; long docs are damped. Defaults k<sub>1</sub> 1.2–2, b 0.75. Catches IDs, names, error codes.</span></div>
+    <div class="eq">RRF(d) = Σ<sub>r∈lists</sub> <em>1 / (k + rank<sub>r</sub>(d))</em>, k = 60<span class="n">Fuses by rank: no score calibration. Worked: ranks 1 and 3 → 1/61 + 1/63 = 0.0323; rank 2 in one list only → 0.0161. Agreement wins.</span></div>
+  </div>
+  <div>
+    <h2>Prompt anatomy</h2>
+    <div class="anat">
+      <div><span>SYSTEM</span><span>Role, rules, limits, tone.</span></div>
+      <div><span>TOOLS</span><span>Names, schemas, when to use.</span></div>
+      <div><span>DOCUMENTS</span><span>Long input up top, tagged by source.</span></div>
+      <div><span>EXAMPLES</span><span>A few varied, canonical pairs.</span></div>
+      <div class="q"><span>TASK</span><span>The question, last. Quotes first.</span></div>
+      <div><span>OUTPUT</span><span>Schema, length cap, "unsure" path.</span></div>
+    </div>
+    <p>Stable first, changing last: keeps the cacheable prefix long. Docs-then-question: up to 30% better on long multi-doc inputs. <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips" style="font:5.8pt var(--mono);color:var(--muted)">[Anthropic, long-context prompting tips]</a></p>
+  </div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Memory mechanisms: what to keep between calls</h2>
+    <table class="mem">
+      <thead><tr><th>MECHANISM</th><th>WHAT IT KEEPS</th><th>TOKENS / CALL</th><th>FAILURE MODE</th><th>USE WHEN</th></tr></thead>
+      <tbody>
+        <tr><td>Conversation history</td><td>Every turn, verbatim</td><td>Grows each turn; all resent</td><td>Overflows; stale turns distract; slow, costly</td><td>Short sessions</td></tr>
+        <tr><td>Summarization</td><td>A running digest + the last few turns</td><td>Near flat + a periodic summary call</td><td>Drops a detail whose value shows up later</td><td>Long chats; agents near the limit</td></tr>
+        <tr><td>Semantic retrieval</td><td>Past turns or facts as embedded chunks</td><td>Top-k chunks only</td><td>Misses facts worded differently; dupes</td><td>Big history, recall by topic</td></tr>
+        <tr><td>Structured state</td><td>Fields your code owns: JSON, to-do, progress file</td><td>Small and fixed</td><td>No slot for a new kind of fact; rewrite errors as it grows</td><td>Workflows; multi-step agents</td></tr>
+        <tr><td>Persistent memory</td><td>Files or a store that outlive the session</td><td>Only what gets read back</td><td>Wrong facts persist; leaks across users; clutter</td><td>Cross-session agents; user prefs</td></tr>
+      </tbody>
+    </table>
+    <div class="eq">resent history: total input = t · N(N+1)/2<span class="n">t = tokens per turn, N = turns. Worked: 500 tok per turn × 40 turns → 500·40·41/2 = <b>410,000</b> input tokens over the chat, vs 20,000 if each call carried one turn. Prefix caching lowers the price of the repeat, not the count.</span></div>
+    <div class="brules"><b>Context budget rules</b><span>smallest high-signal set</span><span>key facts at the start or end, not the middle</span><span>near the limit: clear old tool results, then summarize</span><span>deep work in a sub-agent that returns ~1–2k tokens</span><span>keep ids and paths; load data just in time</span><span>scope persistent memory per user; expire it</span></div>
+  </div>
+  <div class="rcol">
+    <div>
+      <h2>Structured output: pick a mode</h2>
+      <table>
+        <thead><tr><th>MODE</th><th>USE WHEN</th><th>YOU GET</th></tr></thead>
+        <tbody>
+          <tr><td>Constrained</td><td>Code parses every reply</td><td>Schema compiled to a grammar; always parses</td></tr>
+          <tr><td>Strict tools</td><td>The model fills tool args</td><td>Args held to the tool schema</td></tr>
+          <tr><td>Instructed</td><td>Feature not offered</td><td>Usually parses; validate, retry</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:3px"><b>Still breaks:</b> a refusal or max-token stop ends mid-object (parse only on a normal stop); enum casing; valid JSON, wrong facts.</p>
+    </div>
+    <div class="ink">
+      <h2>Validate in layers</h2>
+      <div class="vlad">
+        <div><b>1 PARSE</b><span>JSON loads; schema passes</span></div>
+        <div><b>2 RULES</b><span>ranges, dates, enums, totals add up</span></div>
+        <div><b>3 GROUND</b><span>every cite id was retrieved; quotes match</span></div>
+        <div><b>4 POLICY</b><span>no secrets or data the user can't see</span></div>
+        <div><b>5 JUDGE</b><span>model grades on a rubric, on a sample</span></div>
+      </div>
+      <p style="margin-top:4px">Cheap checks first. Retry once with the error, then hand off. <span class="sa" style="color:#9A9EA5">starting assumption</span></p>
+      <div class="lab" style="margin-top:3px">SHELF LIFE <span class="sa" style="color:#9A9EA5;font-weight:400">starting assumption</span></div>
+      <p style="margin:2px 0 0">Formulas: years. Chunk sizes, memory features, prompt habits: <span style="color:#FF8A57">3–6 months</span>. Recheck at each model change.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html" class="on">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html">07 Keeping current</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.pats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1.5px solid var(--ink);padding-top:5px}
+.pat{padding:0 6px;border-left:1px solid var(--rule);font-size:6.8pt;line-height:1.25}
+.pat:first-child{border-left:0;padding-left:0}
+.pat svg{display:block;width:78%;height:auto;margin:1px 0 2px}
+@media screen and (max-width:820px){.sheet .pat svg{min-width:0;width:150px}}
+.pat h3{font:600 8.4pt/1.1 var(--serif);margin-bottom:2px;white-space:nowrap}
+.pat .w{font:600 5.9pt var(--mono);color:var(--aie);margin-right:3px}
+.trbl td:first-child{width:9%}.trbl h2{margin-bottom:2px}
+.triage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:2px 0 2px;font:6.3pt/1.25 var(--sans);white-space:nowrap}
+.triage div{padding:3px 5px;overflow:hidden;text-overflow:clip;background:var(--raised);border-left:3px solid var(--aie)}
+.triage div+div{border-left-color:var(--rule)}
+.triage b{color:var(--signal-text);font:600 6.3pt var(--mono);white-space:nowrap}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.bottom > div{min-width:0}
+.cols2{columns:2;column-gap:12px;column-rule:1px solid var(--rule)}
+.cols2 li{break-inside:avoid}
+.bstack{display:flex;flex-direction:column;gap:6px}
+.ink.sm{padding:6px 8px}
+.ink.sm h2{font-size:10pt}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 02 · AI engineering, back</div>
+    <h1>Tools, agents and evals</h1>
+    <div class="sub">Give the model hands, loop it with hard stops, and prove every change with an eval.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 290" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="ba" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5E7036"/></marker>
+    <marker id="bs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+    <marker id="bk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker>
+  </defs>
+  <text x="10" y="14" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="#5E7036">WHICH APPROACH? · cheapest first · take the first yes</text>
+  <text x="462" y="14" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="#C2410C">THE AGENT LOOP · with hard stops</text>
+  <line x1="454" y1="6" x2="454" y2="286" stroke="#D9D4C7"/>
+  <g font-size="6.8" fill="#14161A">
+    <rect x="10" y="22" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="33" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q1</text>
+    <text x="34" y="33">Exact rules can do it: fixed inputs,</text><text x="34" y="44">a spec you can unit-test?</text>
+    <path d="M272 35.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="32" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="22" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="33" font-size="8" font-weight="600" fill="#FBF9F4">Deterministic code</text><text x="300" y="44" font-size="6.4" fill="#E3E8D2">regex, SQL, parsers · ms, near free</text>
+    <path d="M22 49V55" stroke="#14161A" stroke-width="1" marker-end="url(#bk)"/><text x="27" y="54" font-size="5.6" fill="#62666D">no</text>
+    <rect x="10" y="55" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="66" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q2</text>
+    <text x="34" y="66">A fixed label or a number to predict,</text><text x="34" y="77">thousands of labeled rows, high volume?</text>
+    <path d="M272 68.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="65" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="55" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="66" font-size="8" font-weight="600" fill="#FBF9F4">Classic ML</text><text x="300" y="77" font-size="6.4" fill="#E3E8D2">classifier or regressor · cheap per call</text>
+    <path d="M22 82V88" stroke="#14161A" stroke-width="1" marker-end="url(#bk)"/><text x="27" y="87" font-size="5.6" fill="#62666D">no</text>
+    <rect x="10" y="88" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="99" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q3</text>
+    <text x="34" y="99">One step, one answer, and every fact</text><text x="34" y="110">it needs fits in the prompt?</text>
+    <path d="M272 101.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="98" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="88" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="99" font-size="8" font-weight="600" fill="#FBF9F4">Structured LLM call</text><text x="300" y="110" font-size="6.4" fill="#E3E8D2">schema-bound + a few examples</text>
+    <path d="M22 115V121" stroke="#14161A" stroke-width="1" marker-end="url(#bk)"/><text x="27" y="120" font-size="5.6" fill="#62666D">no</text>
+    <rect x="10" y="121" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="132" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q4</text>
+    <text x="34" y="132">One step, but the facts live elsewhere:</text><text x="34" y="143">private, fresh or too big to paste?</text>
+    <path d="M272 134.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="131" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="121" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="132" font-size="8" font-weight="600" fill="#FBF9F4">RAG + structured call</text><text x="300" y="143" font-size="6.4" fill="#E3E8D2">retrieval feeds the call (front)</text>
+    <path d="M22 148V154" stroke="#14161A" stroke-width="1" marker-end="url(#bk)"/><text x="27" y="153" font-size="5.6" fill="#62666D">no</text>
+    <rect x="10" y="154" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="165" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q5</text>
+    <text x="34" y="165">Several steps, and you can write</text><text x="34" y="176">the order down in advance?</text>
+    <path d="M272 167.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="164" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="154" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="165" font-size="8" font-weight="600" fill="#FBF9F4">Workflow</text><text x="300" y="176" font-size="6.4" fill="#E3E8D2">chain, route, parallel, evaluate</text>
+    <path d="M22 181V187" stroke="#14161A" stroke-width="1" marker-end="url(#bk)"/><text x="27" y="186" font-size="5.6" fill="#62666D">no</text>
+    <rect x="10" y="187" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="198" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q6</text>
+    <text x="34" y="198">Steps can't be known ahead, results are</text><text x="34" y="209">checkable, actions sandboxed or gated?</text>
+    <path d="M272 200.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="197" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="187" width="150" height="27" fill="#5E7036"/>
+    <text x="300" y="198" font-size="8" font-weight="600" fill="#FBF9F4">Agent</text><text x="300" y="209" font-size="6.4" fill="#E3E8D2">loop with hard stops (right)</text>
+    <rect x="10" y="232" width="262" height="27" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="16" y="243" font-family="Geist Mono, monospace" font-size="6.6" font-weight="600" fill="#5E7036">Q7</text>
+    <text x="34" y="243">Works and passes evals, but too slow or</text><text x="34" y="254">costly at volume, or format drifts? ≥50 good examples?</text>
+    <path d="M272 245.5H292" stroke="#5E7036" stroke-width="1.3" marker-end="url(#ba)"/><text x="281" y="242" text-anchor="middle" font-size="5.9" fill="#5E7036">yes</text>
+    <rect x="294" y="232" width="150" height="27" fill="#FBF9F4" stroke="#5E7036" stroke-dasharray="3 2"/>
+    <text x="300" y="243" font-size="8" font-weight="600" fill="#14161A">Fine-tune</text><text x="300" y="254" font-size="6.4" fill="#62666D">smaller model; keep the same eval</text>
+  </g>
+  <text x="22" y="223" font-size="6.6" fill="#62666D">no to Q6 → narrow the task, or keep a person in the loop</text>
+  <line x1="10" y1="229" x2="444" y2="229" stroke="#5E7036" stroke-dasharray="3 2"/>
+  <text x="444" y="224" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.2" fill="#5E7036">LATER · once it works</text>
+  <text x="10" y="272" font-size="6.6" fill="#62666D">Order is cost and risk, lowest first. Mix freely: code routes, ML sorts, LLM fills the gaps.</text>
+  <text x="10" y="283" font-size="6.6" fill="#62666D">Thresholds and order: <tspan font-family="Geist Mono, monospace" font-weight="600">◇ starting assumption</tspan>. Hosted fine-tuning varies by provider (as of Dec 2026).</text>
+
+  <!-- agent loop -->
+  <g font-size="6.8">
+    <rect x="462" y="30" width="118" height="46" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="470" y="44" font-size="8.6" font-weight="600">Context</text>
+    <text x="470" y="56">system + task + history</text>
+    <text x="470" y="66">+ trimmed tool results</text>
+    <rect x="628" y="30" width="118" height="46" fill="#14161A"/>
+    <text x="636" y="44" font-size="8.6" font-weight="600" fill="#F4F1EA">Model call</text>
+    <text x="636" y="56" fill="#C9CCD1">reason, then answer or</text>
+    <text x="636" y="66" fill="#C9CCD1">emit tool calls</text>
+    <path d="M687 96L710 113L687 130L664 113Z" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="687" y="115" text-anchor="middle" font-size="6.6" font-weight="600">tool?</text>
+    <rect x="628" y="150" width="118" height="54" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="636" y="164" font-size="8.6" font-weight="600">Gate + execute</text>
+    <text x="636" y="176">args match schema?</text>
+    <text x="636" y="186">tool on allowlist?</text>
+    <text x="636" y="196" fill="#C2410C" font-weight="600">side effect: ask a person</text>
+    <rect x="462" y="150" width="118" height="54" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="470" y="164" font-size="8.6" font-weight="600">Observe</text>
+    <text x="470" y="176">result or a clear error</text>
+    <text x="470" y="186">trim to what matters</text>
+    <text x="470" y="196">log tokens, step count</text>
+    <rect x="540" y="96" width="112" height="34" fill="#5E7036"/>
+    <text x="547" y="110" font-size="8.4" font-weight="600" fill="#FBF9F4">Final answer</text>
+    <text x="547" y="122" fill="#E3E8D2">validate, then return</text>
+  </g>
+  <g stroke="#E0531F" stroke-width="1.8" fill="none" marker-end="url(#bs)">
+    <path d="M580 53H626"/>
+    <path d="M687 76V94"/>
+    <path d="M687 130V148"/>
+    <path d="M628 177H582"/>
+    <path d="M521 150V78"/>
+  </g>
+  <path d="M664 113H654" stroke="#5E7036" stroke-width="1.4" marker-end="url(#ba)"/>
+  <text x="659" y="106" text-anchor="middle" font-size="6.2" fill="#5E7036">no</text>
+  <text x="694" y="142" font-size="6.2" fill="#C2410C">yes</text>
+  <text x="604" y="47" text-anchor="middle" font-size="6.2" fill="#C2410C">each turn</text>
+
+  <rect x="462" y="208" width="284" height="78" fill="#14161A"/>
+  <text x="470" y="222" font-family="Geist Mono, monospace" font-size="6.8" font-weight="600" fill="#9A9EA5">STOP CONDITIONS · set every one</text>
+  <g font-size="6.8" fill="#F4F1EA">
+    <text x="470" y="235">■ done: model returns a final answer</text>
+    <text x="470" y="246">■ step cap: a max number of turns</text>
+    <text x="470" y="257">■ token or cost budget spent</text>
+    <text x="470" y="268">■ no progress: same call twice, same error</text>
+    <text x="470" y="279">■ needs a person: approval or blocker</text>
+    <text x="612" y="246" fill="#C9CCD1">then: save state, report</text>
+    <text x="612" y="257" fill="#C9CCD1">what was done and what</text>
+    <text x="612" y="268" fill="#C9CCD1">is left, hand off</text>
+  </g>
+</svg>
+</div>
+
+<div class="pats">
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><g fill="#5E7036"><rect x="2" y="10" width="20" height="10"/><rect x="45" y="10" width="20" height="10"/><rect x="88" y="10" width="20" height="10"/></g><path d="M22 15H44M65 15H87" stroke="#14161A"/><rect x="30" y="11" width="7" height="8" fill="none" stroke="#E0531F"/></svg>
+    <h3>Prompt chaining</h3>
+    Fixed steps, code checks between. <span class="w">USE</span>task splits cleanly; latency for accuracy.
+  </div>
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><rect x="2" y="10" width="20" height="10" fill="#14161A"/><g fill="#5E7036"><rect x="70" y="1" width="20" height="8"/><rect x="70" y="11" width="20" height="8"/><rect x="70" y="21" width="20" height="8"/></g><path d="M22 15L69 5M22 15H69M22 15L69 25" stroke="#14161A"/></svg>
+    <h3>Routing</h3>
+    Classify, then send to a specialist. <span class="w">USE</span>classes sort reliably; small model for easy ones.
+  </div>
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><g fill="#5E7036"><rect x="38" y="1" width="20" height="8"/><rect x="38" y="11" width="20" height="8"/><rect x="38" y="21" width="20" height="8"/></g><rect x="2" y="10" width="14" height="10" fill="#14161A"/><rect x="88" y="10" width="20" height="10" fill="#14161A"/><path d="M16 15L37 5M16 15H37M16 15L37 25M58 5L87 15M58 15H87M58 25L87 15" stroke="#14161A"/></svg>
+    <h3>Parallelization</h3>
+    <b>Sectioning</b>: parts at once. <b>Voting</b>: same task n times. <span class="w">USE</span>speed or confidence.
+  </div>
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><rect x="2" y="9" width="26" height="12" fill="#14161A"/><g fill="#5E7036"><rect x="50" y="1" width="18" height="8"/><rect x="50" y="11" width="18" height="8"/><rect x="50" y="21" width="18" height="8"/></g><rect x="88" y="9" width="20" height="12" fill="#14161A"/><path d="M28 15L49 5M28 15H49M28 15L49 25M68 5L87 15M68 15H87M68 25L87 15" stroke="#14161A" stroke-dasharray="2 1.5"/></svg>
+    <h3>Orchestrator–workers</h3>
+    Lead model splits at run time, then merges. <span class="w">USE</span>subtasks unknown in advance.
+  </div>
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><rect x="8" y="10" width="30" height="10" fill="#5E7036"/><rect x="72" y="10" width="30" height="10" fill="#14161A"/><path d="M38 12H71" stroke="#14161A"/><path d="M72 18H39" stroke="#E0531F"/><text x="55" y="28" text-anchor="middle" font-size="6" fill="#C2410C" font-family="Geist Mono, monospace">feedback</text></svg>
+    <h3>Evaluator-optimizer</h3>
+    One drafts, one grades, in a loop. <span class="w">USE</span>clear criteria; revising helps.
+  </div>
+  <div class="pat">
+    <svg viewBox="0 0 110 30"><circle cx="40" cy="15" r="11" fill="none" stroke="#E0531F" stroke-width="1.4"/><rect x="34" y="10" width="12" height="10" fill="#14161A"/><g fill="#5E7036"><rect x="70" y="2" width="14" height="7"/><rect x="70" y="11" width="14" height="7"/><rect x="70" y="20" width="14" height="7"/></g><path d="M51 15H69" stroke="#14161A"/></svg>
+    <h3>Autonomous agent</h3>
+    Picks its own steps and tools. <span class="w">USE</span>steps unpredictable. Costs most; sandbox it.
+  </div>
+</div>
+
+<div class="trbl">
+  <h2>Troubleshooting: which part failed? <span class="lab" style="font-weight:400">check in this order</span> <span class="sa" style="font-size:6.3pt;font-weight:400">starting assumption</span></h2>
+  <div class="triage">
+    <div>1 Evidence in the prompt? <b>no → retrieval</b></div>
+    <div>2 Tool calls ran clean? <b>no → tool</b></div>
+    <div>3 Format, rules pass? <b>no → instructions</b></div>
+    <div>4 All yes, still wrong? <b>→ reasoning</b></div>
+  </div>
+  <table>
+    <thead><tr><th>FAILURE</th><th>SYMPTOMS</th><th>TEST THAT CONFIRMS IT</th><th>FIX</th></tr></thead>
+    <tbody>
+      <tr><td>Retrieval</td><td>"Not found" though the answer exists; wrong or missing cites</td><td>Gold chunk not in top-k (recall@k, context recall); paste it in and the answer turns right</td><td>Hybrid BM25 + vector; rewrite query; resize or contextualize chunks; rerank; check ACL and date filters</td></tr>
+      <tr><td>Reasoning</td><td>Right evidence, wrong conclusion; math or multi-hop slips</td><td>Gold context by hand: still wrong. Quotes right, conclusion wrong; low faithfulness</td><td>Quote, then answer; chain the steps; math in code; more thinking budget or a larger model</td></tr>
+      <tr><td>Tool</td><td>Wrong tool; bad args; errors or empty results; same call repeated</td><td>Replay the logged call by hand; validate args against the schema</td><td>Sharper descriptions; fewer, distinct tools; strict schemas; errors that teach</td></tr>
+      <tr><td>Instructions</td><td>Right content, wrong format, length or tone; a rule ignored</td><td>Schema or rule check fails; moving the rule or trimming the prompt fixes it</td><td>Constrained output; no conflicting rules; examples; key rules near the task</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Evals</h2>
+    <table>
+      <thead><tr><th>GRADER</th><th>STRENGTH</th><th>WEAKNESS</th></tr></thead>
+      <tbody>
+        <tr><td>Code</td><td>Exact, regex, tests</td><td>Brittle on variants</td></tr>
+        <tr><td>Model judge</td><td>Rubric, pairwise</td><td>Position, length bias</td></tr>
+        <tr><td>Human</td><td>Gold; calibrates judges</td><td>Slow; sample only</td></tr>
+      </tbody>
+    </table>
+    <div class="eq">pass@k = 1 − C(n−c, k) / C(n, k)<br>pass^k = C(c, k) / C(n, k) <em>≈ p<sup>k</sup></em><span class="n">@k: at least 1 of k tries passes. ^k: all k pass. Worked: 75% per try → 0.75³ ≈ 42% for 3 in a row.</span></div>
+    <div class="eq">recall@k = |rel ∩ top k| / |rel|<br>precision@k = |rel ∩ top k| / k<br>MRR = mean of 1/rank of first hit<br>DCG@k = Σ<sub>i≤k</sub> rel<sub>i</sub> / log₂(i+1)<br>nDCG@k = DCG@k / IDCG@k<span class="n">IDCG = DCG of the ideal order. Other common form: gain 2<sup>rel</sup>−1. <a class="src" href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain" style="font:5.8pt var(--mono)">[Wikipedia, DCG]</a> Worked MRR: <a class="xref" href="01-data-science.html">sheet 01</a>. Rerun on every chunk, embedding or reranker change.</span></div>
+    <p>Start with 20–50 tasks from real failures; a regression suite near 100% gates each change.</p>
+  </div>
+  <div class="bstack">
+    <div>
+      <h2>MCP at a glance</h2>
+      <table>
+        <thead><tr><th>PRIMITIVE</th><th>WHO DECIDES</th><th>METHODS</th></tr></thead>
+        <tbody>
+          <tr><td>Tools</td><td>model calls</td><td class="mono" style="font-size:6.2pt">tools/list · /call</td></tr>
+          <tr><td>Resources</td><td>app reads</td><td class="mono" style="font-size:6.2pt">resources/list · /read</td></tr>
+          <tr><td>Prompts</td><td>user picks</td><td class="mono" style="font-size:6.2pt">prompts/list · /get</td></tr>
+          <tr><td>Elicitation</td><td>server asks</td><td>user, by form or URL</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:3px">One client per server. Local: stdio; remote: Streamable HTTP + OAuth. Spec 2026-07-28: stateless, <span class="mono">server/discover</span>; roots, sampling, logging deprecated. <span class="sig">As of Dec 2026.</span> <a class="src" href="https://modelcontextprotocol.io/docs/learn/architecture" style="font:5.8pt var(--mono);color:var(--muted)">[MCP docs, architecture]</a></p>
+    </div>
+    <div>
+      <h2>Tool design checklist</h2>
+      <ol class="ol">
+        <li><span><b>Few, task-sized tools</b>; namespace by service.</span></li>
+        <li><span><b>Describe for a new hire</b>: inputs, limits, an example.</span></li>
+        <li><span><b>Return names, not ids</b>; offer concise or detailed.</span></li>
+        <li><span><b>Page and truncate</b>: Claude Code caps a tool reply at 25k tokens by default. <a class="src" href="https://www.anthropic.com/engineering/writing-tools-for-agents" style="font:5.8pt var(--mono);color:var(--muted)">[Anthropic, writing tools for agents]</a></span></li>
+        <li><span><b>Errors that teach</b>: show a valid call.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="bstack">
+    <div>
+      <h2>Guardrails by risk <span class="lab" style="font-weight:400">OWASP LLM 2025</span></h2>
+      <table>
+        <thead><tr><th>RISK · OWASP</th><th>CONTROL</th></tr></thead>
+        <tbody>
+          <tr><td>Injection · 01</td><td>Fetched text is data, never orders</td></tr>
+          <tr><td>Data leak · 02</td><td>Per-user ACL at retrieval; scrub PII</td></tr>
+          <tr><td>Output use · 05</td><td>Escape it; never run it unchecked</td></tr>
+          <tr><td>Agency · 06</td><td>Least privilege; a person OKs writes</td></tr>
+          <tr><td>Prompt leak · 07</td><td>No secrets in the system prompt</td></tr>
+          <tr><td>Vectors · 08</td><td>Access control inside the index</td></tr>
+          <tr><td>Spend · 10</td><td>Rate limits; token budget per run</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ink sm">
+      <h2>What changes, and how fast <span class="sa" style="color:#9A9EA5;font-size:6pt">starting assumption</span></h2>
+      <ul>
+        <li class="hot"><b>2–3 mo:</b> rankings, limits, which approach pays</li>
+        <li class="hot"><b>3–6 mo:</b> MCP spec, frameworks, fine-tuning offers</li>
+        <li><b>Years:</b> BM25, RRF, IR metrics, pass@k, triage</li>
+      </ul>
+      <p style="margin:0">Keep evals and interfaces; make the rest config. <a class="xref" href="07-keeping-current.html" style="color:#FF8A57">Sheet 07</a> has the routine.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html" class="on">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html">07 Keeping current</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>

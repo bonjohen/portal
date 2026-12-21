@@ -270,6 +270,15 @@ Live site: [https://lessons.johnboen.com/](https://lessons.johnboen.com/)
 
 Repository: [https://github.com/bonjohen/Lessons](https://github.com/bonjohen/Lessons)
 
+### 9.9 The Builder's Map of AI
+
+Eight two-sided, letter-size reference sheets on AI builder roles, served from this repo at `/ai-map/`. Source of truth is `bonjohen/inspector` (`ai-role/docs`); publish updates with `python ai-role/tools/sync_to_portal.py --portal <path to this repo>`, which rebuilds the PDFs and replaces `ai-map/`.
+
+Required links:
+
+- Live site: https://johnboen.com/ai-map/
+- Overview PDF: https://johnboen.com/ai-map/pdf/00-overview.pdf
+
 ## 10. Functional Requirements
 
 The site must be delivered as a static site suitable for GitHub Pages hosting.

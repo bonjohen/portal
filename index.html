@@ -55,6 +55,42 @@
 
                     <article class="card" data-expandable>
                         <div class="card-content">
+                            <h3 class="card-title">The Builder's Map of AI</h3>
+                            <p class="card-value">Eight two-sided reference sheets for the people who build AI pipelines</p>
+                            <p class="card-why">Built to put the AI engineering field on laminated cards: who leads at each layer, how to choose an approach, what it costs, and how to keep up when the field shifts every few months.</p>
+                            <p class="card-description">Dense, print-ready sheets covering data science, AI engineering, forward deployed engineering, GTM engineering, AI operations, tokens and cost, and keeping current. Each one favors decision trees, comparison matrices, worked calculations and troubleshooting guides, and every claim links to its source.</p>
+                            <div class="card-tags">
+                                <span class="tag">AI Engineering</span>
+                                <span class="tag">Reference</span>
+                                <span class="tag">Print + Web</span>
+                            </div>
+                            <p class="card-freshness">Last updated Dec 20, 2026</p>
+                        </div>
+                        <div class="card-expand-content">
+                            <div class="card-detail">
+                                <h4>Architecture</h4>
+                                <p>Each sheet is one HTML file laid out as a US-letter page, front and back. On screen the page scales to fit, and on a phone every section opens full-screen with a tap. A headless browser renders the same files to PDF.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>Tech Stack</h4>
+                                <p>Plain HTML and CSS with inline SVG diagrams, one shared script for the screen view, and Playwright for the PDFs. No framework or build step for the pages themselves.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>What I Learned</h4>
+                                <p>A sheet built for paper shouldn't be reflowed for a phone. Showing the real page and letting the reader open one section at a time keeps diagrams intact. Marking every rule of thumb as a starting assumption keeps defaults apart from sourced facts.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="/ai-map/" class="btn btn-card">Open the Map</a>
+                                <a href="/ai-map/pdf/00-overview.pdf" class="btn btn-card-alt">Overview PDF</a>
+                            </div>
+                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
+                        </div>
+                    </article>
+
+                    <article class="card" data-expandable>
+                        <div class="card-content">
                             <h3 class="card-title">Inks&amp;Berry</h3>
                             <p class="card-value">A storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts</p>
                             <p class="card-why">Built so a one-person handmade business can show its work, list upcoming markets and send buyers to wherever it sells, without paying for a hosted shop builder.</p>

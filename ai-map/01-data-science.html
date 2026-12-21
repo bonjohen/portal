@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data science for AI builders · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font:5.8pt var(--mono);color:var(--muted)}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<nav class="snav" aria-label="Sheets in this series"><a href="index.html"><b>00</b>Overview</a><a href="01-data-science.html" aria-current="page"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><a href="03-forward-deployed.html"><b>03</b>Forward deployed</a><a href="04-gtm-engineering.html"><b>04</b>GTM engineering</a><a href="05-ai-operations.html"><b>05</b>AI operations</a><a href="06-tokens-and-cost.html"><b>06</b>Tokens &amp; cost</a><a href="07-keeping-current.html"><b>07</b>Keeping current</a><span class="tools"><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/01-data-science.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a><a href="https://johnboen.com/" aria-label="johnboen.com" title="johnboen.com">johnboen.com</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.map{border:1px solid var(--rule);background:var(--raised)}
+.map svg{display:block;width:100%;height:auto}
+.eq{font:7.1pt/1.35 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+.eq .c{color:var(--muted);font-size:6.4pt}
+.cols3{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(0,.95fr);gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.cols3 h2 i{display:inline-block;width:8px;height:8px;background:var(--ds);margin-right:5px;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:6.8pt;line-height:1.25}
+th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600}
+.note{font-size:6.7pt;color:var(--muted);margin-top:3px}
+.gates td:first-child{white-space:nowrap}
+.cv{list-style:none;margin-top:2px}
+.cv li{padding:2px 0;border-bottom:1px dotted var(--rule)}
+.cv b{font-family:var(--mono);font-size:6.6pt}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.15in;gap:12px;flex:1;min-height:0}
+.leak{counter-reset:k;list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule)}
+.leak li{counter-increment:k;display:grid;grid-template-columns:14px 1fr;gap:4px;padding:2.5px 0;border-bottom:1px dotted var(--rule);break-inside:avoid}
+.leak li::before{content:counter(k);font:600 7pt var(--mono);color:var(--ds)}
+.dark{background:var(--ink);color:var(--paper);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark .big{font:italic 11pt/1.18 var(--serif)}
+.gloss{font-size:6.8pt;line-height:1.27;columns:3;column-gap:14px;column-rule:1px solid var(--rule)}
+.gloss div{break-inside:avoid;margin-bottom:2.5px}
+.gloss b{font-family:var(--mono);font-size:6.5pt}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 01 · data science</div>
+    <h1>Data science for AI builders</h1>
+    <div class="sub">The role that answers questions with data, and builds the labeled eval sets and baselines that every AI pipeline is judged against.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 268" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3F6585"/></marker>
+  </defs>
+  <text x="8" y="12" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">METRIC-SELECTION TREE · START FROM WHAT THE OUTPUT FEEDS, THEN SCORE THE BASELINE ON THE SAME METRIC</text>
+  <!-- root -->
+  <g transform="translate(8 22)"><rect width="112" height="225" fill="#3F6585"/>
+    <text x="8" y="18" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">What does</text>
+    <text x="8" y="32" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">the output</text>
+    <text x="8" y="46" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">feed?</text>
+    <g font-size="7.6" fill="#E6ECF2"><text x="8" y="68">Pick the metric</text><text x="8" y="79">before pulling data.</text><text x="8" y="96">Write the target</text><text x="8" y="107">and who acts on it.</text><text x="8" y="124">Score a dumb</text><text x="8" y="135">baseline on it first.</text><text x="8" y="152">Report it ± interval,</text><text x="8" y="163">by slice.</text></g>
+    <text x="8" y="206" font-family="Geist Mono, monospace" font-size="6.6" fill="#D2DCE6">one metric decides;</text><text x="8" y="216" font-family="Geist Mono, monospace" font-size="6.6" fill="#D2DCE6">others guard</text>
+  </g>
+  <path d="M120 44H130V222" fill="none" stroke="#3F6585" stroke-width="1.4"/>
+  <g stroke="#3F6585" stroke-width="1.4" marker-end="url(#ab)"><path d="M130 44H139"/><path d="M130 89H139"/><path d="M130 134H139"/><path d="M130 179H139"/><path d="M130 224H139"/></g>
+  <g stroke="#3F6585" stroke-width="1.4" marker-end="url(#ab)"><path d="M306 44H315"/><path d="M306 89H315"/><path d="M306 134H315"/><path d="M306 179H315"/><path d="M306 224H315"/></g>
+
+  <!-- rows: question | leaf | rule -->
+  <g font-size="7.6" fill="#14161A">
+    <g transform="translate(140 23)"><rect width="166" height="42" fill="#FBF9F4" stroke="#3F6585"/><text x="7" y="14" font-weight="600">A yes/no label, and</text><text x="7" y="25" font-weight="600">positives are rare?</text><text x="7" y="36" fill="#62666D" font-family="Geist Mono, monospace" font-size="6.6">fraud, churn, defects</text></g>
+    <g transform="translate(140 68)"><rect width="166" height="42" fill="#FBF9F4" stroke="#3F6585"/><text x="7" y="14" font-weight="600">A probability that sets a</text><text x="7" y="25" font-weight="600">threshold or routes work?</text><text x="7" y="36" fill="#62666D" font-family="Geist Mono, monospace" font-size="6.6">risk, confidence, triage</text></g>
+    <g transform="translate(140 113)"><rect width="166" height="42" fill="#FBF9F4" stroke="#3F6585"/><text x="7" y="14" font-weight="600">A number?</text><text x="7" y="25" fill="#62666D">amount, time, count</text><text x="7" y="36" fill="#62666D" font-family="Geist Mono, monospace" font-size="6.6">forecast, estimate</text></g>
+    <g transform="translate(140 158)"><rect width="166" height="42" fill="#FBF9F4" stroke="#3F6585"/><text x="7" y="14" font-weight="600">A ranked list?</text><text x="7" y="25" fill="#62666D">order matters, top k seen</text><text x="7" y="36" fill="#62666D" font-family="Geist Mono, monospace" font-size="6.6">search, retrieval, recs</text></g>
+    <g transform="translate(140 203)"><rect width="166" height="42" fill="#FBF9F4" stroke="#3F6585"/><text x="7" y="14" font-weight="600">A change to a live</text><text x="7" y="25" font-weight="600">product or process?</text><text x="7" y="36" fill="#62666D" font-family="Geist Mono, monospace" font-size="6.6">A/B test, staged rollout</text></g>
+  </g>
+  <g>
+    <g transform="translate(316 23)"><rect width="128" height="42" fill="#3F6585"/><text x="7" y="16" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Precision, recall</text><text x="7" y="29" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">PR AUC (AP)</text><text x="7" y="38" fill="#D2DCE6" font-family="Geist Mono, monospace" font-size="6.4">formulas on back</text></g>
+    <g transform="translate(316 68)"><rect width="128" height="42" fill="#3F6585"/><text x="7" y="16" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Brier score</text><text x="7" y="29" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">calibration, ECE</text><text x="7" y="38" fill="#D2DCE6" font-family="Geist Mono, monospace" font-size="6.4">curve on back</text></g>
+    <g transform="translate(316 113)"><rect width="128" height="42" fill="#3F6585"/><text x="7" y="16" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">MAE, RMSE</text><text x="7" y="29" fill="#E6ECF2" font-size="7.2">in the target's units</text><text x="7" y="38" fill="#D2DCE6" font-family="Geist Mono, monospace" font-size="6.4">formulas on back</text></g>
+    <g transform="translate(316 158)"><rect width="128" height="42" fill="#3F6585"/><text x="7" y="16" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">MRR, nDCG@k</text><text x="7" y="29" fill="#E6ECF2" font-size="7.2">plus recall@k for RAG</text><text x="7" y="38" fill="#D2DCE6" font-family="Geist Mono, monospace" font-size="6.4">k = what users see</text></g>
+    <g transform="translate(316 203)"><rect width="128" height="42" fill="#3F6585"/><text x="7" y="16" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Effect size</text><text x="7" y="29" fill="#FBF9F4" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">+ 95% interval</text><text x="7" y="38" fill="#D2DCE6" font-family="Geist Mono, monospace" font-size="6.4">never p alone</text></g>
+  </g>
+  <g font-size="8.1" fill="#14161A">
+    <g transform="translate(452 23)"><text y="10">Set the threshold by what each error costs; report recall at a</text><text y="20">fixed precision. Compare AP to the positive rate, not to 0.5.</text><text y="30" fill="#62666D">Balanced classes: accuracy, F1 and ROC AUC are fine.</text><text y="40" fill="#62666D">Trap: accuracy. At 1% positives, always saying no scores 99%.</text></g>
+    <g transform="translate(452 68)"><text y="10" font-family="Geist Mono, monospace" font-size="7.7">Brier = Σ(p − outcome)² / n · 0 best</text><text y="20">Fix: Platt on small sets, isotonic at ~1k+ rows <a href="https://scikit-learn.org/stable/modules/calibration.html"><tspan class="src" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">[scikit-learn]</tspan></a>,</text><text y="30">temperature scaling for multiclass. Fit it on held-out data.</text><text y="40" fill="#62666D">Trap: high AUC says nothing about calibration.</text></g>
+    <g transform="translate(452 113)"><text y="10">MAE when every unit of error costs the same; RMSE when big</text><text y="20">misses cost more. RMSE suits normal-shaped errors, MAE</text><text y="30">heavier tails. RMSE ≫ MAE means a few big misses.</text><text y="40" fill="#62666D">Trap: no naive baseline. Score the mean or last value too.</text></g>
+    <g transform="translate(452 158)"><text y="10" font-family="Geist Mono, monospace" font-size="7.7">MRR = mean of 1/rank of first hit (0 if none)</text><text y="20" font-family="Geist Mono, monospace" font-size="7.7">nDCG = DCG/ideal DCG · DCG = Σ rel<tspan font-size="5.4" dy="1.5">i</tspan><tspan dy="-1.5"> / log₂(i+1)</tspan></text><text y="30">Other common gain: 2<tspan font-size="5.4" dy="-3">rel</tspan><tspan dy="3"> − 1 instead of rel </tspan><a href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain"><tspan class="src" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">[Wikipedia, DCG]</tspan></a></text><text y="40" fill="#62666D">Worked: first hits at ranks 1, 3, none → (1 + .33 + 0)/3 = .44</text></g>
+    <g transform="translate(452 203)"><text y="10" font-family="Geist Mono, monospace" font-size="7.7">lift ± 1.96·√(p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂)</text><text y="20">Worked: 10.0% vs 11.0%, 15k per arm → +1.0 pt,</text><text y="30">95% CI +0.3 to +1.7 pts (pooled z ≈ 2.8).</text><text y="40" fill="#C2410C" font-weight="600">Ship only if the low end clears the smallest lift worth it.</text></g>
+  </g>
+  <text x="8" y="262" font-family="Geist Mono, monospace" font-size="6.8" fill="#3F6585">DS owns the question and the yardstick (eval set, rubric, baseline, targets); AI engineering, sheet 02, owns the system measured by it.</text>
+</svg>
+</div>
+
+<div class="cols3">
+  <div>
+    <h2><i></i>Statistics essentials</h2>
+    <div class="eq">x̄ = Σx<sub>i</sub> / n &nbsp;&nbsp; s² = Σ(x<sub>i</sub> − x̄)² / (n − 1)</div>
+    <div class="eq">SE(x̄) = s/√n &nbsp; SE(p̂) = √(p̂(1−p̂)/n)</div>
+    <div class="eq">95% CI ≈ estimate ± 1.96 · SE<br><span class="c">small n or p̂ near 0/1: use a Wilson interval</span></div>
+    <div class="eq">z = (p̂<sub>B</sub> − p̂<sub>A</sub>) / √( p̄(1 − p̄)(1/n<sub>A</sub> + 1/n<sub>B</sub>) )<br><span class="c">p̄ = pooled rate (x<sub>A</sub>+x<sub>B</sub>)/(n<sub>A</sub>+n<sub>B</sub>)</span></div>
+    <div class="eq">n per arm = 2σ²(z<sub>1−α/2</sub> + z<sub>1−β</sub>)² / δ²<br><em>≈ 16σ² / δ²</em> <span class="c">at α = .05 two-sided, power .8</span><br><span class="c">binary: σ² = p(1 − p). 10% base, +1 pt lift → ≈14–15k per arm</span></div>
+    <p class="note" style="color:var(--ink)"><b>p-value</b> = how odd the data would be if there were no effect. Not the chance the idea is true, not the size. <a class="src" href="https://www.stat.purdue.edu/news/2016/ASA_Pvalue1.html">[ASA statement, 2016]</a></p>
+  </div>
+  <div>
+    <h2><i></i>Model chooser</h2>
+    <table>
+      <thead><tr><th>PROBLEM</th><th>FIRST TRY</th><th>STEP UP TO</th></tr></thead>
+      <tbody>
+        <tr><td>Class, tabular</td><td>Logistic regression</td><td>Gradient-boosted trees</td></tr>
+        <tr><td>Number, tabular</td><td>Ridge; Lasso if few matter</td><td>Gradient-boosted trees</td></tr>
+        <tr><td>Text label</td><td>Linear on word counts</td><td>Embeddings + linear head</td></tr>
+        <tr><td>Groups, no labels</td><td>k-means (k known)</td><td>Gaussian mixture</td></tr>
+        <tr><td>Too many columns</td><td>PCA</td><td>Selection inside CV</td></tr>
+        <tr><td>Rare events</td><td>Rules + logistic, class weights</td><td>Boosted trees; judge by PR AUC</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Baseline first: majority class, the mean, last value or the current rule. Medium tabular data (~10k rows): tree ensembles still tend to beat deep nets <a class="src" href="https://arxiv.org/abs/2207.08815">[Grinsztajn et al., 2022]</a>. Under ~50 rows, get more data <span class="sa">starting assumption</span>.</p>
+  </div>
+  <div>
+    <h2><i></i>Diagnose a model</h2>
+    <div class="eq">E[(y − f̂)²] = Bias² + Var + σ²<br><span class="c">σ² = noise no model can remove</span></div>
+    <table>
+      <thead><tr><th>SYMPTOM</th><th>CAUSE</th><th>DO THIS</th></tr></thead>
+      <tbody>
+        <tr><td>Train ≫ val</td><td>Variance</td><td>More data, regularize</td></tr>
+        <tr><td>Both poor</td><td>Bias</td><td>Better features</td></tr>
+        <tr><td>CV great, live poor</td><td>Leakage, drift</td><td>Checklist below; PSI</td></tr>
+        <tr><td>Folds disagree</td><td>Too few rows</td><td>Mean ± spread</td></tr>
+        <tr><td>One slice bad</td><td>Mix hides it</td><td>Score by slice</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b style="color:var(--ink)">Split:</b> stratified for rare classes, group k-fold when rows share a user or doc, past → future for time order (no shuffle). Tune inside CV; touch the test set once.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Data leakage checklist <span class="lab">info that won't exist at prediction time</span></h2>
+    <ol class="leak">
+      <li><span><b>Split first.</b> Fit scalers, imputers, encoders and feature selection on train only, in a pipeline CV refits per fold.</span></li>
+      <li><span><b>Point-in-time joins.</b> Only values as they stood at prediction time.</span></li>
+      <li><span><b>No post-outcome fields</b> such as close dates or refund flags.</span></li>
+      <li><span><b>Group splits.</b> One user or account never on both sides.</span></li>
+      <li><span><b>Dedupe across splits</b>, including near-duplicate text.</span></li>
+      <li><span><b>Target encodings out-of-fold</b>, never on the full set.</span></li>
+      <li><span><b>Too good to be true?</b> Check top features for stand-ins for the label, like IDs or timestamps.</span></li>
+      <li><span><b>Keep eval rows out</b> of prompts, few-shot examples, fine-tunes and judge examples.</span></li>
+    </ol>
+    <h2 style="margin-top:5px">Workflow gates</h2>
+    <table class="gates">
+      <thead><tr><th>STAGE</th><th>MOVE ON ONLY WHEN</th><th>GO BACK IF</th></tr></thead>
+      <tbody>
+        <tr><td>1 Question</td><td>Decision, metric, target and owner are written down</td><td>No one would act on the answer</td></tr>
+        <tr><td>2 Data</td><td>Lineage, freshness and base rate are known</td><td>Labels missing or the join drops rows</td></tr>
+        <tr><td>3 Explore</td><td>Raw rows read; nulls and outliers explained</td><td>Base rate is not what was assumed</td></tr>
+        <tr><td>4 Features</td><td>Fit on train only, point-in-time</td><td>Any leakage item above fails</td></tr>
+        <tr><td>5 Model</td><td>Baseline scored; simplest model that beats it</td><td>Nothing beats the baseline</td></tr>
+        <tr><td>6 Evaluate</td><td>Held-out score ± interval, by slice</td><td>A key slice falls below target</td></tr>
+        <tr><td>7 Hand off</td><td>Frozen eval set, rubric, baseline and drift alarms go to <a class="xref" href="02-ai-engineering.html">sheet 02</a></td><td>Live traces drift from the set: resample</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <div class="lab">RULES OF THUMB</div>
+    <div class="big">No baseline, no claim. No interval, no decision.</div>
+    <ul>
+      <li>Write the decision and the metric before pulling data.</li>
+      <li>Fix sample size before the test starts.</li>
+      <li>Report effect size with its interval, by slice.</li>
+      <li>Read raw rows before drawing any chart.</li>
+      <li>A rule that ties the model wins: it's cheaper to run.</li>
+      <li>Ranking quality and calibration are separate checks.</li>
+    </ul>
+    <div class="lab">SHELF LIFE</div>
+    <p style="margin:0">Slow. The statistics here hold for decades; library names and defaults shift yearly. The LLM eval practice on the back moves faster: review it every 6–12 months <span class="sa" style="color:inherit;opacity:.75">starting assumption</span>.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html" class="on">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html">07 Keeping current</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mgrid .wide{grid-column:span 2}
+@media screen and (max-width:820px){.mgrid .wide{grid-column:auto}}
+.mgrid .eq{margin:0;font-size:6.5pt;line-height:1.32;padding:4px 5px}
+.mid3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.mid3 h2 i{display:inline-block;width:8px;height:8px;background:var(--ds);margin-right:5px;vertical-align:1px}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:12px 1fr;gap:4px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.steps li::before{content:counter(s);font:600 7pt var(--mono);color:var(--ds)}
+.pit{list-style:none}
+.pit li{padding:2.5px 0;border-bottom:1px dotted var(--rule)}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) 1.85in;gap:12px;flex:1;min-height:0}
+.ov{list-style:none}
+.ov li{padding:2.5px 0 2.5px 10px;border-bottom:1px dotted var(--rule);position:relative}
+.ov li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:var(--aie)}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 01 · data science, back</div>
+    <h1>Measuring it honestly</h1>
+    <div class="sub">How models and AI pipelines get scored, from the confusion matrix to the judge prompt. Data science writes the yardstick; everyone else gets measured with it.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 202" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <!-- confusion matrix -->
+  <text x="8" y="12" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">CONFUSION MATRIX</text>
+  <text x="152" y="26" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">PREDICTED</text>
+  <text x="106" y="38" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600">+</text>
+  <text x="198" y="38" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600">−</text>
+  <text transform="translate(28 98) rotate(-90)" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">ACTUAL</text>
+  <text x="48" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600">+</text>
+  <text x="48" y="126" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600">−</text>
+  <g font-size="7.4">
+    <rect x="60" y="44" width="92" height="52" fill="#3F6585"/>
+    <text x="106" y="66" text-anchor="middle" fill="#FBF9F4" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TP</text>
+    <text x="106" y="80" text-anchor="middle" fill="#E6ECF2">true positive</text>
+    <rect x="152" y="44" width="92" height="52" fill="#FBF9F4" stroke="#3F6585"/>
+    <text x="198" y="66" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600">FN</text>
+    <text x="198" y="80" text-anchor="middle" fill="#62666D">miss (type II)</text>
+    <rect x="60" y="96" width="92" height="52" fill="#FBF9F4" stroke="#3F6585"/>
+    <text x="106" y="118" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600">FP</text>
+    <text x="106" y="132" text-anchor="middle" fill="#62666D">false alarm (type I)</text>
+    <rect x="152" y="96" width="92" height="52" fill="#E6ECF2" stroke="#3F6585"/>
+    <text x="198" y="118" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TN</text>
+    <text x="198" y="132" text-anchor="middle" fill="#62666D">true negative</text>
+  </g>
+  <!-- brackets -->
+  <g stroke="#14161A" stroke-width="1" fill="none"><path d="M62 154V158H150V154"/><path d="M250 46H254V94H250"/><path d="M250 98H254V146H250"/></g>
+  <g font-family="Geist Mono, monospace" font-size="7.2" fill="#14161A">
+    <text x="62" y="169">precision = TP / (TP + FP)</text>
+    <text x="62" y="180" fill="#62666D" font-size="6.6">"when it says yes, is it right?"</text>
+    <text x="258" y="66">recall, TPR =</text><text x="258" y="77">TP / (TP + FN)</text>
+    <text x="258" y="88" fill="#62666D" font-size="6.6">"how many did it find?"</text>
+    <text x="258" y="118">FPR =</text><text x="258" y="129">FP / (FP + TN)</text>
+    <text x="258" y="140" fill="#62666D" font-size="6.6">specificity = 1 − FPR</text>
+  </g>
+
+  <!-- ROC -->
+  <g transform="translate(336 0)">
+    <text x="0" y="12" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">ROC CURVE</text>
+    <rect x="14" y="22" width="104" height="104" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <path d="M14 126L118 22" stroke="#8A8D93" stroke-dasharray="3 2"/>
+    <path d="M14 126C18 70 40 36 118 22" fill="none" stroke="#3F6585" stroke-width="1.8"/>
+    <circle cx="31" cy="53" r="3.2" fill="#E0531F"/>
+    <text x="70" y="96" font-size="7" fill="#62666D">coin flip</text>
+    <text x="14" y="137" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">FPR →</text>
+    <text transform="translate(9 112) rotate(-90)" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">TPR →</text>
+    <text x="0" y="152" font-size="7.2">AUC = chance a random positive</text>
+    <text x="0" y="162" font-size="7.2">scores above a random negative.</text>
+    <text x="0" y="172" font-size="7.2" fill="#62666D">0.5 = random. Ignores threshold;</text>
+    <text x="0" y="182" font-size="7.2" fill="#62666D">flatters rare classes.</text>
+  </g>
+  <!-- PR -->
+  <g transform="translate(460 0)">
+    <text x="0" y="12" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">PRECISION–RECALL</text>
+    <rect x="14" y="22" width="104" height="104" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <path d="M14 112H118" stroke="#8A8D93" stroke-dasharray="3 2"/>
+    <path d="M14 26C50 28 76 36 92 58C104 76 112 96 118 110" fill="none" stroke="#3F6585" stroke-width="1.8"/>
+    <circle cx="86" cy="51" r="3.2" fill="#E0531F"/>
+    <text x="20" y="108" font-size="7" fill="#62666D">random = positive rate</text>
+    <text x="14" y="137" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">recall →</text>
+    <text transform="translate(9 112) rotate(-90)" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">precision →</text>
+    <text x="0" y="152" font-size="7.2">Area (AP) is the honest</text>
+    <text x="0" y="162" font-size="7.2">summary when positives</text>
+    <text x="0" y="172" font-size="7.2">are rare. Compare it to the</text>
+    <text x="0" y="182" font-size="7.2" fill="#62666D">positive rate, not to 0.5.</text>
+  </g>
+  <!-- calibration / reliability diagram -->
+  <g transform="translate(588 0)">
+    <text x="0" y="12" font-family="Geist Mono, monospace" font-size="7.2" fill="#62666D">CALIBRATION CURVE</text>
+    <rect x="14" y="20" width="146" height="146" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <g stroke="#D9D4C7" stroke-width=".6"><path d="M50.5 20V166M87 20V166M123.5 20V166M14 56.5H160M14 93H160M14 129.5H160"/></g>
+    <path d="M14 166L160 20" stroke="#8A8D93" stroke-dasharray="3 2"/>
+    <path d="M21.3 133.7 L35.9 124.7 L50.5 115.6 L65.1 106.6 L79.7 97.5 L94.3 88.5 L108.9 79.4 L123.5 70.4 L138.1 61.3 L152.7 52.3" fill="none" stroke="#3F6585" stroke-width="1.8"/>
+    <path d="M21.3 164.5 L35.9 161.6 L50.5 154.3 L65.1 133.9 L79.7 104.7 L94.3 81.3 L108.9 52.1 L123.5 31.7 L138.1 24.4 L152.7 21.5" fill="none" stroke="#14161A" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <path d="M146 35V56" stroke="#C2410C" stroke-width="1.2"/>
+    <text x="146" y="67" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">gap</text>
+    <text x="22" y="33" font-size="7.2" font-weight="600" fill="#14161A">under-confident</text>
+    <text x="22" y="42" font-size="6.8" fill="#62666D">says .75, right .92</text>
+    <text x="22" y="51" font-size="6.8" fill="#62666D">(spread out: sharpen)</text>
+    <text x="96" y="128" font-size="7.2" font-weight="600" fill="#3F6585">over-confident</text>
+    <text x="96" y="137" font-size="6.8" fill="#62666D">says .95, right .78</text>
+    <text x="96" y="146" font-size="6.8" fill="#62666D">(squeeze toward .5)</text>
+    <text transform="translate(44 150) rotate(-45)" font-size="6.6" fill="#62666D">perfect</text>
+    <text x="14" y="176" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">predicted confidence →</text>
+    <text transform="translate(9 160) rotate(-90)" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">observed accuracy →</text>
+    <text x="0" y="188" font-family="Geist Mono, monospace" font-size="6.8" fill="#14161A">ECE = Σ (n<tspan font-size="5.2" dy="1.5">b</tspan><tspan dy="-1.5">/N)·|acc</tspan><tspan font-size="5.2" dy="1.5">b</tspan><tspan dy="-1.5"> − conf</tspan><tspan font-size="5.2" dy="1.5">b</tspan><tspan dy="-1.5">|</tspan></text>
+    <text x="0" y="198" font-size="6.8" fill="#62666D">Modern neural nets skew over-confident.</text>
+  </g>
+  <text x="258" y="166" font-family="Geist Mono, monospace" font-size="7" fill="#C2410C">● operating</text>
+  <text x="258" y="176" font-family="Geist Mono, monospace" font-size="7" fill="#C2410C">point: set by</text>
+  <text x="258" y="186" font-family="Geist Mono, monospace" font-size="7" fill="#C2410C">error costs</text>
+</svg>
+</div>
+
+<div class="mgrid">
+  <div class="eq">F1 = 2PR / (P + R)<br>F<sub>β</sub> = (1+β²)PR/(β²P+R)<br><span class="c">β &gt; 1 weights recall</span></div>
+  <div class="eq">AP = Σ (R<sub>n</sub> − R<sub>n−1</sub>) P<sub>n</sub><br><span class="c">PR AUC without interpolation</span></div>
+  <div class="eq">MAE = Σ|y − ŷ| / n<br>RMSE = √(Σ(y − ŷ)²/n)<br><span class="c">RMSE ≥ MAE; punishes big misses</span></div>
+  <div class="eq wide">Brier = Σ(p − o)² / n <span class="c">0 best; o = 1 if it happened</span><br>ECE worked, 3 bins (n, conf → acc): 200, .3 → .35 · 300, .6 → .55 · 500, .9 → .72<br>= .2·.05 + .3·.05 + .5·.18 = <em>.115</em> <span class="c">the .9 bin is over-confident: fix it first</span></div>
+</div>
+
+<div class="mid3">
+  <div>
+    <h2><i></i>Building eval sets for LLM systems</h2>
+    <ol class="steps">
+      <li><span><b>Sample real traffic</b>, spread across intents and user types. Start near 100 traces. Synthetic cases fill gaps but not frequencies.</span></li>
+      <li><span><b>Error analysis.</b> Read traces, note the first failure in each, group notes into failure modes, count them.</span></li>
+      <li><span><b>Label pass/fail</b> per failure mode, not 1–5 scales. Write the rubric with examples.</span></li>
+      <li><span><b>Double-label a slice</b>; measure agreement before trusting labels.</span></li>
+      <li><span><b>Split.</b> Dev set to iterate on; held-out test touched rarely. For a model-as-judge: ~10–20% for its prompt examples, the rest split dev/test, 30–50 passes and fails in each <a class="src" href="https://hamel.dev/blog/posts/evals-faq/">[Husain, evals FAQ]</a>.</span></li>
+      <li><span><b>Validate the judge</b>: its TPR and TNR against human labels.</span></li>
+      <li><span><b>Refresh:</b> 100+ traces a cycle <span class="sa">starting assumption</span>.</span></li>
+    </ol>
+    <div class="eq">Cohen's κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)<br><span class="c">p<sub>o</sub> observed, p<sub>e</sub> chance agreement. .61–.80 substantial, &gt;.80 near perfect: opinion, and rare labels pull κ down <a class="src" href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">[Landis &amp; Koch, 1977]</a>. Krippendorff α ≥ .80 reliable, .667–.80 tentative; any number of raters.</span></div>
+  </div>
+  <div>
+    <h2><i></i>Drift detection</h2>
+    <div class="eq">PSI = Σ<sub>i</sub> (A<sub>i</sub> − E<sub>i</sub>) · ln(A<sub>i</sub> / E<sub>i</sub>)<br><span class="c">E = reference share in bin i, A = current share; bins from reference quantiles</span></div>
+    <table>
+      <tbody>
+        <tr><td>&lt; 0.10</td><td>no real shift</td></tr>
+        <tr><td>0.10–0.25</td><td>some shift: look closer</td></tr>
+        <tr><td>≥ 0.25</td><td>large shift: act, retrain or re-eval</td></tr>
+      </tbody>
+    </table>
+    <p class="note">A credit-scoring rule of thumb <a class="src" href="https://arxiv.org/pdf/2303.01227">[du Pisanie et al., 2023]</a> that ignores sample size and bin count. An empty bin makes PSI infinite: floor the shares.</p>
+    <div class="eq">KS: D = sup<sub>x</sub> |F<sub>ref</sub>(x) − F<sub>now</sub>(x)|<br>shift at α = .05 if<br>D &gt; 1.358 · √((n+m)/(nm))</div>
+    <p class="note">Large n makes tiny shifts significant: alarm on D or PSI, not p alone.</p>
+    <p style="margin-top:3px"><b>Watch in LLM pipelines:</b> input length, intent mix, embedding distance from the eval set, judge pass rate, tokens per task.</p>
+    <h3 style="margin-top:5px">When an alarm fires</h3>
+    <ol class="steps">
+      <li><span>Rule out a pipeline bug first.</span></li>
+      <li><span>Score a fresh live sample on the rubric.</span></li>
+      <li><span>Held: move the reference. Fell: refresh, fix.</span></li>
+    </ol>
+  </div>
+  <div>
+    <h2><i></i>Experiment pitfalls</h2>
+    <ul class="pit">
+      <li><b>Peeking.</b> Stopping at the first p &lt; .05 inflates false positives; one simulation of a do-nothing change hit 26% at a nominal 5% <a class="src" href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">[Evan Miller, A/B peeking]</a>. Fix n first, or use a sequential design.</li>
+      <li><b>Many comparisons.</b> m metrics at α → about α·m false hits. Bonferroni: α/m each. Benjamini–Hochberg: largest k with p<sub>(k)</sub> ≤ k·q/m.</li>
+      <li><b>Sample ratio mismatch.</b> Check arm counts with a chi-square test (one large platform flags at p &lt; .0005 <a class="src" href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/">[Microsoft Research, SRM]</a>). Don't read results until it's explained.</li>
+      <li><b>Wrong unit.</b> Randomize by user, analyze by request, and the SE comes out too small.</li>
+      <li><b>Slicing after the fact.</b> A segment found in the data is a new hypothesis. An offline gain is a prediction: confirm it live.</li>
+    </ul>
+    <h3 style="margin-top:5px">How big an eval set?</h3>
+    <div class="eq">margin ≈ 1.96 √( p(1 − p) / n )<br><span class="c">pass rate near 50%:</span> n = 100 → ±10 pts<br>n = 400 → ±5 · n = 1000 → ±3<br><span class="c">0 failures in n → true rate may still be up to 3/n (95%)</span></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Where DS meets AI engineering</h2>
+    <table>
+      <thead><tr><th>AI QUESTION</th><th>TREAT IT AS</th><th>MEASURE</th></tr></thead>
+      <tbody>
+        <tr><td>Is the judge right?</td><td>A classifier</td><td>TPR, TNR vs people</td></tr>
+        <tr><td>Send to the big model?</td><td>A threshold</td><td>Calibration, Brier</td></tr>
+        <tr><td>Bad answer: retrieval?</td><td>A ranking</td><td>Recall@k, MRR</td></tr>
+        <tr><td>Did the prompt help?</td><td>An experiment</td><td>Lift ± CI, live</td></tr>
+        <tr><td>Is it cheaper?</td><td>A ratio</td><td>Cost per accepted, bootstrap CI</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Failure modes</h2>
+    <table>
+      <thead><tr><th>FAILURE</th><th>SIGN</th><th>GUARD</th></tr></thead>
+      <tbody>
+        <tr><td>Metric chosen late</td><td>Story fits any result</td><td>Write metric and n before running</td></tr>
+        <tr><td>Eval leaks</td><td>Score jumps, users don't notice</td><td>Hash and dedupe; fresh test split</td></tr>
+        <tr><td>Stale set</td><td>Passes rise, complaints rise</td><td>Sample live traces each cycle</td></tr>
+        <tr><td>Unchecked judge</td><td>Judge and people disagree</td><td>TPR/TNR on human labels</td></tr>
+        <tr><td>Accuracy on rare class</td><td>High score, nothing found</td><td>PR AUC, recall at set precision</td></tr>
+        <tr><td>Overconfident scores</td><td>Bad routing, wasted calls</td><td>Calibrate; track Brier</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <div class="lab">WHAT CHANGES</div>
+    <ul>
+      <li>Judge models, judge prompts</li>
+      <li>Eval tools, trace formats</li>
+      <li>What one agent trace holds</li>
+      <li>Synthetic test case quality</li>
+    </ul>
+    <div class="lab">WHAT HOLDS</div>
+    <ul>
+      <li>Confusion matrix, intervals</li>
+      <li>Sample size math</li>
+      <li>Leakage and split rules</li>
+      <li>Your labeled set and its rubric</li>
+    </ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit;letter-spacing:0">starting assumption</span></div>
+    <p style="margin:0">Formulas: decades. LLM eval habits: 6–12 months.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html" class="on">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html">07 Keeping current</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>

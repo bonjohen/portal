@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping current · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<nav class="snav" aria-label="Sheets in this series"><a href="index.html"><b>00</b>Overview</a><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><a href="03-forward-deployed.html"><b>03</b>Forward deployed</a><a href="04-gtm-engineering.html"><b>04</b>GTM engineering</a><a href="05-ai-operations.html"><b>05</b>AI operations</a><a href="06-tokens-and-cost.html"><b>06</b>Tokens &amp; cost</a><a href="07-keeping-current.html" aria-current="page"><b>07</b>Keeping current</a><span class="tools"><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/07-keeping-current.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a><a href="https://johnboen.com/" aria-label="johnboen.com" title="johnboen.com">johnboen.com</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.fig{border:1px solid var(--rule);background:var(--raised)}
+.fig svg{display:block;width:100%;height:auto}
+.three{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,.9fr) minmax(0,1.23fr);gap:11px}
+.three>div+div{border-left:1px solid var(--rule);padding-left:11px}
+.terms{font-size:6.8pt;line-height:1.26}
+.terms div{display:grid;grid-template-columns:auto 1fr;gap:5px;padding:1.6px 0;border-bottom:1px dotted var(--rule)}
+.terms b{font:600 6.4pt/1.3 var(--mono)}
+.terms .f{font:6pt/1.3 var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.terms div.r3{grid-template-columns:.74in 1fr auto}
+.eq{font:7.4pt/1.35 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:5px 6px;margin:3px 0 5px}
+.eq em{font-style:normal;color:var(--signal-text)}
+.eq .c{color:var(--muted);font-size:6.4pt}
+.scale{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;font-size:6.8pt;margin-bottom:4px}
+.scale span:nth-child(odd){font:600 6.3pt/1.4 var(--mono);color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:6.8pt;line-height:1.24}
+th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600}
+.nw{white-space:nowrap}
+.asof{font:600 5.8pt var(--mono);color:var(--signal-text);letter-spacing:.03em}
+.src{font:5.8pt var(--mono);color:var(--muted)}
+.lower>div+div{border-left:1px solid var(--rule);padding-left:12px}
+ol.chk{list-style:none;counter-reset:c}
+ol.chk li{counter-increment:c;display:grid;grid-template-columns:13px 1fr;gap:3px;padding:1.6px 0;border-bottom:1px dotted var(--rule)}
+ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal-text)}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.5in;gap:12px;flex:1;min-height:0;border-top:1.5px solid var(--ink);padding-top:7px}
+.ink{background:var(--ink);color:var(--paper);padding:8px 9px}
+.ink h2{color:var(--paper)}
+.ink .lab{color:#9A9EA5;margin-top:4px}
+.ink ul{list-style:none;margin:2px 0 3px}
+.ink li{padding:1.4px 0 1.4px 9px;position:relative}
+.ink li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:#ECE8DF}
+.ink li.hot::before{background:var(--signal)}
+.ink .big{font:italic 11.5pt/1.18 var(--serif);margin:2px 0 5px}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 07 · keeping current</div>
+    <h1>Keeping current</h1>
+    <div class="sub">The field shifts in a significant way every 2–3 months. Notice each change, judge it on your own evals, and swap it in without breaking a pipeline that people rely on.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="fig">
+<svg viewBox="0 0 760 292" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="ai" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker>
+    <marker id="ag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8A8D93"/></marker>
+    <marker id="as" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+  </defs>
+  <text x="10" y="16" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">THE ADOPTION PIPELINE · every new model, feature or price change takes this path · times and steps are a ◇ starting assumption</text>
+
+  <!-- radar feed -->
+  <g font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">
+    <rect x="10" y="26" width="196" height="44" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <text x="16" y="37" font-weight="600" fill="#14161A">CHANGE RADAR</text>
+    <text x="16" y="48">changelogs · model cards · deprecations</text>
+    <text x="16" y="57">status pages · leaderboards · preprints</text>
+    <text x="16" y="66">standards bodies · practitioner forums</text>
+  </g>
+  <path d="M58 70V102" stroke="#8A8D93" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ag)"/>
+
+  <!-- forced change -->
+  <rect x="236" y="26" width="244" height="44" fill="#FBF9F4" stroke="#14161A" stroke-dasharray="3 2"/>
+  <text x="244" y="39" font-size="8" font-weight="600" fill="#14161A">Forced change: a retirement notice</text>
+  <text x="244" y="51" font-size="7" fill="#62666D">Jumps the queue at triage with a deadline,</text>
+  <text x="244" y="61" font-size="7" fill="#62666D">but never skips the eval gate.</text>
+    <path d="M258 70V102" stroke="#14161A" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ai)"/>
+
+  <text x="510" y="38" font-family="Geist Mono, monospace" font-size="6.8" font-weight="600" fill="#14161A">AT EACH GATE ASK ONE QUESTION</text>
+  <text x="510" y="50" font-size="7.2" fill="#62666D">2 Worth an eval run?  3 Better on your set?</text>
+  <text x="510" y="61" font-size="7.2" fill="#62666D">4 Same format and cost live?  5 Canary clean?</text>
+
+  <!-- stages -->
+  <g font-size="7">
+    <g transform="translate(10 104)"><rect width="96" height="56" fill="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#F4F1EA">1 Watch</text><text x="7" y="29" fill="#C9CCD1">Scan the radar on a</text><text x="7" y="39" fill="#C9CCD1">schedule. Log every</text><text x="7" y="49" fill="#C9CCD1">item with a date.</text></g>
+    <g transform="translate(116 104)"><rect width="96" height="56" fill="#FBF9F4" stroke="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">2 Triage</text><text x="7" y="29" fill="#62666D">Score reach × impact</text><text x="7" y="39" fill="#62666D">× confidence ÷ effort.</text><text x="7" y="49" fill="#62666D">Minutes, not hours.</text></g>
+    <g transform="translate(222 104)"><rect width="96" height="56" fill="#E0531F"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">3 Test on evals</text><text x="7" y="29" fill="#14161A">Your set, your judge,</text><text x="7" y="39" fill="#14161A">same prompts. Quality,</text><text x="7" y="49" fill="#14161A">cost and latency.</text></g>
+    <g transform="translate(328 104)"><rect width="96" height="56" fill="#FBF9F4" stroke="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">4 Shadow run</text><text x="7" y="29" fill="#62666D">Copy live inputs to</text><text x="7" y="39" fill="#62666D">the new path. Users</text><text x="7" y="49" fill="#62666D">never see its output.</text></g>
+    <g transform="translate(434 104)"><rect width="96" height="56" fill="#FBF9F4" stroke="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">5 Staged rollout</text><text x="7" y="29" fill="#62666D">Flag a small canary,</text><text x="7" y="39" fill="#62666D">then widen. Compare</text><text x="7" y="49" fill="#62666D">canary vs control.</text></g>
+    <g transform="translate(540 104)"><rect width="96" height="56" fill="#FBF9F4" stroke="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">6 Adopt</text><text x="7" y="29" fill="#62666D">New default in config.</text><text x="7" y="39" fill="#62666D">Reset cost and eval</text><text x="7" y="49" fill="#62666D">baselines.</text></g>
+    <g transform="translate(646 104)"><rect width="104" height="56" fill="#FBF9F4" stroke="#14161A"/><text x="7" y="15" font-size="9" font-weight="600" fill="#14161A">7 Retire old path</text><text x="7" y="29" fill="#62666D">Delete old prompts,</text><text x="7" y="39" fill="#62666D">code and flags before</text><text x="7" y="49" fill="#62666D">the shutdown date.</text></g>
+  </g>
+  <g stroke="#14161A" stroke-width="1.3">
+    <path d="M106 132H114" marker-end="url(#ai)"/><path d="M212 132H220" marker-end="url(#ai)"/><path d="M318 132H326" marker-end="url(#ai)"/>
+    <path d="M424 132H432" marker-end="url(#ai)"/><path d="M530 132H538" marker-end="url(#ai)"/><path d="M636 132H644" marker-end="url(#ai)"/>
+  </g>
+  <!-- time boxes -->
+  <g font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">
+    <text x="10" y="172">weekly, ~30 min</text><text x="116" y="172">≤15 min / item</text><text x="222" y="172" fill="#C2410C" font-weight="600">hours · the gate</text>
+    <text x="328" y="172">days of traffic</text><text x="434" y="172">5% → 25% → 100%</text><text x="540" y="172">one release</text><text x="646" y="172">before shutdown</text>
+  </g>
+
+  <!-- exits -->
+  <g stroke="#8A8D93" stroke-width="1.2" stroke-dasharray="3 2">
+    <path d="M164 176V226" marker-end="url(#ag)"/>
+    <path d="M270 176V226" stroke="#E0531F" stroke-dasharray="0" marker-end="url(#as)"/>
+    <path d="M376 176V226" marker-end="url(#ag)"/>
+    <path d="M482 176V226" marker-end="url(#ag)"/>
+  </g>
+  <g font-size="6.8" fill="#62666D">
+    <text x="168" y="190">low score:</text><text x="168" y="199">park it</text>
+    <text x="274" y="190" fill="#C2410C">not better on</text><text x="274" y="199" fill="#C2410C">your set: reject</text>
+    <text x="380" y="190">format or cost</text><text x="380" y="199">surprise: retest</text>
+    <text x="486" y="190">canary alarm:</text><text x="486" y="199">flag off, roll back</text>
+  </g>
+  <rect x="116" y="228" width="420" height="40" fill="#F4F1EA" stroke="#8A8D93"/>
+  <text x="124" y="241" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#14161A">PARK / REJECT LOG</text>
+  <text x="124" y="253" font-size="7" fill="#62666D">One dated line per item: what changed, score, eval run id, reason.</text>
+  <text x="124" y="263" font-size="7" fill="#62666D">A rejected model can win after the next price cut; keep the evidence.</text>
+  <path d="M128 228V180" fill="none" stroke="#8A8D93" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ag)"/>
+  <text x="122" y="206" text-anchor="end" font-size="6.6" fill="#62666D" font-family="Geist Mono, monospace">re-triage</text>
+  <text x="122" y="215" text-anchor="end" font-size="6.6" fill="#62666D" font-family="Geist Mono, monospace">monthly</text>
+  <path d="M698 176V246H540" fill="none" stroke="#14161A" stroke-width="1.2" marker-end="url(#ai)"/>
+  <text x="560" y="230" font-size="6.8" fill="#62666D">retired path's evals</text>
+  <text x="560" y="239" font-size="6.8" fill="#62666D">and costs stay on file</text>
+  <text x="10" y="284" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">Rule: a change that reaches users went through stage 3. A change that never leaves stage 2 cost you fifteen minutes, which is the point.</text>
+</svg>
+</div>
+
+<div class="three">
+  <div>
+    <h2>The change radar</h2>
+    <div class="terms">
+      <div class="r3"><b>Changelogs</b><span>Features, params, limits</span><span class="f">weekly</span></div>
+      <div class="r3"><b>Pricing pages</b><span>Ratios, tiers, tool fees</span><span class="f">monthly</span></div>
+      <div class="r3"><b>Deprecations</b><span>Dates you must meet</span><span class="f">weekly</span></div>
+      <div class="r3"><b>Status pages</b><span>Incidents, bad regions</span><span class="f">alert</span></div>
+      <div class="r3"><b>Model cards</b><span>Evals, limits, intended use</span><span class="f">release</span></div>
+      <div class="r3"><b>Leaderboards</b><span>A hint at rank, not proof</span><span class="f">monthly</span></div>
+      <div class="r3"><b>Preprints</b><span>Techniques months early</span><span class="f">monthly</span></div>
+      <div class="r3"><b>Standards</b><span>Protocols, rules, audits</span><span class="f">quarterly</span></div>
+      <div class="r3"><b>Own logs</b><span>Drift, cost creep</span><span class="f">daily</span></div>
+    </div>
+    <p style="margin-top:3px"><b>Links on the back.</b> One inbox; a small model tags, you read tags. Cadence: <span class="sa">starting assumption</span></p>
+  </div>
+  <div>
+    <h2>Triage score</h2>
+    <div class="eq">score = <em>R × I × C</em> / E<br><span class="c">R runs/month touched · I impact<br>C confidence · E effort, days</span></div>
+    <div class="scale">
+      <span>IMPACT</span><span>3 · 2 · 1 · 0.5 · 0.25, high → low</span>
+      <span>CONFIDENCE</span><span>100 · 80 · 50%; below = long shot</span>
+    </div>
+    <p>Adapted RICE <a class="src" href="https://www.intercom.com/blog/rice-prioritization">[Intercom RICE blog]</a>. Set I from expected gain in cost per accepted output.</p>
+    <div class="eq">slack = deadline − today<br>&nbsp;&nbsp;− <em>(test + rollout days)</em><br><span class="c">slack ≤ 0 → start now · e.g. 45 − (10 + 21) = 14 days</span></div>
+    <p><b>House rule:</b> rank weekly, test the top two, park the rest with a re-check date. <span class="sa">starting assumption</span></p>
+  </div>
+  <div>
+    <h2>Deprecations <span class="asof">AS OF DEC 2026</span></h2>
+    <table>
+      <thead><tr><th>SOURCE</th><th>STATED MINIMUM NOTICE</th></tr></thead>
+      <tbody>
+        <tr><td>Anthropic</td><td>≥ 60 days, public models; email; retired ID → 404 <a class="src" href="https://platform.claude.com/docs/en/about-claude/model-deprecations">[Anthropic]</a></td></tr>
+        <tr><td>OpenAI</td><td>GA ≥ 6 mo; specialized ≥ 3 mo; preview ~2 wk <a class="src" href="https://developers.openai.com/api/docs/deprecations">[OpenAI]</a></td></tr>
+        <tr><td>Azure Foundry</td><td>GA ≥ 60 days; preview ≥ 15 days; retired → 410 <a class="src" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">[Microsoft]</a></td></tr>
+        <tr><td>Vertex AI</td><td>GA dates published, never moved earlier <a class="src" href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">[Google Cloud]</a></td></tr>
+        <tr><td>MCP spec</td><td>Feature removal ≥ 12 mo after deprecation <a class="src" href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">[MCP changelog]</a></td></tr>
+      </tbody>
+    </table>
+    <ol class="chk" style="margin-top:4px">
+      <li><span>Table of pinned IDs and dates; alert at 90, 30, 7 days. <span class="sa">starting assumption</span></span></li>
+      <li><span>Pin fixed IDs; aliases move. Clouds set their own dates.</span></li>
+      <li><span>Auto-upgrade off (<span class="mono">NoAutoUpgrade</span> on Azure).</span></li>
+      <li><span>No previews in production unless you can swap in 2 weeks.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Types of change and the first move</h2>
+    <table>
+      <thead><tr><th>CHANGE</th><th>WHAT IT CAN BREAK</th><th>FIRST MOVE</th></tr></thead>
+      <tbody>
+        <tr><td>New model tier</td><td>Nothing, until you switch</td><td>Fill in the replacement scorecard; run the eval</td></tr>
+        <tr><td>Price or limit change</td><td>Budgets, routing thresholds</td><td>Recompute cost per task; re-rank the routes</td></tr>
+        <tr><td>Snapshot or alias moves</td><td>Formats, refusals, length</td><td>Pin IDs; schema-check outputs; diff on the eval</td></tr>
+        <tr><td>Built-in feature</td><td>Your code becomes dead weight</td><td>Score it against your code on the same card</td></tr>
+        <tr><td>Protocol or SDK change<br><a class="src" href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">e.g. MCP 2026-07-28 dropped the init handshake</a></td><td>Tool calls, auth, streaming</td><td>Upgrade in the adapter only, behind a flag</td></tr>
+        <tr><td>Retirement notice</td><td>Everything on that ID, on a date</td><td>Forced lane: compute slack, start the pipeline</td></tr>
+        <tr><td>New rule or standard</td><td>Data use, logging, disclosure</td><td>Map to pipelines that touch the data; tell the owner</td></tr>
+        <tr><td>Your own drift</td><td>Quietly, everything</td><td>Add the failing cases to the set; retest</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Is that benchmark gain real?</h2>
+    <div class="eq">SE = √( p(1−p) / n ) <span class="c">· 95% CI = ±1.96·SE</span><br><span class="c">n = 100, p = 0.80 → SE 0.04 → <em>±7.8 pts</em></span></div>
+    <ol class="chk">
+      <li><span>Gap under 2·SE? Noise. Pair both models on the same items.</span></li>
+      <li><span>Public set older than the model? Assume leakage. OpenAI dropped SWE-bench Verified for it <a class="src" href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">[OpenAI, Feb 2026]</a></span></li>
+      <li><span>Task unlike yours? Ignore the rank; run your own set.</span></li>
+    </ol>
+    <div class="terms" style="margin-top:3px">
+      <div><b>MMLU</b><span>Knowledge, 57 subjects</span></div>
+      <div><b>GPQA</b><span>448 expert science Qs; experts 65%, non-experts with web 34% <a class="src" href="https://arxiv.org/abs/2311.12022">[Rein et al. 2023]</a></span></div>
+      <div><b>HumanEval</b><span>Unit tests; pass@k = E[1 − C(n−c,k)/C(n,k)]</span></div>
+      <div><b>SWE-bench</b><span>Real repo issues, edits checked by tests</span></div>
+      <div><b>Arena</b><span>Crowd pair votes, Bradley–Terry rank</span></div>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html" class="on">07 Keeping current</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.mid>div+div{border-left:1px solid var(--rule);padding-left:12px}
+.port{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.port .lab{margin-bottom:2px}
+.cad{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin-top:4px}
+.cad .row{display:grid;grid-template-columns:50px 1fr;gap:6px;padding:2px 5px;background:var(--raised);border-left:3px solid var(--ink)}
+.cad .row b{font:600 6.4pt/1.3 var(--mono)}
+.links{border-top:1.5px solid var(--ink);padding-top:6px}
+.lk>div{display:grid;gap:6px;padding:1px 0;border-bottom:1px dotted var(--rule);font:6.1pt/1.35 var(--mono)}
+.lkp>div{grid-template-columns:.8in 2.75in minmax(0,1fr)}
+.lks{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.lks>div{grid-template-columns:.8in minmax(0,1fr) auto}
+.lk b{font:600 6.3pt/1.35 var(--sans)}
+.lk a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.lk .base{color:var(--muted)}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.3in;gap:12px;flex:1;min-height:0;border-top:1.5px solid var(--ink);padding-top:7px}
+.bottom>div+div:not(.ink){border-left:1px solid var(--rule);padding-left:12px}
+.bar{display:inline-block;height:4px;background:var(--ink);vertical-align:middle}
+.src{font:5.8pt var(--mono);color:var(--muted)}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 07 · keeping current, back</div>
+    <h1>Built to swap</h1>
+    <div class="sub">A new model, prompt or provider should be one config change that your evals check.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+
+<div class="fig">
+<svg viewBox="0 0 760 228" font-family="Geist Sans, Geist, system-ui, sans-serif" role="img" aria-label="Swappable architecture: pipeline steps call one gateway interface; model config, prompt registry, flags and provider adapters sit behind it; schema validation, trace log and the eval gate close the loop">
+  <defs>
+    <marker id="bi" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker>
+    <marker id="bg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8A8D93"/></marker>
+    <marker id="bs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+  </defs>
+  <text x="10" y="14" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">SWAPPABLE ARCHITECTURE · pipelines call one interface; everything that changes lives behind it</text>
+
+  <text x="10" y="34" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">PIPELINE STEPS</text>
+  <g font-size="8">
+    <rect x="10" y="40" width="118" height="27" fill="#FBF9F4" stroke="#14161A"/><text x="17" y="51" font-weight="600">classify_ticket</text><text x="17" y="61" font-size="6.8" fill="#62666D">task id, no model name</text>
+    <rect x="10" y="72" width="118" height="27" fill="#FBF9F4" stroke="#14161A"/><text x="17" y="83" font-weight="600">extract_fields</text><text x="17" y="93" font-size="6.8" fill="#62666D">task id, no model name</text>
+    <rect x="10" y="104" width="118" height="27" fill="#FBF9F4" stroke="#14161A"/><text x="17" y="115" font-weight="600">draft_brief</text><text x="17" y="125" font-size="6.8" fill="#62666D">task id, no model name</text>
+  </g>
+  <path d="M128 86H170" stroke="#14161A" stroke-width="1.4" marker-end="url(#bi)"/>
+  <text x="132" y="80" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">complete()</text>
+
+  <rect x="172" y="22" width="300" height="146" fill="#14161A"/>
+  <text x="182" y="37" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" fill="#F4F1EA">Gateway / adapter layer</text>
+  <g font-size="7.2">
+    <rect x="182" y="44" width="136" height="35" fill="#F4F1EA"/><text x="188" y="55" font-weight="600" fill="#14161A">Model config</text><text x="188" y="65" fill="#62666D">task → model, params, fallback</text><text x="188" y="74" fill="#62666D">in versioned config, not code</text>
+    <rect x="326" y="44" width="136" height="35" fill="#F4F1EA"/><text x="332" y="55" font-weight="600" fill="#14161A">Prompt registry</text><text x="332" y="65" fill="#62666D">id + version + eval score;</text><text x="332" y="74" fill="#62666D">runs log which version ran</text>
+    <rect x="182" y="84" width="136" height="35" fill="#F4F1EA"/><text x="188" y="95" font-weight="600" fill="#14161A">Feature flags</text><text x="188" y="105" fill="#62666D">canary %, kill switch,</text><text x="188" y="114" fill="#62666D">per-tenant override</text>
+    <rect x="326" y="84" width="136" height="35" fill="#F4F1EA"/><text x="332" y="95" font-weight="600" fill="#14161A">Provider adapters</text><text x="332" y="105" fill="#62666D">one per vendor SDK; map</text><text x="332" y="114" fill="#62666D">params, errors, token counts</text>
+    <rect x="182" y="124" width="280" height="36" fill="#F4F1EA"/><text x="188" y="135" font-weight="600" fill="#14161A">Policy: retries with backoff, timeouts, budgets, fallback chain</text><text x="188" y="146" fill="#62666D">On error or over budget, try the next model in config;</text><text x="188" y="155" fill="#62666D">log the reason so the cost of fallback is visible.</text>
+  </g>
+
+  <text x="530" y="34" font-family="Geist Mono, monospace" font-size="7" fill="#62666D">MODELS (swappable)</text>
+  <g font-size="7.6">
+    <rect x="530" y="40" width="108" height="23" fill="#FBF9F4" stroke="#5E7036"/><text x="537" y="54.5" font-weight="600">Hosted provider A</text>
+    <rect x="530" y="68" width="108" height="23" fill="#FBF9F4" stroke="#5E7036"/><text x="537" y="82.5" font-weight="600">Hosted provider B</text>
+    <rect x="530" y="96" width="108" height="23" fill="#FBF9F4" stroke="#5E7036"/><text x="537" y="110.5" font-weight="600">Open weights, self-host</text>
+    <rect x="530" y="124" width="108" height="23" fill="#FBF9F4" stroke="#5E7036" stroke-dasharray="3 2"/><text x="537" y="138.5" font-weight="600">Candidate (shadow)</text>
+  </g>
+  <g stroke="#5E7036" stroke-width="1.2">
+    <path d="M472 52H526" marker-end="url(#bi)"/><path d="M472 80H526" marker-end="url(#bi)"/><path d="M472 108H526" marker-end="url(#bi)"/>
+    <path d="M472 136H526" stroke-dasharray="3 2" marker-end="url(#bi)"/>
+  </g>
+  <text x="646" y="50" font-size="6.8" fill="#62666D">Pin fixed or dated IDs.</text>
+  <text x="646" y="60" font-size="6.8" fill="#62666D">Record retirement dates</text>
+  <text x="646" y="70" font-size="6.8" fill="#62666D">beside each ID.</text>
+  <text x="646" y="128" font-size="6.8" fill="#62666D">Gets a copy of live</text>
+  <text x="646" y="138" font-size="6.8" fill="#62666D">inputs; output only</text>
+  <text x="646" y="148" font-size="6.8" fill="#62666D">logged and diffed.</text>
+
+  <path d="M584 147V182H472" fill="none" stroke="#14161A" stroke-width="1.3" marker-end="url(#bi)"/>
+  <rect x="300" y="168" width="172" height="27" fill="#FBF9F4" stroke="#14161A"/>
+  <text x="307" y="179" font-size="8" font-weight="600">Schema validation</text>
+  <text x="307" y="189" font-size="6.8" fill="#62666D">reject or repair off-schema replies</text>
+  <path d="M300 182H69V135" fill="none" stroke="#14161A" stroke-width="1.3" marker-end="url(#bi)"/>
+  <text x="76" y="164" font-size="6.8" fill="#62666D">typed result + model, prompt</text>
+  <text x="76" y="173" font-size="6.8" fill="#62666D">version, tokens, ms, cost</text>
+
+  <rect x="530" y="194" width="220" height="30" fill="#F4F1EA" stroke="#74506B"/>
+  <text x="537" y="206" font-size="8" font-weight="600">Trace + cost log <tspan font-weight="400" font-size="6.8" fill="#62666D">every call, version, dollar</tspan></text>
+  <text x="537" y="218" font-size="6.8" fill="#62666D">Sample failures into the eval set monthly.</text>
+  <path d="M472 190H514V202H526" fill="none" stroke="#74506B" stroke-width="1.1" marker-end="url(#bg)"/>
+
+  <rect x="172" y="198" width="300" height="27" fill="#E0531F"/>
+  <text x="180" y="209" font-size="8.4" font-weight="600" fill="#14161A">Eval suite = the gate for every change</text>
+  <text x="180" y="220" font-size="7" fill="#14161A">A config, prompt or flag edit merges only if the suite passes.</text>
+  <path d="M200 198V172" stroke="#E0531F" stroke-width="1.8" marker-end="url(#bs)"/>
+  <path d="M530 216H478" stroke="#74506B" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#bg)"/>
+  <text x="10" y="200" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">Pipelines name a task, never</text>
+  <text x="10" y="210" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">a model. Swap = edit one line.</text>
+</svg>
+</div>
+
+<div class="eq" style="margin:0">complete(task, input, budget) → { output, model_id, prompt_ver, flag, tokens_in, tokens_out, ms, cost, fallback_reason }<br><span class="c">the only call a pipeline makes. Swap test: change one config line in staging and run the suite; anything else you had to edit is a leak.</span></div>
+
+<div class="mid">
+  <div>
+    <h2>Portability checklist</h2>
+    <div class="port">
+      <div>
+        <div class="lab">ABSTRACT BEHIND complete()</div>
+        <ol class="chk">
+          <li><span>Model ID → task id in config</span></li>
+          <li><span>Message format, roles, streaming</span></li>
+          <li><span>Tool schema in, typed result out</span></li>
+          <li><span>Structured output + validation</span></li>
+          <li><span>Error classes → retry, fallback</span></li>
+          <li><span>Token counts, cost per call</span></li>
+          <li><span>Trace fields (OTel GenAI names)</span></li>
+          <li><span>Keys, endpoints, regions</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="lab">KEEP PROVIDER-SPECIFIC</div>
+        <ol class="chk">
+          <li><span>Prompt wording, one per model</span></li>
+          <li><span>Caching <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">[Anthropic</a>, <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI docs]</a></span></li>
+          <li><span>Batch endpoints, discounts</span></li>
+          <li><span>Reasoning budget settings</span></li>
+          <li><span>Built-in tools: wrap, never fake parity</span></li>
+          <li><span>New embedder: re-embed all <a class="src" href="https://www.mongodb.com/docs/voyageai/tutorials/migrate-embedding-model/">[MongoDB docs]</a></span></li>
+          <li><span>Fine-tuned weights</span></li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin-top:3px"><b>Rule:</b> abstract the shape of the call, not its behavior. A lowest-common-denominator wrapper throws away caching and batch savings.</p>
+  </div>
+  <div>
+    <h2>Model replacement scorecard <span class="sa">starting assumption</span></h2>
+    <div class="eq" style="margin-top:0">total = Σ wᵢ·sᵢ / 5 · switch if <em>all gates pass</em> and Δ ≥ 5</div>
+    <table class="sc">
+      <thead><tr><th>CRITERION</th><th>W</th><th>MUST-PASS GATE</th><th>OLD 1–5</th><th>NEW</th></tr></thead>
+      <tbody>
+        <tr><td>Quality</td><td class="n">30</td><td>Not worse than old beyond paired 95% CI</td><td class="n">3</td><td class="n">4</td></tr>
+        <tr><td>Cost</td><td class="n">20</td><td>Cost per accepted output ≤ budget, tool fees in</td><td class="n">3</td><td class="n">4</td></tr>
+        <tr><td>Tool reliability</td><td class="n">15</td><td>Schema-valid tool calls ≥ 99% on replayed traces</td><td class="n">4</td><td class="n">4</td></tr>
+        <tr><td>Speed</td><td class="n">10</td><td>p95 latency ≤ your SLO</td><td class="n">4</td><td class="n">3</td></tr>
+        <tr><td>Context</td><td class="n">10</td><td>p99 input + output fits, 20% headroom</td><td class="n">3</td><td class="n">4</td></tr>
+        <tr><td>Security</td><td class="n">10</td><td>Data terms meet policy; injection suite passes</td><td class="n">4</td><td class="n">4</td></tr>
+        <tr><td>Migration</td><td class="n">5</td><td>≤ one sprint; rollback is a flag flip</td><td class="n">5</td><td class="n">3</td></tr>
+        <tr class="tot"><td>Total</td><td class="n">100</td><td>Example: gates pass, +8 → switch</td><td class="n">69</td><td class="n" style="color:var(--signal-text)">77</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">s = 1–5 from your eval and logs. A failed gate is a no at any total. Use the same card for a built-in feature against your own code.</p>
+  </div>
+</div>
+
+<div class="links">
+  <h2>Direct links <span class="asof">AS OF DEC 2026</span> <span class="lab">· BASE URL + PATH</span></h2>
+  <div class="lk lkp"><div><b>Status pages</b><span class="base">live incidents</span><span><a href="https://status.claude.com">status.claude.com</a> · <a href="https://status.openai.com">status.openai.com</a></span></div><div><b>Anthropic</b><span class="base">platform.claude.com/docs/en/</span><span><a href="https://platform.claude.com/docs/en/release-notes/overview">release-notes/overview</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">about-claude/pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">about-claude/model-deprecations</a></span></div><div><b>OpenAI</b><span class="base">developers.openai.com/api/docs/</span><span><a href="https://developers.openai.com/api/docs/changelog">changelog</a> · <a href="https://developers.openai.com/api/docs/pricing">pricing</a> · <a href="https://developers.openai.com/api/docs/deprecations">deprecations</a></span></div><div><b>Gemini API</b><span class="base">ai.google.dev/gemini-api/docs/</span><span><a href="https://ai.google.dev/gemini-api/docs/changelog">changelog</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations">deprecations</a></span></div><div><b>Vertex AI</b><span class="base">docs.cloud.google.com/vertex-ai/generative-ai/docs/</span><span><a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">learn/model-versions</a></span></div><div><b>Azure Foundry</b><span class="base">learn.microsoft.com/en-us/azure/foundry/openai/</span><span><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">concepts/model-retirements</a></span></div></div>
+  <div class="lk lks" style="margin-top:3px"><div><b>MCP spec</b><span><a href="https://modelcontextprotocol.io/specification">modelcontextprotocol.io/specification</a></span><a class="src" href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">rev. 2026-07-28</a></div><div><b>OTel GenAI</b><span><a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></span><span class="src"></span></div><div><b>OWASP LLM</b><span><a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10</a></span><span class="src"></span></div><div><b>NIST RMF</b><span><a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></span><span class="src"><a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">1.0</a> · <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">2.0 draft</a></span></div><div><b>EU AI Act</b><span><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">eur-lex.europa.eu/eli/reg/2024/1689/oj</a></span><span class="src"></span></div><div><b>ISO/IEC 42001</b><span><a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></span><span class="src"></span></div></div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Review frequency by layer <span class="sa">starting assumption</span></h2>
+    <table>
+      <thead><tr><th>LAYER</th><th>REVIEW</th><th>RE-CHECK</th><th>REVIEW EARLY WHEN</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--signal-text)">Models</td><td class="nw"><span class="bar" style="width:36px;background:var(--signal)"></span> monthly</td><td>Rankings, prices, limits, dates</td><td>Release or retirement notice</td></tr>
+        <tr><td class="nw">Systems &amp; agents</td><td class="nw"><span class="bar" style="width:15px"></span> 2–3 mo</td><td>Agent patterns, protocols, frameworks</td><td>Evals drift; spec revision</td></tr>
+        <tr><td>Operations</td><td class="nw"><span class="bar" style="width:12px"></span> quarterly</td><td>Tracing, gateway, cost tools, runbooks</td><td>After any incident</td></tr>
+        <tr><td>Business &amp; GTM</td><td class="nw"><span class="bar" style="width:6px"></span> 2×/year</td><td>Paid workflows, buying process</td><td>A pricing change</td></tr>
+        <tr><td>Data</td><td class="nw"><span class="bar" style="width:3px"></span> yearly</td><td>Permissions, lineage, label quality</td><td>Any new source or data rule</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Same as <a class="xref" href="index.html">sheet 00</a> · bar = reviews per year.</p>
+    <div class="cad">
+      <div class="row"><b>DAILY</b><span>Alerts, date checks, dashboards</span></div>
+      <div class="row"><b>WEEKLY</b><span>30 min triage; test top two</span></div>
+      <div class="row"><b>MONTHLY</b><span>Models; park log; failures → evals</span></div>
+      <div class="row" style="border-color:var(--signal)"><b>QUARTERLY</b><span>Re-baseline all; recompute cost</span></div>
+    </div>
+  </div>
+  <div class="ink">
+    <h2>Rule of thumb</h2>
+    <div class="big" style="font-size:10.5pt">If adopting a better model takes more than a config change and an eval run, fix the architecture first.</div>
+    <div class="lab">EXPECT IN A YEAR <span class="sa">starting assumption</span></div>
+    <ul style="margin-bottom:0">
+      <li class="hot">4–6 significant shifts in quality or price</li>
+      <li>One retirement on a model you use</li>
+    </ul>
+    <div class="lab">SHELF LIFE <span class="sa">starting assumption</span></div>
+    <p>Notices, links, benchmarks: 2–3 mo. Pipeline, adapter, scorecard: years.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html" class="on">07 Keeping current</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
