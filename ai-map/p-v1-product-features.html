@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook V1: adding AI features to a software product · AI role reference</title>
+<!-- OG:START -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Builder&#x27;s Map of AI">
+<meta property="og:title" content="Playbook V1: adding AI features to a software product · AI role reference">
+<meta property="og:description" content="For a software company putting AI into the product its customers pay for. Ship each feature behind a flag with an eval set, and set its price from the heavy users, not the average.">
+<meta property="og:url" content="https://johnboen.com/ai-map/p-v1-product-features.html">
+<meta property="og:image" content="https://johnboen.com/ai-map/og/p-v1-product-features.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://johnboen.com/ai-map/og/p-v1-product-features.png">
+<!-- OG:END -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a><a href="p-p1-own-work.html" class="pb"><b>P1</b>Your own work</a><a href="p-v1-product-features.html" class="pb" aria-current="page"><b>V1</b>AI in your product</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/p-v1-product-features.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+
+
+
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.3in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.hero svg{display:block;width:100%;height:auto}
+.hpanel{border-left:1px solid var(--rule);padding:6px 8px;font-size:6.8pt;line-height:1.25}
+.hpanel h2{margin-bottom:2px}
+.rq{list-style:none;counter-reset:q}
+.rq li{counter-increment:q;display:grid;grid-template-columns:11px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.rq li::before{content:counter(q);font:600 6.8pt var(--mono);color:var(--signal-text)}
+.rq .no{color:var(--muted)}
+.rq .no b{color:var(--ink)}
+.eq{font:7.2pt/1.38 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+table{border-collapse:collapse;width:100%}
+table{font-size:6.7pt;line-height:1.24}th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.tl{list-style:none}
+.tl li{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.tl li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--ink)}
+.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+a.src{color:var(--muted)}
+.dark .sa{color:#9A9EA5}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.lower > div{font-size:7pt;line-height:1.28}
+.dark{background:var(--ink);color:var(--paper);padding:8px 9px}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:3px 0 5px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark a.xref{color:#FF8A57}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook V1 · a vendor's product</div>
+    <h1>AI features in a software product</h1>
+    <div class="sub">For a software company putting AI into the product its customers pay for. Ship each feature behind a flag with an eval set, and set its price from the heavy users, not the average.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+<svg role="img" aria-label="Release path for an AI feature: pick a feature with a measurable outcome, build its eval set from real usage, ship behind a flag to a canary compared against a control, meter cost per user, then release with limits and keep a swap path; gates between the stages, and tenant isolation, AI disclosure and the go-live gate apply throughout." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="vh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+  </defs>
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Release path for one AI feature</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Each stage has a gate. A feature moves right only when its gate passes, and can always move back.</text>
+  <g font-size="6.6" fill="#62666D">
+    <rect x="10" y="48" width="92" height="74" fill="#FBF9F4" stroke="#A07A22"/>
+    <text x="16" y="62" font-size="8" font-weight="600" fill="#14161A">1 Pick</text>
+    <text x="16" y="74">a feature with an</text>
+    <text x="16" y="84">outcome you can</text>
+    <text x="16" y="94">measure per user</text>
+    <text x="16" y="114" font-family="Geist Mono, monospace" font-size="6.4" fill="#A07A22">PRODUCT</text>
+
+    <rect x="112" y="48" width="92" height="74" fill="#FBF9F4" stroke="#3F6585"/>
+    <text x="118" y="62" font-size="8" font-weight="600" fill="#14161A">2 Eval set</text>
+    <text x="118" y="74">from real usage,</text>
+    <text x="118" y="84">run in CI on every</text>
+    <text x="118" y="94">prompt or model change</text>
+    <text x="118" y="114" font-family="Geist Mono, monospace" font-size="6.4" fill="#3F6585">DATA SCIENCE (01)</text>
+
+    <rect x="214" y="48" width="92" height="74" fill="#FBF9F4" stroke="#5E7036" stroke-width="1.6"/>
+    <text x="220" y="62" font-size="8" font-weight="600" fill="#14161A">3 Canary</text>
+    <text x="220" y="74">behind a flag, a few</text>
+    <text x="220" y="84">tenants; compare to a</text>
+    <text x="220" y="94">control, not the total</text>
+    <text x="220" y="114" font-family="Geist Mono, monospace" font-size="6.4" fill="#5E7036">AI ENGINEERING (02)</text>
+
+    <rect x="316" y="48" width="92" height="74" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="322" y="62" font-size="8" font-weight="600" fill="#14161A">4 Meter</text>
+    <text x="322" y="74">cost per user and</text>
+    <text x="322" y="84">per tenant, by</text>
+    <text x="322" y="94">percentile</text>
+    <text x="322" y="114" font-family="Geist Mono, monospace" font-size="6.4" fill="#74506B">TOKENS AND COST (04)</text>
+
+    <rect x="418" y="48" width="92" height="74" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="424" y="62" font-size="8" font-weight="600" fill="#14161A">5 Release</text>
+    <text x="424" y="74">to all, with limits;</text>
+    <text x="424" y="84">pinned model, a</text>
+    <text x="424" y="94">fallback, a swap path</text>
+    <text x="424" y="114" font-family="Geist Mono, monospace" font-size="6.4" fill="#14161A">AI OPERATIONS (03)</text>
+  </g>
+  <g stroke="#E0531F" stroke-width="2.2" fill="none" marker-end="url(#vh)">
+    <line x1="102" y1="85" x2="110" y2="85"/><line x1="204" y1="85" x2="212" y2="85"/><line x1="306" y1="85" x2="314" y2="85"/><line x1="408" y1="85" x2="416" y2="85"/>
+  </g>
+  <text x="10" y="142" font-size="6.6" font-weight="600" fill="#C2410C">GATE TO MOVE RIGHT</text>
+  <g font-size="6.6" fill="#14161A">
+    <rect x="10" y="148" width="92" height="40" fill="#F4F1EA" stroke="#D9D4C7"/><text x="16" y="161">outcome defined,</text><text x="16" y="171">baseline measured</text>
+    <rect x="112" y="148" width="92" height="40" fill="#F4F1EA" stroke="#D9D4C7"/><text x="118" y="161">pass rate at target</text><text x="118" y="171">on the eval set</text>
+    <rect x="214" y="148" width="92" height="40" fill="#F4F1EA" stroke="#D9D4C7"/><text x="220" y="161">canary matches or</text><text x="220" y="171">beats control on</text><text x="220" y="181">errors and outcome</text>
+    <rect x="316" y="148" width="92" height="40" fill="#F4F1EA" stroke="#D9D4C7"/><text x="322" y="161">p95 cost per user</text><text x="322" y="171">inside the price</text><text x="322" y="181">(back of this sheet)</text>
+    <rect x="418" y="148" width="92" height="40" fill="#F4F1EA" stroke="#D9D4C7"/><text x="424" y="161">SLO met for a</text><text x="424" y="171">full release cycle</text>
+  </g>
+  <path d="M440 196 C 300 214, 200 214, 66 196" fill="none" stroke="#62666D" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="253" y="222" font-size="6.6" fill="#62666D" text-anchor="middle">a failed gate sends the feature back a stage; the flag turns it off in minutes</text>
+  <rect x="10" y="236" width="500" height="50" fill="#F4F1EA" stroke="#74506B" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="16" y="250" font-size="8" font-weight="600" fill="#14161A">Always on, every stage</text>
+  <text x="16" y="262" font-size="6.6" fill="#62666D">Tenant isolation: one customer's data never reaches another's prompts, indexes or caches.</text>
+  <text x="16" y="272" font-size="6.6" fill="#62666D">Disclosure: people are told they are dealing with an AI; generated media is marked.</text>
+  <text x="16" y="282" font-size="6.6" fill="#62666D">The go-live gate and vendor data terms.</text>
+  <text x="504" y="250" font-family="Geist Mono, monospace" font-size="6.4" fill="#74506B" text-anchor="end">TRUST (06)</text>
+</svg>
+<div class="hpanel">
+  <h2>Readiness check<span class="jt k-decide">DECIDE</span></h2>
+  <p>One question per layer, for a product team. A <b>no</b> is the first piece of work.</p>
+  <ol class="rq">
+    <li><span><b>Data.</b> Do your terms let customer data reach a model, and can you keep each tenant's data apart? <span class="no">No: <b>fix the terms and isolation first</b> (<a class="xref" href="06-trust.html">Trust (06)</a>).</span></span></li>
+    <li><span><b>Models.</b> Is every model call behind a gateway with pinned versions and a fallback? <span class="no">No: <b>build the gateway before feature two.</b></span></span></li>
+    <li><span><b>Systems.</b> Is there an eval set built from real usage? <span class="no">No: <b>log usage under a flag and build one.</b></span></span></li>
+    <li><span><b>Operations.</b> Can you see cost and errors per tenant? <span class="no">No: <b>add tenant ids to every trace.</b></span></span></li>
+    <li><span><b>Business.</b> Does the price cover a heavy user? <span class="no">No: <b>run the back of this sheet before launch.</b></span></span></li>
+  </ol>
+  <div class="lab" style="margin:5px 0 2px">WHO THIS IS FOR</div>
+  <p>A product company whose customers pay for the software the AI runs inside. Delivering into customers' own systems is the forward deployed sheet (<a class="xref" href="07-forward-deployed.html">07</a>).</p>
+</div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:13%"><col style="width:24%"><col style="width:37%"><col style="width:26%"></colgroup>
+      <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
+      <tbody>
+        <tr><td>1 Pick</td><td>Usage data, support tickets, churn reasons</td><td>Choose one feature with an outcome you can measure per user</td><td>Feature brief, baseline</td></tr>
+        <tr><td>2 Eval set</td><td>Logged real usage, under a flag</td><td>Label expected outputs; run in CI on every prompt or model change</td><td>Eval set and pass rate</td></tr>
+        <tr><td>3 Canary</td><td>The flag, a few tenants</td><td>Ship to the canary; compare it with a control group, separately</td><td>Canary against control</td></tr>
+        <tr><td>4 Meter</td><td>Traces with tenant and user ids</td><td>Cost per user and tenant by percentile</td><td>p50, p95, p99 cost</td></tr>
+        <tr><td>5 Price</td><td>The percentiles</td><td>Set the allowance, limits or credits from p95</td><td>Pricing and limits</td></tr>
+        <tr><td>6 Release</td><td>All gates passed</td><td>Widen the flag; pin the model; keep a fallback</td><td>Feature live, swap path ready</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:7px">Pricing models for an AI feature<span class="jt k-decide">DECIDE</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+      <thead><tr><th>MODEL</th><th>FITS WHEN</th><th>WATCH</th></tr></thead>
+      <tbody>
+        <tr><td>Included in the seat</td><td>Cost per user is flat and small</td><td>The heavy tail turns seats into losses</td></tr>
+        <tr><td>Allowance plus limits</td><td>Most users stay under p95</td><td>Where users hit the limit, and how it feels</td></tr>
+        <tr><td>Credits or usage tiers</td><td>Use varies widely by customer</td><td>Customers can't predict the bill</td></tr>
+        <tr><td>Customer's own key</td><td>Enterprise buyers with their own vendor terms</td><td>Support load; you lose the cost view</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:7px">Tenant isolation checklist<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+      <tbody>
+        <tr><td>Every trace</td><td>Tenant id and user id, so cost and errors split by customer</td></tr>
+        <tr><td>Every retrieval</td><td>A tenant filter applied in code, not asked of the model</td></tr>
+        <tr><td>Every cache key</td><td>Includes the tenant, so one customer's answer never serves another</td></tr>
+        <tr><td>Data use</td><td>Per-tenant setting for whether their data may train or tune anything</td></tr>
+        <tr><td>Spend</td><td>A per-tenant cap, so one customer can't exhaust the shared budget</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>30/90 days and house rules<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab" style="margin-top:3px">FIRST 30 DAYS</div>
+    <p style="margin:2px 0 4px">One feature behind a flag, its eval set running in CI, cost metered per user.</p>
+    <div class="lab">FIRST 90 DAYS</div>
+    <p style="margin:2px 0 4px">General release with limits set from p95, a pinned model and a tested fallback.</p>
+    <div class="lab">THEN REVISIT</div>
+    <p style="margin-top:2px">Each vendor model release <span class="sa">starting assumption</span>: rerun evals and the percentiles before switching (<a class="xref" href="05-keeping-current.html">05</a>).</p>
+    <div class="lab" style="margin-top:5px">HOUSE RULES</div>
+    <ul>
+      <li><span class="hr">Rule:</span> no feature without an eval set from real usage.</li>
+      <li><span class="hr">Rule:</span> every model call goes through the gateway.</li>
+      <li><span class="hr">Rule:</span> price from p95, never from the average.</li>
+      <li><span class="hr">Rule:</span> the flag can turn it off in minutes.</li>
+      <li><span class="hr">Rule:</span> tenant ids on every trace, prompt and cache key.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html" class="on">Playbook V1</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.route svg{display:block;width:100%;height:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.cols3 > div{font-size:6.9pt;line-height:1.28}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.bottom > div{font-size:7pt;line-height:1.28}
+.ts td:first-child{white-space:normal}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook V1 · a vendor's product, back</div>
+    <h1>Price for the heavy tail</h1>
+    <div class="sub">AI cost per user is skewed: a few users cost many times the median. Work out where the allowance cuts the curve, who sits above it, and how much of the bill they drive.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="route">
+<svg role="img" aria-label="Cost per user by percentile for a lognormal cost curve with median 1 unit and sigma 1: flat and low for most users, then rising steeply; the price allowance of 4 units crosses the curve at about the 92nd percentile, so about 8% of users cost more than the allowance and drive about 35% of AI cost." viewBox="0 0 520 290" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Cost per user, by percentile</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Worked example: lognormal cost, median 1 unit a month, σ = 1; allowance in the price 4 units.</text>
+  <rect x="455" y="40" width="35" height="220" fill="#F6DDD2"/>
+  <g stroke="#D9D4C7" stroke-width=".6"><line x1="50" y1="60" x2="490" y2="60"/><line x1="50" y1="100" x2="490" y2="100"/><line x1="50" y1="140" x2="490" y2="140"/><line x1="50" y1="220" x2="490" y2="220"/></g>
+  <line x1="50" y1="260" x2="490" y2="260" stroke="#14161A"/>
+  <line x1="50" y1="40" x2="50" y2="260" stroke="#14161A"/>
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">
+    <text x="45" y="262" text-anchor="end">0</text><text x="45" y="222" text-anchor="end">2</text><text x="45" y="182" text-anchor="end">4</text><text x="45" y="142" text-anchor="end">6</text><text x="45" y="102" text-anchor="end">8</text><text x="45" y="62" text-anchor="end">10 u</text>
+    <text x="50" y="271" text-anchor="middle">0</text><text x="160" y="271" text-anchor="middle">25</text><text x="270" y="271" text-anchor="middle">50</text><text x="380" y="271" text-anchor="middle">75</text><text x="490" y="271" text-anchor="middle">100</text>
+    <text x="270" y="281" text-anchor="middle">percentile of users, cheapest to most expensive</text>
+    <text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle">AI cost per user a month</text>
+  </g>
+  <line x1="50" y1="180" x2="490" y2="180" stroke="#14161A" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="56" y="175" font-size="6.6" fill="#14161A">allowance in the price, 4 u</text>
+  <polyline fill="none" stroke="#5E7036" stroke-width="1.8" points="54.4,258 72,256.1 94,254.4 138,251.4 182,248.2 226,244.5 270,240 314,234.2 358,226.2 402,213.6 424,203.6 446,188 454.5,178.5 463.6,165.3 468,156.4 472.4,145.2 476.8,128.8 481.2,104.1 485.6,55.2"/>
+  <circle cx="270" cy="240" r="3" fill="#5E7036"/><text x="270" y="232" font-size="6.6" fill="#14161A" text-anchor="middle">median 1 u</text>
+  <circle cx="468" cy="156.4" r="3" fill="#E0531F"/><text x="462" y="150" font-size="6.6" font-weight="600" fill="#C2410C" text-anchor="end">p95 = 5.18 u</text>
+  <text x="484" y="52" font-size="6.6" fill="#C2410C" text-anchor="end">p99 = 10.2 u</text>
+  <text x="448" y="118" font-size="6.6" font-weight="600" fill="#C2410C" text-anchor="end">8% of users cost more than</text>
+  <text x="448" y="128" font-size="6.6" font-weight="600" fill="#C2410C" text-anchor="end">the allowance, and drive 35% of AI cost</text>
+  <text x="56" y="80" font-size="6.6" fill="#62666D">Mean 1.65 u: pricing from the mean</text>
+  <text x="56" y="90" font-size="6.6" fill="#62666D">loses money on about 3 users in 10.</text>
+</svg>
+<div class="hpanel">
+  <h2>Percentiles from the median<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">c<sub>p</sub> = c<sub>50</sub> · e<sup>σ·z<sub>p</sub></sup>&nbsp;&nbsp;z<sub>95</sub> = 1.645</div>
+  <p>c<sub>50</sub> median cost per user, σ spread of log cost (fit it from your meter), z<sub>p</sub> the normal quantile <a class="src" href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm">[NIST, lognormal]</a>.</p>
+  <div class="eq">1 · e<sup>1.645</sup> = <em>5.18 u</em>; mean = e<sup>σ²/2</sup> = 1.65 u</div>
+  <h2 style="margin-top:5px">Who sits above the allowance A<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">users: 1 − Φ(ln(A/c<sub>50</sub>)/σ) = <em>8.3%</em><br>their cost: Φ(σ − ln(A/c<sub>50</sub>)/σ) = <em>35%</em></div>
+  <p>c<sub>50</sub> = 1 u, σ = 1, A = 4 u <span class="sa">starting assumption</span>. Units, not prices: price them with <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>.</p>
+</div>
+</div>
+
+<div class="cols3">
+  <div>
+    <h2>Product duties<span class="jt k-rem">REMEMBER</span></h2>
+    <ul class="tl">
+      <li>Tell people they are dealing with an AI unless it is obvious, and mark generated audio, images, video and text in a machine-readable way. EU AI Act Article 50, from 2 Aug 2026; marking for systems already on the market by 2 Dec 2026 <a class="src" href="https://artificialintelligenceact.eu/article/50/">[EU AI Act, Art. 50]</a> <a class="src" href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">[White &amp; Case, 2026]</a>.</li>
+      <li>Keep tenants apart in prompts, indexes and caches; check customer data terms before any of it reaches a model (<a class="xref" href="06-trust.html">06</a>).</li>
+      <li>Watch canary and control separately: a 20% error rate in a 5% canary shows as about 1% overall <a class="src" href="https://sre.google/workbook/canarying-releases/">[Google SRE workbook]</a>.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
+    <table>
+      <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
+      <tbody>
+        <tr><td>Adoption</td><td>product weekly: users of the feature ÷ eligible</td></tr>
+        <tr><td>Task success</td><td>product weekly: eval pass rate and in-product outcome</td></tr>
+        <tr><td>Cost per user, p50 and p95</td><td>finance monthly</td></tr>
+        <tr><td>Margin at p95</td><td>finance monthly; leadership each quarter</td></tr>
+        <tr><td>SLO and incidents</td><td>on-call weekly</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>.</p>
+  </div>
+  <div>
+    <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#5E7036"></span>AI engineering</td><td>Features, eval sets, the gateway</td></tr>
+        <tr><td><span class="dot" style="background:#74506B"></span>AI operations</td><td>Tracing per tenant, SLOs, fallbacks, cost meter</td></tr>
+        <tr><td><span class="dot" style="background:#A07A22"></span>Product management</td><td>The outcome, the flag plan, pricing with finance</td></tr>
+        <tr><td><span class="dot" style="background:#3F6585"></span>Data science</td><td>Canary against control, the cost fit (σ)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Troubleshooting<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>Margin falls as adoption grows</td><td>Cost per user by percentile, month over month</td><td>The heavy tail grows with use</td><td>Allowance plus limits or credits; route long tasks to a smaller model</td></tr>
+        <tr><td>Canary fine, complaints after release</td><td>Canary and control split in monitoring</td><td>Totals hid the canary's errors</td><td>Compare populations separately; a longer canary</td></tr>
+        <tr><td>Answers change with no release</td><td>Eval pass rate over time; the model id in traces</td><td>An unpinned model alias moved</td><td>Pin versions; run evals on vendor updates (<a class="xref" href="05-keeping-current.html">05</a>)</td></tr>
+        <tr><td>One tenant sees another's data</td><td>Retrieval and cache logs by tenant id</td><td>Shared index or cache key</td><td>Tenant filter enforced in code; tenant in every cache key (<a class="xref" href="06-trust.html">06</a>)</td></tr>
+        <tr><td>Outage when the vendor is down</td><td>Gateway errors by provider</td><td>One provider, no fallback</td><td>A fallback model in the gateway; degrade to the non-AI path</td></tr>
+        <tr><td>Tried once, then dropped</td><td>Week-4 users ÷ users who tried it</td><td>No outcome the user cares about</td><td>Tie it to a task the user already does, or cut it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p style="margin:2px 0 4px"><i>Ship each AI feature behind a flag with an eval set, meter cost per user, and price from the heavy tail.</i></p>
+    <div class="lab">COMMON FAILURE</div>
+    <p style="margin-top:2px">Flat pricing that a small set of heavy users turns into a loss.</p>
+    <div class="lab" style="margin-top:4px">SHEETS USED</div>
+    <p style="margin-top:2px"><a class="xref" href="01-data-science.html">Data science (01)</a>: eval sets · <a class="xref" href="02-ai-engineering.html">AI engineering (02)</a>: structured output, tools · <a class="xref" href="03-ai-operations.html">AI operations (03)</a>: SLOs · <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a> · <a class="xref" href="06-trust.html">Trust (06)</a></p>
+    <div class="lab">SHELF LIFE</div>
+    <p style="margin-top:2px">The release path and the percentile math hold. Model prices and σ change with every model generation <span class="sa">starting assumption</span>; refit them then.</p>
+    <div class="lab" style="margin-top:4px">RULES OF THUMB</div>
+    <p style="margin-top:2px">On the front panel.</p>
+    <div class="lab" style="margin-top:4px">ASK</div>
+    <p style="margin-top:2px"><i>What does our p95 user cost us this month?</i></p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html" class="on">Playbook V1</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook V1 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for playbook V1, Playbook V1: AI in your product. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="65" y="7.5" font-size="5.6" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25.5" font-size="5.6" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html" class="on">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook V1 · key, back</div>
+    <h1>Key to playbook V1</h1>
+    <div class="sub">Front: AI features in a software product. Back: Price for the heavy tail. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · AI FEATURES IN A SOFTWARE PRODUCT</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Release path for one AI feature <span class="lab">diagram</span></td><td>moving one feature from idea to general release, gate by gate</td></tr><tr><td>Readiness check</td><td>what a product team needs before the first AI feature</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from picking a feature to release</td></tr><tr><td>Pricing models for an AI feature</td><td>choosing how the feature is priced</td></tr><tr><td>Tenant isolation checklist</td><td>checking one customer&#x27;s data can&#x27;t reach another&#x27;s</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · PRICE FOR THE HEAVY TAIL</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Cost per user, by percentile <span class="lab">diagram</span></td><td>where the price allowance cuts the cost curve</td></tr><tr><td>Percentiles from the median</td><td>p95 and mean cost from the median and σ</td></tr><tr><td>Who sits above the allowance</td><td>share of users above the allowance and the cost they drive</td></tr><tr><td>Product duties</td><td>disclosure, marking, tenant isolation, canary monitoring</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>an AI feature misbehaves in production: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>c<sub>p</sub>, c<sub>50</sub></b> cost per user at percentile p; the median</div><div><b>σ</b> spread of log cost per user</div><div><b>z<sub>p</sub></b> normal quantile; z&lt;sub&gt;95&lt;/sub&gt; = 1.645</div><div><b>A</b> AI cost allowance in the price</div><div><b>Φ</b> standard normal cumulative distribution</div><div><b>u</b> example cost units, not prices</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange arrows</td><td>the release path, one stage at a time</td></tr><tr><td class="mono">grey boxes</td><td>the gate to move right</td></tr><tr><td class="mono">dashed purple box</td><td>duties that apply at every stage</td></tr><tr><td class="mono">green curve</td><td>cost per user by percentile</td></tr><tr><td class="mono">dashed black line</td><td>the allowance in the price</td></tr><tr><td class="mono">shaded area</td><td>users who cost more than the allowance</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">1 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>SLO</b> service level objective: the target for an SLI over a window</div></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>30/90 days and house rules</b> · Each vendor model release</div><div><b>Who sits above the allowance A</b> · c 50 = 1 u, σ = 1, A = 4 u</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · …and the percentile math hold. Model prices and σ change with every model generation</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">4 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Lognormal percent point function G(p) = exp(σ·Φ⁻¹(p)) for the standard…<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm">itl.nist.gov/div898/handbook/eda/section3/eda3669.htm</a></div><div>Providers must design systems that interact with people so those people…<a href="https://artificialintelligenceact.eu/article/50/">artificialintelligenceact.eu/article/50/</a></div><div>The AI Omnibus (Regulation (EU) 2026/1744) leaves the bulk of Article 50…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>Canarying is a partial, time-limited deployment of a change and its…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html" class="on">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
