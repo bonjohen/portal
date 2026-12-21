@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook O3: AI where the rules are strict · AI role reference</title>
+<!-- OG:START -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Builder&#x27;s Map of AI">
+<meta property="og:title" content="Playbook O3: AI where the rules are strict · AI role reference">
+<meta property="og:description" content="For finance, health, government and others with legal duties on data, decisions and audit. Sort every use case by risk first, and let the tier decide the controls, the deployment and who signs.">
+<meta property="og:url" content="https://johnboen.com/ai-map/p-o3-regulated.html">
+<meta property="og:image" content="https://johnboen.com/ai-map/og/p-o3-regulated.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://johnboen.com/ai-map/og/p-o3-regulated.png">
+<!-- OG:END -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o3-regulated.html" class="pb" aria-current="page"><b>O3</b>Regulated organization</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a><a href="p-p1-own-work.html" class="pb"><b>P1</b>Your own work</a><a href="p-v1-product-features.html" class="pb"><b>V1</b>AI in your product</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/p-o3-regulated.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+
+
+
+
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.3in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.hero svg{display:block;width:100%;height:auto}
+.hpanel{border-left:1px solid var(--rule);padding:6px 8px;font-size:6.8pt;line-height:1.25}
+.hpanel h2{margin-bottom:2px}
+.rq{list-style:none;counter-reset:q}
+.rq li{counter-increment:q;display:grid;grid-template-columns:11px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.rq li::before{content:counter(q);font:600 6.8pt var(--mono);color:var(--signal-text)}
+.rq .no{color:var(--muted)}
+.rq .no b{color:var(--ink)}
+.eq{font:7.2pt/1.38 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+table{border-collapse:collapse;width:100%}
+table{font-size:6.7pt;line-height:1.24}th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.tl{list-style:none}
+.tl li{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.tl li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--ink)}
+.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+a.src{color:var(--muted)}
+.dark .sa{color:#9A9EA5}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.lower > div{font-size:7pt;line-height:1.28}
+.dark{background:var(--ink);color:var(--paper);padding:8px 9px}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:3px 0 5px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark a.xref{color:#FF8A57}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O3 · a regulated organization</div>
+    <h1>AI where the rules are strict</h1>
+    <div class="sub">For finance, health, government and others with legal duties on data, decisions and audit. Sort every use case by risk first, and let the tier decide the controls, the deployment and who signs.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+<svg role="img" aria-label="Risk tiers as a staircase: tier 1 internal and low impact needs logging and vendor terms; tier 2 supports internal decisions and adds human review, an eval set and access control; tier 3 is customer-facing or consequential and adds documented validation, approval to operate and an audit trail; tier 4 is not done now. Controls accumulate as the tier rises." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Risk tier decides the controls</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Place each use case on the lowest step that honestly fits it. Controls add up as you climb; nothing drops off.</text>
+  <!-- steps -->
+  <rect x="10" y="214" width="118" height="70" fill="#E3E8D8" stroke="#5E7036"/>
+  <rect x="130" y="164" width="118" height="120" fill="#EEF0E4" stroke="#A07A22"/>
+  <rect x="250" y="104" width="128" height="180" fill="#F6E7DC" stroke="#C2410C"/>
+  <rect x="380" y="44" width="130" height="240" fill="#14161A"/>
+  <g font-size="6.6" fill="#14161A">
+    <text x="16" y="228" font-size="8" font-weight="600">Tier 1 · internal, low impact</text>
+    <text x="16" y="240">Drafting internal notes,</text>
+    <text x="16" y="250">summaries of public text</text>
+    <text x="16" y="266" font-weight="600">+ run log, vendor terms,</text>
+    <text x="16" y="276" font-weight="600">data class checked</text>
+
+    <text x="136" y="178" font-size="8" font-weight="600">Tier 2 · supports decisions</text>
+    <text x="136" y="190">An analyst or clinician uses</text>
+    <text x="136" y="200">it; a person decides</text>
+    <text x="136" y="216" font-weight="600">+ human review of output</text>
+    <text x="136" y="226" font-weight="600">+ eval set, access control</text>
+    <text x="136" y="236" font-weight="600">+ retention rules</text>
+
+    <text x="256" y="118" font-size="8" font-weight="600">Tier 3 · consequential</text>
+    <text x="256" y="130">Reaches customers or patients,</text>
+    <text x="256" y="140">or feeds credit, care, benefits</text>
+    <text x="256" y="156" font-weight="600">+ documented validation</text>
+    <text x="256" y="166" font-weight="600">+ approval to operate, signed</text>
+    <text x="256" y="176" font-weight="600">+ audit trail per decision</text>
+    <text x="256" y="186" font-weight="600">+ incident process, appeal path</text>
+    <text x="256" y="196" font-weight="600">+ monitoring with thresholds</text>
+  </g>
+  <g font-size="6.6" fill="#F4F1EA">
+    <text x="386" y="58" font-size="8" font-weight="600">Tier 4 · not now</text>
+    <text x="386" y="70">Prohibited uses, or nobody</text>
+    <text x="386" y="80">can sign for the risk yet</text>
+    <text x="386" y="98" font-weight="600" fill="#FF8A57">Write down why, and</text>
+    <text x="386" y="108" font-weight="600" fill="#FF8A57">when to look again</text>
+    <text x="386" y="270" fill="#9A9EA5">The legal map per</text>
+    <text x="386" y="280" fill="#9A9EA5">jurisdiction: Trust (06)</text>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">
+    <text x="16" y="208">SIGNS: TEAM LEAD</text>
+    <text x="136" y="158">SIGNS: RISK OWNER</text>
+    <text x="256" y="98">SIGNS: RISK + LEGAL + EXEC</text>
+  </g>
+  <text x="10" y="296" font-size="6.4" fill="#62666D">Tier names and what each needs are a starting assumption; map them to your own risk framework (Trust (06)).</text>
+</svg>
+<div class="hpanel">
+  <h2>Readiness check<span class="jt k-decide">DECIDE</span></h2>
+  <p>One question per layer, for a regulated organization. A <b>no</b> is the first piece of work.</p>
+  <ol class="rq">
+    <li><span><b>Data.</b> Is every source classified, with residency and retention known? <span class="no">No: <b>classify before any model reads it.</b></span></span></li>
+    <li><span><b>Models.</b> Do the vendor's terms match your data class, with an agreement signed where the law needs one? <span class="no">No: <b>private endpoint or wait</b> (<a class="xref" href="06-trust.html">Trust (06)</a>).</span></span></li>
+    <li><span><b>Systems.</b> Does retrieval honour the source system's permissions? <span class="no">No: <b>fix that before tier 2.</b></span></span></li>
+    <li><span><b>Operations.</b> Audit log, retention and an incident process that covers AI? <span class="no">No: <b>extend the existing ones first.</b></span></span></li>
+    <li><span><b>Business.</b> Is there a risk register, and someone with authority to sign each tier? <span class="no">No: <b>stop.</b> Nothing can reach tier 3.</span></span></li>
+  </ol>
+  <div class="lab" style="margin:5px 0 2px">WHO THIS IS FOR</div>
+  <p>Any size, with legal duties on data, decisions and audit. The same work as <a class="xref" href="p-u1-org-rollout.html">Playbook U1</a>, with the risk gate moved to the front.</p>
+</div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:13%"><col style="width:24%"><col style="width:37%"><col style="width:26%"></colgroup>
+      <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
+      <tbody>
+        <tr><td>1 Map</td><td>Jurisdictions, sector rules, privacy law</td><td>List the rules that apply and who in the organization owns each</td><td>Obligation map (<a class="xref" href="06-trust.html">06</a>)</td></tr>
+        <tr><td>2 Classify</td><td>Candidate use cases, data classes</td><td>Put each on a tier; record why</td><td>Risk register entries</td></tr>
+        <tr><td>3 Deploy model</td><td>The data classes in play</td><td>Pick hosted, private endpoint or self-hosted per class (below)</td><td>Approved deployment pattern</td></tr>
+        <tr><td>4 Pilot low</td><td>One tier 1 or 2 use case</td><td>Build it with full logging and review; run it on internal work</td><td>Pilot with evidence</td></tr>
+        <tr><td>5 Validate</td><td>The pilot, a test set</td><td>Independent check: sound design, monitoring, outcomes on held-out cases</td><td>Validation report</td></tr>
+        <tr><td>6 Approve</td><td>Report, register entry</td><td>The tier's signers approve to operate, with conditions and a review date</td><td>Signed approval</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:7px">Deployment by data class<span class="jt k-decide">DECIDE</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:22%"><col style="width:42%"><col style="width:36%"></colgroup>
+      <thead><tr><th>DATA CLASS</th><th>DEPLOYMENT</th><th>BEFORE FIRST USE</th></tr></thead>
+      <tbody>
+        <tr><td>Public</td><td>Hosted API under standard terms</td><td>Vendor terms read and filed</td></tr>
+        <tr><td>Internal</td><td>Enterprise API: no training on your data, set retention</td><td>Terms checked; access by role</td></tr>
+        <tr><td>Confidential</td><td>Private endpoint in your region, or self-hosted</td><td>Residency confirmed; keys you control</td></tr>
+        <tr><td>Regulated</td><td>Health, card or benefits data: private endpoint or self-hosted, with the law's agreement in place</td><td>e.g. a business associate agreement for health data (below)</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:7px">Evidence pack for an approval<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+      <tbody>
+        <tr><td>Register entry</td><td>Use case, tier, data classes, why this tier</td></tr>
+        <tr><td>Design</td><td>Diagram, model and version, deployment pattern, who can see what</td></tr>
+        <tr><td>Validation report</td><td>Test set and how it was drawn, error rate with its n, known limits</td></tr>
+        <tr><td>Controls</td><td>The tier's list, each with where it lives and who checks it</td></tr>
+        <tr><td>Monitoring plan</td><td>What is watched, thresholds, who is paged</td></tr>
+        <tr><td>Conditions</td><td>Signers, review date, what forces a re-approval</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>30/90 days and house rules<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab" style="margin-top:3px">FIRST 30 DAYS</div>
+    <p style="margin:2px 0 4px">Obligation map, risk register, tiers agreed, one tier 1 pilot running with full logs.</p>
+    <div class="lab">FIRST 90 DAYS</div>
+    <p style="margin:2px 0 4px">A tier 2 use case validated and approved to operate; the first production use.</p>
+    <div class="lab">THEN REVISIT</div>
+    <p style="margin-top:2px">Each approval carries a review date; quarterly <span class="sa">starting assumption</span>, and on any model change (<a class="xref" href="05-keeping-current.html">05</a>).</p>
+    <div class="lab" style="margin-top:5px">HOUSE RULES</div>
+    <ul>
+      <li><span class="hr">Rule:</span> classify the data before any model reads it.</li>
+      <li><span class="hr">Rule:</span> start on internal, low-tier work.</li>
+      <li><span class="hr">Rule:</span> the people who validate are not the people who built it.</li>
+      <li><span class="hr">Rule:</span> every consequential output has an owner and an appeal path.</li>
+      <li><span class="hr">Rule:</span> no shared keys, no open egress, even in a pilot.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o3-regulated.html" class="on">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.route svg{display:block;width:100%;height:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.cols3 > div{font-size:6.9pt;line-height:1.28}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.bottom > div{font-size:7pt;line-height:1.28}
+.ts td:first-child{white-space:normal}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O3 · a regulated organization, back</div>
+    <h1>Show the evidence, staff the review</h1>
+    <div class="sub">Approval rests on evidence: how many clean test cases support an error-rate claim, and how many reviewers the consequential outputs need each day.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="route">
+<svg role="img" aria-label="Clean test cases needed to claim an error rate below a target with 95% confidence, by the rule of three: 30 cases for 10%, 60 for 5%, 150 for 2%, 300 for 1% and 3,000 for 0.1%; each tenfold tighter claim needs ten times the cases." viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Clean test cases needed for an error-rate claim</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Zero errors in n cases supports "error rate below 3/n" at 95% confidence. One error found: the claim fails; fix and retest.</text>
+  <!-- bars: log scale cases 10..10000 -> y 250..50 ; log10: 1->250, 4->50 -> 66.67 px per decade -->
+  <line x1="60" y1="250" x2="500" y2="250" stroke="#14161A"/>
+  <line x1="60" y1="50" x2="60" y2="250" stroke="#14161A"/>
+  <g stroke="#D9D4C7" stroke-width=".6"><line x1="60" y1="183.3" x2="500" y2="183.3"/><line x1="60" y1="116.7" x2="500" y2="116.7"/><line x1="60" y1="50" x2="500" y2="50"/></g>
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">
+    <text x="55" y="252" text-anchor="end">10</text><text x="55" y="185" text-anchor="end">100</text><text x="55" y="119" text-anchor="end">1,000</text><text x="55" y="52" text-anchor="end">10,000</text>
+    <text x="16" y="150" transform="rotate(-90 16 150)" text-anchor="middle">clean cases, log scale</text>
+    <text x="280" y="276" text-anchor="middle">error rate you want to claim, at most</text>
+  </g>
+  <g font-size="6.6">
+    <rect x="80" y="218.5" width="60" height="31.5" fill="#8A8D93"/><text x="110" y="212" text-anchor="middle" font-weight="600" fill="#14161A">30</text><text x="110" y="262" text-anchor="middle" fill="#62666D">10%</text>
+    <rect x="165" y="198.5" width="60" height="51.5" fill="#8A8D93"/><text x="195" y="192" text-anchor="middle" font-weight="600" fill="#14161A">60</text><text x="195" y="262" text-anchor="middle" fill="#62666D">5%</text>
+    <rect x="250" y="172" width="60" height="78" fill="#5E7036"/><text x="280" y="166" text-anchor="middle" font-weight="600" fill="#14161A">150</text><text x="280" y="262" text-anchor="middle" fill="#62666D">2%</text>
+    <rect x="335" y="151.9" width="60" height="98.1" fill="#C2410C"/><text x="365" y="146" text-anchor="middle" font-weight="600" fill="#C2410C">300</text><text x="365" y="262" text-anchor="middle" fill="#62666D">1%</text>
+    <rect x="420" y="85.2" width="60" height="164.8" fill="#14161A"/><text x="450" y="79" text-anchor="middle" font-weight="600" fill="#14161A">3,000</text><text x="450" y="262" text-anchor="middle" fill="#62666D">0.1%</text>
+  </g>
+  <text x="80" y="66" font-size="6.6" fill="#14161A">Ten times tighter claim, ten times the cases.</text>
+  <text x="80" y="76" font-size="6.6" fill="#62666D">Cases must be drawn the way production will see them, and</text>
+  <text x="80" y="86" font-size="6.6" fill="#62666D">held out from anything used to build or tune the system.</text>
+</svg>
+<div class="hpanel">
+  <h2>Rule of three<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">zero errors in n ⇒ p &lt; 3/n at 95%<br>n = 3 / p<sub>max</sub></div>
+  <p>For n above about 30 <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668">[Eypasch et al., BMJ 1995]</a>, from Hanley and Lippman-Hand <a class="src" href="https://doi.org/10.1001/jama.1983.03330370053031">[JAMA 1983]</a>.</p>
+  <div class="eq">claim below 1% ⇒ 3 / 0.01 = <em>300 clean cases</em></div>
+  <h2 style="margin-top:5px">Reviewers needed<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">R = ⌈ V · q · t / T ⌉</div>
+  <p>V outputs a day, q share that are consequential, t review minutes each, T productive review minutes per reviewer a day.</p>
+  <div class="eq">2,000 · 0.25 · 3 / 360 = 4.2 ⇒ <em>5 reviewers</em></div>
+  <p>Example values <span class="sa">starting assumption</span>. Add cover for leave before you commit to a turnaround.</p>
+</div>
+</div>
+
+<div class="cols3">
+  <div>
+    <h2>Regulatory anchors<span class="jt k-rem">REMEMBER</span></h2>
+    <ul class="tl">
+      <li><b>EU AI Act, high-risk duties:</b> stand-alone Annex III systems from 2 Dec 2027, product-embedded Annex I systems from 2 Aug 2028, after the AI Omnibus <a class="src" href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">[White &amp; Case, 2026]</a>.</li>
+      <li><b>US banking:</b> model risk guidance SR 11-7 (2011) asks validation for conceptual soundness, ongoing monitoring and outcomes analysis <a class="src" href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm">[Federal Reserve]</a>.</li>
+      <li><b>US health:</b> a vendor handling protected health information needs a business associate agreement first <a class="src" href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html">[HHS]</a>.</li>
+      <li>Other laws and frameworks: <a class="xref" href="06-trust.html">Trust (06)</a>.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
+    <table>
+      <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
+      <tbody>
+        <tr><td>Use cases by tier</td><td>risk committee monthly</td></tr>
+        <tr><td>Audit findings, open</td><td>risk committee monthly</td></tr>
+        <tr><td>Incidents and appeals</td><td>risk owner weekly</td></tr>
+        <tr><td>Review turnaround</td><td>process owner weekly</td></tr>
+        <tr><td>Quality and cost</td><td>as in <a class="xref" href="p-o4-back-office.html">Playbook O4</a></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>.</p>
+  </div>
+  <div>
+    <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#5E7036"></span>AI engineering</td><td>Builds to the tier's controls</td></tr>
+        <tr><td><span class="dot" style="background:#3F6585"></span>Validation</td><td>Independent test sets and the report</td></tr>
+        <tr><td><span class="dot" style="background:#74506B"></span>Security</td><td>Keys, egress, access, audit log</td></tr>
+        <tr><td><span class="dot" style="background:#14161A"></span>Legal and compliance</td><td>Obligation map; sign tier 3</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">In the room from day one, not at the end.</p>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Troubleshooting<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>Pilot can't pass review</td><td>Review notes; keys and egress in the pilot</td><td>Built on shared keys and open egress</td><td>Rebuild on the approved pattern; no exceptions for pilots</td></tr>
+        <tr><td>Approval stalls for months</td><td>Who must sign; what evidence they asked for</td><td>Signers met it at the end</td><td>Signers agree the evidence list at step 2</td></tr>
+        <tr><td>Users see what they shouldn't</td><td>Retrieved sources against the user's rights</td><td>Index ignores source permissions</td><td>Filter by the user's rights in code (<a class="xref" href="02-ai-engineering.html">02</a>)</td></tr>
+        <tr><td>Validation passed, errors in production</td><td>Test cases against production inputs</td><td>Test set unlike real traffic</td><td>Sample tests from production; monitor outcomes</td></tr>
+        <tr><td>Reviewers fall behind</td><td>Queue age; R against staff on shift</td><td>q or t above plan</td><td>Recount R; narrow what counts as consequential</td></tr>
+        <tr><td>Vendor changes terms or model</td><td>Notices; model id in the audit log</td><td>No change clause, unpinned model</td><td>Pin versions; re-approve on change</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p style="margin:2px 0 4px"><i>Tier every use case by risk, let the tier set the controls and the signers, and start low.</i></p>
+    <div class="lab">COMMON FAILURE</div>
+    <p style="margin-top:2px">A pilot built on open egress and shared keys that can never pass review.</p>
+    <div class="lab" style="margin-top:4px">SHEETS USED</div>
+    <p style="margin-top:2px"><a class="xref" href="06-trust.html">Trust (06)</a>: the spine · <a class="xref" href="07-forward-deployed.html">Forward deployed (07)</a>: deployment patterns · <a class="xref" href="03-ai-operations.html">AI operations (03)</a>: incidents · <a class="xref" href="05-keeping-current.html">Keeping current (05)</a></p>
+    <div class="lab">SHELF LIFE</div>
+    <p style="margin-top:2px">The tiers and the evidence math hold. Law dates move, as the AI Omnibus showed <span class="sa">starting assumption</span>; recheck them each quarter.</p>
+    <div class="lab" style="margin-top:4px">RULES OF THUMB</div>
+    <p style="margin-top:2px">On the front panel.</p>
+    <div class="lab" style="margin-top:4px">ASK</div>
+    <p style="margin-top:2px"><i>Who signed this, and when do they look again?</i></p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o3-regulated.html" class="on">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O3 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for playbook O3, Playbook O3: regulated organization. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="65" y="7.5" font-size="5.6" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25.5" font-size="5.6" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o3-regulated.html" class="on">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O3 · key, back</div>
+    <h1>Key to playbook O3</h1>
+    <div class="sub">Front: AI where the rules are strict. Back: Show the evidence, staff the review. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · AI WHERE THE RULES ARE STRICT</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Risk tier decides the controls <span class="lab">diagram</span></td><td>placing a use case on a risk tier and reading its controls and signers</td></tr><tr><td>Readiness check</td><td>what a regulated organization needs before the first use case</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from obligation map to approval</td></tr><tr><td>Deployment by data class</td><td>hosted, private endpoint or self-hosted for each data class</td></tr><tr><td>Evidence pack for an approval</td><td>what to hand the signers</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · SHOW THE EVIDENCE, STAFF THE REVIEW</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Clean test cases needed for an error-rate claim <span class="lab">diagram</span></td><td>how many clean cases support a claimed error rate</td></tr><tr><td>Rule of three</td><td>test cases needed for a claim at 95% confidence</td></tr><tr><td>Reviewers needed</td><td>staffing the human review of consequential outputs</td></tr><tr><td>Regulatory anchors</td><td>EU AI Act high-risk dates, US banking and health rules</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>a regulated rollout has stalled or failed review: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>n</b> clean test cases, zero errors</div><div><b>p<sub>max</sub></b> error rate you want to claim, at most</div><div><b>R</b> reviewers needed</div><div><b>V, q</b> outputs a day; share that are consequential</div><div><b>t, T</b> review minutes per output; productive review minutes per reviewer a day</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">staircase</td><td>risk tiers; controls add up as you climb</td></tr><tr><td class="mono">black block</td><td>tier 4, not now</td></tr><tr><td class="mono">bars, log scale</td><td>clean cases needed for each claimed error rate</td></tr><tr><td class="mono">orange bar</td><td>the 1% claim, a common target</td></tr></table></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>30/90 days and house rules</b> · Each approval carries a review date; quarterly</div><div><b>Reviewers needed</b> · Example values</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · The tiers and the evidence math hold. Law dates move, as the AI Omnibus showed</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">4 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Rule of three: when zero events occur in n trials, the upper limit of the…<a href="https://doi.org/10.1001/jama.1983.03330370053031">doi.org/10.1001/jama.1983.03330370053031</a></div><div>After the AI Omnibus (Regulation (EU) 2026/1744), EU AI Act high-risk…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>SR 11-7 (Federal Reserve and OCC, 4 April 2011), supervisory guidance on…<a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm">federalreserve.gov/supervisionreg/srletters/sr1107.htm</a></div><div>A HIPAA covered entity must obtain satisfactory written assurances…<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html">hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o3-regulated.html" class="on">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
