@@ -633,6 +633,7 @@ a.src{color:var(--muted)}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -833,6 +834,10 @@ a.src{color:var(--muted)}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>I<sub>k</sub>, n</b> input tokens of call k; calls in the run</div><div><b>S, a, d</b> fixed prefix; new tokens per turn; tokens added to history per turn</div><div><b>w, r</b> cache write and read multipliers on the input price</div><div><b>T<sub>cw</sub>, T<sub>cr</sub></b> tokens written to and read from cache</div><div><b>T<sub>think</sub></b> thinking tokens, billed as output</div><div><b>b, m</b> batch factor (0.5 or 1); long-context, priority or region multiplier</div><div><b>c<sub>s</sub>, c<sub>v</sub>, c<sub>L</sub></b> small model, verifier and large model cost</div><div><b>p, p*</b> escalation rate; break-even escalation rate</div><div><b>q</b> quality, as accept rate</div><div><b>C<sub>mo</sub>, C<sub>acc</sub></b> monthly cost; cost per accepted output</div><div><b>T*, H, L, h</b> break-even monthly tokens; hardware cost; months of life; hours run</div><div><b>p<sub>tok</sub></b> hosted price per token</div><div><b>N, b<sub>w</sub></b> parameters; bytes per weight</div><div><b>L, H<sub>kv</sub>, d<sub>h</sub></b> layers; KV heads; head dimension (memory formula)</div><div><b>ctx, conc</b> context length; concurrent requests</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">bar segments</td><td>system prompt, tool definitions, history, new this turn, thinking, output</td></tr><tr><td class="mono">dashed line</td><td>cache breakpoint: the prefix below it is read from cache</td></tr><tr><td class="mono">orange line</td><td>cumulative input; it grows with n²</td></tr><tr><td class="mono">Q1, Q2 …</td><td>questions in order; first yes wins, then the same eval gate</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">1 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">3 · TUNE ON YOUR OWN DATA</span></h2>

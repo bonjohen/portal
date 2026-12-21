@@ -112,6 +112,7 @@ b{font-weight:600}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -318,6 +319,10 @@ b{font-weight:600}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">L, filled</td><td>leads: owns the call and the outcome</td></tr><tr><td class="mono">half-filled</td><td>contributes: builds parts</td></tr><tr><td class="mono">outline</td><td>consumes: uses the output</td></tr><tr><td class="mono">blank cell</td><td>not usually involved</td></tr><tr><td class="mono">grey italic</td><td>adjacent disciplines: data and ML engineering</td></tr><tr><td class="mono">orange arrow</td><td>one request goes down the layers; the result comes up</td></tr><tr><td class="mono">bars at right</td><td>reviews per year for each layer, a starting assumption</td></tr><tr><td class="mono">left strip</td><td>frontier labs, the research periphery</td></tr></table></div>
 </div>
 <div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>top-k</b> the k best-scoring results kept from a search or ranking</div><div><b>hybrid search</b> run keyword and vector search together, then merge the two result lists</div><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div><div><b>chunking</b> splitting documents into passages before indexing them</div></div>
+</div>
+<div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>The builder&#x27;s map of AI, diagram</b> · marked values in the diagram</div><div><b>The field moves</b> · Expect a significant shift every 2–3 months</div><div><b>Spec</b> · …step&#x27;s process. 20–50 real examples to find failures; 100+ before comparing versions</div><div><b>Cost levers, by usual payoff</b> · whole block</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Per-run token logs; budgets with alerts; weekly review</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Add real failures to the set monthly</div></div>
 </div>
@@ -351,6 +356,10 @@ b{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>x̄, s, n</b> mean, sample standard deviation, sample size</div><div><b>SE</b> standard error of an estimate</div><div><b>p̂, p̄</b> observed rate; pooled rate across both arms</div><div><b>z</b> test statistic: standard errors from zero</div><div><b>α, β</b> false-alarm rate; miss rate (power = 1 − β)</div><div><b>δ</b> smallest effect worth detecting</div><div><b>σ²</b> variance; in the bias–variance line, noise no model removes</div><div><b>TP, FP, FN, TN</b> the four cells of the confusion matrix</div><div><b>P, R</b> precision, recall</div><div><b>F<sub>β</sub></b> F-score; β &gt; 1 weights recall</div><div><b>AP</b> average precision, area under the PR curve</div><div><b>ECE</b> expected calibration error over bins b</div><div><b>κ, p<sub>o</sub>, p<sub>e</sub></b> Cohen&#x27;s kappa; observed and chance agreement</div><div><b>PSI, A<sub>i</sub>, E<sub>i</sub></b> population stability index; current and reference share in bin i</div><div><b>D, F</b> KS statistic; cumulative distribution</div><div><b>rel<sub>i</sub></b> relevance of the result at rank i</div><div><b>ŷ, f̂</b> a prediction; the fitted model</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">TP · FN · FP · TN</td><td>confusion-matrix cells; FP is a type I error, FN type II</td></tr><tr><td class="mono">coin flip line</td><td>ROC of a random guess, AUC 0.5</td></tr><tr><td class="mono">perfect line</td><td>calibration where confidence equals accuracy</td></tr><tr><td class="mono">● operating point</td><td>the threshold you choose, set by error costs</td></tr><tr><td class="mono">tree boxes</td><td>what the output feeds, then the metric family for it</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>MRR</b> mean reciprocal rank: the average of 1 / rank of the first correct result</div><div><b>nDCG</b> normalized discounted cumulative gain: ranking quality that rewards relevant items near the top, scaled 0–1</div><div><b>AUC</b> area under the ROC curve: the chance a random positive scores above a random negative</div><div><b>ECE</b> expected calibration error: the average gap between stated confidence and actual accuracy</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
@@ -388,6 +397,10 @@ b{font-weight:600}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">ingest half</td><td>offline, batch; cost paid once per document version</td></tr><tr><td class="mono">query half</td><td>online, per request; cost and latency paid every call</td></tr><tr><td class="mono">dashed link</td><td>the index is the only handoff between the halves</td></tr><tr><td class="mono">vermilion box</td><td>validate and cite: the gate before an answer leaves</td></tr><tr><td class="mono">Q1, Q2 …</td><td>questions in order; take the first yes</td></tr><tr><td class="mono">hard stops</td><td>step, token and time limits on the agent loop</td></tr></table></div>
 </div>
 <div>
+<h2>Terms on this sheet<span class="k-tagline">8 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>top-k</b> the k best-scoring results kept from a search or ranking</div><div><b>BM25</b> a keyword ranking score: rare query terms count more, long documents are damped</div><div><b>ANN</b> approximate nearest neighbour search: fast vector lookup that trades a little recall for speed</div><div><b>RRF</b> reciprocal rank fusion: merge ranked lists by summing 1 / (k + rank) for each item</div><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div><div><b>chunking</b> splitting documents into passages before indexing them</div><div><b>MRR</b> mean reciprocal rank: the average of 1 / rank of the first correct result</div><div><b>nDCG</b> normalized discounted cumulative gain: ranking quality that rewards relevant items near the top, scaled 0–1</div></div>
+</div>
+<div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>Validate in layers</b> · Cheap checks first. Retry once with the error, then hand off.</div><div><b>Validate in layers</b> · Shelf life</div><div><b>Tools, agents and evals, diagram</b> · Thresholds and order</div><div><b>Troubleshooting: which part failed? check in this order</b> · whole block</div><div><b>What changes, and how fast</b> · whole block</div></div>
 </div>
@@ -421,6 +434,10 @@ b{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>RTO</b> longest allowed outage</div><div><b>RPO</b> how far back data may be lost</div><div><b>TTFV</b> time from kickoff to the first useful output</div><div><b>TTP</b> time from kickoff to live, holding evals</div><div><b>WAU</b> weekly active users</div><div><b>leverage</b> share of the work done by config rather than new code</div><div><b>repeat<sub>n</sub></b> the nth deployment of the same pattern</div><div><b>ARR<sub>0</sub></b> annual recurring revenue at the start</div><div><b>exp, contr, churn</b> expansion, contraction and lost revenue</div><div><b>NRR</b> net revenue retention</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">top row</td><td>exit gate: what the customer signs before the next phase</td></tr><tr><td class="mono">middle row</td><td>deliverables the FDE ships in that phase</td></tr><tr><td class="mono">bottom row</td><td>what flows back into the core platform</td></tr><tr><td class="mono">dashed boundary</td><td>the customer&#x27;s VPC, private cloud or on-prem walls</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">6 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>CDC</b> change data capture: streaming row-level changes out of a database as they happen</div><div><b>SSO</b> single sign-on: one login through the company&#x27;s identity provider</div><div><b>SCIM</b> a standard for creating and removing user accounts and groups automatically from the identity provider</div><div><b>RTO</b> recovery time objective: the longest outage you accept</div><div><b>RPO</b> recovery point objective: how much recent data you accept losing</div><div><b>TTFV</b> time to first value: kickoff to the first useful output</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
@@ -458,6 +475,10 @@ b{font-weight:600}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">full bar</td><td>timing signal: who to call now</td></tr><tr><td class="mono">faded bar</td><td>fit signal: who to keep watching</td></tr><tr><td class="mono">A · B · C</td><td>tiers: act now, nurture, ignore</td></tr><tr><td class="mono">L0 – L3</td><td>personalization levels; cost rises with the level</td></tr><tr><td class="mono">n · 1</td><td>cardinality in the entity diagram</td></tr></table></div>
 </div>
 <div>
+<h2>Terms on this sheet<span class="k-tagline">3 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>SPF</b> a DNS record listing the servers allowed to send mail for a domain</div><div><b>DKIM</b> a signature on outgoing mail that proves the domain sent it</div><div><b>DMARC</b> a DNS policy telling receivers what to do with mail that fails SPF or DKIM</div></div>
+</div>
+<div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>Signal to pipeline, diagram</b> · Speed by tier</div><div><b>Data freshness: when to refresh</b> · whole block</div><div><b>Rules of thumb</b> · whole block</div><div><b>Outreach that lands, diagram</b> · A SEQUENCE, ONE ACCOUNT · example cadence</div><div><b>Funnel math, worked</b> · One segment, one month · example units · rate 25 u/h</div><div><b>Funnel math, worked</b> · Review cadence</div></div>
 </div>
@@ -491,6 +512,10 @@ b{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>z, μ, σ (alerts)</b> anomaly score; mean and spread of the baseline</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">request path</td><td>one deadline for the whole call; each hop has a timeout inside it</td></tr><tr><td class="mono">observability layer</td><td>OpenTelemetry traces, metrics and logs under every hop</td></tr><tr><td class="mono">failure tree</td><td>outcomes: retry, queue, fall back, escalate, reject</td></tr><tr><td class="mono">ladder percent</td><td>share of traffic users see at each rung</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div><div><b>SLI</b> service level indicator: the measured share of good events</div><div><b>SLO</b> service level objective: the target for an SLI over a window</div><div><b>DLQ</b> dead-letter queue: where items go after their retries run out, for a person or a later job</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">9 · TUNE ON YOUR OWN DATA</span></h2>
@@ -528,6 +553,10 @@ b{font-weight:600}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">bar segments</td><td>system prompt, tool definitions, history, new this turn, thinking, output</td></tr><tr><td class="mono">dashed line</td><td>cache breakpoint: the prefix below it is read from cache</td></tr><tr><td class="mono">orange line</td><td>cumulative input; it grows with n²</td></tr><tr><td class="mono">Q1, Q2 …</td><td>questions in order; first yes wins, then the same eval gate</td></tr></table></div>
 </div>
 <div>
+<h2>Terms on this sheet<span class="k-tagline">1 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div></div>
+</div>
+<div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">3 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>Choose, route, cap, diagram</b> · Walk top-down; first yes wins.</div><div><b>Budgeting a pipeline</b> · 1.3×, 50/80% and 3× above</div><div><b>Shelf life</b> · Prices, ratios, cache lifetimes and tokenizers change every 2–3 months</div></div>
 </div>
@@ -561,6 +590,10 @@ b{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>R</b> runs per month the change touches</div><div><b>I, C</b> impact; confidence</div><div><b>E</b> effort, in days</div><div><b>slack</b> days left after testing and rollout</div><div><b>SE, p, n</b> standard error; pass rate; tasks in the eval</div><div><b>w<sub>i</sub>, s<sub>i</sub></b> criterion weight; score from 1 to 5</div><div><b>Δ</b> score gain over the current model</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">numbered stages</td><td>the path every change takes, left to right</td></tr><tr><td class="mono">vermilion stage</td><td>test on your evals: the gate nothing skips</td></tr><tr><td class="mono">gate questions</td><td>one question to answer before each stage</td></tr><tr><td class="mono">park / reject log</td><td>one dated line per item; a rejected model can win later</td></tr><tr><td class="mono">gateway layer</td><td>the one interface pipelines call; everything that changes sits behind it</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">1 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>SLO</b> service level objective: the target for an SLI over a window</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">9 · TUNE ON YOUR OWN DATA</span></h2>

@@ -611,6 +611,7 @@ th:first-child{padding-left:0}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -811,6 +812,10 @@ th:first-child{padding-left:0}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>q, d</b> query and document vectors</div><div><b>‖·‖</b> vector length</div><div><b>N, df<sub>t</sub></b> documents in the corpus; documents containing term t</div><div><b>tf</b> count of the term in this document</div><div><b>k<sub>1</sub>, b</b> BM25 term saturation; length normalization</div><div><b>L<sub>d</sub>, L<sub>avg</sub></b> this document&#x27;s length; average length</div><div><b>rank<sub>r</sub>(d)</b> rank of d in result list r</div><div><b>k (RRF)</b> rank-fusion constant, 60</div><div><b>t, N (history)</b> tokens per turn; turns</div><div><b>n, c</b> samples drawn; samples correct</div><div><b>C(n, k)</b> ways to choose k of n</div><div><b>p</b> pass rate per try</div><div><b>rel</b> the set of relevant items</div><div><b>IDCG</b> DCG of the ideal ordering</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">ingest half</td><td>offline, batch; cost paid once per document version</td></tr><tr><td class="mono">query half</td><td>online, per request; cost and latency paid every call</td></tr><tr><td class="mono">dashed link</td><td>the index is the only handoff between the halves</td></tr><tr><td class="mono">vermilion box</td><td>validate and cite: the gate before an answer leaves</td></tr><tr><td class="mono">Q1, Q2 …</td><td>questions in order; take the first yes</td></tr><tr><td class="mono">hard stops</td><td>step, token and time limits on the agent loop</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">8 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>top-k</b> the k best-scoring results kept from a search or ranking</div><div><b>BM25</b> a keyword ranking score: rare query terms count more, long documents are damped</div><div><b>ANN</b> approximate nearest neighbour search: fast vector lookup that trades a little recall for speed</div><div><b>RRF</b> reciprocal rank fusion: merge ranked lists by summing 1 / (k + rank) for each item</div><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div><div><b>chunking</b> splitting documents into passages before indexing them</div><div><b>MRR</b> mean reciprocal rank: the average of 1 / rank of the first correct result</div><div><b>nDCG</b> normalized discounted cumulative gain: ranking quality that rewards relevant items near the top, scaled 0–1</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>

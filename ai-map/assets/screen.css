@@ -53,7 +53,7 @@ html.rail-closed .snav a.pdf::before{content:"PDF";font:600 10px/1 "Geist Mono",
 
 /* Small screens: whole page, scaled (zoom set by sheet.js), sections tappable */
 @media screen and (max-width:820px){
-  html{background:#d8d4ca}
+  html{background:#14161A}
   .sheet{margin-bottom:10px!important}
   .tap{cursor:zoom-in;-webkit-tap-highlight-color:rgba(224,83,31,.25)}
   .tap:active{outline:2px solid #E0531F;outline-offset:1px}
@@ -107,3 +107,5 @@ h1 .sa,h2 .sa,h3 .sa{font-size:6.2pt;font-weight:600;vertical-align:middle}
 @media print{.foot .series{flex-wrap:nowrap;white-space:nowrap;gap:4px}.foot::after{content:"johnboen.com";flex:none;margin-left:8px;font:700 7pt/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;color:#C2410C}}
 /* house rule: the series' recommended practice, not a measured fact (key: "Marks you'll see") */
 .hr{font:600 0.86em/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em}
+/* page behind the sheets matches the rail, so the rail never seems to pull away from the edge while zoomed */
+@media screen{html,body{background:#14161A}}

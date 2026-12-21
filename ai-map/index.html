@@ -235,6 +235,7 @@ b{font-weight:600}
     <tr><td><i style="background:var(--fde)"></i>Forward deployed</td><td>Business, for one customer</td><td>Integrations and workflows inside the client's systems</td><td>Time to production, adoption, renewal</td><td>The platform has to work in one customer's real setup</td></tr>
     <tr><td><i style="background:var(--gtm)"></i>GTM engineer</td><td>Business, for revenue</td><td>Intent, enrichment and outreach agents over CRM and call data</td><td>Pipeline created, cost per qualified lead</td><td>Reps need to know who to call and why now</td></tr>
     <tr><td><i style="background:var(--ops)"></i>AI operations</td><td>Operations</td><td>Tracing, cost dashboards, alerts, fallbacks, rollbacks</td><td>Uptime, spend vs budget, error and retry rates</td><td>It runs daily and has to stay up within budget</td></tr>
+    <tr class="adj"><td><i style="background:#8A8D93"></i>AI product owner</td><td>Business: which use case, and when it is done</td><td>Backlog, success measures, rollout plan</td><td>Adoption, time saved, value per run</td><td>Someone must choose what to build next</td></tr>
     <tr class="adj"><td><i style="background:#6E6A61"></i>Data engineer</td><td>Data</td><td>Ingestion, transforms, warehouse schema, quality checks, orchestration <a class="src" href="https://www.a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer">[a.team role guide]</a></td><td>Freshness, failed loads, data tests passed</td><td>Upstream data is late, wrong or missing permissions</td></tr>
     <tr class="adj"><td><i style="background:#9B9384"></i>ML engineer</td><td>Models you train or host</td><td>Training pipelines, serving, fine-tunes, GPU capacity <a class="src" href="https://www.a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer">[a.team role guide]</a></td><td>Serving latency, throughput, model versions</td><td>You train, fine-tune or self-host. Out of scope here, on purpose.</td></tr>
   </tbody>
@@ -519,6 +520,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -723,6 +725,10 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>T<sub>in</sub>, T<sub>out</sub></b> tokens in and out of one call</div><div><b>P<sub>in</sub>, P<sub>out</sub></b> price per million input and output tokens</div><div><b>TTFT</b> time to first token</div><div><b>tokens·s<sup>-1</sup></b> output speed</div><div><b>Σ</b> sum over every run, failed ones included</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">L, filled</td><td>leads: owns the call and the outcome</td></tr><tr><td class="mono">half-filled</td><td>contributes: builds parts</td></tr><tr><td class="mono">outline</td><td>consumes: uses the output</td></tr><tr><td class="mono">blank cell</td><td>not usually involved</td></tr><tr><td class="mono">grey italic</td><td>adjacent disciplines: data and ML engineering</td></tr><tr><td class="mono">orange arrow</td><td>one request goes down the layers; the result comes up</td></tr><tr><td class="mono">bars at right</td><td>reviews per year for each layer, a starting assumption</td></tr><tr><td class="mono">left strip</td><td>frontier labs, the research periphery</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>top-k</b> the k best-scoring results kept from a search or ranking</div><div><b>hybrid search</b> run keyword and vector search together, then merge the two result lists</div><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div><div><b>chunking</b> splitting documents into passages before indexing them</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>

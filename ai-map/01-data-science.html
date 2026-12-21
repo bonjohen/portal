@@ -544,6 +544,7 @@ td:first-child{font-weight:600}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -744,6 +745,10 @@ td:first-child{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>x̄, s, n</b> mean, sample standard deviation, sample size</div><div><b>SE</b> standard error of an estimate</div><div><b>p̂, p̄</b> observed rate; pooled rate across both arms</div><div><b>z</b> test statistic: standard errors from zero</div><div><b>α, β</b> false-alarm rate; miss rate (power = 1 − β)</div><div><b>δ</b> smallest effect worth detecting</div><div><b>σ²</b> variance; in the bias–variance line, noise no model removes</div><div><b>TP, FP, FN, TN</b> the four cells of the confusion matrix</div><div><b>P, R</b> precision, recall</div><div><b>F<sub>β</sub></b> F-score; β &gt; 1 weights recall</div><div><b>AP</b> average precision, area under the PR curve</div><div><b>ECE</b> expected calibration error over bins b</div><div><b>κ, p<sub>o</sub>, p<sub>e</sub></b> Cohen&#x27;s kappa; observed and chance agreement</div><div><b>PSI, A<sub>i</sub>, E<sub>i</sub></b> population stability index; current and reference share in bin i</div><div><b>D, F</b> KS statistic; cumulative distribution</div><div><b>rel<sub>i</sub></b> relevance of the result at rank i</div><div><b>ŷ, f̂</b> a prediction; the fitted model</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">TP · FN · FP · TN</td><td>confusion-matrix cells; FP is a type I error, FN type II</td></tr><tr><td class="mono">coin flip line</td><td>ROC of a random guess, AUC 0.5</td></tr><tr><td class="mono">perfect line</td><td>calibration where confidence equals accuracy</td></tr><tr><td class="mono">● operating point</td><td>the threshold you choose, set by error costs</td></tr><tr><td class="mono">tree boxes</td><td>what the output feeds, then the metric family for it</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>MRR</b> mean reciprocal rank: the average of 1 / rank of the first correct result</div><div><b>nDCG</b> normalized discounted cumulative gain: ranking quality that rewards relevant items near the top, scaled 0–1</div><div><b>AUC</b> area under the ROC curve: the chance a random positive scores above a random negative</div><div><b>ECE</b> expected calibration error: the average gap between stated confidence and actual accuracy</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>

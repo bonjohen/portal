@@ -663,6 +663,7 @@ td:first-child{font-weight:600}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
 .key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
@@ -863,6 +864,10 @@ td:first-child{font-weight:600}
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>RTO</b> longest allowed outage</div><div><b>RPO</b> how far back data may be lost</div><div><b>TTFV</b> time from kickoff to the first useful output</div><div><b>TTP</b> time from kickoff to live, holding evals</div><div><b>WAU</b> weekly active users</div><div><b>leverage</b> share of the work done by config rather than new code</div><div><b>repeat<sub>n</sub></b> the nth deployment of the same pattern</div><div><b>ARR<sub>0</sub></b> annual recurring revenue at the start</div><div><b>exp, contr, churn</b> expansion, contraction and lost revenue</div><div><b>NRR</b> net revenue retention</div></div></div>
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">top row</td><td>exit gate: what the customer signs before the next phase</td></tr><tr><td class="mono">middle row</td><td>deliverables the FDE ships in that phase</td></tr><tr><td class="mono">bottom row</td><td>what flows back into the core platform</td></tr><tr><td class="mono">dashed boundary</td><td>the customer&#x27;s VPC, private cloud or on-prem walls</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">6 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>CDC</b> change data capture: streaming row-level changes out of a database as they happen</div><div><b>SSO</b> single sign-on: one login through the company&#x27;s identity provider</div><div><b>SCIM</b> a standard for creating and removing user accounts and groups automatically from the identity provider</div><div><b>RTO</b> recovery time objective: the longest outage you accept</div><div><b>RPO</b> recovery point objective: how much recent data you accept losing</div><div><b>TTFV</b> time to first value: kickoff to the first useful output</div></div>
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
