@@ -303,6 +303,10 @@ img {
     gap: var(--space-xl);
 }
 
+.section-heading-more {
+    margin-top: var(--space-3xl, 4rem);
+}
+
 /* ===== Project Card ===== */
 .card {
     background: var(--color-bg-card);

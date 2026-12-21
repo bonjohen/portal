@@ -8,7 +8,7 @@ The front door to a collection of GitHub Pages projects by John Boen.
 
 ## What This Is
 
-A single-page portal site that introduces fifteen projects, from AI engineering reference sheets and a leukemia trial watch to certification study, labor market analysis, markdown tooling, document-scale RAG and story structure. Each project started as a personal tool to answer a real question, then grew into something others can use. Several of them are served from this repository as sub-sites (see Repository Structure).
+A single-page site that introduces John Boen as an AI engineer and sixteen of his projects, from AI engineering reference sheets and a leukemia trial watch to certification study, labor market analysis, markdown tooling, document-scale RAG and story structure. Each project started as a personal tool to answer a real question, then grew into something others can use. Several of them are served from this repository as sub-sites (see Repository Structure).
 
 The portal communicates what was built, why it was built, and how it was built â€” serving as both a personal resource hub and a professional technology portfolio.
 
@@ -16,7 +16,8 @@ The portal communicates what was built, why it was built, and how it was built â
 
 | Project | What It Does | Links |
 |---|---|---|
-| **The Builder's Map of AI** | Eight two-sided, print-ready reference sheets for people who build AI pipelines; every claim linked to its source | [Live](https://johnboen.com/ai-map/) / [PDF](https://johnboen.com/ai-map/pdf/00-overview.pdf) |
+| **The Builder's Map of AI** | Nine two-sided, print-ready reference sheets for people who build AI pipelines; every claim linked to its source | [Live](https://johnboen.com/ai-map/) / [PDF](https://johnboen.com/ai-map/pdf/00-overview.pdf) |
+| **AI Map Playbooks** | Step-by-step routes for putting AI to work, layer by layer, pointing into the Builder's Map; first is O4, back office to pipeline | [Live](https://johnboen.com/ai-map/p-o4-back-office.html) |
 | **Inks&Berry** | Storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts | [Live](https://johnboen.com/inks-berry/) |
 | **LoreKiln** | Sixty-second guided tour of story archetypes as emotional shapes across six dimensions | [Live](https://johnboen.com/lorekiln/) / [Player](https://johnboen.com/lorekiln/player/) |
 | **AML-TRIAL** | Leukemia trial watch ranked for one patient, with the open questions for her care team | [Live](https://johnboen.com/aml-trial/) |
@@ -32,7 +33,7 @@ The portal communicates what was built, why it was built, and how it was built â
 | **AI Usage Trust Paradox** | Visual exploration of the gap between AI adoption and trust | [Live](https://aiusage.johnboen.com/) / [Repo](https://github.com/bonjohen/ai_usage) |
 | **Story Structure Explorer** | Story arc evaluation, worldbuilding, and agentic dialogue generation (BYOK) | [Live](https://bonjohen.github.io/story_v5/) / [Repo](https://github.com/bonjohen/story_v5) |
 
-Cards appear on the page in this order (newest first).
+On the page, five are featured first (Builder's Map, Playbooks, Certification, LoreKiln, Artemis); the rest sit under More projects.
 
 ## Technical Stack
 

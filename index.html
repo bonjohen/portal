@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Boen — Project Portal</title>
-    <meta name="description" content="John Boen builds interactive GitHub Pages projects that turn research, structured data, and exploratory ideas into practical, visual, and usable web experiences.">
-    <meta property="og:title" content="John Boen — Project Portal">
-    <meta property="og:description" content="Interactive GitHub Pages projects turning research, structured data, and exploratory ideas into usable web experiences.">
+    <title>John Boen — AI Engineer</title>
+    <meta name="description" content="John Boen is an AI engineer who builds agentic workflows on a 30-year foundation in data engineering.">
+    <meta property="og:title" content="John Boen — AI Engineer">
+    <meta property="og:description" content="AI engineer building agentic workflows on a 30-year foundation in data engineering.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://johnboen.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -42,8 +43,8 @@
         <section id="hero" class="section">
             <div class="container hero-content">
                 <h1 class="hero-title">John Boen</h1>
-                <p class="hero-subtitle">Data &amp; AI Systems Engineer</p>
-                <p class="hero-body">These projects begin as tools I build for my own use: to learn, to test ideas, and to solve real problems in a practical way. When they become useful, I publish them so others can use them too. What you see here is not a collection of demos or portfolio exercises, but a public view of an active engineering practice.</p>
+                <p class="hero-subtitle">AI Engineer: agentic workflows on a 30-year data foundation</p>
+                <p class="hero-body">I build pipelines and agents that take repeatable work off people's desks, then keep them cheap and measured. Thirty years of database and data engineering taught me how data moves through a system. These days I put models in that path. The projects below are working systems, built for real use and published so others can use them too.</p>
             </div>
         </section>
 
@@ -56,9 +57,9 @@
                     <article class="card" data-expandable>
                         <div class="card-content">
                             <h3 class="card-title">The Builder's Map of AI</h3>
-                            <p class="card-value">Eight two-sided reference sheets for the people who build AI pipelines</p>
+                            <p class="card-value">Nine two-sided reference sheets for the people who build AI pipelines</p>
                             <p class="card-why">Built to put the AI engineering field on laminated cards: who leads at each layer, how to choose an approach, what it costs, and how to keep up when the field shifts every few months.</p>
-                            <p class="card-description">Dense, print-ready sheets covering data science, AI engineering, forward deployed engineering, GTM engineering, AI operations, tokens and cost, and keeping current. Each one favors decision trees, comparison matrices, worked calculations and troubleshooting guides, and every claim links to its source.</p>
+                            <p class="card-description">Dense, print-ready sheets covering data science, AI engineering, AI operations, tokens and cost, keeping current, trust, forward deployed engineering and GTM engineering. Each one favors decision trees, comparison matrices, worked calculations and troubleshooting guides, and every claim links to its source.</p>
                             <div class="card-tags">
                                 <span class="tag">AI Engineering</span>
                                 <span class="tag">Reference</span>
@@ -91,34 +92,72 @@
 
                     <article class="card" data-expandable>
                         <div class="card-content">
-                            <h3 class="card-title">Inks&amp;Berry</h3>
-                            <p class="card-value">A storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts</p>
-                            <p class="card-why">Built so a one-person handmade business can show its work, list upcoming markets and send buyers to wherever it sells, without paying for a hosted shop builder.</p>
-                            <p class="card-description">A single-page shop with category cards, a filterable product grid, a maker story, upcoming market dates and a newsletter sign-up. Buy buttons go to Etsy or to Stripe Payment Links, chosen by one setting. Products, photos and links are placeholders until the shop opens.</p>
+                            <h3 class="card-title">AI Map Playbooks</h3>
+                            <p class="card-value">Step-by-step routes for putting AI to work, one layer at a time</p>
+                            <p class="card-why">Built because a reference tells you what is true, not what to do on Monday. Each playbook takes one person or business from where they start to a measured result.</p>
+                            <p class="card-description">Every playbook follows one template: who it's for, a readiness check, a walk through the data, model, systems, operations and business layers, steps with their inputs and outputs, measures, and the one way it usually goes wrong. Each step points to the Builder's Map sheet that holds the detail. The first, O4, turns a manual back-office process into a pipeline.</p>
                             <div class="card-tags">
-                                <span class="tag">Small Business</span>
-                                <span class="tag">E-commerce</span>
-                                <span class="tag">HTML/CSS/JS</span>
+                                <span class="tag">AI Engineering</span>
+                                <span class="tag">Playbooks</span>
+                                <span class="tag">Print + Web</span>
                             </div>
-                            <p class="card-freshness">Last updated Dec 14, 2026</p>
+                            <p class="card-freshness">Last updated Dec 21, 2026</p>
                         </div>
                         <div class="card-expand-content">
                             <div class="card-detail">
                                 <h4>Architecture</h4>
-                                <p>Static files with the content split from the code: one config file holds the products, prices, show dates, social links and shop provider, and a script renders every section from it. Category filters, nav links and footer links all re-render the grid through one click handler.</p>
+                                <p>Each playbook is a two-sided sheet built from the same HTML template as the map, with its own key card and PDF. Cross-references name the sheet and its block, so they survive renumbering.</p>
                             </div>
                             <div class="card-detail">
                                 <h4>Tech Stack</h4>
-                                <p>Plain HTML, CSS and JavaScript with no build step or backend. Two Google Fonts faces, inline SVG illustrations standing in for product photos, and CSS custom properties for a palette taken from cedar, moss, fern and huckleberry.</p>
+                                <p>Plain HTML and CSS with inline SVG pipeline diagrams, the map's shared screen script, and Playwright for the PDFs. A fit check keeps every page on its sheet of paper.</p>
                             </div>
                             <div class="card-detail">
                                 <h4>What I Learned</h4>
-                                <p>Keeping every editable fact in one config file means the shop owner can change a price or a market date without touching layout code. Leaving checkout to Etsy or Stripe keeps payments off a static site entirely.</p>
+                                <p>Several AI agents write and check these sheets in parallel, coordinating only through a work queue in the repo. Defaults are marked as starting assumptions, so they stay apart from sourced facts.</p>
                             </div>
                         </div>
                         <div class="card-footer">
                             <div class="card-links">
-                                <a href="/inks-berry/" class="btn btn-card">Visit the Shop</a>
+                                <a href="/ai-map/p-o4-back-office.html" class="btn btn-card">Open Playbook O4</a>
+                                <a href="/ai-map/" class="btn btn-card-alt">The Map</a>
+                            </div>
+                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
+                        </div>
+                    </article>
+
+                    <article class="card" data-expandable>
+                        <div class="card-content">
+                            <h3 class="card-title">Certification</h3>
+                            <p class="card-value">Scenario-based certification study across providers and exams</p>
+                            <p class="card-why">Built because I needed a structured study system I could actually use — not flashcards, but scenario-driven practice at exam depth.</p>
+                            <p class="card-description">A study site featuring 2,500 scenario-based questions covering 50 exams across ten providers (AWS, Azure, GCP, Anthropic, GitHub, Databricks, NVIDIA, Cisco, CompTIA, ISC2). Recently migrated to a JSON data layer with schema validation, redesigned with the Atlas design system, and expanded with a 28-lesson lessons section. Azure exams carry lifecycle badges as vendors retire and replace them.</p>
+                            <div class="card-tags">
+                                <span class="tag">Content Systems</span>
+                                <span class="tag">Structured Data</span>
+                                <span class="tag">AI-Generated Content</span>
+                                <span class="tag">JSON</span>
+                            </div>
+                            <p class="card-freshness">Last pushed May 8, 2026</p>
+                        </div>
+                        <div class="card-expand-content">
+                            <div class="card-detail">
+                                <h4>Architecture</h4>
+                                <p>JSON-backed question banks with schema validation, organized by provider, exam, and domain. A shared quiz engine serves all providers with progress tracking via localStorage. Atlas design system provides consistent styling across all pages.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>Tech Stack</h4>
+                                <p>HTML/CSS/JS, JSON data layer with schema validation, localStorage persistence, AI-assisted content generation pipeline, Atlas design system.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>What I Learned</h4>
+                                <p>Generating high-quality exam scenarios at scale requires structured prompts and multi-pass validation. The hardest part is ensuring questions test understanding, not memorization.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="https://certification.johnboen.com/" class="btn btn-card" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
+                                <a href="https://github.com/bonjohen/certification" class="btn btn-card-alt" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
                             </div>
                             <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
                         </div>
@@ -155,6 +194,83 @@
                             <div class="card-links">
                                 <a href="/lorekiln/" class="btn btn-card">Watch the Tour</a>
                                 <a href="/lorekiln/player/" class="btn btn-card">Listen: Rise of Alcyoneus</a>
+                            </div>
+                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
+                        </div>
+                    </article>
+
+                    <article class="card" data-expandable>
+                        <div class="card-content">
+                            <h3 class="card-title">Artemis</h3>
+                            <p class="card-value">Calendar optimization from 12,000 space mission photos using ML and voter preferences</p>
+                            <p class="card-why">Built to see if statistical modeling and ML could solve a real collection optimization problem — selecting 13 images from 12,000 that balance preferences, diversity, and coverage.</p>
+                            <p class="card-description">A data science platform that ingests ~12,000 NASA Artemis II photos, extracts CLIP embeddings, clusters for visual diversity, scores via Elo and Borda voting, and uses Hungarian algorithm optimization to produce the best 13-image calendar. Includes an interactive web dashboard for browsing, comparison, and cluster exploration.</p>
+                            <div class="card-tags">
+                                <span class="tag">Machine Learning</span>
+                                <span class="tag">Optimization</span>
+                                <span class="tag">Data Science</span>
+                                <span class="tag">CLIP</span>
+                                <span class="tag">DuckDB</span>
+                            </div>
+                            <p class="card-freshness">Last pushed May 10, 2026</p>
+                        </div>
+                        <div class="card-expand-content">
+                            <div class="card-detail">
+                                <h4>Architecture</h4>
+                                <p>Layered data warehouse (raw, staging, core, feature store, modeling, optimization, marts, reports) in DuckDB. CLIP-based multimodal embeddings feed k-means clustering for visual diversity. Beta-Binomial posteriors, Elo ratings, and Borda scoring drive preference modeling. Hungarian algorithm assigns optimal images to calendar months.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>Tech Stack</h4>
+                                <p>Python, DuckDB, CLIP (sentence-transformers), scikit-learn, FastAPI backend, vanilla JavaScript SPA frontend, Pillow for image processing and PDF rendering.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>What I Learned</h4>
+                                <p>Collection optimization is harder than ranking. Selecting 13 images that are individually strong and collectively diverse requires treating it as a constrained optimization problem, not a sorting problem. The combination of voter preferences, visual embeddings, and temporal suitability made this a genuine data science challenge.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="https://artemis.johnboen.com/" class="btn btn-card" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
+                                <a href="https://github.com/bonjohen/Artemis" class="btn btn-card-alt" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
+                            </div>
+                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
+                        </div>
+                    </article>
+
+                </div>
+                <h2 class="section-heading section-heading-more" id="more-projects">More projects</h2>
+                <div class="projects-grid">
+
+                    <article class="card" data-expandable>
+                        <div class="card-content">
+                            <h3 class="card-title">Inks&amp;Berry</h3>
+                            <p class="card-value">A storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts</p>
+                            <p class="card-why">Built so a one-person handmade business can show its work, list upcoming markets and send buyers to wherever it sells, without paying for a hosted shop builder.</p>
+                            <p class="card-description">A single-page shop with category cards, a filterable product grid, a maker story, upcoming market dates and a newsletter sign-up. Buy buttons go to Etsy or to Stripe Payment Links, chosen by one setting. Products, photos and links are placeholders until the shop opens.</p>
+                            <div class="card-tags">
+                                <span class="tag">Small Business</span>
+                                <span class="tag">E-commerce</span>
+                                <span class="tag">HTML/CSS/JS</span>
+                            </div>
+                            <p class="card-freshness">Last updated Dec 14, 2026</p>
+                        </div>
+                        <div class="card-expand-content">
+                            <div class="card-detail">
+                                <h4>Architecture</h4>
+                                <p>Static files with the content split from the code: one config file holds the products, prices, show dates, social links and shop provider, and a script renders every section from it. Category filters, nav links and footer links all re-render the grid through one click handler.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>Tech Stack</h4>
+                                <p>Plain HTML, CSS and JavaScript with no build step or backend. Two Google Fonts faces, inline SVG illustrations standing in for product photos, and CSS custom properties for a palette taken from cedar, moss, fern and huckleberry.</p>
+                            </div>
+                            <div class="card-detail">
+                                <h4>What I Learned</h4>
+                                <p>Keeping every editable fact in one config file means the shop owner can change a price or a market date without touching layout code. Leaving checkout to Etsy or Stripe keeps payments off a static site entirely.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-links">
+                                <a href="/inks-berry/" class="btn btn-card">Visit the Shop</a>
                             </div>
                             <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
                         </div>
@@ -348,44 +464,6 @@
 
                     <article class="card" data-expandable>
                         <div class="card-content">
-                            <h3 class="card-title">Artemis</h3>
-                            <p class="card-value">Calendar optimization from 12,000 space mission photos using ML and voter preferences</p>
-                            <p class="card-why">Built to see if statistical modeling and ML could solve a real collection optimization problem — selecting 13 images from 12,000 that balance preferences, diversity, and coverage.</p>
-                            <p class="card-description">A data science platform that ingests ~12,000 NASA Artemis II photos, extracts CLIP embeddings, clusters for visual diversity, scores via Elo and Borda voting, and uses Hungarian algorithm optimization to produce the best 13-image calendar. Includes an interactive web dashboard for browsing, comparison, and cluster exploration.</p>
-                            <div class="card-tags">
-                                <span class="tag">Machine Learning</span>
-                                <span class="tag">Optimization</span>
-                                <span class="tag">Data Science</span>
-                                <span class="tag">CLIP</span>
-                                <span class="tag">DuckDB</span>
-                            </div>
-                            <p class="card-freshness">Last pushed May 10, 2026</p>
-                        </div>
-                        <div class="card-expand-content">
-                            <div class="card-detail">
-                                <h4>Architecture</h4>
-                                <p>Layered data warehouse (raw, staging, core, feature store, modeling, optimization, marts, reports) in DuckDB. CLIP-based multimodal embeddings feed k-means clustering for visual diversity. Beta-Binomial posteriors, Elo ratings, and Borda scoring drive preference modeling. Hungarian algorithm assigns optimal images to calendar months.</p>
-                            </div>
-                            <div class="card-detail">
-                                <h4>Tech Stack</h4>
-                                <p>Python, DuckDB, CLIP (sentence-transformers), scikit-learn, FastAPI backend, vanilla JavaScript SPA frontend, Pillow for image processing and PDF rendering.</p>
-                            </div>
-                            <div class="card-detail">
-                                <h4>What I Learned</h4>
-                                <p>Collection optimization is harder than ranking. Selecting 13 images that are individually strong and collectively diverse requires treating it as a constrained optimization problem, not a sorting problem. The combination of voter preferences, visual embeddings, and temporal suitability made this a genuine data science challenge.</p>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="https://artemis.johnboen.com/" class="btn btn-card" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
-                                <a href="https://github.com/bonjohen/Artemis" class="btn btn-card-alt" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
-                            </div>
-                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
-                        </div>
-                    </article>
-
-                    <article class="card" data-expandable>
-                        <div class="card-content">
                             <h3 class="card-title">JobClass</h3>
                             <p class="card-value">Labor market analysis with twenty-one lessons learned, a DuckDB warehouse, and pipeline visualization</p>
                             <p class="card-why">Built to understand how government job data is organized and what patterns emerge when you process it through a real pipeline.</p>
@@ -417,43 +495,6 @@
                             <div class="card-links">
                                 <a href="https://jobclass.johnboen.com/" class="btn btn-card" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
                                 <a href="https://github.com/bonjohen/jobclass" class="btn btn-card-alt" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
-                            </div>
-                            <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
-                        </div>
-                    </article>
-
-                    <article class="card" data-expandable>
-                        <div class="card-content">
-                            <h3 class="card-title">Certification</h3>
-                            <p class="card-value">Scenario-based certification study across providers and exams</p>
-                            <p class="card-why">Built because I needed a structured study system I could actually use — not flashcards, but scenario-driven practice at exam depth.</p>
-                            <p class="card-description">A study site featuring 2,500 scenario-based questions covering 50 exams across ten providers (AWS, Azure, GCP, Anthropic, GitHub, Databricks, NVIDIA, Cisco, CompTIA, ISC2). Recently migrated to a JSON data layer with schema validation, redesigned with the Atlas design system, and expanded with a 28-lesson lessons section. Azure exams carry lifecycle badges as vendors retire and replace them.</p>
-                            <div class="card-tags">
-                                <span class="tag">Content Systems</span>
-                                <span class="tag">Structured Data</span>
-                                <span class="tag">AI-Generated Content</span>
-                                <span class="tag">JSON</span>
-                            </div>
-                            <p class="card-freshness">Last pushed May 8, 2026</p>
-                        </div>
-                        <div class="card-expand-content">
-                            <div class="card-detail">
-                                <h4>Architecture</h4>
-                                <p>JSON-backed question banks with schema validation, organized by provider, exam, and domain. A shared quiz engine serves all providers with progress tracking via localStorage. Atlas design system provides consistent styling across all pages.</p>
-                            </div>
-                            <div class="card-detail">
-                                <h4>Tech Stack</h4>
-                                <p>HTML/CSS/JS, JSON data layer with schema validation, localStorage persistence, AI-assisted content generation pipeline, Atlas design system.</p>
-                            </div>
-                            <div class="card-detail">
-                                <h4>What I Learned</h4>
-                                <p>Generating high-quality exam scenarios at scale requires structured prompts and multi-pass validation. The hardest part is ensuring questions test understanding, not memorization.</p>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <div class="card-links">
-                                <a href="https://certification.johnboen.com/" class="btn btn-card" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
-                                <a href="https://github.com/bonjohen/certification" class="btn btn-card-alt" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
                             </div>
                             <button class="card-expand-btn" aria-expanded="false" aria-label="Show details">Details</button>
                         </div>
@@ -608,12 +649,6 @@
                         </div>
                     </article>
 
-
-                </div>
-
-                <!-- What's Next [R18, R19] -->
-                <div class="whats-next">
-                    <p>More projects are in progress. This is a living collection — each project grows as I learn, and new ones get added as new questions come up.</p>
                 </div>
             </div>
         </section>

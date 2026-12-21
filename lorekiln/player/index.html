@@ -28,6 +28,9 @@
   }
   .brand { font-family: var(--serif); font-size: 20px; letter-spacing: 0.02em; }
   .brand b { color: var(--ember); font-weight: normal; }
+  .byline { margin-left: auto; font-size: 13px; color: inherit; opacity: .7; text-decoration: none; white-space: nowrap; }
+  .byline:hover { opacity: 1; text-decoration: underline; }
+  @media (max-width: 640px) { .byline { display: none; } }
   #book-select { max-width: 340px; min-width: 0; font-size: 14px; }
   #book-thumb { height: 40px; width: auto; border-radius: 4px; flex: none; }
   #book-thumb[hidden], nav img.cover[hidden] { display: none; }
@@ -135,6 +138,7 @@
   <select id="book-select" aria-label="Series and book"></select>
   <div class="book-title" id="book-title"></div>
   <span class="badge">Preview</span>
+  <a class="byline" href="/">by John Boen</a>
 </header>
 
 <div class="main">

@@ -18,8 +18,8 @@ The design document lives at `docs/project_design.md` and is the authoritative s
 ## Site Structure
 
 Single-page layout with these sections in order (ids in parentheses):
-1. **Hero** (`hero`) — name, tagline, CTAs (projects section + GitHub profile)
-2. **Featured Projects** (`projects`) — fifteen project cards, newest first; the current list and order are in `index.html` and `docs/project_design.md` §8.2
+1. **Hero** (`hero`) — name, the headline "AI Engineer: agentic workflows on a 30-year data foundation", and a short pitch
+2. **Featured Projects** (`projects`) — John's chosen featured cards first (Builder's Map of AI, AI Map Playbooks, Certification, LoreKiln, Artemis; two more to come), then a **More projects** grid (`more-projects`) with the rest in the same card format. Featured picks are John's call.
 3. **Recent Lessons** (`recent-lessons`) — latest ten lessons from Lessons Hub
 4. **How I Build** (`how-i-build`)
 5. **What Ties These Together** (`approach`)
@@ -43,6 +43,10 @@ Each project card needs: name, value statement, description, live site link, and
 - Project cards should feel substantial with subtle hover effects
 - Portfolio feel, not blog feel
 - Clarity first, then visual polish
+
+## Coordination
+
+Several Claude sessions push to this repo (the AI map sessions sync `ai-map/`). The homepage and the other sub-sites belong to the `site` session; its queue is batch S1 and later in https://github.com/bonjohen/inspector/blob/main/ai-role/docs/WORKQUEUE.md. Pull before work, push after. The favicon is the pulse mark, `favicon.svg`, copied from `ai-role/docs/assets/favicon.svg` in inspector.
 
 ## Key Constraints
 
