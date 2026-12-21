@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running AI after launch · AI role reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><span class="sgrp">Production</span><a href="03-ai-operations.html" aria-current="page"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-o4-back-office.html"><b>O4</b>Back office to pipeline</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/03-ai-operations.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.map{border:1px solid var(--rule);background:var(--raised)}
+.map svg{display:block;width:100%;height:auto}
+.eq{font:7pt/1.35 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+.eq .c{color:var(--muted);font-size:6.4pt}
+table{border-collapse:collapse;width:100%;font-size:6.8pt;line-height:1.25}
+th,td{text-align:left;vertical-align:top;padding:1.8px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600}
+td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
+.mon{border-top:1.5px solid var(--ink);padding-top:5px}
+.mon td:first-child{width:11%}
+.note{color:var(--muted);font-size:6.6pt}
+.src{font:5.8pt var(--mono);color:var(--muted)}
+.tree{border:1px solid var(--rule);background:var(--raised);padding:4px 4px 2px}
+.tree svg{display:block;width:100%;height:auto}
+.pat{list-style:none}
+.pat li{padding:1.6px 0;border-bottom:1px dotted var(--rule)}
+.pat b{font-family:var(--mono);font-size:6.6pt;color:var(--ops)}
+.lower{overflow:hidden;flex:1;min-height:0;border-top:1px solid var(--rule);padding-top:6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+.lower>div{min-width:0}
+.dark{background:var(--ink);color:var(--paper);padding:7px 9px}
+.dark h2,.dark h3{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:2px 0 4px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark.mini{padding:5px 8px;margin-top:5px}
+.dark.mini ul{margin:1px 0 0}
+.dark .sa{color:#9A9EA5}
+.wk{margin-top:3px}
+.wk td:first-child{white-space:nowrap;width:1%}
+.cb svg{display:block;width:100%;height:auto;margin:2px 0 3px}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 03 · AI operations</div>
+    <h1>Running AI after launch</h1>
+    <div class="sub">Every request leaves a trace. Watch the path, meter every token, and keep the pipelines up when a provider slows, fails or changes its model.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="map">
+<svg viewBox="0 0 760 262" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+    <marker id="ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#74506B"/></marker>
+    <marker id="ak" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker>
+  </defs>
+  <text x="8" y="16" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">THE REQUEST PATH</text>
+  <text x="752" y="16" text-anchor="end" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">one deadline for the whole call; each hop gets a timeout inside it</text>
+
+  <!-- request boxes -->
+  <g font-size="7.8" fill="#14161A">
+    <rect x="8" y="24" width="82" height="92" fill="#F4F1EA" stroke="#14161A"/>
+    <text x="15" y="40" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">Caller</text>
+    <text x="15" y="55">pipeline step,</text>
+    <text x="15" y="66">agent or app</text>
+    <text x="15" y="82" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">sends:</text>
+    <text x="15" y="93" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">idempotency key</text>
+    <text x="15" y="104" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">deadline, budget</text>
+
+    <rect x="106" y="24" width="136" height="92" fill="#FBF9F4" stroke="#74506B" stroke-width="1.4"/>
+    <rect x="106" y="24" width="136" height="4" fill="#74506B"/>
+    <text x="113" y="42" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">Gateway / router</text>
+    <text x="113" y="57">auth: one key per pipeline</text>
+    <text x="113" y="69">rate limit + budget check</text>
+    <text x="113" y="81">cache lookup (repeat input)</text>
+    <text x="113" y="93">route task → model tier</text>
+    <text x="113" y="105">redact secrets and PII</text>
+
+    <rect x="258" y="24" width="206" height="54" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="265" y="40" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">Model calls</text>
+    <text x="456" y="40" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">fallback chain</text>
+    <rect x="265" y="48" width="62" height="22" fill="#74506B"/>
+    <text x="296" y="58" text-anchor="middle" fill="#FBF9F4" font-size="7.2" font-weight="600">primary</text>
+    <text x="296" y="67" text-anchor="middle" fill="#E8DCE4" font-family="Geist Mono, monospace" font-size="6">pinned id</text>
+    <path d="M327 59h8" stroke="#74506B" stroke-width="1.2" marker-end="url(#ao)"/>
+    <rect x="337" y="48" width="58" height="22" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="366" y="58" text-anchor="middle" font-size="7.2" font-weight="600">fallback 1</text>
+    <text x="366" y="67" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6" fill="#62666D">other provider</text>
+    <path d="M395 59h8" stroke="#74506B" stroke-width="1.2" marker-end="url(#ao)"/>
+    <rect x="405" y="48" width="52" height="22" fill="#FBF9F4" stroke="#74506B" stroke-dasharray="3 2"/>
+    <text x="431" y="58" text-anchor="middle" font-size="7.2" font-weight="600">degrade</text>
+    <text x="431" y="67" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6" fill="#62666D">cache / rule</text>
+
+    <rect x="258" y="86" width="206" height="30" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="265" y="99" font-weight="600">Tool calls</text>
+    <text x="310" y="99" fill="#62666D">MCP servers, functions, search</text>
+    <text x="265" y="110" fill="#62666D">least-privilege scopes · side effects confirmed</text>
+    <path d="M300 78v8" stroke="#14161A" stroke-width="1" marker-end="url(#ak)"/>
+    <path d="M318 86v-8" stroke="#14161A" stroke-width="1" marker-end="url(#ak)"/>
+    <text x="323" y="84" font-family="Geist Mono, monospace" font-size="6" fill="#62666D">agent loop: step + token caps</text>
+
+    <rect x="480" y="24" width="128" height="92" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="487" y="40" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600">Output checks</text>
+    <text x="487" y="55">schema validates</text>
+    <text x="487" y="67">PII and policy filter</text>
+    <text x="487" y="79">citations resolve</text>
+    <text x="487" y="91">length and cost caps</text>
+    <text x="487" y="105" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">fail → failure tree</text>
+    <text x="487" y="113" font-family="Geist Mono, monospace" font-size="6.6" fill="#62666D">below</text>
+
+    <rect x="624" y="24" width="128" height="92" fill="#14161A"/>
+    <text x="631" y="40" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" fill="#F4F1EA">Response</text>
+    <text x="631" y="55" fill="#ECE8DF">result to the caller</text>
+    <text x="631" y="67" fill="#ECE8DF">plus trace id,</text>
+    <text x="631" y="79" fill="#ECE8DF">tokens and cost</text>
+    <text x="631" y="95" font-family="Geist Mono, monospace" font-size="6.6" fill="#9A9EA5">status: ok · degraded</text>
+    <text x="631" y="105" font-family="Geist Mono, monospace" font-size="6.6" fill="#9A9EA5">· failed (never silent)</text>
+  </g>
+  <!-- signal path -->
+  <g stroke="#E0531F" stroke-width="2" fill="none">
+    <path d="M90 46h14" marker-end="url(#ah)"/>
+    <path d="M242 46h14" marker-end="url(#ah)"/>
+    <path d="M464 46h14" marker-end="url(#ah)"/>
+    <path d="M608 46h14" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- taps -->
+  <g stroke="#74506B" stroke-width="1" stroke-dasharray="2 2" fill="none">
+    <path d="M49 116V126"/><path d="M174 116V126"/><path d="M361 116V126"/><path d="M544 116V126"/><path d="M688 116V126"/>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#74506B">
+    <text x="54" y="123">span</text>
+    <text x="179" y="123">span</text>
+    <text x="366" y="123">span per call</text>
+    <text x="549" y="123">span + eval sample</text>
+    <text x="693" y="123">log + meter</text>
+  </g>
+
+  <!-- observability band -->
+  <rect x="8" y="126" width="744" height="132" fill="#F4F1EA" stroke="#74506B" stroke-width="1.4"/>
+  <rect x="8" y="126" width="744" height="15" fill="#74506B"/>
+  <text x="15" y="136.5" font-family="Geist Mono, monospace" font-size="7.4" font-weight="600" fill="#FBF9F4">OBSERVABILITY LAYER · OpenTelemetry traces, metrics, logs · GenAI semantic conventions (status: development, Dec 2026)</text>
+
+  <!-- waterfall -->
+  <g font-family="Geist Mono, monospace" font-size="6.8" fill="#14161A">
+    <text x="16" y="154" fill="#62666D">ONE TRACE · span name "{operation} {model}"</text>
+    <line x1="150" y1="160" x2="352" y2="160" stroke="#D9D4C7"/>
+    <text x="150" y="167" fill="#62666D" font-size="6">0 s</text>
+    <text x="352" y="167" text-anchor="end" fill="#62666D" font-size="6">4.2 s</text>
+    <text x="16" y="179">invoke_agent briefer</text>
+    <rect x="150" y="172" width="202" height="9" fill="#74506B"/>
+    <text x="24" y="192">chat model-a</text>
+    <rect x="152" y="185" width="58" height="9" fill="#74506B" opacity=".7"/>
+    <text x="214" y="192" font-size="6" fill="#62666D">1.9k in · 240 out</text>
+    <text x="24" y="205">execute_tool search</text>
+    <rect x="212" y="198" width="40" height="9" fill="#62666D"/>
+    <text x="256" y="205" font-size="6" fill="#62666D">0.9 s</text>
+    <text x="24" y="218">chat model-a</text>
+    <rect x="254" y="211" width="76" height="9" fill="#74506B" opacity=".7"/>
+    <text x="250" y="218" text-anchor="end" font-size="6" fill="#62666D">5.2k in · 610 out</text>
+    <text x="24" y="231">output check</text>
+    <rect x="332" y="224" width="16" height="9" fill="#62666D"/>
+    <text x="16" y="248" fill="#62666D" font-size="6.4">Sum child-span tokens = cost per task. Tune the longest bar first.</text>
+  </g>
+
+  <!-- attributes -->
+  <rect x="366" y="146" width="188" height="100" fill="#FBF9F4" stroke="#D9D4C7"/>
+  <a href="https://github.com/open-telemetry/semantic-conventions-genai"><text x="373" y="157" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">SPAN ATTRIBUTES · gen_ai. prefix left off</text></a>
+  <g font-family="Geist Mono, monospace" font-size="6.6" fill="#14161A">
+    <text x="373" y="169">operation.name <tspan fill="#62666D">chat · execute_tool</tspan></text>
+    <text x="373" y="179"><tspan fill="#62666D">  · invoke_agent · embeddings</tspan></text>
+    <text x="373" y="189">provider.name · conversation.id</text>
+    <text x="373" y="199">request.model · response.model</text>
+    <text x="373" y="209">usage.input_tokens · usage.output_tokens</text>
+    <text x="373" y="219">usage.cache_read.input_tokens</text>
+    <text x="373" y="229">response.finish_reasons</text>
+    <text x="373" y="239">tool.name · tool.call.id</text>
+  </g>
+  <text x="366" y="254" font-family="Geist Mono, monospace" font-size="6.6" fill="#C2410C">prompt and output text: opt-in only</text>
+
+  <!-- right flow -->
+  <g font-size="7.3" fill="#14161A">
+    <rect x="566" y="146" width="178" height="25" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="573" y="157" font-weight="600">Meters</text>
+    <text x="573" y="167" fill="#62666D">tokens · cost · p95 latency · errors</text>
+    <path d="M655 171v5" stroke="#74506B" marker-end="url(#ao)"/>
+    <rect x="566" y="177" width="178" height="25" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="573" y="188" font-weight="600">Eval sampling</text>
+    <text x="573" y="198" fill="#62666D">1–5% of live calls <tspan font-family="Geist Mono, monospace" font-size="6">◇ starting assumption</tspan></text>
+    <path d="M655 202v5" stroke="#74506B" marker-end="url(#ao)"/>
+    <rect x="566" y="208" width="178" height="25" fill="#74506B"/>
+    <text x="573" y="219" font-weight="600" fill="#FBF9F4">Alerts → on-call → runbook</text>
+    <text x="573" y="229" fill="#E8DCE4">thresholds: monitoring matrix</text>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="6.3" fill="#62666D">
+    <text x="566" y="244">+ your own: prompt hash · price-table</text>
+    <text x="566" y="253">version · pipeline · tenant (chargeback)</text>
+  </g>
+</svg>
+</div>
+
+<div class="mon">
+  <h2>Monitoring matrix <span class="lab" style="font-weight:400">· page a person only when they must act now <a class="src" href="https://sre.google/sre-book/monitoring-distributed-systems/">[Google SRE book]</a> · thresholds <span class="sa">starting assumption</span></span><span class="jt k-decide">DECIDE</span></h2>
+  <table>
+    <thead><tr><th style="width:11%">LAYER</th><th style="width:28%">SIGNALS</th><th style="width:17%">SOURCE</th><th style="width:27%">ALERT WHEN</th><th>WHO ACTS</th></tr></thead>
+    <tbody>
+      <tr><td>Infra health <span class="note">(golden signals)</span></td><td>p95 latency and TTFT, traffic, 429 and 5xx rate, saturation (queue age, worker use)</td><td class="m">gateway metrics · spans · provider status page</td><td>burn rate over 14.4 in 1 h and 5 min; oldest queue item past half its deadline</td><td>platform on-call: fail over, shed load</td></tr>
+      <tr><td>Model perf.</td><td>eval score on sampled live calls, schema-valid %, finish-reason mix, input drift</td><td class="m">eval sampler · judge + labels · response.model</td><td>eval below baseline by more than its 95% interval (<a class="xref" href="01-data-science.html">sheet 01</a>) two days running; drift PSI over 0.25 <a class="src" href="https://arize.com/glossary/population-stability-index-psi/">[Arize, PSI]</a></td><td>model owner: pin or roll back, re-tune</td></tr>
+      <tr><td>Output quality</td><td>accept and edit rate, escalations, citation resolve rate, refusals</td><td class="m">app events · review queue</td><td>accept rate down 10%+ week over week</td><td>product owner, AI engineer</td></tr>
+      <tr><td>Security</td><td>injection flags, PII in output, tool calls out of scope, key use from new places</td><td class="m">output filters · gateway audit log</td><td>any out-of-scope write or secret in output: page at once</td><td>security on-call: kill switch, revoke key</td></tr>
+      <tr><td>Business</td><td>cost per accepted output, tokens per run, spend against budget, task completion</td><td class="m">meters · billing · CRM or app</td><td>spend pace over 1.5× budget; |z| over 3 on tokens per run</td><td>pipeline owner, with finance</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tree">
+<svg viewBox="0 0 760 176" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs><marker id="at" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#74506B"/></marker></defs>
+  <text x="4" y="10" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">FAILURE HANDLING · sort the failure by class, answer each question, stop at the first outcome</text>
+  <text x="756" y="10" text-anchor="end" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">every retry is new spend · ◇ starting assumption</text>
+  <rect x="4" y="18" width="72" height="72" fill="#F4F1EA" stroke="#14161A"/>
+  <text x="9" y="29" font-size="7.6" font-weight="600" fill="#14161A">Transient</text>
+  <text x="9" y="40.0" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">408 · 429</text>
+  <text x="9" y="48.6" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">500 · 502</text>
+  <text x="9" y="57.2" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">503 · 504</text>
+  <text x="9" y="65.8" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">529 · timeout</text>
+  <text x="9" y="74.4" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">obey</text>
+  <text x="9" y="83.0" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">retry-after</text>
+  <rect x="88" y="18" width="96" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="93" y="26.6" font-size="7" font-weight="600" fill="#14161A">Safe to repeat?</text>
+  <text x="93" y="34.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">idempotent or keyed</text>
+  <rect x="198" y="18" width="100" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="203" y="26.6" font-size="7" font-weight="600" fill="#14161A">Time left &gt; wait + p95?</text>
+  <text x="203" y="34.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">inside the deadline</text>
+  <rect x="198" y="46" width="100" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="203" y="54.6" font-size="7" font-weight="600" fill="#14161A">Can the work wait?</text>
+  <text x="203" y="62.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">async or batch</text>
+  <rect x="312" y="18" width="66" height="20" fill="#74506B"/>
+  <text x="317" y="26.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">RETRY</text>
+  <text x="317" y="34.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#E8DCE4">jitter · 3–5 max</text>
+  <rect x="312" y="46" width="66" height="20" fill="#FBF9F4" stroke="#74506B" stroke-dasharray="3 2"/>
+  <text x="317" y="54.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">QUEUE</text>
+  <text x="317" y="62.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">DLQ after N</text>
+  <rect x="312" y="70" width="66" height="20" fill="#FBF9F4" stroke="#74506B" stroke-width="1.6"/>
+  <text x="317" y="78.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">FALL BACK</text>
+  <text x="317" y="86.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">next provider</text>
+  <rect x="88" y="70" width="96" height="20" fill="#FBF9F4" stroke="#14161A" stroke-width="1.4"/>
+  <text x="93" y="78.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#14161A">CHECK BY KEY</text>
+  <text x="93" y="86.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">done? else escalate</text>
+  <rect x="4" y="96" width="72" height="68" fill="#F4F1EA" stroke="#14161A"/>
+  <text x="9" y="107" font-size="7.6" font-weight="600" fill="#14161A">Bad output</text>
+  <text x="9" y="118.0" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">schema fails</text>
+  <text x="9" y="126.6" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">policy flag</text>
+  <text x="9" y="135.2" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">low confidence</text>
+  <text x="9" y="143.8" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">citation</text>
+  <text x="9" y="152.4" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">won't resolve</text>
+  <rect x="88" y="96" width="96" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="93" y="104.6" font-size="7" font-weight="600" fill="#14161A">High-risk action?</text>
+  <text x="93" y="112.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">pay · send · delete</text>
+  <rect x="198" y="120" width="100" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="203" y="128.6" font-size="7" font-weight="600" fill="#14161A">Retried once already?</text>
+  <text x="203" y="136.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">with the error shown</text>
+  <rect x="312" y="96" width="66" height="20" fill="#14161A"/>
+  <text x="317" y="104.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">ESCALATE</text>
+  <text x="317" y="112.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#C9CCD1">person decides</text>
+  <rect x="312" y="120" width="66" height="20" fill="#74506B"/>
+  <text x="317" y="128.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">RETRY ONCE</text>
+  <text x="317" y="136.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#E8DCE4">error in prompt</text>
+  <rect x="312" y="144" width="66" height="20" fill="#FBF9F4" stroke="#74506B" stroke-width="1.6"/>
+  <text x="317" y="152.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">FALL BACK</text>
+  <text x="317" y="160.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">safe default</text>
+  <rect x="386" y="18" width="72" height="44" fill="#F4F1EA" stroke="#14161A"/>
+  <text x="391" y="29" font-size="7.6" font-weight="600" fill="#14161A">Quota, budget</text>
+  <text x="391" y="40.0" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">spend cap hit</text>
+  <text x="391" y="48.6" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">budget stop</text>
+  <text x="391" y="57.2" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">no retry-after</text>
+  <rect x="470" y="18" width="120" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="475" y="26.6" font-size="7" font-weight="600" fill="#14161A">Limit resets in time?</text>
+  <text x="475" y="34.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">before the caller's deadline</text>
+  <rect x="606" y="18" width="150" height="20" fill="#FBF9F4" stroke="#74506B" stroke-dasharray="3 2"/>
+  <text x="611" y="26.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">QUEUE</text>
+  <text x="611" y="34.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">hold the item until the limit resets</text>
+  <rect x="606" y="42" width="150" height="20" fill="#62666D"/>
+  <text x="611" y="50.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">REJECT</text>
+  <text x="611" y="58.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#ECE8DF">status failed, with the reason</text>
+  <rect x="386" y="70" width="72" height="44" fill="#F4F1EA" stroke="#14161A"/>
+  <text x="391" y="81" font-size="7.6" font-weight="600" fill="#14161A">Permanent</text>
+  <text x="391" y="92.0" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">400 · 401 · 403</text>
+  <text x="391" y="100.6" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">404 · 413</text>
+  <text x="391" y="109.2" font-family="Geist Mono, monospace" font-size="6.1" fill="#62666D">bad request</text>
+  <rect x="470" y="70" width="120" height="20" fill="#FBF9F4" stroke="#74506B"/>
+  <text x="475" y="78.6" font-size="7" font-weight="600" fill="#14161A">Auth or config error?</text>
+  <text x="475" y="86.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#62666D">401 · 403 · unknown model id</text>
+  <rect x="606" y="70" width="150" height="20" fill="#14161A"/>
+  <text x="611" y="78.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">ESCALATE</text>
+  <text x="611" y="86.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#C9CCD1">page on-call; fix the key or config</text>
+  <rect x="606" y="94" width="150" height="20" fill="#62666D"/>
+  <text x="611" y="102.6" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#FBF9F4">REJECT</text>
+  <text x="611" y="110.6" font-family="Geist Mono, monospace" font-size="5.9" fill="#ECE8DF">dead-letter the input; fix upstream</text>
+  <g stroke="#74506B" stroke-width="1" fill="none" marker-end="url(#at)"><path d="M76 28h10"/><path d="M184 28h12"/><path d="M298 28h12"/><path d="M248 38V45"/><path d="M298 56h12"/><path d="M248 66V80h62"/><path d="M136 38V69"/><path d="M76 106h10"/><path d="M184 106h126"/><path d="M136 116V130h60"/><path d="M298 130h12"/><path d="M248 140V154h62"/><path d="M458 28h10"/><path d="M590 28h14"/><path d="M530 38V52h74"/><path d="M458 80h10"/><path d="M590 80h14"/><path d="M530 90V104h74"/></g>
+  <g font-family="Geist Mono, monospace" font-size="5.6" fill="#62666D"><text x="186" y="25">yes</text><text x="300" y="25">yes</text><text x="300" y="53">yes</text><text x="252" y="44">no</text><text x="139" y="50">no</text><text x="251" y="77">no</text><text x="240" y="103">yes</text><text x="139" y="126">no</text><text x="300" y="127">no</text><text x="251" y="151">yes</text><text x="592" y="25">yes</text><text x="533" y="49">no</text><text x="592" y="77">yes</text><text x="533" y="101">no</text></g>
+  <text x="386" y="128" font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">CIRCUIT BREAKER · while OPEN, skip retries, go straight to FALL BACK</text>
+  <g font-family="Geist Mono, monospace" font-size="6.8">
+    <rect x="396" y="138" width="70" height="17" fill="#FBF9F4" stroke="#74506B"/><text x="431" y="149.5" text-anchor="middle">CLOSED</text>
+    <rect x="530" y="138" width="70" height="17" fill="#74506B"/><text x="565" y="149.5" text-anchor="middle" fill="#FBF9F4">OPEN</text>
+    <rect x="664" y="138" width="80" height="17" fill="#FBF9F4" stroke="#74506B" stroke-dasharray="3 2"/><text x="704" y="149.5" text-anchor="middle">HALF-OPEN</text>
+  </g>
+  <g stroke="#74506B" stroke-width="1" fill="none" marker-end="url(#at)">
+    <path d="M466 146.5h62"/><path d="M600 142h62"/><path d="M664 151h-62"/>
+    <path d="M704 155V166H431V157" stroke-dasharray="2 2"/>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="6" fill="#62666D">
+    <text x="497" y="143" text-anchor="middle">failures ≥ N</text>
+    <text x="632" y="137" text-anchor="middle">timer ends</text>
+    <text x="632" y="161" text-anchor="middle">trial fails</text>
+    <text x="567" y="174" text-anchor="middle">trial passes</text>
+  </g>
+</svg>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>SLOs and burn rate<span class="jt k-calc">CALCULATE</span></h2>
+    <div class="eq">SLI = good events / valid events<br>error budget = <em>1 − SLO</em><br>burn rate = error rate / (1 − SLO)</div>
+    <p><b>Worked.</b> 99.9% over 30 days leaves 0.1%: 43 min of full outage, or 3,000 bad calls in 3 million. Set it on p95 or p99, not the mean.</p>
+   <table>
+      <thead><tr><th>ALERT</th><th>BURN</th><th>BOTH WINDOWS</th><th>BUDGET</th></tr></thead>
+      <tbody>
+        <tr><td>Page</td><td>14.4</td><td>1 h and 5 min</td><td>2%</td></tr>
+        <tr><td>Page</td><td>6</td><td>6 h and 30 min</td><td>5%</td></tr>
+        <tr><td>Ticket</td><td>1</td><td>3 d and 6 h</td><td>10%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Suggested for a 30-day window <a class="src" href="https://sre.google/workbook/alerting-on-slos/">[Google SRE workbook]</a>.</p>
+  </div>
+  <div>
+    <h2>Retries and backoff<span class="jt k-calc">CALCULATE</span></h2>
+    <div class="eq">d<sub>n</sub> = min(cap, base·2<sup>n</sup>)<br>full jitter: sleep = <em>U(0, d<sub>n</sub>)</em><br>equal: d<sub>n</sub>/2 + U(0, d<sub>n</sub>/2)<br>decorr.: min(cap, U(base, 3·prev))</div>
+    <ul class="pat">
+            <li><b>Retry-After</b> beats your own backoff; it holds seconds or a date <a class="src" href="https://www.rfc-editor.org/rfc/rfc9110.html#field.retry-after">[RFC 9110]</a>.</li>
+      <li><b>Should-retry header</b>: some APIs send one; obey it <a class="src" href="https://platform.claude.com/docs/en/api/errors">[Anthropic API errors doc]</a>.</li>
+      <li><b>Retry budget</b>: cap retries per call and per pipeline; log each one.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Capacity planning<span class="jt k-calc">CALCULATE</span></h2>
+    <div class="eq">L = λ·W <span class="c">in flight = rate × time (Little)</span><br>ρ = <em>λ / (c·μ)</em>, μ = 1/W <span class="c">c workers</span><br>W = (1/μ)/(1 − ρ) <span class="c">M/M/1: ρ 0.9 → 10×</span><br>λ<sub>max</sub> = min(RPM, TPM<sub>in</sub>/T̄<sub>in</sub>, TPM<sub>out</sub>/T̄<sub>out</sub>, c·μ)<br><span class="c">per model and key; over → 429 <a class="src" href="https://platform.claude.com/docs/en/api/rate-limits">[Anthropic rate limits]</a></span></div>
+    <table class="wk">
+      <thead><tr><th colspan="2">WORKED · made-up limits · target ρ <span class="sa">starting assumption</span></th></tr></thead>
+      <tbody>
+        <tr><td>Peak load</td><td>λ = 10/s, W = 4 s, 3,000 in · 500 out</td></tr>
+        <tr><td>In flight</td><td>L = 10 × 4 = 40 calls</td></tr>
+        <tr><td>Workers</td><td>c = 40 / 0.75 ≈ 54 at target ρ = 0.75</td></tr>
+        <tr><td>Limiters/min</td><td>RPM 4,000 · 2M/3,000 = 667 · 500k/500 = 1,000</td></tr>
+        <tr><td>Effective</td><td><b class="sig">min = 667/min = 11.1/s, so ρ = 0.9: too hot.</b> Cache the prefix, raise the tier, or batch the backfill.</td></tr>
+        <tr><td>Backlog</td><td>wait ≈ depth ÷ (capacity − arrivals): 20,000 ÷ (667 − 600)/min ≈ 5 h. Give backfills their own key.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html" class="on">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.rel{border:1px solid var(--rule);background:var(--raised)}
+.rel svg{display:block;width:100%;height:auto}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding-top:6px}
+.row3>div,.row2>div,.bottom>div{min-width:0}
+.row2{display:block;border-top:1.5px solid var(--ink);padding-top:6px}
+.num{counter-reset:n;list-style:none}
+.num li{counter-increment:n;display:grid;grid-template-columns:13px 1fr;gap:4px;padding:1.6px 0;border-bottom:1px dotted var(--rule)}
+.num li::before{content:counter(n);font:600 7pt var(--mono);color:var(--ops)}
+.num.sig li::before{color:var(--signal-text)}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:12px;flex:1;min-height:0;border-top:1px solid var(--rule);padding-top:6px}
+.tl{display:grid;grid-template-columns:52px minmax(0,1fr) 52px minmax(0,1fr);gap:1px 6px;font-size:6.8pt;margin-top:3px}
+.tl .d{font:600 6.4pt/1.3 var(--mono);color:var(--ops)}
+.tl .d.now{color:var(--signal-text)}
+.flow{margin-top:4px;font-size:6.8pt;line-height:1.4}
+.flow b{font-family:var(--mono);font-size:6.6pt;color:var(--ops);margin-right:4px}
+.ts td:nth-child(2){font:6.2pt/1.25 var(--mono);color:var(--muted)}
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 03 · AI operations, back</div>
+    <h1>Changing it safely</h1>
+    <div class="sub">Models, prompts and providers change every few months. Ship each change in steps you can undo, and when something breaks, start from the symptom.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+
+<div class="rel">
+<svg viewBox="0 0 760 207" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs>
+    <marker id="bh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
+    <marker id="bo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#74506B"/></marker>
+  </defs>
+  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">RELEASE LADDER FOR A MODEL, PROMPT OR PROVIDER CHANGE</text>
+  <text x="752" y="15" text-anchor="end" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">traffic share seen by users ◇ starting assumption →</text>
+
+  <!-- change source -->
+  <rect x="8" y="26" width="96" height="120" fill="#14161A"/>
+  <text x="15" y="42" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" fill="#F4F1EA">A change</text>
+  <g font-size="7.2" fill="#ECE8DF">
+    <text x="15" y="58">new model version</text>
+    <text x="15" y="70">retirement notice</text>
+    <text x="15" y="82">prompt edit</text>
+    <text x="15" y="94">new provider feature</text>
+    <text x="15" y="106">price change</text>
+    <text x="15" y="122" font-family="Geist Mono, monospace" font-size="6.4" fill="#9A9EA5">every 2–3 months</text>
+    <text x="15" y="132" font-family="Geist Mono, monospace" font-size="6.4" fill="#9A9EA5">◇ starting assumption</text>
+  </g>
+
+  <!-- stages -->
+  <g font-size="7.2" fill="#14161A">
+    <rect x="120" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="127" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">0 · 0%</text>
+    <text x="127" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Register</text>
+    <text x="127" y="66">prompt + model id +</text>
+    <text x="127" y="77">params get one</text>
+    <text x="127" y="88">version number</text>
+    <text x="127" y="104" fill="#62666D">immutable; config</text>
+    <text x="127" y="115" fill="#62666D">picks the version</text>
+
+    <rect x="232" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="239" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">1 · 0%</text>
+    <text x="239" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Offline eval</text>
+    <text x="239" y="66">golden set and</text>
+    <text x="239" y="77">regression cases,</text>
+    <text x="239" y="88">old vs new side by side</text>
+    <text x="239" y="104" fill="#62666D">tokens per task and</text>
+    <text x="239" y="115" fill="#62666D">format errors too</text>
+
+    <rect x="344" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="351" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">2 · 0% (copy)</text>
+    <text x="351" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Shadow</text>
+    <text x="351" y="66">live inputs copied to</text>
+    <text x="351" y="77">the new version; its</text>
+    <text x="351" y="88">output is logged only</text>
+    <text x="351" y="104" fill="#62666D">no side effects; tools</text>
+    <text x="351" y="115" fill="#62666D">stubbed or read-only</text>
+
+    <rect x="456" y="26" width="98" height="120" fill="#FBF9F4" stroke="#74506B"/>
+    <a href="https://sre.google/workbook/canarying-releases/"><text x="463" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">3 · ~5% [SRE workbook]</text></a>
+    <text x="463" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Canary</text>
+    <text x="463" y="66">small slice, time-</text>
+    <text x="463" y="77">limited, one at a time;</text>
+    <text x="463" y="88">compare to control</text>
+    <text x="463" y="104" fill="#62666D">split metrics by group:</text>
+    <text x="463" y="115" fill="#62666D">20% bad on 5% ≈ 1% total</text>
+
+    <rect x="568" y="26" width="90" height="120" fill="#FBF9F4" stroke="#74506B"/>
+    <text x="575" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#74506B">4 · 25→50%</text>
+    <text x="575" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">A/B ramp</text>
+    <text x="575" y="66">outcome metric:</text>
+    <text x="575" y="77">acceptance, edits,</text>
+    <text x="575" y="88">cost per accepted</text>
+    <text x="575" y="104" fill="#62666D">enough samples for</text>
+    <text x="575" y="115" fill="#62666D">significance (sheet 01)</text>
+
+    <rect x="672" y="26" width="80" height="120" fill="#74506B"/>
+    <text x="679" y="38" font-family="Geist Mono, monospace" font-size="6.6" fill="#E8DCE4">5 · 100%</text>
+    <text x="679" y="52" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" fill="#FBF9F4">Full</text>
+    <text x="679" y="66" fill="#FBF9F4">old version</text>
+    <text x="679" y="77" fill="#FBF9F4">kept callable</text>
+    <text x="679" y="88" fill="#FBF9F4">for a rollback</text>
+    <text x="679" y="99" fill="#FBF9F4">window</text>
+  </g>
+
+  <!-- promotion path -->
+  <g stroke="#E0531F" stroke-width="2" fill="none">
+    <path d="M104 60h14" marker-end="url(#bh)"/>
+    <path d="M218 60h12" marker-end="url(#bh)"/>
+    <path d="M330 60h12" marker-end="url(#bh)"/>
+    <path d="M442 60h12" marker-end="url(#bh)"/>
+    <path d="M554 60h12" marker-end="url(#bh)"/>
+    <path d="M658 60h12" marker-end="url(#bh)"/>
+  </g>
+  <!-- gates on the promotion path -->
+  <g fill="#E0531F"><path d="M224 55l4 5-4 5-4-5z"/><path d="M336 55l4 5-4 5-4-5z"/><path d="M448 55l4 5-4 5-4-5z"/><path d="M560 55l4 5-4 5-4-5z"/><path d="M664 55l4 5-4 5-4-5z"/></g>
+
+  <!-- rollback -->
+  <g stroke="#74506B" stroke-width="1.4" stroke-dasharray="4 3" fill="none">
+    <path d="M712 146V166H169V150" marker-end="url(#bo)"/>
+    <path d="M613 146V166M505 146V166M393 146V166"/>
+  </g>
+  <rect x="300" y="159" width="260" height="14" fill="#FBF9F4"/>
+  <text x="430" y="169" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" font-weight="600" fill="#74506B">ROLLBACK = point config at the previous version</text>
+  <text x="8" y="188" font-size="7.3" fill="#14161A"><tspan fill="#C2410C" font-weight="600">◆ Gate</tspan> <tspan font-weight="600">to move right</tspan> ◇ starting assumption: eval quality ≥ baseline · schema-valid ≥ 99.5% · p95 within SLO · cost per accepted output within budget · no new safety flags.</text>
+  <text x="8" y="201" font-size="7.3" fill="#62666D">A failed gate or alert sends traffic back with one config change, not a deploy; the same move for prompts, model ids and routes. Practice it.</text>
+</svg>
+</div>
+
+<div class="row2">
+  <div>
+    <h2>Troubleshooting by symptom<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th style="width:15%">SYMPTOM</th><th style="width:30%">CONFIRM</th><th style="width:24%">CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>p95 up, errors flat</td><td>longest span · out tokens · queue age</td><td>slow provider; longer outputs; queue backlog</td><td>fail over the slow hop; cap output; add workers</td></tr>
+        <tr><td>Bursts of 429</td><td>429s by key · retries per call</td><td>shared key; backfill on live key; lockstep retries</td><td>split keys; add jitter; backfill to batch</td></tr>
+        <tr><td>Cost per run jumps</td><td>tokens/step · cache_read · model id</td><td>agent loop; cache misses; alias moved</td><td>step cap; restore cached prefix; pin the id</td></tr>
+        <tr><td>Quality drops, no deploy</td><td>model id · input PSI · sampled evals</td><td>silent model update; input drift; stale index</td><td>pin or roll back; refresh index; add eval cases</td></tr>
+        <tr><td>Schema failures up</td><td>finish reason length · prompt hash</td><td>new model version; prompt edit; output cut off</td><td>roll back prompt; raise max tokens; strict mode</td></tr>
+        <tr><td>Dead letters grow</td><td>DLQ by error.type · tool spans</td><td>poison input; tool down; expired credential</td><td>fix, reprocess idempotently; rotate the key</td></tr>
+        <tr><td>Spend, no traffic</td><td>spend by key · calls/h z-score</td><td>runaway agent; leaked key</td><td class="sig"><b>kill switch; revoke the key</b></td></tr>
+      </tbody>
+    </table>
+    <p class="flow"><b>Incident order</b> <span>1 declare an owner and start time</span> → <span>2 scope: pipelines, models, tenants, since when</span> → <span class="sig">3 stop the bleeding: roll back, fail over, shed load</span> → <span>4 check provider status and your own changes</span> → <span>5 on a leak, cut tool scopes, keep logs</span> → <span>6 reprocess dead letters idempotently</span> → <span>7 blameless write-up; the case joins the evals</span></p>
+  </div>
+</div>
+
+<div class="row3">
+  <div>
+    <h2>Model migration checklist<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="eq">key = name@version<br>hash = sha256(template+model+params)</div>
+    <ol class="num sig">
+      <li><span><b>Pin</b> model id and prompt key; no aliases.</span></li>
+      <li><span><b>Track retirement dates</b>; start on the notice.</span></li>
+      <li><span><b>Diff limits</b>, tool-call format, stop reasons.</span></li>
+      <li><span><b>Re-tune prompts</b>; old wording isn't neutral.</span></li>
+      <li><span><b>Rerun evals</b>; compare tokens per task too.</span></li>
+      <li><span><b>Update prices</b> and budgets first.</span></li>
+      <li><span><b>Climb the ladder</b>; old key is the rollback.</span></li>
+      <li><span><b>Delete</b> the old id when the window closes.</span></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Budgets and anomaly alerts<span class="jt k-calc">CALCULATE</span></h2>
+    <div class="eq">budget/day = runs·tokens/run·price·1.2<br>burn = spend / (budget × day elapsed)<br>alert if <em>burn &gt; 1.5</em>; hard stop at 100%</div>
+    <div class="eq">z = (x − μ) / σ <span class="c">same hour, prior 7–14 d</span><br>flag |z| &gt; 3 on tokens/run, calls/h</div>
+    <p class="note">1.2, 1.5 and 3: <span class="sa">starting assumption</span>. Cap each agent run by steps and tokens too. Dated price table: <a class="xref" href="04-tokens-and-cost.html">sheet 04</a>.</p>
+  </div>
+  <div class="dark">
+    <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
+    <p>Most of it: <b>6–12 months</b> <span class="sa">starting assumption</span>. Retry math, SLOs and queueing: years.</p>
+    <div class="lab">RECHECK EACH QUARTER</div>
+    <ul>
+      <li>Telemetry names (in development)</li>
+      <li>Error codes, retry headers</li>
+      <li>Rate limits, batch discounts</li>
+      <li>Model retirement dates</li>
+      <li>EU AI Act dates; NIST SI RMF 2.0 draft</li>
+    </ul>
+    <div class="lab">THE OPS QUESTION</div>
+    <p style="font:italic 9.5pt/1.2 var(--serif);margin-top:2px">What did it cost last night, and could we undo it in one move?</p>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Security operations<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table>
+      <thead><tr><th>RISK <a class="src" href="https://genai.owasp.org/llm-top-10/">[OWASP LLM 2025]</a></th><th>CONTROL IN PRODUCTION</th></tr></thead>
+      <tbody>
+        <tr><td>Prompt injection</td><td>Fetched text is data; flag instructions in it</td></tr>
+        <tr><td>Excessive agency</td><td>Least-privilege tools; a person OKs writes</td></tr>
+        <tr><td>Sensitive info disclosure</td><td>Redact PII; tenant-scoped retrieval</td></tr>
+        <tr><td>Improper output handling</td><td>Validate, escape before SQL or shell</td></tr>
+        <tr><td>System prompt leakage</td><td>No secrets in prompts; vault keys</td></tr>
+        <tr><td>Unbounded consumption</td><td>Rate limits, token caps, hard stops</td></tr>
+        <tr><td>Supply chain</td><td>Pin models, MCP servers, packages</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:3px"><b>Audit:</b> append-only log of who ran what, with which tools; a retention period per data class, deleted on schedule.</p>
+  </div>
+  <div>
+    <h2>Which governance framework applies<span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>FRAMEWORK</th><th>BINDING?</th><th>USE IT WHEN</th><th>KEEP AS EVIDENCE</th></tr></thead>
+      <tbody>
+        <tr><td>NIST AI RMF 1.0 <span class="note">(2023, final)</span></td><td>voluntary, US</td><td>you want a shared risk vocabulary</td><td>risk register by Govern, Map, Measure, Manage <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">[NIST AI 100-1]</a>; GenAI Profile <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">[NIST AI 600-1, 2024]</a>: 12 risks. Draft NIST SI RMF 2.0 (Super Intelligence RMF) keeps all four; comments to 8 Feb 2027 <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">[NIST SP 2400-101 ipd]</a></td></tr>
+        <tr><td>ISO/IEC 42001 <span class="note">(2023)</span></td><td>certifiable standard</td><td>a customer asks for an audit</td><td>AI policy, Plan-Do-Check-Act records, internal audits</td></tr>
+        <tr><td>US state AI laws</td><td>law, by state</td><td>AI decides about residents</td><td>no federal law; e.g. Colorado SB 26-189 from 1 Jan 2027 <a class="src" href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">[Hunton, 2026]</a></td></tr>
+        <tr><td>EU AI Act</td><td>law, EU</td><td>your AI or its output reaches the EU market</td><td>risk tier; high risk: logs, human oversight; AI disclosure; marked output. Dates below as amended by the AI Omnibus <a class="src" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">[Reg. (EU) 2026/1744]</a></td></tr>
+      </tbody>
+    </table>
+   <div class="tl">
+      <span class="d">2 Feb 2025</span><span>EU bans, AI-literacy duty</span>
+      <span class="d">2 Aug 2025</span><span>general-purpose model rules</span>
+      <span class="d">2 Aug 2026</span><span>general application, transparency</span>
+      <span class="d now">2 Dec 2026</span><span>imagery ban; output marking</span>
+      <span class="d">2 Dec 2027</span><span>high risk, Annex III (Omnibus)</span>
+      <span class="d">2 Aug 2028</span><span>high risk in products, Annex I</span>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html" class="on">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 03 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for sheet 03, AI operations. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="66" y="7" font-size="5" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25" font-size="5" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of the key for sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html" class="on">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · sheet 03 · key, back</div>
+    <h1>Key to sheet 03</h1>
+    <div class="sub">Front: Running AI after launch. Back: Changing it safely. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · CHANGING IT SAFELY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Release ladder <span class="lab">diagram</span></td><td>rolling out a model, prompt or provider change</td></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr><td>Model migration checklist</td><td>moving to a new model version</td></tr><tr><td>Budgets and anomaly alerts</td><td>catching runaway spend early</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr><tr><td>Security operations</td><td>checking controls against the OWASP LLM risks</td></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001 or the EU AI Act?</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>z, μ, σ (alerts)</b> anomaly score; mean and spread of the baseline</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">request path</td><td>one deadline for the whole call; each hop has a timeout inside it</td></tr><tr><td class="mono">observability layer</td><td>OpenTelemetry traces, metrics and logs under every hop</td></tr><tr><td class="mono">failure tree</td><td>outcomes: retry, queue, fall back, escalate, reject</td></tr><tr><td class="mono">ladder percent</td><td>share of traffic users see at each rung</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div><div><b>SLI</b> service level indicator: the measured share of good events</div><div><b>SLO</b> service level objective: the target for an SLI over a window</div><div><b>DLQ</b> dead-letter queue: where items go after their retries run out, for a person or a later job</div></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">9 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>Changing it safely, diagram</b> · traffic share seen by users</div><div><b>Changing it safely, diagram</b> · marked values in the diagram</div><div><b>Changing it safely, diagram</b> · …99.5% · p95 within SLO · cost per accepted output within budget · no new safety flags.</div><div><b>Budgets and anomaly alerts</b> · 1.2, 1.5 and 3</div><div><b>Shelf life</b> · Most of it: 6–12 months</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">33 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>OpenTelemetry GenAI semantic conventions moved to their own repo; status…<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/">opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/</a></div><div>Error budget = 100% − SLO; SLI = good events / total events; 99.9% over 4…<a href="https://sre.google/workbook/implementing-slos/">sre.google/workbook/implementing-slos/</a></div><div>Burn rate definition; multiwindow multi-burn-rate table (14.4 at 1h/5m =…<a href="https://sre.google/workbook/alerting-on-slos/">sre.google/workbook/alerting-on-slos/</a></div><div>Exponential backoff and jitter formulas (capped exp = min(cap, base·2^n)…<a href="https://jitter.hexdocs.pm/readme.html">jitter.hexdocs.pm/readme.html</a></div><div>Circuit breaker states closed / open / half-open and transitions<a href="https://martinfowler.com/bliki/CircuitBreaker.html">martinfowler.com/bliki/CircuitBreaker.html</a></div><div>Idempotency-Key header: IETF draft-ietf-httpapi-idempotency-key-header-09…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Rate limits as RPM, input tokens/min, output tokens/min; token bucket…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Little&#x27;s law L = λW<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Canary = partial, time-limited deployment plus evaluation against a…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST AI RMF 1.0, January 2023; functions Govern, Map, Measure, Manage<a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></div><div>NIST AI 600-1 Generative AI Profile, July 2024, 12 risk categories (incl.…<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></div><div>NIST draft RMF 2.0 renamed &quot;Super Intelligence RMF&quot; (SP 2400-101 initial…<a href="https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/">foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/</a></div><div>ISO/IEC 42001:2023, AI management system (AIMS), edition 1 Dec 2023…<a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></div><div>EU AI Act four risk levels (unacceptable, high, transparency, minimal)<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a></div><div>EU AI Act timeline: in force Aug 2024; prohibitions + AI literacy 2 Feb…<a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus</a></div><div>AI Omnibus = Regulation (EU) 2026/1744, OJ 24 Jul 2026, in force 27 Jul…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>OWASP Top 10 for LLM Applications 2025 entries used in the security block…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>error.type and gen_ai.response.time_to_first_chunk on the inference span<a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></div><div>Monitoring matrix, infrastructure row = the four golden signals (latency…<a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google/sre-book/monitoring-distributed-systems/</a></div><div>Drift alert &quot;PSI over 0.25&quot;: heuristic bands &lt;0.1 little shift, 0.1–0.25…<a href="https://arize.com/glossary/population-stability-index-psi/">arize.com/glossary/population-stability-index-psi/</a></div><div>Failure tree error classes: 400 invalid_request, 401 authentication, 403…<a href="https://platform.claude.com/docs/en/api/errors">platform.claude.com/docs/en/api/errors</a></div><div>502/503 placed in the transient class as standard gateway/unavailable…<a href="https://www.rfc-editor.org/rfc/rfc9110.html">rfc-editor.org/rfc/rfc9110.html</a></div><div>Retry-After carries either delay-seconds or an HTTP date; used with 503…<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After">developer.mozilla.org/docs/Web/HTTP/Headers/Retry-After</a></div><div>Utilization ρ = λ/(c·μ); queue stable only if ρ &lt; 1<a href="https://en.wikipedia.org/wiki/M/M/c_queue">en.wikipedia.org/wiki/M/M/c_queue</a></div><div>M/M/1 time in system W = 1/(μ − λ) = (1/μ)/(1 − ρ), so ρ = 0.9 gives 10×…<a href="https://en.wikipedia.org/wiki/M/M/1_queue">en.wikipedia.org/wiki/M/M/1_queue</a></div><div>Effective limit λmax = min(RPM, TPMin/T̄in, TPMout/T̄out, c·μ): RPM and…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Queue wait ≈ depth / drain rate — Little&#x27;s law applied to the queue (W =…<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Every bracketed label on the sheet is now a link: [Google SRE book] →…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>SVG links: &quot;SPAN ATTRIBUTES&quot; heading →…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>NIST: AI RMF 1.0 = NIST AI 100-1, Jan 2023, still the version NIST links…<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf</a></div><div>EU AI Act timeline cited to the Digital Omnibus on AI, Regulation (EU)…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>Hunton, May 2026: Colorado SB 26-189, signed May 14 2026, revises the…<a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed</a></div><div>&quot;No federal AI law; track each state&quot;: as of Dec 2026 other states (e.g.…<a href="https://theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence">theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-ai-operations.html" class="on">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
