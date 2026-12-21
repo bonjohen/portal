@@ -310,7 +310,6 @@ td:first-child{font-weight:600}
     <tbody>
       <tr><td>NIST AI RMF 1.0 <span class="note">(2023, final)</span></td><td>voluntary, US</td><td>you want a shared risk vocabulary</td><td>risk register by Govern, Map, Measure, Manage <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">[NIST AI 100-1]</a>; GenAI Profile <a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">[NIST AI 600-1, 2024]</a>: 12 risks. Draft NIST SI RMF 2.0 (Super Intelligence RMF) keeps all four; comments to 8 Feb 2027 <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">[NIST SP 2400-101 ipd]</a></td></tr>
       <tr><td>ISO/IEC 42001 <span class="note">(2023)</span></td><td>certifiable standard</td><td>a customer asks for an audit</td><td>AI policy, Plan-Do-Check-Act records, internal audits</td></tr>
-      <tr><td>US state AI laws</td><td>law, by state</td><td>AI touches residents of a state with one</td><td>see the table below</td></tr>
       <tr><td>EU AI Act</td><td>law, EU</td><td>your AI or its output reaches the EU market</td><td>risk tier; high risk: logs, human oversight; AI disclosure; marked output. Dates as amended by the AI Omnibus <a class="src" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">[Reg. (EU) 2026/1744]</a></td></tr>
     </tbody>
   </table>
@@ -371,17 +370,17 @@ td:first-child{font-weight:600}
     </table>
     <p class="note"><span class="hr">Rule:</span> record the license next to each model id in your registry.</p>
   </div>
-  <div class="dark">
-    <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
-    <ul>
-      <li><span class="hr">Rule:</span> one gate for every launch; nothing ships around it.</li>
-      <li><span class="hr">Rule:</span> if AI decides about a person, tell them and let a person review it.</li>
-      <li><span class="hr">Rule:</span> the strictest place your users live sets the bar.</li>
-    </ul>
-    <div class="lab">THE QUESTION TO KEEP ASKING</div>
-    <p>Could we show a regulator, today, the log behind any one decision?</p>
-    <div class="lab">SHELF LIFE</div>
-    <p>Laws, dates and vendor terms: months. Recheck each quarter <span class="sa">starting assumption</span>; the review calendar is on <a href="05-keeping-current.html">Keeping current (05)</a>. The gate itself holds for years.</p>
+  <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="dark endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">Who can reach what, proved with logs, under the rules that apply.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> one gate for every launch; nothing ships around it.</li><li><span class="hr">Rule:</span> if AI decides about a person, tell them and let a person review it.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Laws and vendor terms: months; recheck quarterly (<a href="05-keeping-current.html">05</a>). The gate: years.</p>
+    <div class="lab">ASK</div>
+    <p class="q">Could we show a regulator, today, the log behind any one decision?</p>
   </div>
 </div>
 <div class="gate">
@@ -682,7 +681,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · SECURITY AND ACCESS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One request, six checkpoints <span class="lab">diagram</span></td><td>placing controls along the request path</td></tr><tr><td>OWASP LLM risks and their controls</td><td>checking a design or a running system against the ten risks</td></tr><tr><td>Identity and access</td><td>sign-in, provisioning, acting for a user, secrets, audit</td></tr><tr><td>Troubleshooting</td><td>data leaks, surprise actions, stale access, exposed keys</td></tr><tr><td>Attack cases for the eval set</td><td>the injection, leak and runaway cases to keep in CI</td></tr><tr><td>House rules</td><td>the three rules every design review checks</td></tr></table></div><div><table><tr><th>BACK · LAW, GOVERNANCE AND VENDOR TERMS</th><th>USE IT WHEN</th></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001, state laws or the EU AI Act?</td></tr><tr><td>US state AI laws</td><td>AI touches residents of Texas, Illinois, California, Colorado or NYC</td></tr><tr><td>Vendor data terms</td><td>signing with a model vendor: training, retention, ZDR, IP</td></tr><tr><td>Open-weight model licenses</td><td>shipping a product on open weights</td></tr><tr><td>Go-live gate</td><td>the go or no-go call for any launch</td></tr><tr><td>House rules</td><td>the rules every launch review checks</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · SECURITY AND ACCESS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One request, six checkpoints <span class="lab">diagram</span></td><td>placing controls along the request path</td></tr><tr><td>OWASP LLM risks and their controls</td><td>checking a design or a running system against the ten risks</td></tr><tr><td>Identity and access</td><td>sign-in, provisioning, acting for a user, secrets, audit</td></tr><tr><td>Troubleshooting</td><td>data leaks, surprise actions, stale access, exposed keys</td></tr><tr><td>Attack cases for the eval set</td><td>the injection, leak and runaway cases to keep in CI</td></tr><tr><td>House rules</td><td>the three rules every design review checks</td></tr></table></div><div><table><tr><th>BACK · LAW, GOVERNANCE AND VENDOR TERMS</th><th>USE IT WHEN</th></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001, state laws or the EU AI Act?</td></tr><tr><td>US state AI laws</td><td>AI touches residents of Texas, Illinois, California, Colorado or NYC</td></tr><tr><td>Vendor data terms</td><td>signing with a model vendor: training, retention, ZDR, IP</td></tr><tr><td>Open-weight model licenses</td><td>shipping a product on open weights</td></tr><tr><td>Go-live gate</td><td>the go or no-go call for any launch</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>ACL</b> access control list: who may read a document</div><div><b>ZDR</b> zero data retention: the vendor keeps no prompts or outputs</div><div><b>DPA</b> data processing agreement with the vendor</div><div><b>MAU</b> monthly active users, as a license threshold</div></div></div>
@@ -694,7 +693,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">2 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>House rules</b> · Laws, dates and vendor terms: months. Recheck each quarter</div><div><b>Go-live gate</b> · …and law, recovery or ownership → no go ; elsewhere → go, with an owner and fix date</div></div>
+<div class="k-assume"><div><b>In short</b> · Shelf life</div><div><b>Go-live gate</b> · …and law, recovery or ownership → no go ; elsewhere → go, with an owner and fix date</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">29 · ONE LINE PER FACT OR BLOCK</span></h2>

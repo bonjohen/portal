@@ -538,19 +538,17 @@ td:first-child{font-weight:600}
       </tbody>
     </table>
   </div>
-  <div class="dark">
-    <div class="lab">THE ROLE IN ONE LINE</div>
-    <p style="font:italic 11pt/1.18 var(--serif);margin:3px 0 6px">Feed one customer's machine until it runs without you. Then help the platform learn so the next one runs sooner.</p>
-    <div class="lab">SHELF LIFE</div>
-    <p>Models, frameworks and connector catalogs: 2–3 months; discovery, scoping and stakeholder work: years <span class="sa" style="color:inherit">starting assumption</span>. The review calendar is on <a href="05-keeping-current.html" style="color:#FF8A57">Keeping current (05)</a>.</p>
-    <div class="lab">EACH QUARTER, ASK</div>
-    <ul>
-      <li>Which of our custom pieces did the platform just ship?</li>
-      <li>Which integration is now a config line?</li>
-      <li>What did the field learn that product hasn't heard?</li>
-      <li>Which eval would catch the next model swap here?</li>
-    </ul>
-    <p style="color:#9A9EA5;margin-top:2px"><a class="xref" href="05-keeping-current.html">Sheet 05</a> covers absorbing the change.</p>
+  <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="dark endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">Feeds one customer's machine until it runs without you, then helps the platform learn so the next one runs sooner.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> request data access on day one.</li><li><span class="hr">Rule:</span> read-only first; writes only after the go-live gate.</li><li><span class="hr">Rule:</span> time to repeat must fall with every account.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Models, frameworks, connector catalogs: 2–3 months. Discovery, scoping, stakeholder work: years. Calendar: <a href="05-keeping-current.html">Keeping current (05)</a>.</p>
+    <div class="lab">ASK</div>
+    <ul><li>Which of our custom pieces did the platform just ship?</li><li>Which integration is now a config line?</li><li>What did the field learn that product hasn't heard?</li></ul>
   </div>
 </div>
 
@@ -834,7 +832,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · FORWARD DEPLOYED ENGINEERING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Engagement phases and gates <span class="lab">diagram</span></td><td>planning an engagement and its deliverables</td></tr><tr><td>Discovery questions</td><td>the first meetings with a customer</td></tr><tr><td>Scoping doc</td><td>writing the one-page scope</td></tr><tr><td>Stakeholder map</td><td>finding who can block or speed the work</td></tr><tr><td>Where it runs</td><td>SaaS, customer cloud, on-prem or air-gapped</td></tr><tr><td>Which role do you need</td><td>FDE, solutions or support work?</td></tr></table></div><div><table><tr><th>BACK · INSIDE THE CUSTOMER&#x27;S WALLS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Inside the customer boundary <span class="lab">diagram</span></td><td>identity, secrets, audit and network in their walls</td></tr><tr><td>Integration decisions</td><td>choosing how to connect to their systems</td></tr><tr><td>Success metrics</td><td>time to value, adoption and revenue retention</td></tr><tr><td>Troubleshooting a stalled engagement</td><td>the engagement has stopped moving</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · FORWARD DEPLOYED ENGINEERING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Engagement phases and gates <span class="lab">diagram</span></td><td>planning an engagement and its deliverables</td></tr><tr><td>Discovery questions</td><td>the first meetings with a customer</td></tr><tr><td>Scoping doc</td><td>writing the one-page scope</td></tr><tr><td>Stakeholder map</td><td>finding who can block or speed the work</td></tr><tr><td>Where it runs</td><td>SaaS, customer cloud, on-prem or air-gapped</td></tr><tr><td>Which role do you need</td><td>FDE, solutions or support work?</td></tr></table></div><div><table><tr><th>BACK · INSIDE THE CUSTOMER&#x27;S WALLS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Inside the customer boundary <span class="lab">diagram</span></td><td>identity, secrets, audit and network in their walls</td></tr><tr><td>Integration decisions</td><td>choosing how to connect to their systems</td></tr><tr><td>Success metrics</td><td>time to value, adoption and revenue retention</td></tr><tr><td>Troubleshooting a stalled engagement</td><td>the engagement has stopped moving</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>RTO</b> longest allowed outage</div><div><b>RPO</b> how far back data may be lost</div><div><b>TTFV</b> time from kickoff to the first useful output</div><div><b>TTP</b> time from kickoff to live, holding evals</div><div><b>WAU</b> weekly active users</div><div><b>leverage</b> share of the work done by config rather than new code</div><div><b>repeat<sub>n</sub></b> the nth deployment of the same pattern</div><div><b>ARR<sub>0</sub></b> annual recurring revenue at the start</div><div><b>exp, contr, churn</b> expansion, contraction and lost revenue</div><div><b>NRR</b> net revenue retention</div></div></div>
@@ -846,7 +844,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Forward deployed engineering, diagram</b> · gates and counts; set yours in the scope doc</div><div><b>Scoping doc</b> · whole block</div><div><b>Where it runs: pick the deployment model</b> · rows marked *</div><div><b>Troubleshooting a stalled engagement</b> · whole block</div><div><b>Troubleshooting a stalled engagement</b> · …and connector catalogs: 2–3 months; discovery, scoping and stakeholder work: years</div></div>
+<div class="k-assume"><div><b>Forward deployed engineering, diagram</b> · gates and counts; set yours in the scope doc</div><div><b>Scoping doc</b> · whole block</div><div><b>Where it runs: pick the deployment model</b> · rows marked *</div><div><b>Troubleshooting a stalled engagement</b> · whole block</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">19 · ONE LINE PER FACT OR BLOCK</span></h2>

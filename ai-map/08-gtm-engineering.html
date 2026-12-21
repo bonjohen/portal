@@ -318,7 +318,7 @@ td:first-child{font-weight:600}
 .ladder{list-style:none;counter-reset:l;margin:2px 0 3px}
 .ladder li{counter-increment:l;position:relative;padding:1.8px 0 1.8px 12px;border-bottom:1px dotted var(--rule)}
 .ladder li::before{content:counter(l);position:absolute;left:0;top:1.8px;font:600 7pt var(--mono);color:#7D5F17}
-.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.45in;gap:12px;flex:1;min-height:0}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 3.3in;gap:12px;flex:1;min-height:0}
 .small{font-size:6.3pt;color:var(--muted)}
 </style>
 
@@ -514,12 +514,16 @@ td:first-child{font-weight:600}
     <h2>Funnel math, worked<span class="jt k-calc">CALCULATE</span></h2>
     <div class="lab">ONE SEGMENT, ONE MONTH · EXAMPLE UNITS · RATE 25 U/H <span class="sa" style="color:#9A9EA5">starting assumption</span></div>
     <div style="font:6.6pt/1.45 var(--mono);margin-top:2px">reply = 40 / 1,000 delivered = 4%<br>meeting = 10 held / 400 accts = 2.5%<br>conv = 4 opps / 10 held = 40%<br><span style="color:#FF8A57">$/meeting = (data + tools + tokens<br>&nbsp;+ people·h·rate) / held</span><br>= (200 + 300 + 100 + 40 h × 25) / 10<br>= <span style="color:#FF8A57">160 u</span>; people are 63% of it</div>
-    <div class="lab" style="margin-top:4px">REVIEW CADENCE <span class="sa" style="color:inherit">starting assumption</span></div>
-    <ul>
-      <li><b>Monthly:</b> provider hit and bounce rates, $/brief, $/meeting.</li>
-      <li><b>Quarterly:</b> sender rules, score refit, freshness, prompts and models.</li>
-      <li><b>Yearly:</b> laws, data model. New features: <a class="xref" href="05-keeping-current.html" style="color:#FF8A57">sheet 05</a>.</li>
-    </ul>
+    <style>.endb2 .one{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb2 .q{font:italic 7.8pt/1.22 var(--serif);color:var(--paper)}.endb2 p,.endb2 li{font-size:6.4pt;line-height:1.26;margin:0}.endb2 .hr{color:#FF8A57}.endb2 a{color:#FF8A57}.endb2 h2{margin-top:6px;font-size:10pt}</style>
+    <div class="endb2">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div><p class="one">Tells reps who to call and why now, at a known cost per meeting.</p>
+    <div class="lab">RULES OF THUMB</div><p>Front, bottom band.</p>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Rates monthly; scores and prompts quarterly; laws yearly (<a href="05-keeping-current.html">05</a>).</p>
+    <div class="lab">ASK</div>
+    <p class="q">What did each meeting cost, and which step earned it?</p>
+    </div>
   </div>
 </div>
 
@@ -802,7 +806,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · SIGNAL TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Signal to pipeline flow <span class="lab">diagram</span></td><td>tracing a signal from event to first touch</td></tr><tr><td>Data freshness</td><td>setting refresh intervals per data type</td></tr><tr><td>Four scores, four questions</td><td>picking the score for the unit you act on</td></tr><tr><td>Fit × intent → tier</td><td>computing scores and routing to tiers</td></tr><tr><td>Waterfall enrichment</td><td>ordering providers by hit rate and cost</td></tr><tr><td>Rules of thumb</td><td>spending tokens and rep time where they pay</td></tr></table></div><div><table><tr><th>BACK · OUTREACH THAT LANDS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>A sequence, one account <span class="lab">diagram</span></td><td>planning touches and personalization levels</td></tr><tr><td>Deliverability essentials</td><td>setting up domains and bulk-sender rules</td></tr><tr><td>Compliance</td><td>checking the basis to send, by country</td></tr><tr><td>Entity resolution</td><td>modelling accounts, contacts and signals</td></tr><tr><td>Match ladder</td><td>linking a record to an account</td></tr><tr><td>Troubleshooting: symptom → test → fix</td><td>replies, bounces or scores go wrong</td></tr><tr><td>Funnel math, worked</td><td>costing a meeting or a brief</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · SIGNAL TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Signal to pipeline flow <span class="lab">diagram</span></td><td>tracing a signal from event to first touch</td></tr><tr><td>Data freshness</td><td>setting refresh intervals per data type</td></tr><tr><td>Four scores, four questions</td><td>picking the score for the unit you act on</td></tr><tr><td>Fit × intent → tier</td><td>computing scores and routing to tiers</td></tr><tr><td>Waterfall enrichment</td><td>ordering providers by hit rate and cost</td></tr><tr><td>Rules of thumb</td><td>spending tokens and rep time where they pay</td></tr></table></div><div><table><tr><th>BACK · OUTREACH THAT LANDS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>A sequence, one account <span class="lab">diagram</span></td><td>planning touches and personalization levels</td></tr><tr><td>Deliverability essentials</td><td>setting up domains and bulk-sender rules</td></tr><tr><td>Compliance</td><td>checking the basis to send, by country</td></tr><tr><td>Entity resolution</td><td>modelling accounts, contacts and signals</td></tr><tr><td>Match ladder</td><td>linking a record to an account</td></tr><tr><td>Troubleshooting: symptom → test → fix</td><td>replies, bounces or scores go wrong</td></tr><tr><td>Funnel math, worked</td><td>costing a meeting or a brief</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>f<sub>k</sub>, a<sub>k</sub></b> fit feature scaled 0–1; its weight (weights sum to 1)</div><div><b>s<sub>j</sub>, b<sub>j</sub></b> signal strength; its weight</div><div><b>Δt, τ<sub>j</sub></b> age of the signal; decay constant for its type</div><div><b>t<sub>½</sub></b> half-life of a signal</div><div><b>w</b> weight of fit against intent</div><div><b>p<sub>i</sub>, c<sub>i</sub></b> provider hit rate; cost per lookup</div><div><b>p′<sub>i</sub></b> hit rate on the records still unmatched</div><div><b>u</b> example cost units, never prices</div></div></div>
@@ -814,7 +818,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Signal to pipeline, diagram</b> · Speed by tier</div><div><b>Data freshness: when to refresh</b> · whole block</div><div><b>Rules of thumb</b> · whole block</div><div><b>Outreach that lands, diagram</b> · A SEQUENCE, ONE ACCOUNT · example cadence</div><div><b>Funnel math, worked</b> · One segment, one month · example units · rate 25 u/h</div><div><b>Funnel math, worked</b> · Review cadence</div></div>
+<div class="k-assume"><div><b>Signal to pipeline, diagram</b> · Speed by tier</div><div><b>Data freshness: when to refresh</b> · whole block</div><div><b>Rules of thumb</b> · whole block</div><div><b>Outreach that lands, diagram</b> · A SEQUENCE, ONE ACCOUNT · example cadence</div><div><b>Funnel math, worked</b> · One segment, one month · example units · rate 25 u/h</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">35 · ONE LINE PER FACT OR BLOCK</span></h2>

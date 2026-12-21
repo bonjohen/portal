@@ -252,7 +252,7 @@ td:first-child{font-weight:600}
 .steps li::before{content:counter(s);font:600 7pt var(--mono);color:var(--ds)}
 .pit{list-style:none}
 .pit li{padding:2.5px 0;border-bottom:1px dotted var(--rule)}
-.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) 1.85in;gap:12px;flex:1;min-height:0}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 2.35in;gap:12px;flex:1;min-height:0}
 .ov{list-style:none}
 .ov li{padding:2.5px 0 2.5px 10px;border-bottom:1px dotted var(--rule);position:relative}
 .ov li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:var(--aie)}
@@ -443,28 +443,20 @@ td:first-child{font-weight:600}
         <tr><td>Score jumps, users don't notice</td><td>Eval items overlap prompts or training data</td><td>Eval leaks</td><td>Hash and dedupe; fresh test split</td></tr>
         <tr><td>Passes rise, complaints rise</td><td>Compare live failures with the set</td><td>Stale set</td><td>Sample live traces each cycle</td></tr>
         <tr><td>Judge and people disagree</td><td>Judge vs human labels on a sample</td><td>Unchecked judge</td><td>TPR/TNR on human labels</td></tr>
-        <tr><td>High score, nothing found</td><td>Positive rate; recall on positives</td><td>Accuracy on rare class</td><td>PR AUC, recall at set precision</td></tr>
-        <tr><td>Bad routing, wasted calls</td><td>Reliability curve; ECE</td><td>Overconfident scores</td><td>Calibrate; track Brier</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="dark">
-    <div class="lab">WHAT CHANGES</div>
-    <ul>
-      <li>Judge models, judge prompts</li>
-      <li>Eval tools, trace formats</li>
-      <li>What one agent trace holds</li>
-      <li>Synthetic test case quality</li>
-    </ul>
-    <div class="lab">WHAT HOLDS</div>
-    <ul>
-      <li>Confusion matrix, intervals</li>
-      <li>Sample size math</li>
-      <li>Leakage and split rules</li>
-      <li>Your labeled set and its rubric</li>
-    </ul>
-    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit;letter-spacing:0">starting assumption</span></div>
-    <p style="margin:0">Formulas: decades. LLM eval habits: 6–12 months.</p>
+  <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="dark endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">Owns the yardstick: what to measure, and whether an effect is real.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> pick the metric and n before you run.</li><li><span class="hr">Rule:</span> report an interval, never a bare score.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Formulas: decades. Judges, eval tools, trace formats: 6–12 months.</p>
+    <div class="lab">ASK</div>
+    <p class="q">Would this result hold on a fresh sample, in front of a skeptic?</p>
   </div>
 </div>
 
@@ -747,7 +739,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · DATA SCIENCE FOR AI BUILDERS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Metric-selection tree <span class="lab">diagram</span></td><td>picking the metric before you pull data</td></tr><tr><td>Statistics essentials</td><td>a result needs an interval, a test or a sample size</td></tr><tr><td>Model chooser</td><td>choosing a first model, then the step up</td></tr><tr><td>Diagnose a model</td><td>train and validation scores disagree</td></tr><tr><td>Data leakage checklist</td><td>scores look too good to be true</td></tr><tr><td>Workflow gates</td><td>checking a project may move to the next stage</td></tr></table></div><div><table><tr><th>BACK · MEASURING IT HONESTLY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Confusion matrix and curves <span class="lab">diagram</span></td><td>setting a threshold; reading ROC, PR and calibration</td></tr><tr><td>Building eval sets for LLM systems</td><td>starting an eval set for an LLM pipeline</td></tr><tr><td>Drift detection</td><td>inputs or scores may have shifted since launch</td></tr><tr><td>Experiment pitfalls</td><td>an A/B or eval result looks surprising</td></tr><tr><td>Where DS meets AI engineering</td><td>deciding which questions a data scientist owns</td></tr><tr><td>Failure modes</td><td>a metric or eval may be misleading you</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · DATA SCIENCE FOR AI BUILDERS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Metric-selection tree <span class="lab">diagram</span></td><td>picking the metric before you pull data</td></tr><tr><td>Statistics essentials</td><td>a result needs an interval, a test or a sample size</td></tr><tr><td>Model chooser</td><td>choosing a first model, then the step up</td></tr><tr><td>Diagnose a model</td><td>train and validation scores disagree</td></tr><tr><td>Data leakage checklist</td><td>scores look too good to be true</td></tr><tr><td>Workflow gates</td><td>checking a project may move to the next stage</td></tr></table></div><div><table><tr><th>BACK · MEASURING IT HONESTLY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Confusion matrix and curves <span class="lab">diagram</span></td><td>setting a threshold; reading ROC, PR and calibration</td></tr><tr><td>Building eval sets for LLM systems</td><td>starting an eval set for an LLM pipeline</td></tr><tr><td>Drift detection</td><td>inputs or scores may have shifted since launch</td></tr><tr><td>Experiment pitfalls</td><td>an A/B or eval result looks surprising</td></tr><tr><td>Where DS meets AI engineering</td><td>deciding which questions a data scientist owns</td></tr><tr><td>Failure modes</td><td>a metric or eval may be misleading you</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>x̄, s, n</b> mean, sample standard deviation, sample size</div><div><b>SE</b> standard error of an estimate</div><div><b>p̂, p̄</b> observed rate; pooled rate across both arms</div><div><b>z</b> test statistic: standard errors from zero</div><div><b>α, β</b> false-alarm rate; miss rate (power = 1 − β)</div><div><b>δ</b> smallest effect worth detecting</div><div><b>σ²</b> variance; in the bias–variance line, noise no model removes</div><div><b>TP, FP, FN, TN</b> the four cells of the confusion matrix</div><div><b>P, R</b> precision, recall</div><div><b>F<sub>β</sub></b> F-score; β &gt; 1 weights recall</div><div><b>AP</b> average precision, area under the PR curve</div><div><b>ECE</b> expected calibration error over bins b</div><div><b>κ, p<sub>o</sub>, p<sub>e</sub></b> Cohen&#x27;s kappa; observed and chance agreement</div><div><b>PSI, A<sub>i</sub>, E<sub>i</sub></b> population stability index; current and reference share in bin i</div><div><b>D, F</b> KS statistic; cumulative distribution</div><div><b>rel<sub>i</sub></b> relevance of the result at rank i</div><div><b>ŷ, f̂</b> a prediction; the fitted model</div></div></div>
@@ -759,7 +751,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Model chooser</b> · …foundation model too [Hollmann et al., Nature 2025] . Under ~50 rows, get more data</div><div><b>Workflow gates</b> · …yearly. The LLM eval practice on the back moves faster: review it every 6–12 months</div><div><b>Building eval sets for LLM systems</b> · Refresh: 100+ traces a cycle</div><div><b>Failure modes</b> · Shelf life</div></div>
+<div class="k-assume"><div><b>Model chooser</b> · …foundation model too [Hollmann et al., Nature 2025] . Under ~50 rows, get more data</div><div><b>Workflow gates</b> · …yearly. The LLM eval practice on the back moves faster: review it every 6–12 months</div><div><b>Building eval sets for LLM systems</b> · Refresh: 100+ traces a cycle</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">34 · ONE LINE PER FACT OR BLOCK</span></h2>

@@ -535,25 +535,17 @@ a.src{color:var(--muted)}
       <li><span>Any forecast past its monthly budget.</span></li>
     </ol>
   </div>
-  <div class="dark">
-    <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
-    <p>Prices, ratios, cache lifetimes and tokenizers change every <b>2–3 months</b> <span class="sa">starting assumption</span>. Table numbers are as of Dec 2026.</p>
-    <div class="lab">WHAT TURNS OVER</div>
-    <ul>
-      <li>Price per token, cache multipliers</li>
-      <li>Batch, flex and priority tiers</li>
-      <li>Thinking controls, defaults</li>
-      <li>Quant formats, bits per weight</li>
-    </ul>
-    <div class="lab">WHAT HOLDS</div>
-    <ul style="margin-bottom:3px">
-      <li>Context grows with n²</li>
-      <li>n &gt; (w−r)/(1−r)</li>
-      <li>p* = 1 − (c<sub>s</sub>+c<sub>v</sub>)/c<sub>L</sub></li>
-      <li>KV ∝ layers · KV heads · ctx · conc</li>
-      <li>Cost per accepted output</li>
-    </ul>
-    <p>Keep prices in config; rerun the math when they change. <a class="xref" href="05-keeping-current.html" style="color:#FF8A57">Sheet 05</a>: the update routine.</p>
+  <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="dark endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">Knows what one accepted output costs, and which term moves it.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> keep prices in config; rerun the math when they change.</li><li><span class="hr">Rule:</span> log usage from the API response, not your estimate.</li><li><span class="hr">Rule:</span> cap every run by steps and tokens.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Prices, cache multipliers, tiers, tokenizers: 2–3 months; tables as of Dec 2026. Context growth, cache break-even, routing p* and KV-cache math: years.</p>
+    <div class="lab">ASK</div>
+    <p class="q">What does one accepted output cost, and which term is biggest?</p>
   </div>
 </div>
 
@@ -836,7 +828,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · TOKENS AND COST BUDGETING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One agent run, six turns <span class="lab">diagram</span></td><td>why long runs cost more than they look</td></tr><tr><td>Context growth, as a sum</td><td>estimating input tokens across a run</td></tr><tr><td>Tokenization</td><td>estimating tokens from text</td></tr><tr><td>The full cost of one call</td><td>pricing a call with caching, batch and thinking</td></tr><tr><td>Prompt-cache break-even</td><td>does caching pay?</td></tr><tr><td>Caching and batch structures, compared</td><td>comparing provider caching rules</td></tr><tr><td>Bill too high?</td><td>the bill rose: find the segment</td></tr><tr><td>Billed, rarely seen</td><td>tokens you pay for but don&#x27;t see</td></tr></table></div><div><table><tr><th>BACK · CHOOSE, ROUTE, CAP</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where-to-run ladder <span class="lab">diagram</span></td><td>code, local, small, cascade or large model</td></tr><tr><td>Routing math</td><td>does a cascade pay?</td></tr><tr><td>Total cost, not token cost</td><td>comparing strategies on full monthly cost</td></tr><tr><td>Local inference memory</td><td>sizing GPU memory for a local model</td></tr><tr><td>Budgeting a pipeline</td><td>setting run, day and month caps</td></tr><tr><td>Where to run it</td><td>hosted or local</td></tr><tr><td>Measure every call</td><td>what to log on every call</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · TOKENS AND COST BUDGETING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One agent run, six turns <span class="lab">diagram</span></td><td>why long runs cost more than they look</td></tr><tr><td>Context growth, as a sum</td><td>estimating input tokens across a run</td></tr><tr><td>Tokenization</td><td>estimating tokens from text</td></tr><tr><td>The full cost of one call</td><td>pricing a call with caching, batch and thinking</td></tr><tr><td>Prompt-cache break-even</td><td>does caching pay?</td></tr><tr><td>Caching and batch structures, compared</td><td>comparing provider caching rules</td></tr><tr><td>Bill too high?</td><td>the bill rose: find the segment</td></tr><tr><td>Billed, rarely seen</td><td>tokens you pay for but don&#x27;t see</td></tr></table></div><div><table><tr><th>BACK · CHOOSE, ROUTE, CAP</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where-to-run ladder <span class="lab">diagram</span></td><td>code, local, small, cascade or large model</td></tr><tr><td>Routing math</td><td>does a cascade pay?</td></tr><tr><td>Total cost, not token cost</td><td>comparing strategies on full monthly cost</td></tr><tr><td>Local inference memory</td><td>sizing GPU memory for a local model</td></tr><tr><td>Budgeting a pipeline</td><td>setting run, day and month caps</td></tr><tr><td>Where to run it</td><td>hosted or local</td></tr><tr><td>Measure every call</td><td>what to log on every call</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>I<sub>k</sub>, n</b> input tokens of call k; calls in the run</div><div><b>S, a, d</b> fixed prefix; new tokens per turn; tokens added to history per turn</div><div><b>w, r</b> cache write and read multipliers on the input price</div><div><b>T<sub>cw</sub>, T<sub>cr</sub></b> tokens written to and read from cache</div><div><b>T<sub>think</sub></b> thinking tokens, billed as output</div><div><b>b, m</b> batch factor (0.5 or 1); long-context, priority or region multiplier</div><div><b>c<sub>s</sub>, c<sub>v</sub>, c<sub>L</sub></b> small model, verifier and large model cost</div><div><b>p, p*</b> escalation rate; break-even escalation rate</div><div><b>q</b> quality, as accept rate</div><div><b>C<sub>mo</sub>, C<sub>acc</sub></b> monthly cost; cost per accepted output</div><div><b>T*, H, L, h</b> break-even monthly tokens; hardware cost; months of life; hours run</div><div><b>p<sub>tok</sub></b> hosted price per token</div><div><b>N, b<sub>w</sub></b> parameters; bytes per weight</div><div><b>L, H<sub>kv</sub>, d<sub>h</sub></b> layers; KV heads; head dimension (memory formula)</div><div><b>ctx, conc</b> context length; concurrent requests</div><div><b>z</b> (x − μ) / σ: distance from the same hour&#x27;s usual spend, in spreads</div></div></div>
@@ -848,7 +840,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">3 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Choose, route, cap, diagram</b> · Walk top-down; first yes wins.</div><div><b>Budgeting a pipeline</b> · 1.3×, 50/80% and 3× above</div><div><b>Shelf life</b> · Prices, ratios, cache lifetimes and tokenizers change every 2–3 months</div></div>
+<div class="k-assume"><div><b>Choose, route, cap, diagram</b> · Walk top-down; first yes wins.</div><div><b>Budgeting a pipeline</b> · 1.3×, 50/80% and 3× above</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">30 · ONE LINE PER FACT OR BLOCK</span></h2>

@@ -586,18 +586,17 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     </ol>
     <p class="note">An alert with no runbook gets one, or gets deleted.</p>
   </div>
-  <div class="dark">
-    <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
-    <p>Most of it: <b>6–12 months</b> <span class="sa">starting assumption</span>. Retry math, SLOs, queueing and incident practice: years.</p>
-    <div class="lab">RECHECK EACH QUARTER</div>
-    <ul>
-      <li>Telemetry names (in development)</li>
-      <li>Error codes, retry headers</li>
-      <li>Rate limits, batch discounts</li>
-      <li>Fallback chain still valid</li>
-    </ul>
-    <div class="lab">THE OPS QUESTION</div>
-    <p style="font:italic 10pt/1.25 var(--serif)">What did it cost last night, and could we undo it in one move?</p>
+  <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="dark endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">Keeps it running daily, within budget, and able to undo any change in one move.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> page a person only when they must act now.</li><li><span class="hr">Rule:</span> every alert has a runbook.</li><li><span class="hr">Rule:</span> every stop-the-bleeding move is a flag or config line someone has practiced.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Retry math, SLOs, queueing, incident practice: years. Telemetry names, error codes, rate limits, the fallback chain: recheck each quarter.</p>
+    <div class="lab">ASK</div>
+    <p class="q">What did it cost last night, and could we undo it in one move?</p>
   </div>
 </div>
 
@@ -880,7 +879,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · WHEN IT BREAKS</th><th>USE IT WHEN</th></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr class="k-dia"><td>One incident, seven steps <span class="lab">diagram</span></td><td>running an incident from alert to write-up</td></tr><tr><td>Severity levels</td><td>how fast to respond, and who gets paged</td></tr><tr><td>Blameless write-up</td><td>after an outage, a loss or a rollback</td></tr><tr><td>Stop-the-bleeding moves</td><td>roll back, fail over, shed load, degrade or kill?</td></tr><tr><td>Runbook for each alert</td><td>writing what on-call does when an alert fires</td></tr><tr><td>Game day</td><td>practicing the moves before you need them</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · WHEN IT BREAKS</th><th>USE IT WHEN</th></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr class="k-dia"><td>One incident, seven steps <span class="lab">diagram</span></td><td>running an incident from alert to write-up</td></tr><tr><td>Severity levels</td><td>how fast to respond, and who gets paged</td></tr><tr><td>Blameless write-up</td><td>after an outage, a loss or a rollback</td></tr><tr><td>Stop-the-bleeding moves</td><td>roll back, fail over, shed load, degrade or kill?</td></tr><tr><td>Runbook for each alert</td><td>writing what on-call does when an alert fires</td></tr><tr><td>Game day</td><td>practicing the moves before you need them</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>incident steps</b> 1–7 from detect to learn; one owner throughout</div></div></div>
@@ -892,7 +891,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>When it breaks, diagram</b> · times are a</div><div><b>Severity levels</b> · whole block</div><div><b>Game day</b> · whole block</div><div><b>Shelf life</b> · Most of it: 6–12 months</div></div>
+<div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>When it breaks, diagram</b> · times are a</div><div><b>Severity levels</b> · whole block</div><div><b>Game day</b> · whole block</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">21 · ONE LINE PER FACT OR BLOCK</span></h2>

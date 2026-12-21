@@ -480,7 +480,7 @@ th:first-child{padding-left:0}
     </table>
     <div class="eq">pass@k = 1 − C(n−c, k) / C(n, k)<br>pass^k = C(c, k) / C(n, k) <em>≈ p<sup>k</sup></em><span class="n">@k: at least 1 of k tries passes. ^k: all k pass. Worked: 75% per try → 0.75³ ≈ 42% for 3 in a row.</span></div>
     <div class="eq">recall@k = |rel ∩ top k| / |rel|<br>precision@k = |rel ∩ top k| / k<span class="n">Ranking quality (MRR, nDCG@k), with formulas and a worked example: <a class="xref" href="01-data-science.html">sheet 01</a>. Rerun on every chunk, embedding or reranker change.</span></div>
-    <p>Start with 20–50 tasks from real failures <a class="src" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">[Anthropic, agent evals]</a>, 100+ before comparing versions; a regression suite near 100% gates each change.</p>
+    <p>Set sizes: <a class="xref" href="01-data-science.html">sheet 01</a>. A regression suite near 100% gates each change <a class="src" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">[Anthropic, agent evals]</a>.</p>
   </div>
   <div class="bstack">
     <div>
@@ -521,15 +521,18 @@ th:first-child{padding-left:0}
         </tbody>
       </table>
     </div>
-    <div class="ink sm">
-      <h2>What changes, and how fast <span class="sa" style="color:#9A9EA5;font-size:6pt">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
-      <ul>
-        <li class="hot"><b>2–3 mo:</b> rankings, limits, which approach pays</li>
-        <li class="hot"><b>3–6 mo:</b> MCP spec, frameworks, fine-tuning offers</li>
-        <li><b>Years:</b> BM25, RRF, IR metrics, pass@k, triage</li>
-      </ul>
-      <p style="margin:0">Keep evals and interfaces; make the rest config. <a class="xref" href="05-keeping-current.html" style="color:#FF8A57">Sheet 05</a> has the routine.</p>
-    </div>
+    <style>.endb h2{font-size:10pt;margin-bottom:1px}.endb p,.endb li{font-size:6.5pt;line-height:1.28;margin:0}.endb ul{margin:1px 0 0}.endb .one{font:italic 8.2pt/1.22 var(--serif);color:var(--paper)}.endb .q{font:italic 8pt/1.22 var(--serif);color:var(--paper)}.endb .hr{color:#FF8A57}.endb .lab{margin-top:3px}.endb a{color:#FF8A57}</style>
+<div class="ink sm endb">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p class="one">The cheapest rung that does the job and passes the eval.</p>
+    <div class="lab">RULES OF THUMB</div>
+    <ul><li><span class="hr">Rule:</span> keep evals and interfaces; make the rest config.</li><li><span class="hr">Rule:</span> every agent loop has hard stops.</li></ul>
+    <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
+    <p>Rankings: 2–3 months. MCP, frameworks: 3–6. IR metrics, pass@k: years.</p>
+    <div class="lab">ASK</div>
+    <p class="q">Which eval would catch it if this broke?</p>
+  </div>
   </div>
 </div>
 
@@ -812,7 +815,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · RETRIEVAL AND CONTEXT</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>RAG pipeline: ingest and query halves <span class="lab">diagram</span></td><td>building or debugging retrieval end to end</td></tr><tr><td>Chunking choices</td><td>picking a chunking strategy</td></tr><tr><td>Retrieval scoring</td><td>comparing dense, lexical and fused ranking</td></tr><tr><td>Prompt anatomy</td><td>laying out a prompt so its prefix caches</td></tr><tr><td>Memory mechanisms</td><td>deciding what to keep between calls</td></tr><tr><td>Structured output</td><td>choosing how to force a schema</td></tr><tr><td>Validate in layers</td><td>checking output before anyone uses it</td></tr></table></div><div><table><tr><th>BACK · TOOLS, AGENTS AND EVALS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Approach ladder and the agent loop <span class="lab">diagram</span></td><td>code, ML, LLM call, RAG, workflow or agent</td></tr><tr><td>Troubleshooting: which part failed?</td><td>an LLM pipeline gives a wrong answer</td></tr><tr><td>Evals</td><td>scoring a pipeline: pass@k, recall@k, nDCG</td></tr><tr><td>MCP at a glance</td><td>exposing tools or data to a model</td></tr><tr><td>Tool design checklist</td><td>writing a tool an agent will call</td></tr><tr><td>Guardrails by risk</td><td>matching controls to the OWASP LLM risks</td></tr><tr><td>What changes, and how fast</td><td>judging how long this sheet stays current</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · RETRIEVAL AND CONTEXT</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>RAG pipeline: ingest and query halves <span class="lab">diagram</span></td><td>building or debugging retrieval end to end</td></tr><tr><td>Chunking choices</td><td>picking a chunking strategy</td></tr><tr><td>Retrieval scoring</td><td>comparing dense, lexical and fused ranking</td></tr><tr><td>Prompt anatomy</td><td>laying out a prompt so its prefix caches</td></tr><tr><td>Memory mechanisms</td><td>deciding what to keep between calls</td></tr><tr><td>Structured output</td><td>choosing how to force a schema</td></tr><tr><td>Validate in layers</td><td>checking output before anyone uses it</td></tr></table></div><div><table><tr><th>BACK · TOOLS, AGENTS AND EVALS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Approach ladder and the agent loop <span class="lab">diagram</span></td><td>code, ML, LLM call, RAG, workflow or agent</td></tr><tr><td>Troubleshooting: which part failed?</td><td>an LLM pipeline gives a wrong answer</td></tr><tr><td>Evals</td><td>scoring a pipeline: pass@k, recall@k, nDCG</td></tr><tr><td>MCP at a glance</td><td>exposing tools or data to a model</td></tr><tr><td>Tool design checklist</td><td>writing a tool an agent will call</td></tr><tr><td>Guardrails by risk</td><td>matching controls to the OWASP LLM risks</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>q, d</b> query and document vectors</div><div><b>‖·‖</b> vector length</div><div><b>N, df<sub>t</sub></b> documents in the corpus; documents containing term t</div><div><b>tf</b> count of the term in this document</div><div><b>k<sub>1</sub>, b</b> BM25 term saturation; length normalization</div><div><b>L<sub>d</sub>, L<sub>avg</sub></b> this document&#x27;s length; average length</div><div><b>rank<sub>r</sub>(d)</b> rank of d in result list r</div><div><b>k (RRF)</b> rank-fusion constant, 60</div><div><b>t, N (history)</b> tokens per turn; turns</div><div><b>n, c</b> samples drawn; samples correct</div><div><b>C(n, k)</b> ways to choose k of n</div><div><b>p</b> pass rate per try</div><div><b>rel</b> the set of relevant items</div><div><b>IDCG</b> DCG of the ideal ordering</div></div></div>
@@ -824,7 +827,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Validate in layers</b> · Cheap checks first. Retry once with the error, then hand off.</div><div><b>Validate in layers</b> · Shelf life</div><div><b>Tools, agents and evals, diagram</b> · Thresholds and order</div><div><b>Troubleshooting: which part failed? check in this order</b> · whole block</div><div><b>What changes, and how fast</b> · whole block</div></div>
+<div class="k-assume"><div><b>Validate in layers</b> · Cheap checks first. Retry once with the error, then hand off.</div><div><b>Validate in layers</b> · Shelf life</div><div><b>Tools, agents and evals, diagram</b> · Thresholds and order</div><div><b>Troubleshooting: which part failed? check in this order</b> · whole block</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">35 · ONE LINE PER FACT OR BLOCK</span></h2>
