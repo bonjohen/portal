@@ -380,7 +380,7 @@ td:first-child{font-weight:600}
       <li><span><b>Validate the judge</b>: its TPR and TNR against human labels.</span></li>
       <li><span><b>Refresh:</b> 100+ traces a cycle <span class="sa">starting assumption</span>.</span></li>
     </ol>
-    <div class="eq">Cohen's κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)<br><span class="c">p<sub>o</sub> observed, p<sub>e</sub> chance agreement. .61–.80 substantial, &gt;.80 near perfect: opinion, and rare labels pull κ down <a class="src" href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">[Landis &amp; Koch, 1977]</a>. Krippendorff α ≥ .80 reliable, .667–.80 tentative; any number of raters.</span></div>
+    <div class="eq">Cohen's κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)<br><span class="c">p<sub>o</sub> observed, p<sub>e</sub> chance agreement. .61–.80 substantial, &gt;.80 near perfect: opinion, and rare labels pull κ down <a class="src" href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">[Landis &amp; Koch, 1977]</a>. Krippendorff α ≥ .80 reliable, .667–.80 tentative; any number of raters <a class="src" href="https://en.wikipedia.org/wiki/Krippendorff%27s_alpha">[Wikipedia, Krippendorff α]</a>.</span></div>
   </div>
   <div>
     <h2><i></i>Drift detection</h2>
@@ -413,7 +413,7 @@ td:first-child{font-weight:600}
       <li><b>Slicing after the fact.</b> A segment found in the data is a new hypothesis. An offline gain is a prediction: confirm it live.</li>
     </ul>
     <h3 style="margin-top:5px">How big an eval set?</h3>
-    <div class="eq">margin ≈ 1.96 √( p(1 − p) / n )<br><span class="c">pass rate near 50%:</span> n = 100 → ±10 pts<br>n = 400 → ±5 · n = 1000 → ±3<br><span class="c">0 failures in n → true rate may still be up to 3/n (95%)</span></div>
+    <div class="eq">margin ≈ 1.96 √( p(1 − p) / n )<br><span class="c">pass rate near 50%:</span> n = 100 → ±10 pts<br>n = 400 → ±5 · n = 1000 → ±3<br><span class="c">0 failures in n → true rate may still be up to 3/n (95%) <a class="src" href="https://en.wikipedia.org/wiki/Rule_of_three_(statistics)">[rule of three]</a></span></div>
   </div>
 </div>
 

@@ -182,7 +182,7 @@ td:first-child{font-weight:600}
   <!-- feedback loop -->
   <path d="M752 214V229H69V217" fill="none" stroke="#A07A22" stroke-width="1.3" marker-end="url(#ag)"/>
   <text x="410" y="225" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.8" fill="#A07A22">replies, meetings, call transcripts and won/lost come back as signals, and refit the score weights</text>
-  <text x="752" y="242" text-anchor="end" font-size="6.8" fill="#62666D">Code on the left, models only where judgment or language is needed (cheapest-thing ladder, sheet 00).</text>
+  <text x="752" y="242" text-anchor="end" font-size="6.8" fill="#62666D">Code on the left, models only where judgment or language is needed (<a href="index.html"><tspan text-decoration="underline">cheapest-thing ladder, sheet 00</tspan></a>).</text>
 </svg>
 </div>
 
@@ -396,7 +396,7 @@ td:first-child{font-weight:600}
 <em>Hdr</em>   List-Unsubscribe: &lt;https://…&gt;
       List-Unsubscribe-Post: List-Unsubscribe=One-Click</div>
     <table>
-      <thead><tr><th>PROVIDER</th><th>BULK RULE (&gt;5,000/DAY), AS OF DEC 2026</th></tr></thead>
+      <thead><tr><th>PROVIDER</th><th>BULK RULE (&gt;5,000/DAY <a class="src" href="https://support.google.com/a/answer/81126">[Google sender guidelines]</a>), AS OF DEC 2026</th></tr></thead>
       <tbody>
         <tr><td>Gmail</td><td>SPF + DKIM, DMARC (p=none ok) aligned with From; spam under 0.3%, aim under 0.1%; one-click unsubscribe; TLS, PTR. Rejections ramped from Nov 2025; bulk status never expires. <a class="src" href="https://support.google.com/a/answer/14229414" style="font:5.8pt var(--mono);color:var(--muted)">[Google, sender guidelines FAQ]</a></td></tr>
         <tr><td><a class="xref" href="https://senders.yahooinc.com/best-practices">Yahoo</a></td><td>Same auth; complaints under 0.3%; one-click; honor unsubscribes within 2 days.</td></tr>
@@ -508,8 +508,8 @@ td:first-child{font-weight:600}
   </div>
   <div class="ink">
     <h2>Funnel math, worked</h2>
-    <div class="lab">ONE SEGMENT, ONE MONTH · EXAMPLE UNITS</div>
-    <div style="font:6.6pt/1.45 var(--mono);margin-top:2px">reply = 40 / 1,000 delivered = 4%<br>meeting = 10 held / 400 accts = 2.5%<br>conv = 4 opps / 10 held = 40%<br><span style="color:#FF8A57">$/meeting = (data + tools + tokens<br>&nbsp;+ people·h·rate) / held</span><br>= (200 + 300 + 100 + 40 h × 25) / 10<br>= <span style="color:#FF8A57">160 u</span>; people are 62% of it</div>
+    <div class="lab">ONE SEGMENT, ONE MONTH · EXAMPLE UNITS · RATE 25 U/H <span class="sa" style="color:#9A9EA5">starting assumption</span></div>
+    <div style="font:6.6pt/1.45 var(--mono);margin-top:2px">reply = 40 / 1,000 delivered = 4%<br>meeting = 10 held / 400 accts = 2.5%<br>conv = 4 opps / 10 held = 40%<br><span style="color:#FF8A57">$/meeting = (data + tools + tokens<br>&nbsp;+ people·h·rate) / held</span><br>= (200 + 300 + 100 + 40 h × 25) / 10<br>= <span style="color:#FF8A57">160 u</span>; people are 63% of it</div>
     <div class="lab" style="margin-top:4px">REVIEW CADENCE <span class="sa" style="color:inherit">starting assumption</span></div>
     <ul>
       <li><b>Monthly:</b> provider hit and bounce rates, $/brief, $/meeting.</li>

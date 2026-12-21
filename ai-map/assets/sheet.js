@@ -48,7 +48,8 @@
     blocks.forEach((b, i) => {
       b.classList.add('tap');
       const h = b.querySelector('h2,h3');
-      const name = h ? h.textContent.trim() : (b.querySelector('svg') ? 'diagram' : 'section ' + (i + 1));
+      const lab = b.querySelector('.lab,th');
+      const name = h ? h.textContent.trim() : (b.querySelector('svg') ? 'diagram' : lab ? lab.textContent.trim().toLowerCase() : 'section ' + (i + 1));
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'xbtn'; x.textContent = '+';
       x.setAttribute('aria-label', 'Expand ' + name);
