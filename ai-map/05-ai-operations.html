@@ -396,7 +396,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     <div class="eq">d<sub>n</sub> = min(cap, base·2<sup>n</sup>)<br>full jitter: sleep = <em>U(0, d<sub>n</sub>)</em><br>equal: d<sub>n</sub>/2 + U(0, d<sub>n</sub>/2)<br>decorr.: min(cap, U(base, 3·prev))</div>
     <ul class="pat">
             <li><b>Retry-After</b> beats your own backoff; it holds seconds or a date <a class="src" href="https://www.rfc-editor.org/rfc/rfc9110.html#field.retry-after">[RFC 9110]</a>.</li>
-      <li><b>Should-retry header</b>: some APIs send one; obey it <a class="src" href="https://platform.claude.com/docs/en/api/errors">[Anthropic API errors doc, Dec 2026]</a>.</li>
+      <li><b>Should-retry header</b>: some APIs send one; obey it <a class="src" href="https://platform.claude.com/docs/en/api/errors">[Anthropic API errors doc]</a>.</li>
       <li><b>Retry budget</b>: cap retries per call and per pipeline; log each one.</li>
     </ul>
   </div>
@@ -857,7 +857,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     <h2>Marks you'll see</h2>
     <table class="k-marks">
       <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
-      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. On screen it's a link. On paper, the full address is on the back of this card.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
       <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
       <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
       <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. Vermilion marks the single most important path on a page.</td></tr>
