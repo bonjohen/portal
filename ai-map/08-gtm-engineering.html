@@ -85,7 +85,7 @@ td:first-child{font-weight:600}
 .ink ul{list-style:none;margin:2px 0 5px}
 .ink li{padding:1.5px 0 1.5px 9px;position:relative}
 .ink li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
-.lower .ink{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-content:start}
+.lower .ink{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.9fr);gap:14px;align-content:start}
 .ink ul.two{columns:2;column-gap:14px}.ink ul.two li{break-inside:avoid}
 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
 .series{display:flex;gap:8px;flex-wrap:wrap}
@@ -278,6 +278,14 @@ td:first-child{font-weight:600}
 <div class="lower">
   <div class="ink">
     <div>
+      <div class="lab">THE NUMBER TO WATCH</div>
+      <div style="font:6.9pt/1.45 var(--mono);margin-top:3px">accept = approved / generated<br><span style="color:#FF8A57">$/accepted brief = (model $ + review min · rate) / approved</span></div>
+    </div>
+    <div>
+      <div class="lab">WORKED · EXAMPLE UNITS, NOT PRICES</div>
+      <div style="font:6.7pt/1.45 var(--mono);margin-top:3px">200 briefs: 400 u model<br>+ 600 u review = 1,000 u<br>÷ 120 approved = <span style="color:#FF8A57">8.3 u</span> (60%)<br>gate first: 150 made, 120 approved<br>300 u + 450 u = 750 u ÷ 120 = <span style="color:#FF8A57">6.3 u</span></div>
+    </div>
+    <div>
       <h2>Rules of thumb <span class="sa" style="font-size:6pt;color:inherit">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
       <ul class="two">
         <li>Spend tokens only on A tier; a brief nobody calls on is pure cost.</li>
@@ -285,14 +293,6 @@ td:first-child{font-weight:600}
         <li>Score the account, act on the person, forecast the deal.</li>
         <li>Reps adopt briefs they can check in 30 seconds: lead with the link.</li>
       </ul>
-    </div>
-    <div>
-      <div class="lab">THE NUMBER TO WATCH</div>
-      <div style="font:6.9pt/1.45 var(--mono);margin-top:3px">accept = approved / generated<br><span style="color:#FF8A57">$/accepted brief = (model $ + review min · rate) / approved</span></div>
-    </div>
-    <div>
-      <div class="lab">WORKED · EXAMPLE UNITS, NOT PRICES</div>
-      <div style="font:6.7pt/1.45 var(--mono);margin-top:3px">200 briefs: 400 u model<br>+ 600 u review = 1,000 u<br>÷ 120 approved = <span style="color:#FF8A57">8.3 u</span> (60%)<br>gate first: 150 made, 120 approved<br>300 u + 450 u = 750 u ÷ 120 = <span style="color:#FF8A57">6.3 u</span></div>
     </div>
   </div>
 </div>
@@ -518,9 +518,9 @@ td:first-child{font-weight:600}
     <div class="endb2">
     <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">IN ONE LINE</div><p class="one">Tells reps who to call and why now, at a known cost per meeting.</p>
-    <div class="lab">RULES OF THUMB</div><p>Front, bottom band.</p>
     <div class="lab">SHELF LIFE <span class="sa" style="color:inherit">starting assumption</span></div>
     <p>Rates monthly; scores and prompts quarterly; laws yearly (<a href="05-keeping-current.html">05</a>).</p>
+    <div class="lab">RULES OF THUMB</div><p>Front, bottom band.</p>
     <div class="lab">ASK</div>
     <p class="q">What did each meeting cost, and which step earned it?</p>
     </div>
