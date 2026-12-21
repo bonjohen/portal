@@ -616,6 +616,45 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </footer>
 </section>
 
+<section class="sheet key" id="key-p-o4-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O4 · key, back</div>
+    <h1>Key to playbook O4</h1>
+    <div class="sub">Front: From manual process to pipeline. Back: Count minutes, watch exceptions. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · FROM MANUAL PROCESS TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One case, two lanes <span class="lab">diagram</span></td><td>laying out the pipeline and where exceptions go</td></tr><tr><td>Readiness check</td><td>is the organization ready to start, and what to fix first</td></tr><tr><td>Layer walkthrough</td><td>what each layer needs for the first case type</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from recording to switch-over</td></tr><tr><td>Switch-over and rollback</td><td>when a case type goes live, and when it goes back</td></tr><tr><td>House rules</td><td>the rules this playbook holds to, and the 30/90-day goals</td></tr></table></div><div><table><tr><th>BACK · COUNT MINUTES, WATCH EXCEPTIONS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Minutes per case against the exception rate <span class="lab">diagram</span></td><td>how much time the pipeline saves at a given exception rate</td></tr><tr><td>The worked example</td><td>minutes per case after automation</td></tr><tr><td>Break-even exception rate</td><td>the exception rate where the saving disappears</td></tr><tr><td>Cost per case</td><td>full cost of a case, staff time included</td></tr><tr><td>Exception budget</td><td>what to do at each exception rate</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>a symptom in production: confirm, cause, fix</td></tr><tr><td>Common failure</td><td>the usual way this goes wrong, the sheets used, shelf life</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>e</b> exception rate: share of cases sent to a person</div><div><b>m, m<sub>0</sub></b> minutes per case with the pipeline; manual minutes per case</div><div><b>m<sub>x</sub></b> minutes per exception</div><div><b>s, m<sub>s</sub></b> spot-check share of posted cases; minutes per spot check</div><div><b>e*</b> break-even exception rate</div><div><b>C, k</b> cost per case; loaded cost of a minute of staff time</div><div><b>c<sub>m</sub>, c<sub>run</sub></b> model cost per case; queue and hosting cost per case</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path, arrowheads</td><td>the straight-through lane, share 1 − e</td></tr><tr><td class="mono">purple lines</td><td>operations paths: retries, dead letters, exceptions</td></tr><tr><td class="mono">dashed grey</td><td>spot check of posted cases</td></tr><tr><td class="mono">dashed blue</td><td>corrections feeding the check set back into rules and prompts</td></tr><tr><td class="mono">green line</td><td>minutes per case with the pipeline; dashed black is manual</td></tr><tr><td class="mono">shaded area</td><td>exception rates where the pipeline saves time</td></tr></table></div>
+</div>
+<div>
+<h2>Terms on this sheet<span class="k-tagline">1 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<div class="k-syms k-terms"><div><b>DLQ</b> dead-letter queue: where items go after their retries run out, for a person or a later job</div></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Layer walkthrough</b> · 50–100 labelled cases</div><div><b>Steps: inputs, process, outputs</b> · Run beside the manual process for two weeks</div><div><b>Switch-over and rollback, per case type</b> · Rework or spot-check errors stay above the manual baseline for a week</div><div><b>House rules</b> · Quarterly</div><div><b>The worked example</b> · Example values: m 0 = 6, m x = 10, m s = 1 minute, e = 0.15, s = 0.05</div><div><b>Exception budget</b> · Same m x , s and m s as the example. Switch line at e = 0.30</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>Common failure</b> · The steps and the math hold. Model choice and model cost per case change every 2–3 months</div></div>
+</div>
+<div class="bottom">
+<h2>Sources<span class="k-tagline">5 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Structured outputs: the schema is enforced on a normal stop; a refusal or…<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">platform.claude.com/docs/en/build-with-claude/structured-outputs</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div><div>Dead-letter queue: messages that aren&#x27;t processed successfully are moved…<a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html">docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html</a></div><div>Idempotency-Key header for retried POST/PATCH requests, so a retry…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Exponential backoff with jitter for retries under contention — Marc…<a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series">Playbooks <a href="index.html">00 Overview</a><a href="p-o4-back-office.html" class="on">O4 Back office to pipeline</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
 </div>
 <script src="assets/sheet.js"></script>
 </body>
