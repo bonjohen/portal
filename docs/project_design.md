@@ -58,7 +58,11 @@ Hero section
 
 Featured projects section
 
-Common themes section
+Recent lessons section
+
+How I build section
+
+Common themes section ("What Ties These Together")
 
 About section
 
@@ -66,11 +70,15 @@ Footer
 
 Top-level navigation should remain simple and should support quick jumps within the page or to external destinations.
 
-Recommended navigation items are:
+Navigation items (current):
 
 Home
 
+Portfolio (/portfolio/)
+
 Projects
+
+Process (How I Build)
 
 About
 
@@ -102,7 +110,7 @@ I build GitHub Pages projects that turn research, structured data, and explorato
 
 The featured projects section is the central content area of the site.
 
-This section must present eight project cards. Each card must provide enough information for a visitor to understand the project at a glance and choose whether to explore the live site or repository.
+This section presents fifteen project cards (as of Dec 20, 2026). Each card must provide enough information for a visitor to understand the project at a glance and choose whether to explore the live site or repository.
 
 Each project card must include:
 
@@ -116,25 +124,39 @@ Live site link when applicable
 
 Repository link when applicable
 
-The featured projects shall appear in the following recommended order:
+Cards appear newest first:
 
-1. Certification
+1. The Builder's Map of AI
 
-2. JobClass
+2. Inks&Berry
 
-3. MD Reader
+3. LoreKiln — Stories Have Shapes
 
-4. Epstein DOJ Disclosures
+4. AML-TRIAL — AML Trial Watch
 
-5. AI Usage Trust Paradox
+5. I2I — Idea to Implementation
 
-6. Story Structure Explorer
+6. SOC 2 Readiness
 
-7. Artemis
+7. HAx — Human Advantage Experiments
 
 8. Lessons Hub
 
-This order is chosen to place the most immediately understandable and practical projects first, followed by more exploratory and cross-cutting projects.
+9. Artemis
+
+10. JobClass
+
+11. Certification
+
+12. MD Reader
+
+13. Epstein DOJ Disclosures
+
+14. AI Usage Trust Paradox
+
+15. Story Structure Explorer
+
+The original v1 order placed the most immediately understandable projects first; newer projects are now added at the top.
 
 ### 8.3 Common Themes Section
 
@@ -278,6 +300,58 @@ Required links:
 
 - Live site: https://johnboen.com/ai-map/
 - Overview PDF: https://johnboen.com/ai-map/pdf/00-overview.pdf
+
+### 9.10 Inks&Berry
+
+A storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts, served from this repo at `/inks-berry/`.
+
+Required links:
+
+- Live site: https://johnboen.com/inks-berry/
+
+### 9.11 LoreKiln — Stories Have Shapes
+
+A sixty-second guided tour of story archetypes as emotional shapes, plus the Rise of Alcyoneus audio player, served at `/lorekiln/`.
+
+Required links:
+
+- Tour: https://johnboen.com/lorekiln/
+- Player: https://johnboen.com/lorekiln/player/
+
+### 9.12 AML-TRIAL — AML Trial Watch
+
+A live list of leukemia trials ranked for one patient, with the open questions for her care team, served at `/aml-trial/`.
+
+Required links:
+
+- Live site: https://johnboen.com/aml-trial/
+
+### 9.13 I2I — Idea to Implementation
+
+A structured, prompt-driven SDLC workflow from idea through phased delivery.
+
+Required links:
+
+- Live site: https://sdlc.johnboen.com/
+- Repository: https://github.com/bonjohen/sdlc
+
+### 9.14 SOC 2 Readiness
+
+An educational guide to SOC 2 readiness for technology company leaders.
+
+Required links:
+
+- Live site: https://soc2.johnboen.com/
+- Repository: https://github.com/bonjohen/soc2
+
+### 9.15 HAx — Human Advantage Experiments
+
+Actionable experiments extracted from TED Talks, organized by evidence and persona.
+
+Required links:
+
+- Live site: https://hax.johnboen.com/
+- Repository: https://github.com/bonjohen/hax
 
 ## 10. Functional Requirements
 

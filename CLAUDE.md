@@ -17,18 +17,24 @@ The design document lives at `docs/project_design.md` and is the authoritative s
 
 ## Site Structure
 
-Single-page layout with these sections in order:
-1. **Hero** — name, tagline, CTAs (projects section + GitHub profile)
-2. **Featured Projects** — eight project cards (Certification, JobClass, MD Reader, Epstein DOJ Disclosures, AI Usage Trust Paradox, Story Structure Explorer, Artemis, Lessons Hub)
-3. **Common Themes** — what ties the projects together
-4. **About** — brief professional intro
-5. **Footer** — GitHub link, copyright
+Single-page layout with these sections in order (ids in parentheses):
+1. **Hero** (`hero`) — name, tagline, CTAs (projects section + GitHub profile)
+2. **Featured Projects** (`projects`) — fifteen project cards, newest first; the current list and order are in `index.html` and `docs/project_design.md` §8.2
+3. **Recent Lessons** (`recent-lessons`) — latest ten lessons from Lessons Hub
+4. **How I Build** (`how-i-build`)
+5. **What Ties These Together** (`approach`)
+6. **About** (`about`)
+7. **Footer** — GitHub and LinkedIn links, AI transparency note, copyright
 
-Navigation: Home, Projects, Process, About, GitHub (in-page anchors + external link).
+Navigation: Home, Portfolio (`/portfolio/`), Projects, Process, About, GitHub.
+
+## Sub-sites served from this repo
+
+`ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `portfolio/`, `model-analysis/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
 
 ## Project Card Data
 
-Each project card needs: name, value statement, description, live site link, and repository link. All URLs and content requirements are specified in `docs/project_design.md` sections 9.1–9.5. Always reference that document when updating project content.
+Each project card needs: name, value statement, description, live site link, and repository link. All URLs and content requirements are specified in `docs/project_design.md` section 9. Always reference that document when updating project content.
 
 ## Design Direction
 
