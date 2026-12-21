@@ -123,9 +123,9 @@ a.src{color:var(--muted)}
   <!-- questions -->
   <g font-size="6.6" fill="#14161A">
     <rect x="132" y="46" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
-    <text x="138" y="59" font-weight="600">Q1 Can code check the</text>
-    <text x="138" y="69" font-weight="600">right answer?</text>
-    <text x="138" y="80" font-size="6" fill="#62666D">totals, schemas, lookups, rules</text>
+    <text x="138" y="59" font-weight="600">Q1 Can code, or a labelled check</text>
+    <text x="138" y="69" font-weight="600">set, confirm the right answer?</text>
+    <text x="138" y="80" font-size="6" fill="#62666D">totals, schemas, lookups, labels</text>
 
     <rect x="132" y="120" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
     <text x="138" y="133" font-weight="600">Q2 Can a person check the</text>
@@ -186,12 +186,6 @@ a.src{color:var(--muted)}
   </ol>
   <div class="lab" style="margin:5px 0 2px">WHO THIS IS FOR</div>
   <p>An organization above a single team that wants more than pilots. The other playbooks are the routes for single processes inside it.</p>
-  <div class="lab" style="margin:4px 0 2px">USES</div>
-  <ul class="tl">
-    <li><a class="xref" href="p-o4-back-office.html">Playbook O4</a> for each pipeline</li>
-    <li><a class="xref" href="index.html">Overview (00)</a>: roles and the work loop</li>
-    <li><a class="xref" href="06-trust.html">Trust (06)</a>: the go-live gate</li>
-  </ul>
 </div>
 </div>
 
@@ -202,7 +196,7 @@ a.src{color:var(--muted)}
       <colgroup><col style="width:13%"><col style="width:22%"><col style="width:38%"><col style="width:27%"></colgroup>
       <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
       <tbody>
-        <tr><td>1 Inventory</td><td>Each team's tasks; a month of time data</td><td>List every task with hours a month, how often it repeats, whether code can check it, and its risk</td><td>Work inventory, hours per task</td></tr>
+        <tr><td>1 Inventory</td><td>Each team's tasks; a month of time data</td><td>List every task with hours a month, how often it repeats, whether code or a labelled check set can confirm it, and its risk</td><td>Work inventory, hours per task</td></tr>
         <tr><td>2 Sort</td><td>The inventory</td><td>Run each task through the diagram; rank pipeline tasks by hours × readiness</td><td>Ranked portfolio</td></tr>
         <tr><td>3 Platform</td><td>Vendor terms, the ranked list</td><td>Build once: gateway, eval harness, cost log, trust controls</td><td>Shared platform</td></tr>
         <tr><td>4 Wave 1</td><td>Top two tasks</td><td>Build each with playbook O4: record, specify, build, shadow, switch</td><td>Two pipelines live and measured</td></tr>
@@ -225,7 +219,7 @@ a.src{color:var(--muted)}
     <h2 style="margin-top:7px">Sorting tasks: worked examples<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:30%"><col style="width:12%"><col style="width:12%"><col style="width:20%"><col style="width:26%"></colgroup>
-      <thead><tr><th>TASK</th><th>Q1 CODE</th><th>Q2 PERSON</th><th>LANE</th><th>RISK GATE</th></tr></thead>
+      <thead><tr><th>TASK</th><th>Q1 CODE OR SET</th><th>Q2 PERSON</th><th>LANE</th><th>RISK GATE</th></tr></thead>
       <tbody>
         <tr><td>Invoice intake and posting</td><td>yes</td><td>·</td><td>Pipeline</td><td>no</td></tr>
         <tr><td>Support ticket triage</td><td>yes</td><td>·</td><td>Pipeline</td><td>no</td></tr>
@@ -256,7 +250,7 @@ a.src{color:var(--muted)}
 </div>
 
 <footer class="foot">
-  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">Playbook U1 · Org-wide rollout</a><a href="p-o4-back-office.html">Playbook O4 · Back office to pipeline</a></div>
   <div class="lab">front</div>
 </footer>
 </section>
@@ -327,17 +321,17 @@ a.src{color:var(--muted)}
 <div class="hpanel">
   <h2>Freed hours<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">F = H · r · a · (1 − v)</div>
-  <p>H total hours a month, r repeatable share, a share of repeatable hours a pipeline handles, v share of those hours that come back as review and exceptions.</p>
+  <p>Symbols as in the diagram.</p>
   <div class="eq">32,000 · 0.30 · 0.60 · 0.75<br>= <em>4,320 h</em> ≈ 13.5% of H</div>
   <h2 style="margin-top:5px">What moves the number<span class="jt k-rem">REMEMBER</span></h2>
   <ul class="tl">
-    <li><b>r</b>: only the inventory tells you; don't guess it from a survey.</li>
-    <li><b>a</b>: rises wave by wave as case types switch over (playbook O4).</li>
-    <li><b>v</b>: falls as check sets grow; if it doesn't, exceptions lack tooling.</li>
+    <li><b>r</b>: from the inventory, not a survey.</li>
+    <li><b>a</b>: rises as case types switch (O4).</li>
+    <li><b>v</b>: falls as check sets grow; if not, exceptions lack tooling.</li>
   </ul>
   <h2 style="margin-top:5px">Value per month<span class="jt k-calc">CALCULATE</span></h2>
-  <div class="eq">V = F · k − C<sub>platform</sub> − Σ C<sub>pipeline</sub></div>
-  <p>k loaded cost of an hour. Price pipelines with <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost, not token cost. Check current pricing.</p>
+  <div class="eq">V = F · k − C<sub>platform</sub> − Σ C<sub>pipeline</sub><br>= 4,320 · 1 u − 1,000 u − 800 u = <em>2,520 u</em></div>
+  <p>k cost of an hour; u example units <span class="sa">starting assumption</span>. Price pipelines with <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost.</p>
 </div>
 </div>
 
@@ -347,7 +341,7 @@ a.src{color:var(--muted)}
     <ul class="tl">
       <li>Publish where freed hours go before wave 1: backlog, customer work, judgment work.</li>
       <li>Reviewer is a role with time budgeted, not extra work on top.</li>
-      <li>Train everyone who uses or oversees the systems. The EU AI Act asks providers and deployers to support their staff's AI literacy, from 2 Feb 2025 <a class="src" href="https://artificialintelligenceact.eu/article/4/">[EU AI Act, Art. 4]</a>.</li>
+      <li>Train everyone who uses or oversees the systems. Under the EU AI Act, providers and deployers take measures to support their staff's AI literacy; no set level is required. In force since 2 Feb 2025, in amended form since 27 Jul 2026 <a class="src" href="https://artificialintelligenceact.eu/article/4/">[EU AI Act, Art. 4]</a> <a class="src" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">[Reg. (EU) 2026/1744]</a>.</li>
       <li>Expect uneven gains. One study of 5,179 support agents found 14% more issues resolved per hour on average and 34% for novice workers <a class="src" href="https://www.nber.org/papers/w31161">[Brynjolfsson et al., 2023]</a>.</li>
     </ul>
   </div>
@@ -401,22 +395,18 @@ a.src{color:var(--muted)}
     <div class="lab">COMMON FAILURE</div>
     <p style="margin-top:2px">Buying tools for everyone and calling it a rollout: licenses up, hours unchanged.</p>
     <div class="lab" style="margin-top:4px">SHEETS USED</div>
-    <ul>
-      <li><a class="xref" href="index.html">Overview (00)</a>: roles, work loop</li>
-      <li><a class="xref" href="01-data-science.html">Data science (01)</a>: eval sets</li>
-      <li><a class="xref" href="03-ai-operations.html">AI operations (03)</a>: monitoring</li>
-      <li><a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost</li>
-      <li><a class="xref" href="06-trust.html">Trust (06)</a>: go-live gate</li>
-    </ul>
+    <p style="margin-top:2px"><a class="xref" href="p-o4-back-office.html">Playbook O4</a>: each pipeline · <a class="xref" href="index.html">Overview (00)</a>: roles, work loop · <a class="xref" href="01-data-science.html">Data science (01)</a>: eval sets · <a class="xref" href="03-ai-operations.html">AI operations (03)</a>: monitoring · <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: total cost · <a class="xref" href="06-trust.html">Trust (06)</a>: go-live gate</p>
     <div class="lab">SHELF LIFE</div>
     <p style="margin-top:2px">The inventory, the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months <span class="sa">starting assumption</span>; re-sort at each portfolio review.</p>
+    <div class="lab" style="margin-top:4px">RULES OF THUMB</div>
+    <p style="margin-top:2px">On the front panel.</p>
     <div class="lab" style="margin-top:4px">ASK</div>
     <p style="margin-top:2px"><i>Where did last month's freed hours go?</i></p>
   </div>
 </div>
 
 <footer class="foot">
-  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">Playbook U1 · Org-wide rollout</a><a href="p-o4-back-office.html">Playbook O4 · Back office to pipeline</a></div>
   <div class="lab">back</div>
 </footer>
 </section>
@@ -674,7 +664,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 
 <footer class="foot">
-  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">Playbook U1 · Org-wide rollout</a><a href="p-o4-back-office.html">Playbook O4 · Back office to pipeline</a></div>
   <div class="lab">key</div>
 </footer>
 </section>
@@ -701,15 +691,15 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path, arrowheads</td><td>first yes: the task becomes a pipeline</td></tr><tr><td class="mono">green, teal, black boxes</td><td>the three lanes: pipeline, assist, keep with people</td></tr><tr><td class="mono">dashed purple box</td><td>the risk gate that applies in every lane</td></tr><tr><td class="mono">bars</td><td>hours a month, to scale; orange is freed hours</td></tr></table></div>
 </div>
 <div>
-<h2>Starting assumptions on this sheet<span class="k-tagline">5 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Steps: inputs, process, outputs</b> · Quarterly</div><div><b>30/90 days and house rules</b> · Quarterly portfolio review</div><div><b>Count the hours, plan for the people, diagram</b> · All three are</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · …the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months</div></div>
+<h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Steps: inputs, process, outputs</b> · Quarterly</div><div><b>30/90 days and house rules</b> · Quarterly portfolio review</div><div><b>Count the hours, plan for the people, diagram</b> · All three are</div><div><b>Value per month</b> · k cost of an hour; u example units</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · …the sort and the math hold. Which tasks pass Q1 and Q2 grows every 2–3 months</div></div>
 </div>
 <div class="bottom">
-<h2>Sources<span class="k-tagline">3 · ONE LINE PER FACT OR BLOCK</span></h2>
-<div class="k-srcs"><div>Providers and deployers of AI systems shall take measures to support the…<a href="https://artificialintelligenceact.eu/article/4/">artificialintelligenceact.eu/article/4/</a></div><div>A generative AI assistant rolled out to 5,179 customer support agents…<a href="https://www.nber.org/papers/w31161">nber.org/papers/w31161</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div></div>
+<h2>Sources<span class="k-tagline">4 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Providers and deployers of AI systems shall take measures to support the…<a href="https://artificialintelligenceact.eu/article/4/">artificialintelligenceact.eu/article/4/</a></div><div>A generative AI assistant rolled out to 5,179 customer support agents…<a href="https://www.nber.org/papers/w31161">nber.org/papers/w31161</a></div><div>Workflows (predefined code paths) before agents; add complexity only when…<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></div><div>Article 4 as replaced by the AI Omnibus: providers and deployers take…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div></div>
 </div>
 <footer class="foot">
-  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">U1 Org-wide rollout</a><a href="p-o4-back-office.html">O4 Back office to pipeline</a></div>
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html" class="on">Playbook U1 · Org-wide rollout</a><a href="p-o4-back-office.html">Playbook O4 · Back office to pipeline</a></div>
   <div class="lab">key</div>
 </footer>
 </section>
