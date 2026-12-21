@@ -117,3 +117,7 @@ h1 .sa,h2 .sa,h3 .sa{font-size:6.2pt;font-weight:600;vertical-align:middle}
 @media screen{html,body{background:#14161A}}
 .snav .sgrp{display:block;padding:9px 8px 2px;font:600 10px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9A9EA5}
 html.rail-closed .snav .sgrp{font-size:0;padding:0;margin:5px 0 2px;border-top:1px solid #2A2D33}
+
+/* deep link from the lens page: flash the block it points to */
+.hit{outline:3px solid #E0531F;outline-offset:3px;animation:hitfade 2.4s ease-out forwards}
+@keyframes hitfade{70%{outline-color:#E0531F}100%{outline-color:transparent}}

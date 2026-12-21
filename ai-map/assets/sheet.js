@@ -156,7 +156,33 @@
     vv.addEventListener('resize', req); vv.addEventListener('scroll', req);
   }
 
+  // --- deep links from the lens page: #b=<block name slug> or #d=<n> (nth labelled diagram)
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const target = () => {
+    const m = /^#([bd])=(.+)$/.exec(location.hash); if (!m) return null;
+    const sides = [...document.querySelectorAll('.sheet')].filter(s => !s.closest('#key') && !s.id.startsWith('key'));
+    if (m[1] === 'd') {
+      const svgs = sides.flatMap(s => [...s.querySelectorAll('svg[aria-label]')]);
+      return svgs[parseInt(m[2], 10)] || null;
+    }
+    const want = decodeURIComponent(m[2]);
+    for (const s of sides) for (const h of s.querySelectorAll('h2')) {
+      const c = h.cloneNode(true); c.querySelectorAll('.jt,.sa').forEach(e => e.remove());
+      if (slug(c.textContent).startsWith(want)) return h;
+    }
+    return null;
+  };
+  const jump = () => {
+    const t = target(); if (!t) return;
+    const b = t.closest('.tap') || t;
+    b.scrollIntoView({ block: 'center' });
+    b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 2400);
+    if (small() && b.classList.contains('tap')) open(b);
+  };
+
   all(); mark(); addEventListener('resize', all);
+  if (location.hash.length > 3) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(jump, 60));
+  addEventListener('hashchange', jump);
   document.fonts && document.fonts.ready.then(guard);
   addEventListener('beforeprint', () => { close(false); if (wrap) wrap.style.zoom = 1; guard(); });
   addEventListener('afterprint', all);
