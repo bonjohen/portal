@@ -258,24 +258,24 @@ b{font-weight:600}
       <li>Cost and token accounting</li>
       <li>Swappable model interfaces</li>
     </ul>
-    <p style="margin-top:2px">Rule: a model swap should be a config change plus an eval run. <a class="xref" href="07-keeping-current.html" style="color:#FF8A57">Sheet 07</a> has the scorecard.</p>
+    <p style="margin-top:2px">Rule: a model swap should be a config change (model plus prompt version) plus an eval run. <a class="xref" href="07-keeping-current.html" style="color:#FF8A57">Sheet 07</a> has the scorecard.</p>
   </div>
   <div>
     <h2>Working vocabulary</h2>
     <div class="gloss">
-      <div><b>Token</b> — the unit a model reads and writes; roughly ¾ of an English word. Price and limits are counted in tokens.</div>
+      <div><b>Token</b> — the unit a model reads and writes; roughly ¾ of a word for English; varies by tokenizer. Price and limits are counted in tokens.</div>
       <div><b>Context window</b> — the most tokens a model can take in one call: instructions, history, documents and its reply.</div>
-      <div><b>Inference</b> — running a trained model to get an output. Almost all builder cost is inference.</div>
+      <div><b>Inference</b> — running a trained model to get an output. Almost all per-call cost is inference; review time often dominates total cost.</div>
       <div><b>Embedding</b> — a vector that places text by meaning, so similar things sit close together.</div>
       <div><b>Vector store</b> — a database that finds nearest embeddings fast.</div>
       <div><b>RAG</b> — retrieval-augmented generation: fetch the relevant passages, put them in the prompt, answer from them.</div>
       <div><b>Tool call</b> — the model asks your code to run a function and reads back the result.</div>
-      <div><b>MCP</b> — Model Context Protocol, an open standard for exposing tools and data to models <a class="src" href="https://www.anthropic.com/news/model-context-protocol">[Anthropic MCP post, Nov 2024]</a>.</div>
+      <div><b>MCP</b> — Model Context Protocol, an open standard for exposing tools and data to models; introduced by Anthropic <a class="src" href="https://www.anthropic.com/news/model-context-protocol">[Anthropic MCP post, Nov 2024]</a>, governed by the Agentic AI Foundation (Linux Foundation) since Dec 2025 <a class="src" href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">[Linux Foundation, Dec 2025]</a>.</div>
       <div><b>Agent</b> — a model in a loop: plan, call tools, check results, repeat until done or stopped.</div>
-      <div><b>Structured output</b> — replies forced into a schema (JSON) so code can trust them.</div>
-      <div><b>Eval</b> — a repeatable test set with scoring; the only honest way to compare prompts or models.</div>
+      <div><b>Structured output</b> — replies forced into a schema (JSON) so code can parse them; content can still be wrong.</div>
+      <div><b>Eval</b> — a repeatable test set with scoring; a repeatable way to compare prompts or models; live A/B tests are the other.</div>
       <div><b>Fine-tune</b> — further training on your examples to change a model's habits.</div>
-      <div><b>Distillation</b> — training a small model to copy a large one on a narrow task.</div>
+      <div><b>Distillation</b> — training a small model to copy a large one, often on a narrow task.</div>
       <div><b>Quantization</b> — storing weights at lower precision to run cheaper and faster, at some quality cost.</div>
       <div><b>Prompt caching</b> — reusing an unchanged prompt prefix at a discount instead of paying full price again.</div>
       <div><b>Hallucination</b> — fluent output with no grounding in source or fact.</div>
@@ -360,7 +360,7 @@ td:first-child{font-weight:600;white-space:nowrap}
   </div>
   <div class="steps">
     <div class="step"><div class="n">1</div><div><h3>Request</h3>Start from the person's job, not the model. Write down what "done" means.</div></div>
-    <div class="step"><div class="n">2</div><div><h3>Spec</h3>Inputs, outputs, each step's process. 20–50 real examples become the eval set <span class="sa">starting assumption</span></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Spec</h3>Inputs, outputs, each step's process. 20–50 real examples to find failures; 100+ before comparing versions <span class="sa">starting assumption</span></div></div>
     <div class="step"><div class="n">3</div><div><h3>Pipeline</h3>Code wherever possible; a model only for judgment or language.</div></div>
     <div class="step"><div class="n">4</div><div><h3>Run</h3>Scheduled, logged, resumable. Log tokens, latency and version per call.</div></div>
     <div class="step"><div class="n">5</div><div><h3>Evaluate</h3>Exact checks first, then a model as judge, then a person spot-checks.</div></div>
@@ -374,7 +374,7 @@ td:first-child{font-weight:600;white-space:nowrap}
     <h2>Token math</h2>
     <div class="eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span style="color:var(--muted)">P = price per million tokens</span></div>
     <div class="eq">cost/useful = <em>Σ cost of all runs</em> / accepted outputs</div>
-    <div class="eq">latency ≈ TTFT + T<sub>out</sub> / tokens·s<sup>-1</sup></div>
+    <div class="eq">latency ≈ TTFT + T<sub>out</sub> ÷ output rate (tokens/s)</div>
     <div class="eq" style="font-size:6.9pt"><span style="color:var(--muted)">worked: 2,000 in, 500 out, P<sub>out</sub> = 5·P<sub>in</sub></span><br>2,000 + 500×5 = <em>4,500</em> input-equivalents.<br><span style="color:var(--muted)">The 500-token reply costs more than the prompt.</span></div>
   </div>
   <div>
@@ -391,9 +391,9 @@ td:first-child{font-weight:600;white-space:nowrap}
     <h3 style="margin-top:7px">Pricing constraints to remember</h3>
     <ul class="cons">
       <li>1 token ≈ 4 characters ≈ ¾ English word <a class="src" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">[OpenAI tokens help]</a></li>
-      <li>Output often costs 5× input on major APIs <a class="src" href="https://platform.claude.com/docs/en/about-claude/pricing">[Anthropic pricing, Dec 2026]</a></li>
+      <li>Output costs several times input on major APIs, as of Dec 2026 <a class="src" href="https://platform.claude.com/docs/en/about-claude/pricing">[Anthropic pricing, Dec 2026]</a></li>
       <li>Batch jobs ≈ 50% off, results within 24 h <a class="src" href="https://developers.openai.com/api/docs/guides/batch">[OpenAI batch docs, Dec 2026]</a></li>
-      <li>Cache reads: a small fraction of input; writes cost a bit extra <a class="src" href="https://platform.claude.com/docs/en/about-claude/pricing">[Anthropic pricing, Dec 2026]</a></li>
+      <li>Cache reads: a small fraction of input; writes cost 1–2.5× input, by provider and cache lifetime <a class="src" href="https://platform.claude.com/docs/en/about-claude/pricing">[Anthropic pricing, Dec 2026]</a></li>
     </ul>
   </div>
   <div>
@@ -422,7 +422,8 @@ td:first-child{font-weight:600;white-space:nowrap}
         <tr><td>Retrieval miss</td><td>"Not found" when the answer exists</td><td>Is the known passage in the top-k results?</td><td>Fix chunking; hybrid search; rerank; log retrieved IDs</td></tr>
         <tr><td>Silent cost creep</td><td>Same output, rising bill</td><td>Tokens per accepted output, week over week</td><td>Per-run token logs; budgets with alerts; weekly review <span class="sa">starting assumption</span></td></tr>
         <tr><td>Agent loops</td><td>Many steps, no progress</td><td>Same tool and arguments repeated in one trace</td><td>Step and token limits, no-progress detector, handoff to a person</td></tr>
-        <tr><td>Overfitting, drift</td><td>Eval scores rise, users see no gain</td><td>Score fresh live samples vs the held-out set</td><td>Hold out examples; add real traffic to the set monthly <span class="sa">starting assumption</span></td></tr>
+        <tr><td>Eval leak</td><td>Eval scores rise, users see no gain</td><td>Score fresh live samples vs the held-out set</td><td>Hold out examples the prompt never saw</td></tr>
+        <tr><td>Stale eval set</td><td>Passes rise, complaints rise</td><td>Compare live failures with the set</td><td>Add real failures to the set monthly <span class="sa">starting assumption</span></td></tr>
         <tr><td>Model swap breakage</td><td>New version, new format</td><td>Schema failures jump at the version change</td><td>Pin versions; validate outputs; rerun evals before switching</td></tr>
       </tbody>
     </table>
@@ -724,11 +725,11 @@ td:first-child{font-weight:600;white-space:nowrap}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">6 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>The builder&#x27;s map of AI, diagram</b> · marked values in the diagram</div><div><b>The field moves</b> · Expect a significant shift every 2–3 months</div><div><b>Spec</b> · Inputs, outputs, each step&#x27;s process. 20–50 real examples become the eval set</div><div><b>Cost levers, by usual payoff</b> · whole block</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Per-run token logs; budgets with alerts; weekly review</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Hold out examples; add real traffic to the set monthly</div></div>
+<div class="k-assume"><div><b>The builder&#x27;s map of AI, diagram</b> · marked values in the diagram</div><div><b>The field moves</b> · Expect a significant shift every 2–3 months</div><div><b>Spec</b> · …step&#x27;s process. 20–50 real examples to find failures; 100+ before comparing versions</div><div><b>Cost levers, by usual payoff</b> · whole block</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Per-run token logs; budgets with alerts; weekly review</div><div><b>Troubleshooting: symptom, confirm, guard</b> · Add real failures to the set monthly</div></div>
 </div>
 <div class="bottom">
-<h2>Sources<span class="k-tagline">6 · ONE LINE PER FACT OR BLOCK</span></h2>
-<div class="k-srcs"><div>Responsibility matrix form (tasks on one axis, roles on the other; RACI…<a href="https://en.wikipedia.org/wiki/Responsibility_assignment_matrix">en.wikipedia.org/wiki/Responsibility_assignment_matrix</a></div><div>Adjacent disciplines: data engineers own reliable pipelines (ingestion…<a href="https://www.a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer">a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer</a></div><div>MCP is an open standard for connecting AI assistants to the systems where…<a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a></div><div>One English token ≈ 4 characters ≈ ¾ of a word<a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></div><div>Output priced at 5× input for all current models of one major provider…<a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a></div><div>Batch API 50% discount, 24-hour completion window (second major provider…<a href="https://developers.openai.com/api/docs/guides/batch">developers.openai.com/api/docs/guides/batch</a></div></div>
+<h2>Sources<span class="k-tagline">7 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>Responsibility matrix form (tasks on one axis, roles on the other; RACI…<a href="https://en.wikipedia.org/wiki/Responsibility_assignment_matrix">en.wikipedia.org/wiki/Responsibility_assignment_matrix</a></div><div>Adjacent disciplines: data engineers own reliable pipelines (ingestion…<a href="https://www.a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer">a.team/talent/guides/data-engineer-vs-ml-engineer-vs-ai-engineer</a></div><div>MCP is an open standard for connecting AI assistants to the systems where…<a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a></div><div>One English token ≈ 4 characters ≈ ¾ of a word<a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></div><div>Output priced at 5× input for all current models of one major provider…<a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a></div><div>Batch API 50% discount, 24-hour completion window (second major provider…<a href="https://developers.openai.com/api/docs/guides/batch">developers.openai.com/api/docs/guides/batch</a></div><div>MCP donated by Anthropic to the Agentic AI Foundation, a directed fund…<a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation</a></div></div>
 </div>
 <footer class="foot">
   <div class="series"><a href="index.html" class="on">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 AI engineering</a><a href="03-forward-deployed.html">03 Forward deployed</a><a href="04-gtm-engineering.html">04 GTM engineering</a><a href="05-ai-operations.html">05 AI operations</a><a href="06-tokens-and-cost.html">06 Tokens &amp; cost</a><a href="07-keeping-current.html">07 Keeping current</a></div>

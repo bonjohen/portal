@@ -135,7 +135,7 @@ th:first-child{padding-left:0}
   <g stroke="#5E7036" stroke-width="1.3" marker-end="url(#fa)">
     <path d="M118 55H132"/><path d="M242 55H256"/><path d="M366 55H380"/><path d="M490 55H504"/><path d="M614 55H628"/>
   </g>
-  <text x="10" y="102" font-size="7" fill="#62666D"><a href="https://www.anthropic.com/news/contextual-retrieval">Under ~200k tokens of source (about 500 pages)? Skip this half: put it all in the prompt and cache the prefix. <tspan text-decoration="underline">[Anthropic]</tspan></a></text>
+  <text x="10" y="102" font-size="7" fill="#62666D"><a href="https://www.anthropic.com/news/contextual-retrieval">Under ~200k tokens (about 500 pages), and every user may see every document? Skip this half: put it all in the prompt and cache the prefix. <tspan text-decoration="underline">[Anthropic]</tspan></a></text>
 
   <!-- handoff -->
   <path d="M690 84V128H218V146" fill="none" stroke="#5E7036" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#fa)"/>
@@ -192,7 +192,7 @@ th:first-child{padding-left:0}
   <div>
     <h2>Retrieval scoring</h2>
     <div class="eq">cos(q,d) = q·d / (‖q‖ ‖d‖)<span class="n">Dense. With unit-length vectors this is the dot product. Catches paraphrase, misses exact codes.</span></div>
-    <div class="eq">BM25 = Σ<sub>t∈q</sub> log(N/df<sub>t</sub>) · (k<sub>1</sub>+1)tf / (k<sub>1</sub>((1−b)+b·L<sub>d</sub>/L<sub>avg</sub>) + tf)<span class="n">Lexical. Rare terms weigh more; long docs are damped. Defaults k<sub>1</sub> 1.2–2, b 0.75. Catches IDs, names, error codes.</span></div>
+    <div class="eq">BM25 (simplified IDF) = Σ<sub>t∈q</sub> log(N/df<sub>t</sub>) · (k<sub>1</sub>+1)tf / (k<sub>1</sub>((1−b)+b·L<sub>d</sub>/L<sub>avg</sub>) + tf)<span class="n">Lexical. Rare terms weigh more; long docs are damped. Defaults k<sub>1</sub> 1.2–2, b 0.75. Catches IDs, names, error codes.</span></div>
     <div class="eq">RRF(d) = Σ<sub>r∈lists</sub> <em>1 / (k + rank<sub>r</sub>(d))</em>, k = 60<span class="n">Fuses by rank: no score calibration. Worked: ranks 1 and 3 → 1/61 + 1/63 = 0.0323; rank 2 in one list only → 0.0161. Agreement wins.</span></div>
   </div>
   <div>
@@ -231,7 +231,7 @@ th:first-child{padding-left:0}
       <table>
         <thead><tr><th>MODE</th><th>USE WHEN</th><th>YOU GET</th></tr></thead>
         <tbody>
-          <tr><td>Constrained</td><td>Code parses every reply</td><td>Schema compiled to a grammar; always parses</td></tr>
+          <tr><td>Constrained</td><td>Code parses every reply</td><td>Schema compiled to a grammar; parses on a normal stop</td></tr>
           <tr><td>Strict tools</td><td>The model fills tool args</td><td>Args held to the tool schema</td></tr>
           <tr><td>Instructed</td><td>Feature not offered</td><td>Usually parses; validate, retry</td></tr>
         </tbody>
@@ -480,7 +480,7 @@ th:first-child{padding-left:0}
     </table>
     <div class="eq">pass@k = 1 − C(n−c, k) / C(n, k)<br>pass^k = C(c, k) / C(n, k) <em>≈ p<sup>k</sup></em><span class="n">@k: at least 1 of k tries passes. ^k: all k pass. Worked: 75% per try → 0.75³ ≈ 42% for 3 in a row.</span></div>
     <div class="eq">recall@k = |rel ∩ top k| / |rel|<br>precision@k = |rel ∩ top k| / k<br>MRR = mean of 1/rank of first hit<br>DCG@k = Σ<sub>i≤k</sub> rel<sub>i</sub> / log₂(i+1)<br>nDCG@k = DCG@k / IDCG@k<span class="n">IDCG = DCG of the ideal order. Other common form: gain 2<sup>rel</sup>−1. <a class="src" href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain" style="font:5.8pt var(--mono)">[Wikipedia, DCG]</a> Worked MRR: <a class="xref" href="01-data-science.html">sheet 01</a>. Rerun on every chunk, embedding or reranker change.</span></div>
-    <p>Start with 20–50 tasks from real failures; a regression suite near 100% gates each change.</p>
+    <p>Start with 20–50 tasks from real failures, 100+ before comparing versions; a regression suite near 100% gates each change.</p>
   </div>
   <div class="bstack">
     <div>

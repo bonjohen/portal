@@ -375,7 +375,7 @@ td:first-child{font-weight:600}
   <div>
     <h2><i></i>Building eval sets for LLM systems</h2>
     <ol class="steps">
-      <li><span><b>Sample real traffic</b>, spread across intents and user types. Start near 100 traces. Synthetic cases fill gaps but not frequencies.</span></li>
+      <li><span><b>Sample real traffic</b>, spread across intents and user types. Start with 20–50 traces to find failures; 100+ before comparing versions. Synthetic cases fill gaps but not frequencies.</span></li>
       <li><span><b>Error analysis.</b> Read traces, note the first failure in each, group notes into failure modes, count them.</span></li>
       <li><span><b>Label pass/fail</b> per failure mode, not 1–5 scales. Write the rubric with examples.</span></li>
       <li><span><b>Double-label a slice</b>; measure agreement before trusting labels.</span></li>

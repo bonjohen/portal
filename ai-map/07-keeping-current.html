@@ -252,7 +252,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     <h2>Is that benchmark gain real?</h2>
     <div class="eq">SE = √( p(1−p) / n ) <span class="c">· 95% CI = ±1.96·SE</span><br><span class="c">n = 100, p = 0.80 → SE 0.04 → <em>±7.8 pts</em></span></div>
     <ol class="chk">
-      <li><span>Gap under 2·SE? Noise. Pair both models on the same items.</span></li>
+      <li><span>Gap under 2·SE of the difference (≈1.4·SE for unpaired runs)? Noise. Pair both models on the same items.</span></li>
       <li><span>Public set older than the model? Assume leakage. OpenAI dropped SWE-bench Verified for it <a class="src" href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">[OpenAI, Feb 2026]</a></span></li>
       <li><span>Task unlike yours? Ignore the rank; run your own set.</span></li>
     </ol>
@@ -448,7 +448,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
         <tr><td class="nw">Systems &amp; agents</td><td class="nw"><span class="bar" style="width:15px"></span> 2–3 mo</td><td>Agent patterns, protocols, frameworks</td><td>Evals drift; spec revision</td></tr>
         <tr><td>Operations</td><td class="nw"><span class="bar" style="width:12px"></span> quarterly</td><td>Tracing, gateway, cost tools, runbooks</td><td>After any incident</td></tr>
         <tr><td>Business &amp; GTM</td><td class="nw"><span class="bar" style="width:6px"></span> 2×/year</td><td>Paid workflows, buying process</td><td>A pricing change</td></tr>
-        <tr><td>Data</td><td class="nw"><span class="bar" style="width:3px"></span> yearly</td><td>Permissions, lineage, label quality</td><td>Any new source or data rule</td></tr>
+        <tr><td>Data</td><td class="nw"><span class="bar" style="width:3px"></span> yearly</td><td>Permissions, lineage; label quality quarterly</td><td>Any new source or data rule</td></tr>
       </tbody>
     </table>
     <p style="margin-top:3px">Same as <a class="xref" href="index.html">sheet 00</a> · bar = reviews per year.</p>
@@ -461,7 +461,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
   </div>
   <div class="ink">
     <h2>Rule of thumb</h2>
-    <div class="big" style="font-size:10.5pt">If adopting a better model takes more than a config change and an eval run, fix the architecture first.</div>
+    <div class="big" style="font-size:10.5pt">If adopting a better model takes more than a config change (model plus prompt version) and an eval run, fix the architecture first.</div>
     <div class="lab">EXPECT IN A YEAR <span class="sa">starting assumption</span></div>
     <ul style="margin-bottom:0">
       <li class="hot">4–6 significant shifts in quality or price</li>

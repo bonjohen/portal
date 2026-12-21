@@ -263,7 +263,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     <thead><tr><th style="width:11%">LAYER</th><th style="width:28%">SIGNALS</th><th style="width:17%">SOURCE</th><th style="width:27%">ALERT WHEN</th><th>WHO ACTS</th></tr></thead>
     <tbody>
       <tr><td>Infra health <span class="note">(golden signals)</span></td><td>p95 latency and TTFT, traffic, 429 and 5xx rate, saturation (queue age, worker use)</td><td class="m">gateway metrics · spans · provider status page</td><td>burn rate over 14.4 in 1 h and 5 min; oldest queue item past half its deadline</td><td>platform on-call: fail over, shed load</td></tr>
-      <tr><td>Model perf.</td><td>eval score on sampled live calls, schema-valid %, finish-reason mix, input drift</td><td class="m">eval sampler · judge + labels · response.model</td><td>eval 2+ points under baseline two days running; drift PSI over 0.25 <a class="src" href="https://arize.com/glossary/population-stability-index-psi/">[Arize, PSI]</a></td><td>model owner: pin or roll back, re-tune</td></tr>
+      <tr><td>Model perf.</td><td>eval score on sampled live calls, schema-valid %, finish-reason mix, input drift</td><td class="m">eval sampler · judge + labels · response.model</td><td>eval below baseline by more than its 95% interval (<a class="xref" href="01-data-science.html">sheet 01</a>) two days running; drift PSI over 0.25 <a class="src" href="https://arize.com/glossary/population-stability-index-psi/">[Arize, PSI]</a></td><td>model owner: pin or roll back, re-tune</td></tr>
       <tr><td>Output quality</td><td>accept and edit rate, escalations, citation resolve rate, refusals</td><td class="m">app events · review queue</td><td>accept rate down 10%+ week over week</td><td>product owner, AI engineer</td></tr>
       <tr><td>Security</td><td>injection flags, PII in output, tool calls out of scope, key use from new places</td><td class="m">output filters · gateway audit log</td><td>any out-of-scope write or secret in output: page at once</td><td>security on-call: kill switch, revoke key</td></tr>
       <tr><td>Business</td><td>cost per accepted output, tokens per run, spend against budget, task completion</td><td class="m">meters · billing · CRM or app</td><td>spend pace over 1.5× budget; |z| over 3 on tokens per run</td><td>pipeline owner, with finance</td></tr>
@@ -411,7 +411,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
         <tr><td>Workers</td><td>c = 40 / 0.75 ≈ 54 at target ρ = 0.75</td></tr>
         <tr><td>Limiters/min</td><td>RPM 4,000 · 2M/3,000 = 667 · 500k/500 = 1,000</td></tr>
         <tr><td>Effective</td><td><b class="sig">min = 667/min = 11.1/s, so ρ = 0.9: too hot.</b> Cache the prefix, raise the tier, or batch the backfill.</td></tr>
-        <tr><td>Backlog</td><td>wait ≈ depth ÷ drain: 20,000 ÷ 667/min ≈ 30 min</td></tr>
+        <tr><td>Backlog</td><td>wait ≈ depth ÷ (capacity − arrivals): 20,000 ÷ (667 − 600)/min ≈ 5 h. Give backfills their own key.</td></tr>
       </tbody>
     </table>
   </div>
