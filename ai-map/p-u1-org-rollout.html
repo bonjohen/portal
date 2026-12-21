@@ -118,57 +118,51 @@ a.src{color:var(--muted)}
 </header>
 
 <div class="hero">
-<svg viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+<svg role="img" aria-label="Where each task goes: a task from the work inventory becomes a pipeline if code or a labelled check set can confirm the answer, an assist if a person can check a draft faster than doing it, and otherwise stays with people; a risk gate applies in every lane." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
   <defs>
     <marker id="uh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
     <marker id="uk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#62666D"/></marker>
   </defs>
   <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Where each task goes</text>
   <text x="10" y="27" font-size="7.2" fill="#62666D">Every task in the work inventory takes the first lane whose question it passes. The risk gate applies in every lane.</text>
-
-  <!-- start -->
   <rect x="10" y="46" width="96" height="40" fill="#14161A"/>
   <text x="16" y="60" font-size="8" font-weight="600" fill="#F4F1EA">A task from the</text>
   <text x="16" y="71" font-size="8" font-weight="600" fill="#F4F1EA">work inventory</text>
-  <text x="16" y="81" font-size="6.2" fill="#9A9EA5">hours, repeats, risk</text>
-
-  <!-- questions -->
+  <text x="16" y="81" font-size="6.4" fill="#9A9EA5">hours, repeats, risk</text>
   <g font-size="6.6" fill="#14161A">
     <rect x="132" y="46" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
     <text x="138" y="59" font-weight="600">Q1 Can code, or a labelled check</text>
     <text x="138" y="69" font-weight="600">set, confirm the right answer?</text>
-    <text x="138" y="80" font-size="6" fill="#62666D">totals, schemas, lookups, labels</text>
+    <text x="138" y="80" font-size="6.4" fill="#62666D">totals, schemas, lookups, labels</text>
 
     <rect x="132" y="120" width="128" height="40" fill="#FBF9F4" stroke="#14161A"/>
     <text x="138" y="133" font-weight="600">Q2 Can a person check the</text>
     <text x="138" y="143" font-weight="600">output faster than doing it?</text>
-    <text x="138" y="154" font-size="6" fill="#62666D">drafts, summaries, research</text>
+    <text x="138" y="154" font-size="6.4" fill="#62666D">drafts, summaries, research</text>
   </g>
   <line x1="106" y1="66" x2="130" y2="66" stroke="#E0531F" stroke-width="2.2" marker-end="url(#uh)"/>
   <line x1="196" y1="86" x2="196" y2="118" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
   <text x="200" y="105" font-size="6.4" fill="#62666D">no</text>
   <line x1="196" y1="160" x2="196" y2="192" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
   <text x="200" y="179" font-size="6.4" fill="#62666D">no</text>
-
-  <!-- lanes -->
   <g font-size="6.4" fill="#62666D">
     <rect x="300" y="42" width="210" height="48" fill="#FBF9F4" stroke="#5E7036" stroke-width="1.6"/>
     <text x="306" y="55" font-size="8" font-weight="600" fill="#14161A">PIPELINE</text>
     <text x="306" y="66">Code plus one model call; exceptions to a person.</text>
     <text x="306" y="76">Measured in minutes and cost per case.</text>
-    <text x="306" y="86" font-family="Geist Mono, monospace" font-size="5.6" fill="#5E7036">PLAYBOOK O4 · AI ENGINEERING (02)</text>
+    <text x="306" y="86" font-family="Geist Mono, monospace" font-size="6.4" fill="#5E7036">PLAYBOOK O4 · AI ENGINEERING (02)</text>
 
     <rect x="300" y="116" width="210" height="48" fill="#FBF9F4" stroke="#2E6B66" stroke-width="1"/>
     <text x="306" y="129" font-size="8" font-weight="600" fill="#14161A">ASSIST</text>
     <text x="306" y="140">An agent drafts; a person edits and approves.</text>
     <text x="306" y="150">Measured in edit rate and time per item.</text>
-    <text x="306" y="160" font-family="Geist Mono, monospace" font-size="5.6" fill="#2E6B66">RAG &amp; AGENTS (02) · EVALS (01)</text>
+    <text x="306" y="160" font-family="Geist Mono, monospace" font-size="6.4" fill="#2E6B66">RAG &amp; AGENTS (02) · EVALS (01)</text>
 
     <rect x="300" y="190" width="210" height="48" fill="#FBF9F4" stroke="#14161A" stroke-width="1"/>
     <text x="306" y="203" font-size="8" font-weight="600" fill="#14161A">KEEP WITH PEOPLE</text>
     <text x="306" y="214">Judgment, relationships, novel work.</text>
     <text x="306" y="224">Give them search and drafting tools, not a pipeline.</text>
-    <text x="306" y="234" font-family="Geist Mono, monospace" font-size="5.6" fill="#14161A">REVISIT AT EACH PORTFOLIO REVIEW</text>
+    <text x="306" y="234" font-family="Geist Mono, monospace" font-size="6.4" fill="#14161A">REVISIT AT EACH PORTFOLIO REVIEW</text>
   </g>
   <line x1="260" y1="66" x2="298" y2="66" stroke="#E0531F" stroke-width="2.2" marker-end="url(#uh)"/>
   <text x="266" y="61" font-size="6.4" font-weight="600" fill="#C2410C">yes</text>
@@ -176,15 +170,13 @@ a.src{color:var(--muted)}
   <text x="266" y="135" font-size="6.4" fill="#62666D">yes</text>
   <rect x="132" y="194" width="128" height="40" fill="none" stroke="none"/>
   <path d="M196 194 V214 H298" fill="none" stroke="#62666D" stroke-width="1" marker-end="url(#uk)"/>
-
-  <!-- risk gate -->
   <rect x="10" y="252" width="500" height="36" fill="#F4F1EA" stroke="#74506B" stroke-width="1" stroke-dasharray="4 2"/>
   <text x="16" y="265" font-size="8" font-weight="600" fill="#14161A">Risk gate, every lane</text>
   <text x="16" y="277" font-size="6.4" fill="#62666D">Consequential to a customer, an employee or a regulator? A person approves each output, and the lane passes the go-live gate first.</text>
-  <text x="504" y="265" font-family="Geist Mono, monospace" font-size="5.6" fill="#74506B" text-anchor="end">TRUST (06)</text>
-  <text x="10" y="110" font-size="6.2" fill="#62666D">First yes wins.</text>
-  <text x="10" y="119" font-size="6.2" fill="#62666D">Rank pipeline tasks</text>
-  <text x="10" y="128" font-size="6.2" fill="#62666D">by hours × readiness.</text>
+  <text x="504" y="265" font-family="Geist Mono, monospace" font-size="6.4" fill="#74506B" text-anchor="end">TRUST (06)</text>
+  <text x="10" y="110" font-size="6.4" fill="#62666D">First yes wins.</text>
+  <text x="10" y="119" font-size="6.4" fill="#62666D">Rank pipeline tasks</text>
+  <text x="10" y="128" font-size="6.4" fill="#62666D">by hours × readiness.</text>
 </svg>
 <div class="hpanel">
   <h2>Readiness check<span class="jt k-decide">DECIDE</span></h2>
@@ -293,29 +285,23 @@ a.src{color:var(--muted)}
 </header>
 
 <div class="route">
-<svg viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
+<svg role="img" aria-label="Where the hours go in a month: 32,000 staff hours, 9,600 repeatable, 5,760 run by pipelines, 1,440 back as review and exceptions, leaving 4,320 hours freed, about 13.5%." viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
   <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Where the hours go, one month</text>
   <text x="10" y="27" font-size="7.2" fill="#62666D">Worked example: 200 people, 160 hours each. Bar heights to scale.</text>
-  <!-- base y=250, scale 1px=125h: 32000->256 too tall; use 1px=160h: 32000->200 -->
   <g font-size="6.6">
     <line x1="20" y1="250" x2="510" y2="250" stroke="#14161A" stroke-width="1"/>
-    <!-- total -->
     <rect x="30" y="50" width="66" height="200" fill="#14161A"/>
     <text x="63" y="44" text-anchor="middle" font-weight="600" fill="#14161A">32,000 h</text>
     <text x="63" y="262" text-anchor="middle" fill="#62666D">All hours, H</text>
-    <!-- repeatable -->
     <rect x="126" y="190" width="66" height="60" fill="#8A8D93"/>
     <text x="159" y="184" text-anchor="middle" font-weight="600" fill="#14161A">9,600 h</text>
     <text x="159" y="262" text-anchor="middle" fill="#62666D">Repeatable, × r</text>
-    <!-- pipeline handles -->
     <rect x="222" y="214" width="66" height="36" fill="#5E7036"/>
     <text x="255" y="208" text-anchor="middle" font-weight="600" fill="#14161A">5,760 h</text>
     <text x="255" y="262" text-anchor="middle" fill="#62666D">Pipelines run, × a</text>
-    <!-- review -->
     <rect x="318" y="214" width="66" height="9" fill="#74506B"/>
     <text x="351" y="208" text-anchor="middle" font-weight="600" fill="#14161A">1,440 h</text>
     <text x="351" y="262" text-anchor="middle" fill="#62666D">Review, × v</text>
-    <!-- freed -->
     <rect x="414" y="223" width="66" height="27" fill="#E0531F"/>
     <text x="447" y="217" text-anchor="middle" font-weight="600" fill="#C2410C">4,320 h freed</text>
     <text x="447" y="262" text-anchor="middle" fill="#62666D">F, 13.5% of H</text>

@@ -119,10 +119,9 @@ a.src{color:var(--muted)}
 </header>
 
 <div class="hero">
-<svg viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+<svg role="img" aria-label="Which task to automate first: weekly tasks plotted by minutes a week against how clearly done can be tested; start top right with many minutes and a clear test, and leave vague or rare tasks in chat or to checklists." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
   <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Which task to automate first</text>
   <text x="10" y="27" font-size="7.2" fill="#62666D">Plot your weekly tasks. Start in the top right: many minutes, and a clear test for "done".</text>
-  <!-- axes: x minutes/week 0..240 -> 60..500 ; y clarity 0..1 -> 260..50 -->
   <rect x="280" y="50" width="220" height="105" fill="#E3E8D8"/>
   <text x="494" y="62" font-size="6.6" font-weight="600" fill="#5E7036" text-anchor="end">START HERE</text>
   <rect x="60" y="155" width="220" height="105" fill="#F1ECE0"/>
@@ -131,13 +130,12 @@ a.src{color:var(--muted)}
   <line x1="60" y1="50" x2="60" y2="260" stroke="#14161A"/>
   <line x1="280" y1="50" x2="280" y2="260" stroke="#D9D4C7" stroke-dasharray="3 2"/>
   <line x1="60" y1="155" x2="500" y2="155" stroke="#D9D4C7" stroke-dasharray="3 2"/>
-  <g font-family="Geist Mono, monospace" font-size="6.2" fill="#62666D">
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">
     <text x="60" y="270" text-anchor="middle">0</text><text x="170" y="270" text-anchor="middle">60</text><text x="280" y="270" text-anchor="middle">120</text><text x="390" y="270" text-anchor="middle">180</text><text x="500" y="270" text-anchor="middle">240</text>
     <text x="280" y="283" text-anchor="middle">minutes a week the task takes today</text>
     <text x="20" y="155" transform="rotate(-90 20 155)" text-anchor="middle">how clearly you can test "done"</text>
     <text x="54" y="58" text-anchor="end">clear</text><text x="54" y="258" text-anchor="end">vague</text>
   </g>
-  <!-- example tasks (illustrative) -->
   <g font-size="6.6" fill="#14161A">
     <circle cx="445" cy="78" r="4.5" fill="#E0531F"/><text x="439" y="73" text-anchor="end" font-weight="600">Expense report from receipts</text>
     <circle cx="390" cy="102" r="4" fill="#5E7036"/><text x="384" y="105" text-anchor="end">Weekly status from tickets</text>
@@ -259,19 +257,17 @@ a.src{color:var(--muted)}
 </header>
 
 <div class="route">
-<svg viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
+<svg role="img" aria-label="Payback: net hours saved over ten weeks for a six-hour build saving two hours a week, crossing zero in week three; a dashed line shows the same build when review eats the saving, still one hour behind at week ten." viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
   <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Payback: hours put in against minutes saved</text>
   <text x="10" y="27" font-size="7.2" fill="#62666D">Worked example: 6 hours to build; 10 runs a week; 15 minutes by hand, 3 with the pipeline.</text>
-  <!-- x weeks 0..10 -> 60..500 (44px/wk); y hours -6..+14 -> y = 160 - 10*h (h=0 at y=160; +14 at 20? ) use y=200-10h: h=-6 ->260, h=14 ->60 -->
   <line x1="60" y1="200" x2="500" y2="200" stroke="#14161A" stroke-width="1"/>
   <line x1="60" y1="60" x2="60" y2="260" stroke="#14161A" stroke-width="1"/>
-  <g font-family="Geist Mono, monospace" font-size="6.2" fill="#62666D">
+  <g font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">
     <text x="54" y="262" text-anchor="end">−6 h</text><text x="54" y="202" text-anchor="end">0</text><text x="54" y="142" text-anchor="end">+6 h</text><text x="54" y="82" text-anchor="end">+12 h</text>
-    <text x="60" y="211" text-anchor="middle">0</text><text x="148" y="211" text-anchor="middle">2</text><text x="236" y="211" text-anchor="middle">4</text><text x="324" y="211" text-anchor="middle">6</text><text x="412" y="211" text-anchor="middle">8</text><text x="500" y="211" text-anchor="end">10 weeks</text>
-    <text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">net hours saved</text>
+    <text x="148" y="196" text-anchor="middle">2</text><text x="236" y="196" text-anchor="middle">4</text><text x="324" y="196" text-anchor="middle">6</text><text x="412" y="196" text-anchor="middle">8</text><text x="500" y="196" text-anchor="middle">10</text>
+    <text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">net hours saved</text><text x="280" y="222" text-anchor="middle">weeks</text>
   </g>
   <g stroke="#D9D4C7" stroke-width=".6"><line x1="60" y1="140" x2="500" y2="140"/><line x1="60" y1="80" x2="500" y2="80"/></g>
-  <!-- line: net = -6 + 2*w hours; w=0 -> y=260 ; w=10 -> 14h -> y=60 -->
   <line x1="60" y1="260" x2="500" y2="60" stroke="#E0531F" stroke-width="2"/>
   <circle cx="192" cy="200" r="3.2" fill="#E0531F"/>
   <text x="186" y="188" font-size="6.6" font-weight="600" fill="#C2410C" text-anchor="end">pays back in week 3</text>
@@ -315,14 +311,14 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div>
-    <h2>Skills<span class="jt k-rem">REMEMBER</span></h2>
+    <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
     <table>
-      <thead><tr><th>SKILL</th><th>WHERE</th></tr></thead>
+      <thead><tr><th>SKILL</th><th>IF YOU LACK IT</th></tr></thead>
       <tbody>
-        <tr><td>Spec writing</td><td>inputs, process, outputs; a schema for the output (<a class="xref" href="02-ai-engineering.html">02</a>)</td></tr>
-        <tr><td>Basic scripting</td><td>files in, a model call, validation, a log line</td></tr>
-        <tr><td>Reading a usage log</td><td>tokens, cost, retries (<a class="xref" href="04-tokens-and-cost.html">04</a>)</td></tr>
-        <tr><td>A small check set</td><td>20 kept examples (<a class="xref" href="01-data-science.html">01</a>)</td></tr>
+        <tr><td>Spec writing</td><td>Fill in the task card on the front; output as a schema (<a class="xref" href="02-ai-engineering.html">02</a>)</td></tr>
+        <tr><td>Basic scripting</td><td>Start from a template script, or keep the task as an assist</td></tr>
+        <tr><td>Reading a usage log</td><td>Use the provider's usage page until your own log exists (<a class="xref" href="04-tokens-and-cost.html">04</a>)</td></tr>
+        <tr><td>A small check set</td><td>Start with 5 kept examples, grow to 20 (<a class="xref" href="01-data-science.html">01</a>)</td></tr>
       </tbody>
     </table>
   </div>
@@ -639,7 +635,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · AUTOMATING YOUR OWN WORK</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Which task to automate first <span class="lab">diagram</span></td><td>picking the first task from your own week</td></tr><tr><td>Readiness check</td><td>what one person needs before building</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from listing tasks to measuring</td></tr><tr><td>Keep it in chat, or make it a pipeline?</td><td>chat habit, checklist, assist or pipeline</td></tr><tr><td>Task card</td><td>the one-page spec to fill in before building</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · MEASURE WHAT IT SAVES YOU</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Payback: hours put in against minutes saved <span class="lab">diagram</span></td><td>when a small pipeline pays back its build time</td></tr><tr><td>Payback</td><td>payback weeks from build hours and minutes saved</td></tr><tr><td>Monthly budget</td><td>setting the spend cap on your API key</td></tr><tr><td>Trust the log</td><td>why to measure minutes instead of trusting the feeling</td></tr><tr><td>Measures</td><td>the four numbers one person should track</td></tr><tr><td>Skills</td><td>what you need to build and run it yourself</td></tr><tr><td>Troubleshooting</td><td>a personal pipeline misbehaves: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · AUTOMATING YOUR OWN WORK</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Which task to automate first <span class="lab">diagram</span></td><td>picking the first task from your own week</td></tr><tr><td>Readiness check</td><td>what one person needs before building</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from listing tasks to measuring</td></tr><tr><td>Keep it in chat, or make it a pipeline?</td><td>chat habit, checklist, assist or pipeline</td></tr><tr><td>Task card</td><td>the one-page spec to fill in before building</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · MEASURE WHAT IT SAVES YOU</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Payback: hours put in against minutes saved <span class="lab">diagram</span></td><td>when a small pipeline pays back its build time</td></tr><tr><td>Payback</td><td>payback weeks from build hours and minutes saved</td></tr><tr><td>Monthly budget</td><td>setting the spend cap on your API key</td></tr><tr><td>Trust the log</td><td>why to measure minutes instead of trusting the feeling</td></tr><tr><td>Measures</td><td>the four numbers one person should track</td></tr><tr><td>Skills</td><td>what you need, and what to do if you lack it</td></tr><tr><td>Troubleshooting</td><td>a personal pipeline misbehaves: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>W*</b> payback in weeks</div><div><b>B</b> hours to build</div><div><b>f</b> runs a week</div><div><b>m<sub>0</sub>, m<sub>1</sub></b> minutes per run by hand; with the pipeline, review included</div></div></div>
