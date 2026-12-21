@@ -479,7 +479,7 @@ th:first-child{padding-left:0}
       </tbody>
     </table>
     <div class="eq">pass@k = 1 − C(n−c, k) / C(n, k)<br>pass^k = C(c, k) / C(n, k) <em>≈ p<sup>k</sup></em><span class="n">@k: at least 1 of k tries passes. ^k: all k pass. Worked: 75% per try → 0.75³ ≈ 42% for 3 in a row.</span></div>
-    <div class="eq">recall@k = |rel ∩ top k| / |rel|<br>precision@k = |rel ∩ top k| / k<br>MRR = mean of 1/rank of first hit<br>DCG@k = Σ<sub>i≤k</sub> rel<sub>i</sub> / log₂(i+1)<br>nDCG@k = DCG@k / IDCG@k<span class="n">IDCG = DCG of the ideal order. Other common form: gain 2<sup>rel</sup>−1. <a class="src" href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain" style="font:5.8pt var(--mono)">[Wikipedia, DCG]</a> Worked MRR: <a class="xref" href="01-data-science.html">sheet 01</a>. Rerun on every chunk, embedding or reranker change.</span></div>
+    <div class="eq">recall@k = |rel ∩ top k| / |rel|<br>precision@k = |rel ∩ top k| / k<span class="n">Ranking quality (MRR, nDCG@k), with formulas and a worked example: <a class="xref" href="01-data-science.html">sheet 01</a>. Rerun on every chunk, embedding or reranker change.</span></div>
     <p>Start with 20–50 tasks from real failures <a class="src" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">[Anthropic, agent evals]</a>, 100+ before comparing versions; a regression suite near 100% gates each change.</p>
   </div>
   <div class="bstack">
@@ -510,15 +510,13 @@ th:first-child{padding-left:0}
   <div class="bstack">
     <div>
       <h2>Guardrails by risk <span class="lab" style="font-weight:400">OWASP LLM 2025</span><span class="jt k-decide">DECIDE</span></h2>
+      <p>All ten OWASP LLM risks, each with a control when you build and one when it runs: <a class="xref" href="06-trust.html">sheet 06</a>. In a pipeline or agent, four bite first:</p>
       <table>
         <thead><tr><th>RISK · OWASP</th><th>CONTROL</th></tr></thead>
         <tbody>
           <tr><td>Injection · 01</td><td>Fetched text is data, never orders</td></tr>
-          <tr><td>Data leak · 02</td><td>Per-user ACL at retrieval; scrub PII</td></tr>
           <tr><td>Output use · 05</td><td>Escape it; never run it unchecked</td></tr>
           <tr><td>Agency · 06</td><td>Least privilege; a person OKs writes</td></tr>
-          <tr><td>Prompt leak · 07</td><td>No secrets in the system prompt</td></tr>
-          <tr><td>Vectors · 08</td><td>Access control inside the index</td></tr>
           <tr><td>Spend · 10</td><td>Rate limits; token budget per run</td></tr>
         </tbody>
       </table>
