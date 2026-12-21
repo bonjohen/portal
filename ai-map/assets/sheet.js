@@ -46,7 +46,8 @@
       b.classList.add('tap');
       const h = b.querySelector('h2,h3');
       const lab = b.querySelector('.lab,th');
-      const name = h ? h.textContent.trim() : (b.querySelector('svg') ? 'diagram' : lab ? lab.textContent.trim().toLowerCase() : 'section ' + (i + 1));
+      const hc = h && h.cloneNode(true); if (hc) hc.querySelectorAll('.jt,.sa').forEach(e => e.remove());
+      const name = h ? hc.textContent.trim() : (b.querySelector('svg') ? 'diagram' : lab ? lab.textContent.trim().toLowerCase() : 'section ' + (i + 1));
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'xbtn'; x.textContent = '+';
       x.setAttribute('aria-label', 'Expand ' + name);
