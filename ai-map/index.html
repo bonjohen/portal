@@ -243,7 +243,7 @@ b{font-weight:600}
 
 <div class="lower">
   <div class="churn">
-    <h2>The field moves</h2>
+    <h2>The field moves<span class="jt k-rem">REMEMBER</span></h2>
     <p>Expect a significant shift every <b>2–3 months</b> <span class="sa">starting assumption</span></p>
     <div class="lab">ON EACH SHIFT, RE-CHECK</div>
     <ul>
@@ -262,7 +262,7 @@ b{font-weight:600}
     <p style="margin-top:2px"><span class="hr">Rule:</span> a model swap should be a config change (model plus prompt version) plus an eval run. <a class="xref" href="07-keeping-current.html" style="color:#FF8A57">Sheet 07</a> has the scorecard.</p>
   </div>
   <div>
-    <h2>Working vocabulary</h2>
+    <h2>Working vocabulary<span class="jt k-rem">REMEMBER</span></h2>
     <div class="gloss">
       <div><b>Token</b> — the unit a model reads and writes; roughly ¾ of a word for English; varies by tokenizer. Price and limits are counted in tokens.</div>
       <div><b>Context window</b> — the most tokens a model can take in one call: instructions, history, documents and its reply.</div>
@@ -372,14 +372,14 @@ td:first-child{font-weight:600;white-space:nowrap}
 
 <div class="mid">
   <div>
-    <h2>Token math</h2>
+    <h2>Token math<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span style="color:var(--muted)">P = price per million tokens</span></div>
     <div class="eq">cost/useful = <em>Σ cost of all runs</em> / accepted outputs</div>
     <div class="eq">latency ≈ TTFT + T<sub>out</sub> ÷ output rate (tokens/s)</div>
     <div class="eq" style="font-size:6.9pt"><span style="color:var(--muted)">worked: 2,000 in, 500 out, P<sub>out</sub> = 5·P<sub>in</sub></span><br>2,000 + 500×5 = <em>4,500</em> input-equivalents.<br><span style="color:var(--muted)">The 500-token reply costs more than the prompt.</span></div>
   </div>
   <div>
-    <h2>The approach ladder, in short</h2>
+    <h2>The approach ladder, in short<span class="jt k-decide">DECIDE</span></h2>
     <p><span class="hr">Rule:</span> climb only when the rung below fails the eval. Full ladder: <a class="xref" href="02-ai-engineering.html">sheet 02</a>.</p>
     <div class="ladder">
       <div class="rung"><span class="c">0</span><span><b>Plain code</b>: rules, SQL, regex, lookups</span></div>
@@ -398,7 +398,7 @@ td:first-child{font-weight:600;white-space:nowrap}
     </ul>
   </div>
   <div>
-    <h2>Cost levers, by usual payoff <span class="sa" style="font-size:5.8pt">starting assumption</span></h2>
+    <h2>Cost levers, by usual payoff <span class="sa" style="font-size:5.8pt">starting assumption</span><span class="jt k-decide">DECIDE</span></h2>
     <ol class="levers">
       <li><span><b>Don't call a model</b> when code can decide.</span></li>
       <li><span><b>Route</b>: small model first, escalate on low confidence.</span></li>
@@ -414,7 +414,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 
 <div class="bottom">
   <div>
-    <h2>Troubleshooting: symptom, confirm, guard</h2>
+    <h2>Troubleshooting: symptom, confirm, guard<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
       <thead><tr><th>FAILURE</th><th>SYMPTOM</th><th>CONFIRM IT</th><th>GUARD</th></tr></thead>
       <tbody>
@@ -515,7 +515,6 @@ td:first-child{font-weight:600;white-space:nowrap}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -533,6 +532,14 @@ td:first-child{font-weight:600;white-space:nowrap}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -716,7 +723,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · THE BUILDER&#x27;S MAP OF AI</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Responsibility matrix <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>who leads each layer, and how often to re-check it</td></tr><tr><td>The field moves</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>a release lands: what to re-check, what to keep</td></tr><tr><td>Working vocabulary</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>a term on another sheet is unfamiliar</td></tr></table></div><div><table><tr><th>BACK · THE WORK LOOP</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>The work loop <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>turning a request into a measured pipeline</td></tr><tr><td>Token math</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>pricing one call or one accepted output</td></tr><tr><td>The approach ladder, in short</td><td><span class="k-tag k-decide">DECIDE</span></td><td>picking the simplest approach; full ladder on 02</td></tr><tr><td>Cost levers, by usual payoff</td><td><span class="k-tag k-decide">DECIDE</span></td><td>the bill is too high: the next move</td></tr><tr><td>Troubleshooting: symptom, confirm, guard</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>a pipeline misbehaves and you must name the failure</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · THE BUILDER&#x27;S MAP OF AI</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Responsibility matrix <span class="lab">diagram</span></td><td>who leads each layer, and how often to re-check it</td></tr><tr><td>The field moves</td><td>a release lands: what to re-check, what to keep</td></tr><tr><td>Working vocabulary</td><td>a term on another sheet is unfamiliar</td></tr></table></div><div><table><tr><th>BACK · THE WORK LOOP</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>The work loop <span class="lab">diagram</span></td><td>turning a request into a measured pipeline</td></tr><tr><td>Token math</td><td>pricing one call or one accepted output</td></tr><tr><td>The approach ladder, in short</td><td>picking the simplest approach; full ladder on 02</td></tr><tr><td>Cost levers, by usual payoff</td><td>the bill is too high: the next move</td></tr><tr><td>Troubleshooting: symptom, confirm, guard</td><td>a pipeline misbehaves and you must name the failure</td></tr></table></div></div>
 </div>
 <div>
 <h2>Use cases: a path through the set<span class="k-tagline">START WITH YOUR SITUATION</span></h2>

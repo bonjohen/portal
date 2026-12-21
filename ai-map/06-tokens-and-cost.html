@@ -187,7 +187,7 @@ a.src{color:var(--muted)}
   <text x="40" y="306" font-size="6.6" fill="#62666D">12k tokens of output and thinking cost 144k tokens of input to produce. The quadratic term is the one to attack.</text>
 </svg>
 <div class="hpanel">
-  <h2>Context growth, as a sum</h2>
+  <h2>Context growth, as a sum<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">I<sub>k</sub> = S + a + (k−1)·d</div>
   <p>S fixed prefix (system, tools), a new tokens per turn, d tokens added to history per turn.</p>
   <div class="eq">Σ<sub>k=1..n</sub> I<sub>k</sub> = n(S+a) + <em>d·n(n−1)/2</em></div>
@@ -207,7 +207,7 @@ a.src{color:var(--muted)}
 
 <div class="cols3">
   <div>
-    <h2>Tokenization</h2>
+    <h2>Tokenization<span class="jt k-rem">REMEMBER</span></h2>
     <p>Subword tokens: common words are one, rare ones split. Estimate with these <a class="src" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">[OpenAI]</a>; budget with the provider's counter.</p>
     <table>
       <thead><tr><th>TEXT</th><th>ROUGH RATIO</th></tr></thead>
@@ -222,7 +222,7 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div>
-    <h2>The full cost of one call</h2>
+    <h2>The full cost of one call<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">C = [ T<sub>in</sub>·P<sub>in</sub><br>&nbsp;&nbsp;+ T<sub>cw</sub>·<em>w</em>·P<sub>in</sub> + T<sub>cr</sub>·<em>r</em>·P<sub>in</sub><br>&nbsp;&nbsp;+ (T<sub>out</sub> + T<sub>think</sub>)·P<sub>out</sub> ] · <em>b</em> · m</div>
     <table>
       <tbody>
@@ -237,7 +237,7 @@ a.src{color:var(--muted)}
     <p style="margin-top:3px">Output costs about 5–6× input at standard context <span class="asof">AS OF DEC 2026</span> <a class="src" href="https://platform.claude.com/docs/en/about-claude/pricing">[Anthropic pricing]</a> <a class="src" href="https://developers.openai.com/api/docs/pricing">[OpenAI pricing]</a> <a class="src" href="https://ai.google.dev/gemini-api/docs/pricing">[Gemini pricing]</a>; keep rates in config.</p>
   </div>
   <div>
-    <h2>Prompt-cache break-even</h2>
+    <h2>Prompt-cache break-even<span class="jt k-calc">CALCULATE</span></h2>
     <p>One prefix of P tokens sent n times. Uncached it costs n·P. Cached it costs one write and n−1 reads:</p>
     <div class="eq">w·P + (n−1)·r·P &lt; n·P<br>⇔ <em>n &gt; (w − r) / (1 − r)</em></div>
     <table>
@@ -255,7 +255,7 @@ a.src{color:var(--muted)}
 
 <div class="lower">
   <div>
-    <h2>Caching and batch structures, compared <span class="asof">AS OF DEC 2026</span></h2>
+    <h2>Caching and batch structures, compared <span class="asof">AS OF DEC 2026</span><span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>PROVIDER</th><th>HOW CACHING WORKS</th><th>WRITE</th><th>READ</th><th>LIFETIME</th><th>BATCH</th></tr></thead>
       <tbody>
@@ -264,7 +264,7 @@ a.src{color:var(--muted)}
         <tr><td>Google Gemini<br><a class="src" href="https://ai.google.dev/gemini-api/docs/pricing">[pricing docs]</a></td><td>Implicit by default; explicit on some models</td><td>storage billed per token-hour</td><td class="m">≈0.1×</td><td>set per explicit cache</td><td>≈0.5×; flex ≈ batch; priority ≈1.8×</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:6px">Bill too high? Read the log, find the segment</h2>
+    <h2 style="margin-top:6px">Bill too high? Read the log, find the segment<span class="jt k-diag">DIAGNOSE</span></h2>
     <table class="ts">
       <thead><tr><th>SYMPTOM IN THE USAGE LOG</th><th>SEGMENT</th><th>CUT</th></tr></thead>
       <tbody>
@@ -280,7 +280,7 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div class="dark">
-    <h2>Billed, rarely seen</h2>
+    <h2>Billed, rarely seen<span class="jt k-rem">REMEMBER</span></h2>
     <ul>
       <li>Tool-use overhead: hundreds of tokens a call</li>
       <li>Thinking, billed in full even if summarized</li>
@@ -443,7 +443,7 @@ a.src{color:var(--muted)}
 
 <div class="cols3">
   <div>
-    <h2>Routing math</h2>
+    <h2>Routing math<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">E[c] = c<sub>s</sub> + c<sub>v</sub> + p·c<sub>L</sub><br>break-even: <em>p* = 1 − (c<sub>s</sub>+c<sub>v</sub>)/c<sub>L</sub></em><br>accept = (1−p)·q<sub>s|pass</sub> + p·q<sub>L</sub></div>
     <table class="ex">
       <thead><tr><th>c<sub>s</sub>/c<sub>L</sub> (c<sub>v</sub> folded in)</th><th>p*</th><th>CASCADE PAYS IF</th></tr></thead>
@@ -464,7 +464,7 @@ a.src{color:var(--muted)}
     <p style="margin-top:3px">Measure p on live traffic. A lax check lowers p but raises rejects downstream.</p>
   </div>
   <div>
-    <h2>Total cost, not token cost</h2>
+    <h2>Total cost, not token cost<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">C<sub>mo</sub> = tokens + tool calls·fee<br>&nbsp;&nbsp;+ infra + eng hours·rate<br>&nbsp;&nbsp;+ reviewed items·minutes·rate<br><em>C<sub>acc</sub> = C<sub>mo</sub> / accepted outputs</em></div>
     <div class="lab" style="margin:3px 0 1px">OFTEN LEFT OFF THE BUDGET</div>
     <ul class="tl">
@@ -480,7 +480,7 @@ a.src{color:var(--muted)}
     <p>H hardware, L months of life, h hours run. Local wins when monthly tokens T &gt; T*, load is steady, T fits tok/s · seconds · utilization, and it passes the same eval. Measure tok/s with batching on; batched serving multiplies throughput <a class="src" href="https://arxiv.org/abs/2309.06180">[Kwon et al., 2023]</a>.</p>
   </div>
   <div>
-    <h2>Local inference memory</h2>
+    <h2>Local inference memory<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">weights = N · b<sub>w</sub><br><em>KV = 2·L·H<sub>kv</sub>·d<sub>h</sub>·b<sub>kv</sub>·ctx·conc</em><br>VRAM ≈ (weights + KV)·≈1.2</div>
     <p style="font-size:6.4pt;color:var(--muted)">N params · L layers · H<sub>kv</sub> KV heads · d<sub>h</sub> head dim · b bytes · conc requests. 2 = keys + values. ×1.2 overhead is a rule of thumb <a class="src" href="https://gist.github.com/philschmid/d188034c759811a7183e7949e1fa0aa4">[Schmid, HF memory gist]</a>.</p>
     <table class="ex">
@@ -499,7 +499,7 @@ a.src{color:var(--muted)}
 
 <div class="bottom">
   <div>
-    <h2>Budgeting a pipeline</h2>
+    <h2>Budgeting a pipeline<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">run cap = max steps · max tokens/step<br>day = runs/day · p95 run cost · 1.3<br>month = Σ days + one-off backfills</div>
     <ol class="steps">
       <li><span><b>Per run</b>: hard token and step cap; stop and log.</span></li>
@@ -509,7 +509,7 @@ a.src{color:var(--muted)}
       <li><span>One key or tag per pipeline, so a runaway job is easy to kill.</span></li>
     </ol>
     <p class="lab" style="margin:3px 0 0">1.3×, 50/80% AND 3× ABOVE: <span class="sa">starting assumption</span></p>
-    <h2 style="margin-top:4px">Where to run it</h2>
+    <h2 style="margin-top:4px">Where to run it<span class="jt k-decide">DECIDE</span></h2>
     <table class="wt">
       <thead><tr><th>MODE</th><th>BILLED BY</th><th>LIMIT</th><th>FITS</th></tr></thead>
       <tbody>
@@ -521,7 +521,7 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div>
-    <h2>Measure every call</h2>
+    <h2>Measure every call<span class="jt k-rem">REMEMBER</span></h2>
     <p class="lab" style="margin-bottom:2px">LOG FIELDS</p>
     <p class="mono" style="font-size:6.4pt;line-height:1.35;margin-bottom:4px">run_id · step · pipeline · model + version · prompt version · input · cache_write · cache_read · output · thinking · latency · ttft · retries · tool fees · cost · outcome (accepted / rejected / escalated / reviewed) · review minutes · eval score</p>
     <p class="lab" style="margin-bottom:2px">WEEKLY REVIEW</p>
@@ -536,7 +536,7 @@ a.src{color:var(--muted)}
     </ol>
   </div>
   <div class="dark">
-    <h2>Shelf life</h2>
+    <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
     <p>Prices, ratios, cache lifetimes and tokenizers change every <b>2–3 months</b> <span class="sa">starting assumption</span>. Table numbers are as of Dec 2026.</p>
     <div class="lab">WHAT TURNS OVER</div>
     <ul>
@@ -628,7 +628,6 @@ a.src{color:var(--muted)}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -646,6 +645,14 @@ a.src{color:var(--muted)}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -829,7 +836,7 @@ a.src{color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · TOKENS AND COST BUDGETING</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One agent run, six turns <span class="lab">diagram</span></td><td><span class="k-tag k-calc">CALCULATE</span></td><td>why long runs cost more than they look</td></tr><tr><td>Context growth, as a sum</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>estimating input tokens across a run</td></tr><tr><td>Tokenization</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>estimating tokens from text</td></tr><tr><td>The full cost of one call</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>pricing a call with caching, batch and thinking</td></tr><tr><td>Prompt-cache break-even</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>does caching pay?</td></tr><tr><td>Caching and batch structures, compared</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>comparing provider caching rules</td></tr><tr><td>Bill too high?</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>the bill rose: find the segment</td></tr><tr><td>Billed, rarely seen</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>tokens you pay for but don&#x27;t see</td></tr></table></div><div><table><tr><th>BACK · CHOOSE, ROUTE, CAP</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where-to-run ladder <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>code, local, small, cascade or large model</td></tr><tr><td>Routing math</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>does a cascade pay?</td></tr><tr><td>Total cost, not token cost</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>comparing strategies on full monthly cost</td></tr><tr><td>Local inference memory</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>sizing GPU memory for a local model</td></tr><tr><td>Budgeting a pipeline</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>setting run, day and month caps</td></tr><tr><td>Where to run it</td><td><span class="k-tag k-decide">DECIDE</span></td><td>hosted or local</td></tr><tr><td>Measure every call</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>what to log on every call</td></tr><tr><td>Shelf life</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>judging how long this sheet stays current</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · TOKENS AND COST BUDGETING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One agent run, six turns <span class="lab">diagram</span></td><td>why long runs cost more than they look</td></tr><tr><td>Context growth, as a sum</td><td>estimating input tokens across a run</td></tr><tr><td>Tokenization</td><td>estimating tokens from text</td></tr><tr><td>The full cost of one call</td><td>pricing a call with caching, batch and thinking</td></tr><tr><td>Prompt-cache break-even</td><td>does caching pay?</td></tr><tr><td>Caching and batch structures, compared</td><td>comparing provider caching rules</td></tr><tr><td>Bill too high?</td><td>the bill rose: find the segment</td></tr><tr><td>Billed, rarely seen</td><td>tokens you pay for but don&#x27;t see</td></tr></table></div><div><table><tr><th>BACK · CHOOSE, ROUTE, CAP</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where-to-run ladder <span class="lab">diagram</span></td><td>code, local, small, cascade or large model</td></tr><tr><td>Routing math</td><td>does a cascade pay?</td></tr><tr><td>Total cost, not token cost</td><td>comparing strategies on full monthly cost</td></tr><tr><td>Local inference memory</td><td>sizing GPU memory for a local model</td></tr><tr><td>Budgeting a pipeline</td><td>setting run, day and month caps</td></tr><tr><td>Where to run it</td><td>hosted or local</td></tr><tr><td>Measure every call</td><td>what to log on every call</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>I<sub>k</sub>, n</b> input tokens of call k; calls in the run</div><div><b>S, a, d</b> fixed prefix; new tokens per turn; tokens added to history per turn</div><div><b>w, r</b> cache write and read multipliers on the input price</div><div><b>T<sub>cw</sub>, T<sub>cr</sub></b> tokens written to and read from cache</div><div><b>T<sub>think</sub></b> thinking tokens, billed as output</div><div><b>b, m</b> batch factor (0.5 or 1); long-context, priority or region multiplier</div><div><b>c<sub>s</sub>, c<sub>v</sub>, c<sub>L</sub></b> small model, verifier and large model cost</div><div><b>p, p*</b> escalation rate; break-even escalation rate</div><div><b>q</b> quality, as accept rate</div><div><b>C<sub>mo</sub>, C<sub>acc</sub></b> monthly cost; cost per accepted output</div><div><b>T*, H, L, h</b> break-even monthly tokens; hardware cost; months of life; hours run</div><div><b>p<sub>tok</sub></b> hosted price per token</div><div><b>N, b<sub>w</sub></b> parameters; bytes per weight</div><div><b>L, H<sub>kv</sub>, d<sub>h</sub></b> layers; KV heads; head dimension (memory formula)</div><div><b>ctx, conc</b> context length; concurrent requests</div></div></div>

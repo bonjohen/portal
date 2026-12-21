@@ -185,7 +185,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 
 <div class="three">
   <div>
-    <h2>The change radar</h2>
+    <h2>The change radar<span class="jt k-rem">REMEMBER</span></h2>
     <div class="terms">
       <div class="r3"><b>Changelogs</b><span>Features, params, limits</span><span class="f">weekly</span></div>
       <div class="r3"><b>Pricing pages</b><span>Ratios, tiers, tool fees</span><span class="f">monthly</span></div>
@@ -200,7 +200,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     <p style="margin-top:3px"><b>Links on the back.</b> One inbox; a small model tags, you read tags. Cadence: <span class="sa">starting assumption</span></p>
   </div>
   <div>
-    <h2>Triage score</h2>
+    <h2>Triage score<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">score = <em>R × I × C</em> / E<br><span class="c">R runs/month touched · I impact<br>C confidence · E effort, days</span></div>
     <div class="scale">
       <span>IMPACT</span><span>3 · 2 · 1 · 0.5 · 0.25, high → low</span>
@@ -211,7 +211,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     <p><span class="hr">Rule:</span> rank weekly, test the top two, park the rest with a re-check date. <span class="sa">starting assumption</span></p>
   </div>
   <div>
-    <h2>Deprecations <span class="asof">AS OF DEC 2026</span></h2>
+    <h2>Deprecations <span class="asof">AS OF DEC 2026</span><span class="jt k-calc">CALCULATE</span></h2>
     <table>
       <thead><tr><th>SOURCE</th><th>STATED MINIMUM NOTICE</th></tr></thead>
       <tbody>
@@ -233,7 +233,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 
 <div class="lower">
   <div>
-    <h2>Types of change and the first move</h2>
+    <h2>Types of change and the first move<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>CHANGE</th><th>WHAT IT CAN BREAK</th><th>FIRST MOVE</th></tr></thead>
       <tbody>
@@ -249,7 +249,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     </table>
   </div>
   <div>
-    <h2>Is that benchmark gain real?</h2>
+    <h2>Is that benchmark gain real?<span class="jt k-diag">DIAGNOSE</span></h2>
     <div class="eq">SE = √( p(1−p) / n ) <span class="c">· 95% CI = ±1.96·SE</span><br><span class="c">n = 100, p = 0.80 → SE 0.04 → <em>±7.8 pts</em></span></div>
     <ol class="chk">
       <li><span>Gap under 2·SE of the difference (≈1.4·SE for unpaired runs)? Noise. Pair both models on the same items.</span></li>
@@ -382,7 +382,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 
 <div class="mid">
   <div>
-    <h2>Portability checklist</h2>
+    <h2>Portability checklist<span class="jt k-decide">DECIDE</span></h2>
     <div class="port">
       <div>
         <div class="lab">ABSTRACT BEHIND complete()</div>
@@ -413,7 +413,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     <p style="margin-top:3px"><span class="hr">Rule:</span> abstract the shape of the call, not its behavior. A lowest-common-denominator wrapper throws away caching and batch savings.</p>
   </div>
   <div>
-    <h2>Model replacement scorecard <span class="sa">starting assumption</span></h2>
+    <h2>Model replacement scorecard <span class="sa">starting assumption</span><span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq" style="margin-top:0">total = Σ wᵢ·sᵢ / 5 · switch if <em>all gates pass</em> and Δ ≥ 5</div>
     <table class="sc">
       <thead><tr><th>CRITERION</th><th>W</th><th>MUST-PASS GATE</th><th>OLD 1–5</th><th>NEW</th></tr></thead>
@@ -433,14 +433,14 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 </div>
 
 <div class="links">
-  <h2>Direct links <span class="asof">AS OF DEC 2026</span> <span class="lab">· BASE URL + PATH</span></h2>
+  <h2>Direct links <span class="asof">AS OF DEC 2026</span> <span class="lab">· BASE URL + PATH</span><span class="jt k-rem">REMEMBER</span></h2>
   <div class="lk lkp"><div><b>Status pages</b><span class="base">live incidents</span><span><a href="https://status.claude.com">status.claude.com</a> · <a href="https://status.openai.com">status.openai.com</a></span></div><div><b>Anthropic</b><span class="base">platform.claude.com/docs/en/</span><span><a href="https://platform.claude.com/docs/en/release-notes/overview">release-notes/overview</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">about-claude/pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">about-claude/model-deprecations</a></span></div><div><b>OpenAI</b><span class="base">developers.openai.com/api/docs/</span><span><a href="https://developers.openai.com/api/docs/changelog">changelog</a> · <a href="https://developers.openai.com/api/docs/pricing">pricing</a> · <a href="https://developers.openai.com/api/docs/deprecations">deprecations</a></span></div><div><b>Gemini API</b><span class="base">ai.google.dev/gemini-api/docs/</span><span><a href="https://ai.google.dev/gemini-api/docs/changelog">changelog</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations">deprecations</a></span></div><div><b>Vertex AI</b><span class="base">docs.cloud.google.com/vertex-ai/generative-ai/docs/</span><span><a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">learn/model-versions</a></span></div><div><b>Azure Foundry</b><span class="base">learn.microsoft.com/en-us/azure/foundry/openai/</span><span><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">concepts/model-retirements</a></span></div></div>
   <div class="lk lks" style="margin-top:3px"><div><b>MCP spec</b><span><a href="https://modelcontextprotocol.io/specification">modelcontextprotocol.io/specification</a></span><a class="src" href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">rev. 2026-07-28</a></div><div><b>OTel GenAI</b><span><a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></span><span class="src"></span></div><div><b>OWASP LLM</b><span><a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10</a></span><span class="src"></span></div><div><b>NIST RMF</b><span><a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></span><span class="src"><a class="src" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">1.0</a> · <a class="src" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">2.0 draft</a></span></div><div><b>EU AI Act</b><span><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">eur-lex.europa.eu/eli/reg/2024/1689/oj</a></span><span class="src"></span></div><div><b>ISO/IEC 42001</b><span><a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></span><span class="src"></span></div></div>
 </div>
 
 <div class="bottom">
   <div>
-    <h2>Review frequency by layer <span class="sa">starting assumption</span></h2>
+    <h2>Review frequency by layer <span class="sa">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>LAYER</th><th>REVIEW</th><th>RE-CHECK</th><th>REVIEW EARLY WHEN</th></tr></thead>
       <tbody>
@@ -460,7 +460,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
     </div>
   </div>
   <div class="ink">
-    <h2>Rule of thumb</h2>
+    <h2>Rule of thumb<span class="jt k-rem">REMEMBER</span></h2>
     <div class="big" style="font-size:10.5pt">If adopting a better model takes more than a config change (model plus prompt version) and an eval run, fix the architecture first.</div>
     <div class="lab">EXPECT IN A YEAR <span class="sa">starting assumption</span></div>
     <ul style="margin-bottom:0">
@@ -543,7 +543,6 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -561,6 +560,14 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -744,7 +751,7 @@ ol.chk li::before{content:counter(c);font:600 7pt var(--mono);color:var(--signal
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · KEEPING CURRENT</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>The adoption pipeline <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>taking a change from notice to retirement</td></tr><tr><td>The change radar</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>where to watch, and how often</td></tr><tr><td>Triage score</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>ranking changes by value</td></tr><tr><td>Deprecations</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>slack before a retirement date</td></tr><tr><td>Types of change and the first move</td><td><span class="k-tag k-decide">DECIDE</span></td><td>the first move for each kind of change</td></tr><tr><td>Is that benchmark gain real?</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>a leaderboard jump looks important</td></tr></table></div><div><table><tr><th>BACK · BUILT TO SWAP</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Swappable architecture <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>designing so a model swap is config</td></tr><tr><td>Portability checklist</td><td><span class="k-tag k-decide">DECIDE</span></td><td>what to abstract, what to keep provider-specific</td></tr><tr><td>Model replacement scorecard</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>scoring a candidate against the current model</td></tr><tr><td>Direct links</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>changelogs, pricing and deprecation pages</td></tr><tr><td>Review frequency by layer</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>scheduling reviews</td></tr><tr><td>Rule of thumb</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>the one habit to keep</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · KEEPING CURRENT</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>The adoption pipeline <span class="lab">diagram</span></td><td>taking a change from notice to retirement</td></tr><tr><td>The change radar</td><td>where to watch, and how often</td></tr><tr><td>Triage score</td><td>ranking changes by value</td></tr><tr><td>Deprecations</td><td>slack before a retirement date</td></tr><tr><td>Types of change and the first move</td><td>the first move for each kind of change</td></tr><tr><td>Is that benchmark gain real?</td><td>a leaderboard jump looks important</td></tr></table></div><div><table><tr><th>BACK · BUILT TO SWAP</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Swappable architecture <span class="lab">diagram</span></td><td>designing so a model swap is config</td></tr><tr><td>Portability checklist</td><td>what to abstract, what to keep provider-specific</td></tr><tr><td>Model replacement scorecard</td><td>scoring a candidate against the current model</td></tr><tr><td>Direct links</td><td>changelogs, pricing and deprecation pages</td></tr><tr><td>Review frequency by layer</td><td>scheduling reviews</td></tr><tr><td>Rule of thumb</td><td>the one habit to keep</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>R</b> runs per month the change touches</div><div><b>I, C</b> impact; confidence</div><div><b>E</b> effort, in days</div><div><b>slack</b> days left after testing and rollout</div><div><b>SE, p, n</b> standard error; pass rate; tasks in the eval</div><div><b>w<sub>i</sub>, s<sub>i</sub></b> criterion weight; score from 1 to 5</div><div><b>Δ</b> score gain over the current model</div></div></div>

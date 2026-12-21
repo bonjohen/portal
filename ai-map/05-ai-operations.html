@@ -258,7 +258,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 </div>
 
 <div class="mon">
-  <h2>Monitoring matrix <span class="lab" style="font-weight:400">· page a person only when they must act now <a class="src" href="https://sre.google/sre-book/monitoring-distributed-systems/">[Google SRE book]</a> · thresholds <span class="sa">starting assumption</span></span></h2>
+  <h2>Monitoring matrix <span class="lab" style="font-weight:400">· page a person only when they must act now <a class="src" href="https://sre.google/sre-book/monitoring-distributed-systems/">[Google SRE book]</a> · thresholds <span class="sa">starting assumption</span></span><span class="jt k-decide">DECIDE</span></h2>
   <table>
     <thead><tr><th style="width:11%">LAYER</th><th style="width:28%">SIGNALS</th><th style="width:17%">SOURCE</th><th style="width:27%">ALERT WHEN</th><th>WHO ACTS</th></tr></thead>
     <tbody>
@@ -378,7 +378,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 
 <div class="lower">
   <div>
-    <h2>SLOs and burn rate</h2>
+    <h2>SLOs and burn rate<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">SLI = good events / valid events<br>error budget = <em>1 − SLO</em><br>burn rate = error rate / (1 − SLO)</div>
     <p><b>Worked.</b> 99.9% over 30 days leaves 0.1%: 43 min of full outage, or 3,000 bad calls in 3 million. Set it on p95 or p99, not the mean.</p>
    <table>
@@ -392,7 +392,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     <p class="note">Suggested for a 30-day window <a class="src" href="https://sre.google/workbook/alerting-on-slos/">[Google SRE workbook]</a>.</p>
   </div>
   <div>
-    <h2>Retries and backoff</h2>
+    <h2>Retries and backoff<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">d<sub>n</sub> = min(cap, base·2<sup>n</sup>)<br>full jitter: sleep = <em>U(0, d<sub>n</sub>)</em><br>equal: d<sub>n</sub>/2 + U(0, d<sub>n</sub>/2)<br>decorr.: min(cap, U(base, 3·prev))</div>
     <ul class="pat">
             <li><b>Retry-After</b> beats your own backoff; it holds seconds or a date <a class="src" href="https://www.rfc-editor.org/rfc/rfc9110.html#field.retry-after">[RFC 9110]</a>.</li>
@@ -401,7 +401,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     </ul>
   </div>
   <div>
-    <h2>Capacity planning</h2>
+    <h2>Capacity planning<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">L = λ·W <span class="c">in flight = rate × time (Little)</span><br>ρ = <em>λ / (c·μ)</em>, μ = 1/W <span class="c">c workers</span><br>W = (1/μ)/(1 − ρ) <span class="c">M/M/1: ρ 0.9 → 10×</span><br>λ<sub>max</sub> = min(RPM, TPM<sub>in</sub>/T̄<sub>in</sub>, TPM<sub>out</sub>/T̄<sub>out</sub>, c·μ)<br><span class="c">per model and key; over → 429 <a class="src" href="https://platform.claude.com/docs/en/api/rate-limits">[Anthropic rate limits]</a></span></div>
     <table class="wk">
       <thead><tr><th colspan="2">WORKED · made-up limits · target ρ <span class="sa">starting assumption</span></th></tr></thead>
@@ -561,7 +561,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 
 <div class="row2">
   <div>
-    <h2>Troubleshooting by symptom</h2>
+    <h2>Troubleshooting by symptom<span class="jt k-diag">DIAGNOSE</span></h2>
     <table class="ts">
       <thead><tr><th style="width:15%">SYMPTOM</th><th style="width:30%">LIKELY CAUSES</th><th style="width:24%">CONFIRM IN</th><th>FIRST MOVE</th></tr></thead>
       <tbody>
@@ -580,7 +580,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 
 <div class="row3">
   <div>
-    <h2>Model migration checklist</h2>
+    <h2>Model migration checklist<span class="jt k-rem">REMEMBER</span></h2>
     <div class="eq">key = name@version<br>hash = sha256(template+model+params)</div>
     <ol class="num sig">
       <li><span><b>Pin</b> model id and prompt key; no aliases.</span></li>
@@ -594,13 +594,13 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     </ol>
   </div>
   <div>
-    <h2>Budgets and anomaly alerts</h2>
+    <h2>Budgets and anomaly alerts<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">budget/day = runs·tokens/run·price·1.2<br>burn = spend / (budget × day elapsed)<br>alert if <em>burn &gt; 1.5</em>; hard stop at 100%</div>
     <div class="eq">z = (x − μ) / σ <span class="c">same hour, prior 7–14 d</span><br>flag |z| &gt; 3 on tokens/run, calls/h</div>
     <p class="note">1.2, 1.5 and 3: <span class="sa">starting assumption</span>. Cap each agent run by steps and tokens too. Dated price table: <a class="xref" href="06-tokens-and-cost.html">sheet 06</a>.</p>
   </div>
   <div class="dark">
-    <h2>Shelf life</h2>
+    <h2>Shelf life<span class="jt k-rem">REMEMBER</span></h2>
     <p>Most of it: <b>6–12 months</b> <span class="sa">starting assumption</span>. Retry math, SLOs and queueing: years.</p>
     <div class="lab">RECHECK EACH QUARTER</div>
     <ul>
@@ -617,7 +617,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 
 <div class="bottom">
   <div>
-    <h2>Security operations</h2>
+    <h2>Security operations<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
       <thead><tr><th>RISK <a class="src" href="https://genai.owasp.org/llm-top-10/">[OWASP LLM 2025]</a></th><th>CONTROL IN PRODUCTION</th></tr></thead>
       <tbody>
@@ -633,7 +633,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
     <p class="note" style="margin-top:3px"><b>Audit:</b> append-only log of who ran what, with which tools; a retention period per data class, deleted on schedule.</p>
   </div>
   <div>
-    <h2>Which governance framework applies</h2>
+    <h2>Which governance framework applies<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>FRAMEWORK</th><th>BINDING?</th><th>USE IT WHEN</th><th>KEEP AS EVIDENCE</th></tr></thead>
       <tbody>
@@ -725,7 +725,6 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -743,6 +742,14 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -926,7 +933,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td><span class="k-tag k-decide">DECIDE</span></td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · CHANGING IT SAFELY</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Release ladder <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>rolling out a model, prompt or provider change</td></tr><tr><td>Troubleshooting by symptom</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>latency, errors or cost jump in production</td></tr><tr><td>Model migration checklist</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>moving to a new model version</td></tr><tr><td>Budgets and anomaly alerts</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>catching runaway spend early</td></tr><tr><td>Shelf life</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>judging how long this sheet stays current</td></tr><tr><td>Security operations</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>checking controls against the OWASP LLM risks</td></tr><tr><td>Which governance framework applies</td><td><span class="k-tag k-decide">DECIDE</span></td><td>NIST, ISO 42001 or the EU AI Act?</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · CHANGING IT SAFELY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Release ladder <span class="lab">diagram</span></td><td>rolling out a model, prompt or provider change</td></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr><td>Model migration checklist</td><td>moving to a new model version</td></tr><tr><td>Budgets and anomaly alerts</td><td>catching runaway spend early</td></tr><tr><td>Shelf life</td><td>judging how long this sheet stays current</td></tr><tr><td>Security operations</td><td>checking controls against the OWASP LLM risks</td></tr><tr><td>Which governance framework applies</td><td>NIST, ISO 42001 or the EU AI Act?</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>SLI, SLO</b> measured good share; the target for it</div><div><b>error budget</b> 1 − SLO: failures you can afford</div><div><b>burn rate</b> how fast the budget is being spent; 1 = exactly on budget</div><div><b>d<sub>n</sub>, base, cap</b> delay before retry n; first delay; ceiling</div><div><b>U(a, b)</b> uniform random value between a and b</div><div><b>L, λ, W</b> requests in flight; arrival rate; time in the system</div><div><b>c, μ</b> workers; requests per second one worker serves</div><div><b>ρ</b> utilization, λ / (c·μ)</div><div><b>RPM, TPM</b> requests and tokens allowed per minute</div><div><b>T̄<sub>in</sub>, T̄<sub>out</sub></b> average tokens in and out per request</div><div><b>z, μ, σ (alerts)</b> anomaly score; mean and spread of the baseline</div></div></div>

@@ -149,7 +149,7 @@ td:first-child{font-weight:600}
 
 <div class="cols3">
   <div>
-    <h2><i></i>Statistics essentials</h2>
+    <h2><i></i>Statistics essentials<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">x̄ = Σx<sub>i</sub> / n &nbsp;&nbsp; s² = Σ(x<sub>i</sub> − x̄)² / (n − 1)</div>
     <div class="eq">SE(x̄) = s/√n &nbsp; SE(p̂) = √(p̂(1−p̂)/n)</div>
     <div class="eq">95% CI ≈ estimate ± 1.96 · SE<br><span class="c">small n or p̂ near 0/1: use a Wilson interval</span></div>
@@ -158,7 +158,7 @@ td:first-child{font-weight:600}
     <p class="note" style="color:var(--ink)"><b>p-value</b> = how odd the data would be if there were no effect. Not the chance the idea is true, not the size. <a class="src" href="https://www.stat.purdue.edu/news/2016/ASA_Pvalue1.html">[ASA statement, 2016]</a></p>
   </div>
   <div>
-    <h2><i></i>Model chooser</h2>
+    <h2><i></i>Model chooser<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>PROBLEM</th><th>FIRST TRY</th><th>STEP UP TO</th></tr></thead>
       <tbody>
@@ -173,7 +173,7 @@ td:first-child{font-weight:600}
     <p class="note">Baseline first: majority class, the mean, last value or the current rule. Medium tabular data (~10k rows): tree ensembles still tend to beat deep nets <a class="src" href="https://arxiv.org/abs/2207.08815">[Grinsztajn et al., 2022]</a>; under ~10k rows, try the TabPFN foundation model too <a class="src" href="https://www.nature.com/articles/s41586-024-08328-6">[Hollmann et al., Nature 2025]</a>. Under ~50 rows, get more data <span class="sa">starting assumption</span>.</p>
   </div>
   <div>
-    <h2><i></i>Diagnose a model</h2>
+    <h2><i></i>Diagnose a model<span class="jt k-diag">DIAGNOSE</span></h2>
     <div class="eq">E[(y − f̂)²] = Bias² + Var + σ²<br><span class="c">σ² = noise no model can remove</span></div>
     <table>
       <thead><tr><th>SYMPTOM</th><th>CAUSE</th><th>DO THIS</th></tr></thead>
@@ -191,7 +191,7 @@ td:first-child{font-weight:600}
 
 <div class="lower">
   <div>
-    <h2>Data leakage checklist <span class="lab">info that won't exist at prediction time</span></h2>
+    <h2>Data leakage checklist <span class="lab">info that won't exist at prediction time</span><span class="jt k-diag">DIAGNOSE</span></h2>
     <ol class="leak">
       <li><span><b>Split first.</b> Fit scalers, imputers, encoders and feature selection on train only, in a pipeline CV refits per fold.</span></li>
       <li><span><b>Point-in-time joins.</b> Only values as they stood at prediction time.</span></li>
@@ -202,7 +202,7 @@ td:first-child{font-weight:600}
       <li><span><b>Too good to be true?</b> Check top features for stand-ins for the label, like IDs or timestamps.</span></li>
       <li><span><b>Keep eval rows out</b> of prompts, few-shot examples, fine-tunes and judge examples.</span></li>
     </ol>
-    <h2 style="margin-top:5px">Workflow gates</h2>
+    <h2 style="margin-top:5px">Workflow gates<span class="jt k-rem">REMEMBER</span></h2>
     <table class="gates">
       <thead><tr><th>STAGE</th><th>MOVE ON ONLY WHEN</th><th>GO BACK IF</th></tr></thead>
       <tbody>
@@ -373,7 +373,7 @@ td:first-child{font-weight:600}
 
 <div class="mid3">
   <div>
-    <h2><i></i>Building eval sets for LLM systems</h2>
+    <h2><i></i>Building eval sets for LLM systems<span class="jt k-rem">REMEMBER</span></h2>
     <ol class="steps">
       <li><span><b>Sample real traffic</b>, spread across intents and user types. Start with 20–50 traces to find failures; 100+ before comparing versions. Synthetic cases fill gaps but not frequencies.</span></li>
       <li><span><b>Error analysis.</b> Read traces, note the first failure in each, group notes into failure modes, count them.</span></li>
@@ -386,7 +386,7 @@ td:first-child{font-weight:600}
     <div class="eq">Cohen's κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)<br><span class="c">p<sub>o</sub> observed, p<sub>e</sub> chance agreement. .61–.80 substantial, &gt;.80 near perfect: opinion, and rare labels pull κ down <a class="src" href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">[Landis &amp; Koch, 1977]</a>. Krippendorff α ≥ .80 reliable, .667–.80 tentative; any number of raters <a class="src" href="https://en.wikipedia.org/wiki/Krippendorff%27s_alpha">[Wikipedia, Krippendorff α]</a>.</span></div>
   </div>
   <div>
-    <h2><i></i>Drift detection</h2>
+    <h2><i></i>Drift detection<span class="jt k-diag">DIAGNOSE</span></h2>
     <div class="eq">PSI = Σ<sub>i</sub> (A<sub>i</sub> − E<sub>i</sub>) · ln(A<sub>i</sub> / E<sub>i</sub>)<br><span class="c">E = reference share in bin i, A = current share; bins from reference quantiles</span></div>
     <table>
       <tbody>
@@ -407,7 +407,7 @@ td:first-child{font-weight:600}
     </ol>
   </div>
   <div>
-    <h2><i></i>Experiment pitfalls</h2>
+    <h2><i></i>Experiment pitfalls<span class="jt k-diag">DIAGNOSE</span></h2>
     <ul class="pit">
       <li><b>Peeking.</b> Stopping at the first p &lt; .05 inflates false positives; one simulation of a do-nothing change hit 26% at a nominal 5% <a class="src" href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">[Evan Miller, A/B peeking]</a>. Fix n first, or use a sequential design.</li>
       <li><b>Many comparisons.</b> m metrics at α → about α·m false hits. Bonferroni: α/m each. Benjamini–Hochberg: largest k with p<sub>(k)</sub> ≤ k·q/m.</li>
@@ -422,7 +422,7 @@ td:first-child{font-weight:600}
 
 <div class="bottom">
   <div>
-    <h2>Where DS meets AI engineering</h2>
+    <h2>Where DS meets AI engineering<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>AI QUESTION</th><th>TREAT IT AS</th><th>MEASURE</th></tr></thead>
       <tbody>
@@ -435,7 +435,7 @@ td:first-child{font-weight:600}
     </table>
   </div>
   <div>
-    <h2>Failure modes</h2>
+    <h2>Failure modes<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
       <thead><tr><th>FAILURE</th><th>SIGN</th><th>GUARD</th></tr></thead>
       <tbody>
@@ -539,7 +539,6 @@ td:first-child{font-weight:600}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -557,6 +556,14 @@ td:first-child{font-weight:600}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -740,7 +747,7 @@ td:first-child{font-weight:600}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · DATA SCIENCE FOR AI BUILDERS</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Metric-selection tree <span class="lab">diagram</span></td><td><span class="k-tag k-decide">DECIDE</span></td><td>picking the metric before you pull data</td></tr><tr><td>Statistics essentials</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>a result needs an interval, a test or a sample size</td></tr><tr><td>Model chooser</td><td><span class="k-tag k-decide">DECIDE</span></td><td>choosing a first model, then the step up</td></tr><tr><td>Diagnose a model</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>train and validation scores disagree</td></tr><tr><td>Data leakage checklist</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>scores look too good to be true</td></tr><tr><td>Workflow gates</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>checking a project may move to the next stage</td></tr></table></div><div><table><tr><th>BACK · MEASURING IT HONESTLY</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Confusion matrix and curves <span class="lab">diagram</span></td><td><span class="k-tag k-calc">CALCULATE</span></td><td>setting a threshold; reading ROC, PR and calibration</td></tr><tr><td>Building eval sets for LLM systems</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>starting an eval set for an LLM pipeline</td></tr><tr><td>Drift detection</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>inputs or scores may have shifted since launch</td></tr><tr><td>Experiment pitfalls</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>an A/B or eval result looks surprising</td></tr><tr><td>Where DS meets AI engineering</td><td><span class="k-tag k-decide">DECIDE</span></td><td>deciding which questions a data scientist owns</td></tr><tr><td>Failure modes</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>a metric or eval may be misleading you</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · DATA SCIENCE FOR AI BUILDERS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Metric-selection tree <span class="lab">diagram</span></td><td>picking the metric before you pull data</td></tr><tr><td>Statistics essentials</td><td>a result needs an interval, a test or a sample size</td></tr><tr><td>Model chooser</td><td>choosing a first model, then the step up</td></tr><tr><td>Diagnose a model</td><td>train and validation scores disagree</td></tr><tr><td>Data leakage checklist</td><td>scores look too good to be true</td></tr><tr><td>Workflow gates</td><td>checking a project may move to the next stage</td></tr></table></div><div><table><tr><th>BACK · MEASURING IT HONESTLY</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Confusion matrix and curves <span class="lab">diagram</span></td><td>setting a threshold; reading ROC, PR and calibration</td></tr><tr><td>Building eval sets for LLM systems</td><td>starting an eval set for an LLM pipeline</td></tr><tr><td>Drift detection</td><td>inputs or scores may have shifted since launch</td></tr><tr><td>Experiment pitfalls</td><td>an A/B or eval result looks surprising</td></tr><tr><td>Where DS meets AI engineering</td><td>deciding which questions a data scientist owns</td></tr><tr><td>Failure modes</td><td>a metric or eval may be misleading you</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>x̄, s, n</b> mean, sample standard deviation, sample size</div><div><b>SE</b> standard error of an estimate</div><div><b>p̂, p̄</b> observed rate; pooled rate across both arms</div><div><b>z</b> test statistic: standard errors from zero</div><div><b>α, β</b> false-alarm rate; miss rate (power = 1 − β)</div><div><b>δ</b> smallest effect worth detecting</div><div><b>σ²</b> variance; in the bias–variance line, noise no model removes</div><div><b>TP, FP, FN, TN</b> the four cells of the confusion matrix</div><div><b>P, R</b> precision, recall</div><div><b>F<sub>β</sub></b> F-score; β &gt; 1 weights recall</div><div><b>AP</b> average precision, area under the PR curve</div><div><b>ECE</b> expected calibration error over bins b</div><div><b>κ, p<sub>o</sub>, p<sub>e</sub></b> Cohen&#x27;s kappa; observed and chance agreement</div><div><b>PSI, A<sub>i</sub>, E<sub>i</sub></b> population stability index; current and reference share in bin i</div><div><b>D, F</b> KS statistic; cumulative distribution</div><div><b>rel<sub>i</sub></b> relevance of the result at rank i</div><div><b>ŷ, f̂</b> a prediction; the fitted model</div></div></div>

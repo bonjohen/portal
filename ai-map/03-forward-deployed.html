@@ -261,7 +261,7 @@ td:first-child{font-weight:600}
 
 <div class="trio">
   <div>
-    <h2>Discovery questions</h2>
+    <h2>Discovery questions<span class="jt k-rem">REMEMBER</span></h2>
     <table class="ask">
       <thead><tr><th>ASK</th><th>IT DECIDES</th></tr></thead>
       <tbody>
@@ -279,7 +279,7 @@ td:first-child{font-weight:600}
     </table>
   </div>
   <div>
-    <h2>Scoping doc · one page <span class="sa" style="font-size:6.2pt">starting assumption</span></h2>
+    <h2>Scoping doc · one page <span class="sa" style="font-size:6.2pt">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
     <ul class="chk">
       <li><span><b>Inputs</b>: sources, formats, volume, refresh</span></li>
       <li><span><b>Process</b>: each step; code, model or person</span></li>
@@ -295,7 +295,7 @@ td:first-child{font-weight:600}
     </ul>
   </div>
   <div>
-    <h2>Stakeholder map</h2>
+    <h2>Stakeholder map<span class="jt k-decide">DECIDE</span></h2>
     <table class="stake">
       <thead><tr><th>WHO</th><th>WANTS</th><th>YOU NEED</th></tr></thead>
       <tbody>
@@ -312,7 +312,7 @@ td:first-child{font-weight:600}
 </div>
 
 <div class="dep">
-  <h2>Where it runs: pick the deployment model</h2>
+  <h2>Where it runs: pick the deployment model<span class="jt k-decide">DECIDE</span></h2>
   <table>
     <thead><tr><th></th><th>HOSTED SAAS</th><th>CUSTOMER CLOUD · VPC, BYOC</th><th>ON-PREMISES</th><th>AIR-GAPPED</th></tr></thead>
     <tbody>
@@ -330,7 +330,7 @@ td:first-child{font-weight:600}
 
 <div class="lower">
   <div>
-    <h2>Which role do you need</h2>
+    <h2>Which role do you need<span class="jt k-decide">DECIDE</span></h2>
     <table class="cmp">
       <thead><tr><th>ROLE</th><th>WHEN</th><th>CODE</th><th>MEASURED BY</th></tr></thead>
       <tbody>
@@ -501,7 +501,7 @@ td:first-child{font-weight:600}
 
 </div>
 <div>
-  <h2>Integration decisions</h2>
+  <h2>Integration decisions<span class="jt k-decide">DECIDE</span></h2>
   <table class="intg">
     <thead><tr><th>CONCERN</th><th>DEFAULT · ELSE</th><th>AVOID</th></tr></thead>
     <tbody>
@@ -520,7 +520,7 @@ td:first-child{font-weight:600}
 
 <div class="mid">
   <div>
-    <h2>Prototype-to-production checklist</h2>
+    <h2>Prototype-to-production checklist<span class="jt k-decide">DECIDE</span></h2>
     <table class="p2p">
       <thead><tr><th>AREA</th><th>TRUE BEFORE GO-LIVE</th></tr></thead>
       <tbody>
@@ -536,7 +536,7 @@ td:first-child{font-weight:600}
     <div class="eq" style="margin-top:4px">RTO = longest allowed outage · RPO = how far back data may be lost <span class="c"><a class="src" href="https://csrc.nist.gov/glossary/term/recovery_time_objective">[NIST RTO]</a> <a class="src" href="https://csrc.nist.gov/glossary/term/recovery_point_objective">[NIST RPO]</a></span></div>
   </div>
   <div>
-    <h2>Success metrics</h2>
+    <h2>Success metrics<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">TTFV = first useful output − kickoff</div>
     <div class="eq">TTP = live, holding evals − kickoff</div>
     <div class="eq">adoption = WAU / intended users</div>
@@ -549,7 +549,7 @@ td:first-child{font-weight:600}
 
 <div class="bottom">
   <div>
-    <h2>Troubleshooting a stalled engagement <span class="sa" style="font-size:6.2pt">starting assumption</span></h2>
+    <h2>Troubleshooting a stalled engagement <span class="sa" style="font-size:6.2pt">starting assumption</span><span class="jt k-diag">DIAGNOSE</span></h2>
     <table class="risk">
       <thead><tr><th>SYMPTOM</th><th>LIKELY CAUSE</th><th>FIX</th></tr></thead>
       <tbody>
@@ -658,7 +658,6 @@ td:first-child{font-weight:600}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -676,6 +675,14 @@ td:first-child{font-weight:600}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -859,7 +866,7 @@ td:first-child{font-weight:600}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · FORWARD DEPLOYED ENGINEERING</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Engagement phases and gates <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>planning an engagement and its deliverables</td></tr><tr><td>Discovery questions</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>the first meetings with a customer</td></tr><tr><td>Scoping doc</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>writing the one-page scope</td></tr><tr><td>Stakeholder map</td><td><span class="k-tag k-decide">DECIDE</span></td><td>finding who can block or speed the work</td></tr><tr><td>Where it runs</td><td><span class="k-tag k-decide">DECIDE</span></td><td>SaaS, customer cloud, on-prem or air-gapped</td></tr><tr><td>Which role do you need</td><td><span class="k-tag k-decide">DECIDE</span></td><td>FDE, solutions or support work?</td></tr></table></div><div><table><tr><th>BACK · INSIDE THE CUSTOMER&#x27;S WALLS</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Inside the customer boundary <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>identity, secrets, audit and network in their walls</td></tr><tr><td>Integration decisions</td><td><span class="k-tag k-decide">DECIDE</span></td><td>choosing how to connect to their systems</td></tr><tr><td>Prototype-to-production checklist</td><td><span class="k-tag k-decide">DECIDE</span></td><td>the go or no-go call for launch</td></tr><tr><td>Success metrics</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>time to value, adoption and revenue retention</td></tr><tr><td>Troubleshooting a stalled engagement</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>the engagement has stopped moving</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · FORWARD DEPLOYED ENGINEERING</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Engagement phases and gates <span class="lab">diagram</span></td><td>planning an engagement and its deliverables</td></tr><tr><td>Discovery questions</td><td>the first meetings with a customer</td></tr><tr><td>Scoping doc</td><td>writing the one-page scope</td></tr><tr><td>Stakeholder map</td><td>finding who can block or speed the work</td></tr><tr><td>Where it runs</td><td>SaaS, customer cloud, on-prem or air-gapped</td></tr><tr><td>Which role do you need</td><td>FDE, solutions or support work?</td></tr></table></div><div><table><tr><th>BACK · INSIDE THE CUSTOMER&#x27;S WALLS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Inside the customer boundary <span class="lab">diagram</span></td><td>identity, secrets, audit and network in their walls</td></tr><tr><td>Integration decisions</td><td>choosing how to connect to their systems</td></tr><tr><td>Prototype-to-production checklist</td><td>the go or no-go call for launch</td></tr><tr><td>Success metrics</td><td>time to value, adoption and revenue retention</td></tr><tr><td>Troubleshooting a stalled engagement</td><td>the engagement has stopped moving</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>RTO</b> longest allowed outage</div><div><b>RPO</b> how far back data may be lost</div><div><b>TTFV</b> time from kickoff to the first useful output</div><div><b>TTP</b> time from kickoff to live, holding evals</div><div><b>WAU</b> weekly active users</div><div><b>leverage</b> share of the work done by config rather than new code</div><div><b>repeat<sub>n</sub></b> the nth deployment of the same pattern</div><div><b>ARR<sub>0</sub></b> annual recurring revenue at the start</div><div><b>exp, contr, churn</b> expansion, contraction and lost revenue</div><div><b>NRR</b> net revenue retention</div></div></div>

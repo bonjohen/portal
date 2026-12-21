@@ -189,7 +189,7 @@ td:first-child{font-weight:600}
 </div>
 
 <div class="fresh">
-  <h2>Data freshness: when to refresh <span class="sa" style="font-size:6pt">starting assumption</span> <span class="lab" style="font-size:6pt">· TUNE ON BOUNCE AND HIT RATES · DEC 2026</span></h2>
+  <h2>Data freshness: when to refresh <span class="sa" style="font-size:6pt">starting assumption</span> <span class="lab" style="font-size:6pt">· TUNE ON BOUNCE AND HIT RATES · DEC 2026</span><span class="jt k-decide">DECIDE</span></h2>
   <div class="map">
   <svg viewBox="0 0 760 132" font-family="Geist Sans, Geist, system-ui, sans-serif">
     <g font-family="Geist Mono, monospace" font-size="6.8" fill="#62666D">
@@ -211,7 +211,7 @@ td:first-child{font-weight:600}
 </div>
 
 <div>
-  <h2>Four scores, four questions <span class="lab" style="font-size:6pt">· PICK BY THE UNIT YOU ACT ON</span></h2>
+  <h2>Four scores, four questions <span class="lab" style="font-size:6pt">· PICK BY THE UNIT YOU ACT ON</span><span class="jt k-decide">DECIDE</span></h2>
   <table class="cmp">
     <colgroup><col style="width:11%"><col style="width:17%"><col style="width:23%"><col style="width:15%"><col style="width:11%"><col style="width:23%"></colgroup>
     <thead><tr><th>SCORE</th><th>QUESTION · UNIT</th><th>INPUTS</th><th>OUTPUT</th><th>USED BY</th><th>COMMON MISTAKE</th></tr></thead>
@@ -226,7 +226,7 @@ td:first-child{font-weight:600}
 
 <div class="trio">
   <div class="tight">
-    <h2>Fit × intent → tier</h2>
+    <h2>Fit × intent → tier<span class="jt k-calc">CALCULATE</span></h2>
     <div class="eq">fit = Σ a<sub>k</sub>·f<sub>k</sub> <span class="c">f ∈ [0,1], Σa = 1</span><br>intent = min(1, Σ b<sub>j</sub>·s<sub>j</sub>·e<sup>−Δt/τ<sub>j</sub></sup>)<br>t<sub>½</sub> = τ·ln 2 <span class="c">τ per type; refit on won/lost</span><br><em>score = 100·(w·fit + (1−w)·intent)</em></div>
     <div class="mini">
     <svg viewBox="0 0 240 96" font-family="Geist Sans, Geist, system-ui, sans-serif" font-size="7.4">
@@ -254,7 +254,7 @@ td:first-child{font-weight:600}
     <p style="margin-top:3px"><b>Workflow, not agent:</b> fixed steps, schema, budget.</p>
   </div>
   <div class="tight">
-    <h2>Waterfall enrichment</h2>
+    <h2>Waterfall enrichment<span class="jt k-calc">CALCULATE</span></h2>
     <div class="mini">
     <svg viewBox="0 0 240 70" font-family="Geist Sans, Geist, system-ui, sans-serif" font-size="7.2">
       <defs><marker id="ag3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#A07A22"/></marker></defs>
@@ -278,7 +278,7 @@ td:first-child{font-weight:600}
 <div class="lower">
   <div class="ink">
     <div>
-      <h2>Rules of thumb <span class="sa" style="font-size:6pt;color:inherit">starting assumption</span></h2>
+      <h2>Rules of thumb <span class="sa" style="font-size:6pt;color:inherit">starting assumption</span><span class="jt k-rem">REMEMBER</span></h2>
       <ul class="two">
         <li>Spend tokens only on A tier; a brief nobody calls on is pure cost.</li>
         <li>Timing picks who to call today; fit picks who to keep watching.</li>
@@ -390,7 +390,7 @@ td:first-child{font-weight:600}
 
 <div class="mid">
   <div>
-    <h2>Deliverability essentials</h2>
+    <h2>Deliverability essentials<span class="jt k-rem">REMEMBER</span></h2>
     <div class="code"><em>SPF</em>   example.com TXT
       v=spf1 include:_spf.esp.example ~all
 <em>DKIM</em>  s1._domainkey  v=DKIM1; k=rsa; p=…
@@ -408,7 +408,7 @@ td:first-child{font-weight:600}
     </table>
   </div>
   <div>
-    <h2>Compliance <span class="lab" style="font-size:6pt">· NOT LEGAL ADVICE · AS OF DEC 2026</span></h2>
+    <h2>Compliance <span class="lab" style="font-size:6pt">· NOT LEGAL ADVICE · AS OF DEC 2026</span><span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>LAW</th><th>BASIS TO SEND</th><th>MUST HAVE</th></tr></thead>
       <tbody>
@@ -424,7 +424,7 @@ td:first-child{font-weight:600}
 
 <div class="row2">
   <div class="er">
-    <h2>Entity resolution: keys and cardinality</h2>
+    <h2>Entity resolution: keys and cardinality<span class="jt k-rem">REMEMBER</span></h2>
     <div class="mini">
     <svg viewBox="0 0 470 170" font-family="Geist Mono, monospace" font-size="6.2">
       <g fill="#FBF9F4" stroke="#14161A">
@@ -482,7 +482,7 @@ td:first-child{font-weight:600}
     </div>
   </div>
   <div>
-    <h2>Match ladder <span class="lab" style="font-size:6pt">· STOP AT THE FIRST HIT</span></h2>
+    <h2>Match ladder <span class="lab" style="font-size:6pt">· STOP AT THE FIRST HIT</span><span class="jt k-decide">DECIDE</span></h2>
     <ol class="ladder">
       <li><b>External id</b> → link. Salesforce ids: 15-char case-sensitive; APIs return 18-char case-safe, so store the 18. <a class="src" href="https://fivetran.com/docs/connectors/applications/salesforce/troubleshooting/record-id-characters">[Fivetran, Salesforce ids]</a></li>
       <li><b>Exact email</b>, lower-cased → contact → its account.</li>
@@ -496,7 +496,7 @@ td:first-child{font-weight:600}
 
 <div class="bottom">
   <div>
-    <h2>Troubleshooting: symptom → test → fix</h2>
+    <h2>Troubleshooting: symptom → test → fix<span class="jt k-diag">DIAGNOSE</span></h2>
     <table>
       <thead><tr><th>SYMPTOM</th><th>CONFIRM WITH</th><th>CAUSE → FIX</th></tr></thead>
       <tbody>
@@ -511,7 +511,7 @@ td:first-child{font-weight:600}
     </table>
   </div>
   <div class="ink">
-    <h2>Funnel math, worked</h2>
+    <h2>Funnel math, worked<span class="jt k-calc">CALCULATE</span></h2>
     <div class="lab">ONE SEGMENT, ONE MONTH · EXAMPLE UNITS · RATE 25 U/H <span class="sa" style="color:#9A9EA5">starting assumption</span></div>
     <div style="font:6.6pt/1.45 var(--mono);margin-top:2px">reply = 40 / 1,000 delivered = 4%<br>meeting = 10 held / 400 accts = 2.5%<br>conv = 4 opps / 10 held = 40%<br><span style="color:#FF8A57">$/meeting = (data + tools + tokens<br>&nbsp;+ people·h·rate) / held</span><br>= (200 + 300 + 100 + 40 h × 25) / 10<br>= <span style="color:#FF8A57">160 u</span>; people are 63% of it</div>
     <div class="lab" style="margin-top:4px">REVIEW CADENCE <span class="sa" style="color:inherit">starting assumption</span></div>
@@ -594,7 +594,6 @@ td:first-child{font-weight:600}
 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .key .k-finder td{font-size:6.8pt;line-height:1.26}
 .key .k-finder td:first-child{font-weight:600;width:1.45in}
-.key .k-finder td:nth-child(2){width:.62in}
 .key .k-finder tr.k-dia td:first-child{font-style:italic}
 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
@@ -612,6 +611,14 @@ td:first-child{font-weight:600}
 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
 @media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper)}
+h2 .jt.k-calc{background:var(--raised)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
 </style>
 <header class="mast">
   <div>
@@ -795,7 +802,7 @@ td:first-child{font-weight:600}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · SIGNAL TO PIPELINE</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Signal to pipeline flow <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>tracing a signal from event to first touch</td></tr><tr><td>Data freshness</td><td><span class="k-tag k-decide">DECIDE</span></td><td>setting refresh intervals per data type</td></tr><tr><td>Four scores, four questions</td><td><span class="k-tag k-decide">DECIDE</span></td><td>picking the score for the unit you act on</td></tr><tr><td>Fit × intent → tier</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>computing scores and routing to tiers</td></tr><tr><td>Waterfall enrichment</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>ordering providers by hit rate and cost</td></tr><tr><td>Rules of thumb</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>spending tokens and rep time where they pay</td></tr></table></div><div><table><tr><th>BACK · OUTREACH THAT LANDS</th><th>JOB</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>A sequence, one account <span class="lab">diagram</span></td><td><span class="k-tag k-rem">REMEMBER</span></td><td>planning touches and personalization levels</td></tr><tr><td>Deliverability essentials</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>setting up domains and bulk-sender rules</td></tr><tr><td>Compliance</td><td><span class="k-tag k-decide">DECIDE</span></td><td>checking the basis to send, by country</td></tr><tr><td>Entity resolution</td><td><span class="k-tag k-rem">REMEMBER</span></td><td>modelling accounts, contacts and signals</td></tr><tr><td>Match ladder</td><td><span class="k-tag k-decide">DECIDE</span></td><td>linking a record to an account</td></tr><tr><td>Troubleshooting: symptom → test → fix</td><td><span class="k-tag k-diag">DIAGNOSE</span></td><td>replies, bounces or scores go wrong</td></tr><tr><td>Funnel math, worked</td><td><span class="k-tag k-calc">CALCULATE</span></td><td>costing a meeting or a brief</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · SIGNAL TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Signal to pipeline flow <span class="lab">diagram</span></td><td>tracing a signal from event to first touch</td></tr><tr><td>Data freshness</td><td>setting refresh intervals per data type</td></tr><tr><td>Four scores, four questions</td><td>picking the score for the unit you act on</td></tr><tr><td>Fit × intent → tier</td><td>computing scores and routing to tiers</td></tr><tr><td>Waterfall enrichment</td><td>ordering providers by hit rate and cost</td></tr><tr><td>Rules of thumb</td><td>spending tokens and rep time where they pay</td></tr></table></div><div><table><tr><th>BACK · OUTREACH THAT LANDS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>A sequence, one account <span class="lab">diagram</span></td><td>planning touches and personalization levels</td></tr><tr><td>Deliverability essentials</td><td>setting up domains and bulk-sender rules</td></tr><tr><td>Compliance</td><td>checking the basis to send, by country</td></tr><tr><td>Entity resolution</td><td>modelling accounts, contacts and signals</td></tr><tr><td>Match ladder</td><td>linking a record to an account</td></tr><tr><td>Troubleshooting: symptom → test → fix</td><td>replies, bounces or scores go wrong</td></tr><tr><td>Funnel math, worked</td><td>costing a meeting or a brief</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>f<sub>k</sub>, a<sub>k</sub></b> fit feature scaled 0–1; its weight (weights sum to 1)</div><div><b>s<sub>j</sub>, b<sub>j</sub></b> signal strength; its weight</div><div><b>Δt, τ<sub>j</sub></b> age of the signal; decay constant for its type</div><div><b>t<sub>½</sub></b> half-life of a signal</div><div><b>w</b> weight of fit against intent</div><div><b>p<sub>i</sub>, c<sub>i</sub></b> provider hit rate; cost per lookup</div><div><b>p′<sub>i</sub></b> hit rate on the records still unmatched</div><div><b>u</b> example cost units, never prices</div></div></div>
