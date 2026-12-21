@@ -41,7 +41,8 @@ b{font-weight:600}
 <link rel="stylesheet" href="assets/screen.css">
 </head>
 <body>
-<nav class="snav" aria-label="Sheets in this series"><a href="index.html"><b>00</b>Overview</a><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><a href="03-forward-deployed.html"><b>03</b>Forward deployed</a><a href="04-gtm-engineering.html"><b>04</b>GTM engineering</a><a href="05-ai-operations.html"><b>05</b>AI operations</a><a href="06-tokens-and-cost.html" aria-current="page"><b>06</b>Tokens &amp; cost</a><a href="07-keeping-current.html"><b>07</b>Keeping current</a><span class="tools"><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/06-tokens-and-cost.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a><a href="https://johnboen.com/" aria-label="johnboen.com" title="johnboen.com">johnboen.com</a></span></nav>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>AI engineering</a><a href="03-forward-deployed.html"><b>03</b>Forward deployed</a><a href="04-gtm-engineering.html"><b>04</b>GTM engineering</a><a href="05-ai-operations.html"><b>05</b>AI operations</a><a href="06-tokens-and-cost.html" aria-current="page"><b>06</b>Tokens &amp; cost</a><a href="07-keeping-current.html"><b>07</b>Keeping current</a></span><span class="tools"><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/06-tokens-and-cost.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
 <p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
 <div class="wrap" id="wrap">
 
@@ -97,6 +98,7 @@ a.src{color:var(--muted)}
   </div>
   <div class="meta">
     <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
     <div class="lab">John Boen · edition Dec 2026</div>
   </div>
 </header>
@@ -206,11 +208,11 @@ a.src{color:var(--muted)}
 <div class="cols3">
   <div>
     <h2>Tokenization</h2>
-    <p>Subword tokens: common words are one, rare ones split. Estimate with these; budget with the provider's counter.</p>
+    <p>Subword tokens: common words are one, rare ones split. Estimate with these <a class="src" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">[OpenAI]</a>; budget with the provider's counter.</p>
     <table>
       <thead><tr><th>TEXT</th><th>ROUGH RATIO</th></tr></thead>
       <tbody>
-        <tr><td>English prose</td><td class="m">≈4 chars/token · ≈¾ word/token <a class="src" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">[OpenAI]</a></td></tr>
+        <tr><td>English prose</td><td class="m">≈4 chars/token · ≈¾ word/token</td></tr>
         <tr><td>100 tokens</td><td class="m">≈75 English words</td></tr>
         <tr><td>Source code</td><td class="m" style="white-space:normal">≈2.5–4.2 chars/token <a class="src" href="https://community.openai.com/t/rules-of-thumb-for-number-of-source-code-characters-to-tokens/622947">[OpenAI forum]</a></td></tr>
         <tr><td>Other languages</td><td>More tokens per char; same text up to 15× longer <a class="src" href="https://arxiv.org/abs/2305.15425">[Petrov 2023]</a></td></tr>
@@ -328,6 +330,7 @@ a.src{color:var(--muted)}
   </div>
   <div class="meta">
     <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
     <div class="lab">fewest tokens per useful output</div>
   </div>
 </header>

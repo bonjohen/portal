@@ -5,11 +5,8 @@
   const wrap = document.getElementById('wrap');
   const PAGE = 816; // 8.5in at 96px
   // layout width, not innerWidth: a phone may zoom out to fit the unscaled page before this runs
-  const vw = () => {
-    const nav = document.querySelector('.snav');
-    const rail = nav && getComputedStyle(nav).position === 'fixed' ? nav.offsetWidth : 0;
-    return (document.documentElement.clientWidth || innerWidth) - rail;
-  };
+  // space beside the rail: the body's left padding, so an overlay rail (narrow screens) doesn't shrink the page
+  const vw = () => (document.documentElement.clientWidth || innerWidth) - (parseFloat(getComputedStyle(document.body).paddingLeft) || 0);
   // fill the width beside the rail: the page is drawn at page width, larger or smaller than print size
   const scale = () => (vw() - 16) / PAGE;
   const small = () => scale() < 0.85;
@@ -107,6 +104,57 @@
   });
 
   const all = () => { fit(); guard(); };
+
+  // --- rail: open shows sheet names, closed shows numbers. Wide screens remember the choice.
+  const root = document.documentElement, nav = document.querySelector('.snav'), tog = nav && nav.querySelector('.rtog');
+  const narrow = () => matchMedia('(max-width:820px)').matches;
+  const isOpen = () => root.classList.contains('rail-open');
+  const setRail = (open, save) => {
+    root.classList.toggle('rail-open', open); root.classList.toggle('rail-closed', !open);
+    root.classList.toggle('rail-overlay', narrow());
+    if (tog) {
+      tog.setAttribute('aria-expanded', String(open));
+      tog.querySelector('span').textContent = open ? 'Hide names' : 'Show names';
+      tog.setAttribute('aria-label', open ? 'Hide sheet names' : 'Show sheet names');
+    }
+    if (save && !narrow()) { try { localStorage.setItem('ai-map-rail', open ? 'open' : 'closed'); } catch (e) {} }
+    if (!narrow()) all();
+  };
+  if (tog) {
+    setRail(isOpen(), false);
+    tog.addEventListener('click', () => setRail(!isOpen(), true));
+    // overlay rail on narrow screens: tap outside or Escape closes it
+    document.addEventListener('click', e => {
+      if (narrow() && isOpen() && !e.target.closest('.snav')) { e.preventDefault(); e.stopPropagation(); setRail(false, false); }
+    }, true);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && narrow() && isOpen()) { setRail(false, false); tog.focus(); } });
+    let wasNarrow = narrow();
+    addEventListener('resize', () => {
+      const n = narrow(); if (n === wasNarrow) return; wasNarrow = n;
+      let p = null; try { p = localStorage.getItem('ai-map-rail'); } catch (e) {}
+      setRail(n ? false : p !== 'closed', false);
+    });
+  }
+
+  // --- keep the rail pinned at normal size while the browser is pinch-zoomed
+  // (the browser zooms the page; we move and shrink the rail back so it stays put and readable)
+  const vv = window.visualViewport;
+  if (vv && nav) {
+    let q = 0;
+    const pin = () => {
+      q = 0;
+      const s = vv.scale || 1;
+      if (s <= 1.01 && Math.abs(vv.offsetLeft) < 1 && Math.abs(vv.offsetTop) < 1) {
+        nav.style.transform = ''; nav.style.height = ''; nav.style.bottom = ''; return;
+      }
+      nav.style.bottom = 'auto';
+      nav.style.height = (vv.height * s) + 'px';
+      nav.style.transform = 'translate(' + vv.offsetLeft + 'px,' + vv.offsetTop + 'px) scale(' + (1 / s) + ')';
+    };
+    const req = () => { if (!q) q = requestAnimationFrame(pin); };
+    vv.addEventListener('resize', req); vv.addEventListener('scroll', req);
+  }
+
   all(); mark(); addEventListener('resize', all);
   document.fonts && document.fonts.ready.then(guard);
   addEventListener('beforeprint', () => { close(false); if (wrap) wrap.style.zoom = 1; guard(); });

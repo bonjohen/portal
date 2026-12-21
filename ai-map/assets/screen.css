@@ -2,30 +2,48 @@
    The sheet is the product: on every screen it shows exactly as printed, scaled to fit.
    On small screens, tap any section to read it full-screen. Print output is unchanged. */
 
-/* Side rail: series nav on the left, out of the sheet's way */
-:root{--rail:170px}
-@media screen{body{padding-left:var(--rail);margin:0}.wrap{padding:8px}.sheet{margin-left:0!important;margin-right:0!important}}
-.snav{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:10;background:#14161A;display:flex;flex-direction:column;gap:4px;padding:8px 6px;overflow-y:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.snav a,.snav button{flex:none;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 8px;color:#ECE8DF;background:none;text-decoration:none;text-align:left;font:600 13px/1.15 "Geist Sans",Geist,system-ui,sans-serif;border:1px solid #2A2D33;cursor:pointer}
+/* Side rail: series nav pinned on the left. A toggle at the top opens it to show sheet names
+   or closes it to numbers only. Wide screens push the sheet; narrow screens open it over the sheet. */
+:root{--rail:170px;--railpad:170px}
+html.rail-closed{--rail:44px;--railpad:44px}
+html.rail-overlay.rail-open{--rail:184px;--railpad:44px}
+@media screen{body{padding-left:var(--railpad);margin:0}.wrap{padding:8px}.sheet{margin-left:0!important;margin-right:0!important}}
+.snav{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:10;background:#14161A;display:flex;flex-direction:column;gap:4px;padding:8px 6px;overflow-x:hidden;overflow-y:auto;transform-origin:0 0;-webkit-text-size-adjust:100%;text-size-adjust:100%;transition:width .15s ease}
+.snav .slist,.snav .tools{display:flex;flex-direction:column;gap:4px}
+.snav a,.snav button{flex:none;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 8px;color:#ECE8DF;background:none;text-decoration:none;text-align:left;white-space:nowrap;font:600 13px/1.15 "Geist Sans",Geist,system-ui,sans-serif;border:1px solid #2A2D33;cursor:pointer}
 .snav a b{flex:none;font:600 12px/1 "Geist Mono",ui-monospace,monospace;color:#9A9EA5}
 .snav a[aria-current]{background:#E0531F;border-color:#E0531F;color:#14161A}
 .snav a[aria-current] b{color:#14161A}
-.snav .tools{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:8px}
+.snav .tools{margin-top:auto;padding-top:8px}
 .snav a:focus-visible,.snav button:focus-visible{outline:2px solid #FF8A57;outline-offset:2px}
+html.rail-overlay.rail-open .snav{box-shadow:6px 0 18px rgba(20,22,26,.45)}
 .hint{display:none!important}
 
-/* Narrow screens: rail shrinks to numbers; names stay for screen readers */
-@media screen and (max-width:820px){
-  :root{--rail:44px}
-  .snav{padding:6px 4px;gap:3px}
-  .snav a,.snav button{justify-content:center;min-height:40px;padding:0;font-size:0;gap:0}
-  .snav a b{font-size:13px;color:#ECE8DF}
-  .snav a[aria-current] b{color:#14161A}
-  .snav .tools a,.snav .tools button{font-size:0}
-  #print::before{content:"⎙";font-size:18px}
-  .snav a.pdf::before{content:"PDF";font:600 10px/1 "Geist Mono",ui-monospace,monospace}
-  .snav .tools a[href*="johnboen"]::before{content:"JB";font:600 12px/1 "Geist Mono",ui-monospace,monospace}
-}
+/* open/close toggle: chevron points the way the rail will move */
+.snav .rtog{font:600 11px/1 "Geist Mono",ui-monospace,monospace;color:#9A9EA5;letter-spacing:.04em;text-transform:uppercase}
+.snav .rtog i{flex:none;width:8px;height:8px;border-left:2px solid #ECE8DF;border-bottom:2px solid #ECE8DF;transform:rotate(45deg);margin:0 3px 0 4px}
+html.rail-closed .snav .rtog i{transform:rotate(-135deg);margin:0}
+
+/* brand tile */
+.snav a.jb{min-height:44px;border-color:#E0531F;margin-bottom:4px}
+.snav a.jb b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:#E0531F;color:#14161A;font:700 12px/1 "Geist Mono",ui-monospace,monospace}
+.snav a.jb span{display:flex;flex-direction:column;font:600 13px/1.15 "Newsreader",Georgia,serif;color:#ECE8DF}
+.snav a.jb small{font:600 10.5px/1.2 "Geist Mono",ui-monospace,monospace;color:#FF8A57}
+
+/* closed: numbers only; names stay in the markup for screen readers */
+html.rail-closed .snav{padding:6px 4px;gap:3px}
+html.rail-closed .snav .slist,html.rail-closed .snav .tools{gap:3px}
+html.rail-closed .snav a,html.rail-closed .snav button{justify-content:center;min-height:40px;padding:0;font-size:0;gap:0}
+html.rail-closed .snav a b{font-size:13px;color:#ECE8DF}
+html.rail-closed .snav a[aria-current] b{color:#14161A}
+html.rail-closed .snav a.jb b{font-size:12px;color:#14161A}
+html.rail-closed .snav a.jb span{display:none}
+html.rail-closed .snav .rtog span{display:none}
+html.rail-closed #print::before{content:"⎙";font-size:18px}
+html.rail-closed .snav a.pdf::before{content:"PDF";font:600 10px/1 "Geist Mono",ui-monospace,monospace}
+
+/* site name on every sheet, screen and print */
+.mast .site{font:700 9.5pt/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;color:#C2410C;text-align:right;margin:0 0 4px}
 
 @media screen{
   /* print-only labels: "front", "back", "sheet NN · …, back" and the printed series line */
@@ -85,3 +103,5 @@ a.src{color:var(--muted,#62666D)}
 h1 .sa,h2 .sa,h3 .sa{font-size:6.2pt;font-weight:600;vertical-align:middle}
 /* on dark panels */
 .churn .sa,.motto .sa,[style*="background:var(--ink)"] .sa{color:#9A9EA5}
+/* printed footer: site name at the right, where "front"/"back" used to be */
+@media print{.foot .series{flex-wrap:nowrap;white-space:nowrap;gap:4px}.foot::after{content:"johnboen.com";flex:none;margin-left:8px;font:700 7pt/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;color:#C2410C}}
