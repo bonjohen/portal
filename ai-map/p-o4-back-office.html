@@ -260,7 +260,14 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div class="dark">
-    <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
+    <h2>30/90 days and house rules<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab" style="margin-top:3px">FIRST 30 DAYS</div>
+    <p style="margin:2px 0 4px">One case type recorded, specified, shadowed and switched.</p>
+    <div class="lab">FIRST 90 DAYS</div>
+    <p style="margin:2px 0 4px">Most volume automated; exceptions routed to a person with the reason and prefilled fields.</p>
+    <div class="lab">THEN REVISIT</div>
+    <p style="margin-top:2px">Quarterly <span class="sa">starting assumption</span>: re-run the check set on a newer, smaller model; move steps down the ladder (<a class="xref" href="index.html">Overview (00)</a>).</p>
+    <div class="lab" style="margin-top:5px">HOUSE RULES</div>
     <ul>
       <li><span class="hr">Rule:</span> code first; the model only where judgment is needed.</li>
       <li><span class="hr">Rule:</span> switch by case type, never all at once.</li>
@@ -268,12 +275,6 @@ a.src{color:var(--muted)}
       <li><span class="hr">Rule:</span> every correction goes into the check set.</li>
       <li><span class="hr">Rule:</span> a post retried must not post twice: send an idempotency key <a class="src" href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" style="color:#9A9EA5">[IETF draft]</a>.</li>
     </ul>
-    <div class="lab">FIRST 30 DAYS</div>
-    <p style="margin:2px 0 4px">One case type recorded, specified, shadowed and switched.</p>
-    <div class="lab">FIRST 90 DAYS</div>
-    <p style="margin:2px 0 4px">Most volume automated; exceptions routed to a person with the reason and prefilled fields.</p>
-    <div class="lab">THEN REVISIT</div>
-    <p style="margin-top:2px">Quarterly <span class="sa">starting assumption</span>: re-run the check set on a newer, smaller model; move steps down the ladder (<a class="xref" href="index.html">Overview (00)</a>).</p>
   </div>
 </div>
 
@@ -346,10 +347,9 @@ a.src{color:var(--muted)}
 <div class="hpanel">
   <h2>The worked example<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">m = e·m<sub>x</sub> + (1−e)·s·m<sub>s</sub></div>
-  <p>e exception rate, m<sub>x</sub> minutes per exception, s spot-check share of posted cases, m<sub>s</sub> minutes per spot check.</p>
+  <p>e exception rate, m<sub>x</sub> minutes per exception (the hard cases, so above m<sub>0</sub>), s spot-check share of posted cases, m<sub>s</sub> minutes per spot check.</p>
   <p>Example values: m<sub>0</sub> = 6, m<sub>x</sub> = 10, m<sub>s</sub> = 1 minute, e = 0.15, s = 0.05 <span class="sa">starting assumption</span>.</p>
   <div class="eq">0.15·10 + 0.85·0.05·1<br>= 1.5 + 0.0425 ≈ <em>1.54 min</em></div>
-  <p>Exceptions are the hard cases, so m<sub>x</sub> sits above the manual average m<sub>0</sub>.</p>
   <h2 style="margin-top:5px">Break-even exception rate<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">e* = (m<sub>0</sub> − s·m<sub>s</sub>)<br>&nbsp;&nbsp;&nbsp;/ (m<sub>x</sub> − s·m<sub>s</sub>)<br>= 5.95 / 9.95 ≈ <em>0.60</em></div>
   <h2 style="margin-top:5px">Cost per case<span class="jt k-calc">CALCULATE</span></h2>
@@ -418,18 +418,17 @@ a.src{color:var(--muted)}
     </table>
   </div>
   <div class="dark">
-    <h2>Common failure<span class="jt k-rem">REMEMBER</span></h2>
-    <p>Automating the easy 60% and leaving people a harder pile of exceptions with no tooling.</p>
-    <p style="margin-top:3px">In numbers: at e = 0.40, m ≈ 4 min. Most of the gain is gone.</p>
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p style="margin:2px 0 4px"><i>Move routine cases to a pipeline one case type at a time, and give people better tools for the rest.</i></p>
+    <div class="lab">COMMON FAILURE</div>
+    <p style="margin-top:2px">Automating the easy 60% and leaving people a harder pile of exceptions with no tooling. At e = 0.40, most of the gain is gone.</p>
     <div class="lab" style="margin-top:4px">SHEETS USED</div>
-    <ul>
-      <li><a class="xref" href="index.html">Overview (00)</a>: work loop</li>
-      <li><a class="xref" href="02-ai-engineering.html">AI engineering (02)</a>: structured output</li>
-      <li><a class="xref" href="03-ai-operations.html">AI operations (03)</a>: retries and backoff</li>
-      <li><a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: routing math</li>
-    </ul>
+    <p style="margin-top:2px"><a class="xref" href="index.html">Overview (00)</a>: work loop · <a class="xref" href="02-ai-engineering.html">AI engineering (02)</a>: structured output · <a class="xref" href="03-ai-operations.html">AI operations (03)</a>: retries and backoff · <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: routing math</p>
     <div class="lab">SHELF LIFE</div>
-    <p style="margin-top:2px">The steps and the math hold. Model choice and model cost per case change every 2–3 months <span class="sa">starting assumption</span>; re-run the check set when they do (<a class="xref" href="05-keeping-current.html">Keeping current (05)</a>).</p>
+    <p style="margin-top:2px">Steps and math hold. Model choice and cost per case change every 2–3 months <span class="sa">starting assumption</span>; rerun the check set (<a class="xref" href="05-keeping-current.html">05</a>).</p>
+    <div class="lab" style="margin-top:4px">ASK</div>
+    <p style="margin-top:2px"><i>What is the exception rate this week, and who is fixing its top cause?</i></p>
   </div>
 </div>
 
@@ -712,7 +711,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </header>
 <div>
 <h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
-<div class="k-finder"><div><table><tr><th>FRONT · FROM MANUAL PROCESS TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One case, two lanes <span class="lab">diagram</span></td><td>laying out the pipeline and where exceptions go</td></tr><tr><td>Readiness check</td><td>is the organization ready to start, and what to fix first</td></tr><tr><td>Layer walkthrough</td><td>what each layer needs for the first case type</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from recording to switch-over</td></tr><tr><td>Switch-over and rollback</td><td>when a case type goes live, and when it goes back</td></tr><tr><td>House rules</td><td>the rules this playbook holds to, and the 30/90-day goals</td></tr></table></div><div><table><tr><th>BACK · COUNT MINUTES, WATCH EXCEPTIONS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Minutes per case against the exception rate <span class="lab">diagram</span></td><td>how much time the pipeline saves at a given exception rate</td></tr><tr><td>The worked example</td><td>minutes per case after automation</td></tr><tr><td>Break-even exception rate</td><td>the exception rate where the saving disappears</td></tr><tr><td>Cost per case</td><td>full cost of a case, staff time included</td></tr><tr><td>Exception budget</td><td>what to do at each exception rate</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>a symptom in production: confirm, cause, fix</td></tr><tr><td>Common failure</td><td>the usual way this goes wrong, the sheets used, shelf life</td></tr></table></div></div>
+<div class="k-finder"><div><table><tr><th>FRONT · FROM MANUAL PROCESS TO PIPELINE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>One case, two lanes <span class="lab">diagram</span></td><td>laying out the pipeline and where exceptions go</td></tr><tr><td>Readiness check</td><td>is the organization ready to start, and what to fix first</td></tr><tr><td>Layer walkthrough</td><td>what each layer needs for the first case type</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from recording to switch-over</td></tr><tr><td>Switch-over and rollback</td><td>when a case type goes live, and when it goes back</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · COUNT MINUTES, WATCH EXCEPTIONS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Minutes per case against the exception rate <span class="lab">diagram</span></td><td>how much time the pipeline saves at a given exception rate</td></tr><tr><td>The worked example</td><td>minutes per case after automation</td></tr><tr><td>Break-even exception rate</td><td>the exception rate where the saving disappears</td></tr><tr><td>Cost per case</td><td>full cost of a case, staff time included</td></tr><tr><td>Exception budget</td><td>what to do at each exception rate</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>a symptom in production: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>e</b> exception rate: share of cases sent to a person</div><div><b>m, m<sub>0</sub></b> minutes per case with the pipeline; manual minutes per case</div><div><b>m<sub>x</sub></b> minutes per exception</div><div><b>s, m<sub>s</sub></b> spot-check share of posted cases; minutes per spot check</div><div><b>e*</b> break-even exception rate</div><div><b>C, k</b> cost per case; loaded cost of a minute of staff time</div><div><b>c<sub>m</sub>, c<sub>run</sub></b> model cost per case; queue and hosting cost per case</div></div></div>
@@ -724,7 +723,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div>
 <h2>Starting assumptions on this sheet<span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
-<div class="k-assume"><div><b>Layer walkthrough</b> · 50–100 labelled cases</div><div><b>Steps: inputs, process, outputs</b> · Run beside the manual process for two weeks</div><div><b>Switch-over and rollback, per case type</b> · Rework or spot-check errors stay above the manual baseline for a week</div><div><b>House rules</b> · Quarterly</div><div><b>The worked example</b> · Example values: m 0 = 6, m x = 10, m s = 1 minute, e = 0.15, s = 0.05</div><div><b>Exception budget</b> · Same m x , s and m s as the example. Switch line at e = 0.30</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>Common failure</b> · The steps and the math hold. Model choice and model cost per case change every 2–3 months</div></div>
+<div class="k-assume"><div><b>Layer walkthrough</b> · 50–100 labelled cases</div><div><b>Steps: inputs, process, outputs</b> · Run beside the manual process for two weeks</div><div><b>Switch-over and rollback, per case type</b> · Rework or spot-check errors stay above the manual baseline for a week</div><div><b>30/90 days and house rules</b> · Quarterly</div><div><b>The worked example</b> · Example values: m 0 = 6, m x = 10, m s = 1 minute, e = 0.15, s = 0.05</div><div><b>Exception budget</b> · Same m x , s and m s as the example. Switch line at e = 0.30</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · Steps and math hold. Model choice and cost per case change every 2–3 months</div></div>
 </div>
 <div class="bottom">
 <h2>Sources<span class="k-tagline">5 · ONE LINE PER FACT OR BLOCK</span></h2>
