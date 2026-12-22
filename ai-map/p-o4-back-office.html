@@ -413,7 +413,6 @@ a.src{color:var(--muted)}
         <tr><td>Cases go missing</td><td>in ≠ posted + exceptions + dead letters</td><td>A failure that logs nothing</td><td>Reconcile counts daily; alert on any gap</td></tr>
         <tr><td>People stop trusting it</td><td>Spot-check error rate; rework</td><td>s too low to show errors</td><td>Raise s for a week; publish the results</td></tr>
         <tr><td>Exceptions slower than before</td><td>m<sub>x</sub> now against m<sub>0</sub></td><td>Hard cases, no tooling</td><td>Prefill fields, show the failed rule, sort by age</td></tr>
-        <tr><td>Retries pile up</td><td>Retries per case; dead letters per day</td><td>Rate limits, or retries all at once</td><td>Backoff with jitter <a class="src" href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">[Brooker, AWS 2015]</a>; cap retries</td></tr>
       </tbody>
     </table>
   </div>
