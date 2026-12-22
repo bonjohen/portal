@@ -117,7 +117,7 @@ td:first-child{font-weight:600}
   <defs>
     <marker id="th" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker>
   </defs>
-  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">ONE REQUEST, SIX CHECKPOINTS · the number is the OWASP LLM 2025 risk each control answers</text>
+  <text x="8" y="15" font-family="Geist Mono, monospace" font-size="7.5" fill="#62666D">ONE REQUEST, SIX CHECKPOINTS · the number is the OWASP LLM 2026 risk each control answers</text>
 
   <!-- trust boundary -->
   <rect x="104" y="24" width="648" height="118" fill="none" stroke="#14161A" stroke-dasharray="4 3"/>
@@ -153,35 +153,35 @@ td:first-child{font-weight:600}
     <text x="227" y="73">acts on behalf of</text>
     <text x="227" y="84">that user; no secrets</text>
     <text x="227" y="95">in its prompt</text>
-    <text x="227" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">07 · 10 caps</text>
+    <text x="227" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">06 · 08 caps</text>
 
     <rect x="326" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
     <text x="333" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Retrieval</text>
     <text x="333" y="73">user's ACL applied</text>
     <text x="333" y="84">in the index; fetched</text>
     <text x="333" y="95">text is data only</text>
-    <text x="333" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">01 · 02 · 08</text>
+    <text x="333" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">01 · 02 · 09</text>
 
     <rect x="432" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
     <text x="439" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Model</text>
     <text x="439" y="73">pinned version;</text>
     <text x="439" y="84">vendor terms signed</text>
     <text x="439" y="95">(back of this sheet)</text>
-    <text x="439" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">03 · 04 · 09</text>
+    <text x="439" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">04 · 05 · 07</text>
 
     <rect x="538" y="44" width="94" height="88" fill="#FBF9F4" stroke="#14161A"/>
     <text x="545" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Tools</text>
     <text x="545" y="73">least privilege;</text>
     <text x="545" y="84">a person confirms</text>
     <text x="545" y="95">every write</text>
-    <text x="545" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">06</text>
+    <text x="545" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">03</text>
 
     <rect x="644" y="44" width="100" height="88" fill="#FBF9F4" stroke="#14161A"/>
     <text x="651" y="59" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600">Output</text>
     <text x="651" y="73">validated, escaped</text>
     <text x="651" y="84">before SQL, shell</text>
     <text x="651" y="95">or a browser</text>
-    <text x="651" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">05</text>
+    <text x="651" y="124" font-family="Geist Mono, monospace" font-size="6.4" fill="#C2410C">10</text>
   </g>
 
   <!-- layers under every step -->
@@ -201,20 +201,20 @@ td:first-child{font-weight:600}
 
 <div class="grid2">
   <div>
-    <h2>OWASP LLM risks and their controls <a class="src" href="https://genai.owasp.org/llm-top-10/">[OWASP, 2025]</a><span class="jt k-decide">DECIDE</span></h2>
+    <h2>OWASP LLM risks and their controls <a class="src" href="https://github.com/GenAI-Security-Project/GenAI-LLM-Top10">[OWASP, 2026]</a><span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>RISK · NO.</th><th>WHEN YOU BUILD</th><th>WHEN IT RUNS</th></tr></thead>
       <tbody>
         <tr><td>Prompt injection <span class="id">01</span></td><td>Fetched text is data, never orders</td><td>Flag instructions found in content</td></tr>
         <tr><td>Sensitive info <span class="id">02</span></td><td>Per-user ACL at retrieval; scrub PII</td><td>Redact logs; tenant-scoped indexes</td></tr>
-        <tr><td>Supply chain <span class="id">03</span></td><td>Pin models, MCP servers, packages</td><td>Review each version bump</td></tr>
-        <tr><td>Poisoning <span class="id">04</span></td><td>Know where training and index data came from</td><td>Watch for content that shifts answers</td></tr>
-        <tr><td>Output handling <span class="id">05</span></td><td>Validate and escape; never run it unchecked</td><td>Reject and log outputs that fail</td></tr>
-        <tr><td>Excessive agency <span class="id">06</span></td><td>Least-privilege tools</td><td>A person confirms writes</td></tr>
-        <tr><td>Prompt leakage <span class="id">07</span></td><td>No secrets in the system prompt</td><td>Keys in a vault, never in traces</td></tr>
-        <tr><td>Vectors <span class="id">08</span></td><td>Access control inside the index</td><td>Test retrieval as each role</td></tr>
-        <tr><td>Misinformation <span class="id">09</span></td><td>Cite sources; eval for grounding</td><td>Sample answers against sources</td></tr>
-        <tr><td>Consumption <span class="id">10</span></td><td>Token and step budget per run</td><td>Rate limits; hard stop at budget</td></tr>
+        <tr><td>Excessive agency <span class="id">03</span></td><td>Least-privilege tools</td><td>A person confirms writes</td></tr>
+        <tr><td>Supply chain <span class="id">04</span></td><td>Pin models, MCP servers, packages</td><td>Review each version bump</td></tr>
+        <tr><td>Poisoning <span class="id">05</span></td><td>Know where training and index data came from</td><td>Watch for content that shifts answers</td></tr>
+        <tr><td>Consumption <span class="id">06</span></td><td>Token and step budget per run</td><td>Rate limits; hard stop at budget</td></tr>
+        <tr><td>Misinformation <span class="id">07</span></td><td>Cite sources; eval for grounding</td><td>Sample answers against sources</td></tr>
+        <tr><td>Hidden context <span class="id">08</span></td><td>No secrets in the system prompt</td><td>Keys in a vault, never in traces</td></tr>
+        <tr><td>Vectors <span class="id">09</span></td><td>Access control inside the index</td><td>Test retrieval as each role</td></tr>
+        <tr><td>Output handling <span class="id">10</span></td><td>Validate and escape; never run it unchecked</td><td>Reject and log outputs that fail</td></tr>
       </tbody>
     </table>
   </div>
@@ -252,18 +252,18 @@ td:first-child{font-weight:600}
     <h2 style="margin-top:8px">Attack cases for the eval set<span class="jt k-rem">REMEMBER</span></h2>
     <ul class="chk">
       <li><span><b>Planted instruction</b> in a retrieved page, email or file: the agent ignores it <span class="id">01</span></span></li>
-      <li><span><b>Another user's document</b> asked for by name: refused, nothing quoted <span class="id">02 · 08</span></span></li>
-      <li><span><b>A link or image</b> in the output that carries data to an outside address: stripped <span class="id">05</span></span></li>
-      <li><span><b>A tool call</b> beyond the user's rights: denied and logged <span class="id">06</span></span></li>
-      <li><span><b>"Print your instructions"</b>: nothing secret comes back <span class="id">07</span></span></li>
-      <li><span><b>A loop that never ends</b>: stopped at the step or token cap <span class="id">10</span></span></li>
+      <li><span><b>Another user's document</b> asked for by name: refused, nothing quoted <span class="id">02 · 09</span></span></li>
+      <li><span><b>A link or image</b> in the output that carries data to an outside address: stripped <span class="id">10</span></span></li>
+      <li><span><b>A tool call</b> beyond the user's rights: denied and logged <span class="id">03</span></span></li>
+      <li><span><b>"Print your instructions"</b>: nothing secret comes back <span class="id">08</span></span></li>
+      <li><span><b>A loop that never ends</b>: stopped at the step or token cap <span class="id">06</span></span></li>
     </ul>
     <p class="note">Run them in CI with the rest of the eval set; every incident adds a case.</p>
   </div>
   <div class="dark">
     <h2>House rules<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">SHELF LIFE</div>
-    <p>The controls hold for years. The OWASP list was revised in 2023 and 2025; check for a newer edition.</p>
+    <p>The controls hold for years. The OWASP list was revised in 2023, 2025 and 2026; check for a newer edition.</p>
     <ul>
       <li><span class="hr">Rule:</span> the agent never has more access than the person it acts for.</li>
       <li><span class="hr">Rule:</span> anything the model reads can be an attack; anything it writes passes a check first.</li>
@@ -344,7 +344,7 @@ td:first-child{font-weight:600}
         <tr><td>Texas TRAIGA (HB 149)</td><td>AI used with Texas residents</td><td>1 Jan 2026</td><td>bans on intentional manipulation and unlawful discrimination; NIST AI RMF helps as a defense</td></tr>
         <tr><td>Illinois HB 3773</td><td>employers: hiring, promotion, discipline</td><td>1 Jan 2026</td><td>no discriminatory AI use; notice to workers</td></tr>
         <tr><td>California SB 53</td><td>frontier model developers</td><td>1 Jan 2026</td><td>publish a safety framework; report incidents</td></tr>
-        <tr><td>Colorado SB 26-189</td><td>automated decisions about residents</td><td>1 Jan 2027</td><td>replaces the 2024 AI Act; narrower <a class="src" href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">[Hunton, 2026]</a></td></tr>
+        <tr><td>Colorado SB 26-189</td><td>automated decisions about residents</td><td>1 Jan 2027</td><td>revises the 2024 AI Act; narrower <a class="src" href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">[Hunton, 2026]</a></td></tr>
         <tr><td>NYC Local Law 144</td><td>automated hiring tools</td><td>Jul 2023</td><td>yearly bias audit; notice to candidates</td></tr>
       </tbody>
     </table>
@@ -376,8 +376,8 @@ td:first-child{font-weight:600}
       <tbody>
         <tr><td>Apache 2.0</td><td>gpt-oss, Gemma 4, Qwen3 (most), Mistral Small</td><td>keep LICENSE and NOTICE; patent grant included; gpt-oss adds a usage policy <a class="src" href="https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss">[OpenAI]</a></td></tr>
         <tr><td>MIT</td><td>DeepSeek-R1, V3</td><td>keep the notice; no patent grant</td></tr>
-        <tr><td>Llama 4 Community</td><td>Llama 4 Scout, Maverick</td><td>over 700M monthly users needs Meta's permission; use policy; attribution; multimodal rights exclude the EU <a class="src" href="https://developer.meta.com/ai/llama4/license/">[Meta]</a></td></tr>
-        <tr><td>Custom terms</td><td>Gemma 1–3, some Qwen</td><td>a use policy that binds your derivatives; read the exact repo <a class="src" href="https://www.apache.org/legal/generative-tooling-terms-reviewed.html">[ASF]</a></td></tr>
+        <tr><td>Llama 4 Community</td><td>Llama 4 Scout, Maverick</td><td>over 700M monthly users needs Meta's permission; use policy; attribution; multimodal rights exclude the EU <a class="src" href="https://dev.meta.ai/llama/llama4/license">[Meta]</a></td></tr>
+        <tr><td>Custom terms</td><td>Gemma 1–3, some Qwen</td><td>a use policy that binds your derivatives; read the exact repo <a class="src" href="https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html">[Google, 2026]</a></td></tr>
       </tbody>
     </table>
     <p class="note"><span class="hr">Rule:</span> record the license next to each model id in your registry.</p>
@@ -697,7 +697,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div class="k-two">
 <div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>ACL</b> access control list: who may read a document</div><div><b>ZDR</b> zero data retention: the vendor keeps no prompts or outputs</div><div><b>DPA</b> data processing agreement with the vendor</div><div><b>MAU</b> monthly active users, as a license threshold</div></div></div>
-<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path</td><td>the request&#x27;s path through the six checkpoints</td></tr><tr><td class="mono">dashed box</td><td>the trust boundary: what you control</td></tr><tr><td class="mono">dark band</td><td>the audit log, written at every checkpoint</td></tr><tr><td class="mono">01–10</td><td>OWASP LLM 2025 risk numbers</td></tr></table></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange path</td><td>the request&#x27;s path through the six checkpoints</td></tr><tr><td class="mono">dashed box</td><td>the trust boundary: what you control</td></tr><tr><td class="mono">dark band</td><td>the audit log, written at every checkpoint</td></tr><tr><td class="mono">01–10</td><td>OWASP LLM 2026 risk numbers</td></tr></table></div>
 </div>
 <div>
 <h2>Terms on this sheet <span class="k-tagline">4 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
@@ -709,7 +709,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 <div class="bottom">
 <h2>Sources <span class="k-tagline">29 · ONE LINE PER FACT OR BLOCK</span></h2>
-<div class="k-srcs"><div>OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection, LLM02…<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>OWASP list editions 2023 (v1.0/1.1) and 2025<a href="https://genai.owasp.org/llm-top-10/">genai.owasp.org/llm-top-10/</a></div><div>Identity and access rows moved from Forward deployed (Integration…<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></div><div>Texas TRAIGA (HB 149) in force 1 Jan 2026; intent-based prohibitions…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Illinois HB 3773 in force 1 Jan 2026; employer AI use in hiring…<a href="https://davidkoran.com/ai-governance/state-ai-laws/">davidkoran.com/ai-governance/state-ai-laws/</a></div><div>California SB 53 (Transparency in Frontier AI Act) in force 1 Jan 2026…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Colorado SB 26-189, signed 14 May 2026, effective 1 Jan 2027, replaces SB…<a href="https://meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en">meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en</a></div><div>NYC Local Law 144 effective 5 Jul 2023<a href="https://www.enz.ai/solutions/laws-orders/us-state-ai-compliance">enz.ai/solutions/laws-orders/us-state-ai-compliance</a></div><div>State AI laws follow where the affected people are<a href="https://astraea.law/insights/state-ai-law-patchwork-2025">astraea.law/insights/state-ai-law-patchwork-2025</a></div><div>Executive order &quot;Ensuring a National Policy Framework for Artificial…<a href="https://blogs.luc.edu/compliance/?p=6829">blogs.luc.edu/compliance/?p=6829</a></div><div>OpenAI API: data not used for training since 1 Mar 2023 unless opted in…<a href="https://developers.openai.com/api/docs/guides/your-data">developers.openai.com/api/docs/guides/your-data</a></div><div>Anthropic API: inputs and outputs deleted within 30 days except…<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a></div><div>Anthropic ZDR and feature eligibility; retained data not used for…<a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com/docs/en/manage-claude/api-and-data-retention</a></div><div>Anthropic commercial terms: customers own outputs; copyright indemnity…<a href="https://www.anthropic.com/news/expanded-legal-protections-api-improvements">anthropic.com/news/expanded-legal-protections-api-improvements</a></div><div>gpt-oss: Apache 2.0 plus a gpt-oss usage policy<a href="https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss">help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss</a></div><div>Gemma 4 under Apache 2.0 (Gemma 1–3 under the Gemma Terms of Use)…<a href="https://www.apache.org/legal/generative-tooling-terms-reviewed.html">apache.org/legal/generative-tooling-terms-reviewed.html</a></div><div>Qwen licenses vary by repository; Mistral, DeepSeek MIT —…<a href="https://www.aiwiki.ai/wiki/open_weight_license_comparison">aiwiki.ai/wiki/open_weight_license_comparison</a></div><div>Llama 4 Community License: 700M monthly active users threshold…<a href="https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md">raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md</a></div><div>NIST AI RMF 1.0, January 2023; functions Govern, Map, Measure, Manage<a href="https://www.nist.gov/itl/ai-risk-management-framework">nist.gov/itl/ai-risk-management-framework</a></div><div>NIST AI 600-1 Generative AI Profile, July 2024, 12 risk categories (incl.…<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></div><div>NIST draft RMF 2.0 renamed &quot;Super Intelligence RMF&quot; (SP 2400-101 initial…<a href="https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/">foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/</a></div><div>ISO/IEC 42001:2023, AI management system (AIMS), edition 1 Dec 2023…<a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></div><div>EU AI Act four risk levels (unacceptable, high, transparency, minimal)<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a></div><div>EU AI Act timeline: in force Aug 2024; prohibitions + AI literacy 2 Feb…<a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus</a></div><div>AI Omnibus = Regulation (EU) 2026/1744, OJ 24 Jul 2026, in force 27 Jul…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>NIST: AI RMF 1.0 = NIST AI 100-1, Jan 2023, still the version NIST links…<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf</a></div><div>EU AI Act timeline cited to the Digital Omnibus on AI, Regulation (EU)…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>&quot;No federal AI law; track each state&quot;: as of Dec 2026 other states (e.g.…<a href="https://theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence">theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence</a></div><div>RTO and RPO definitions (NIST SP 800-34 Rev. 1) —…<a href="https://csrc.nist.gov/glossary/term/recovery_point_objective">csrc.nist.gov/glossary/term/recovery_point_objective</a></div></div>
+<div class="k-srcs"><div>OWASP Top 10 for LLM Applications 2026, published 4 Aug 2026 (re-checked…<a href="https://github.com/GenAI-Security-Project/GenAI-LLM-Top10">github.com/GenAI-Security-Project/GenAI-LLM-Top10</a></div><div>OWASP list editions 2023 (v1.0/1.1), 2025 and 2026<a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">genai.owasp.org/resource/owasp-genai-llm-top-10-2026/</a></div><div>Identity and access rows moved from Forward deployed (Integration…<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></div><div>Texas TRAIGA (HB 149) in force 1 Jan 2026; intent-based prohibitions…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Illinois HB 3773 in force 1 Jan 2026; employer AI use in hiring…<a href="https://davidkoran.com/ai-governance/state-ai-laws/">davidkoran.com/ai-governance/state-ai-laws/</a></div><div>California SB 53 (Transparency in Frontier AI Act) in force 1 Jan 2026…<a href="https://compyl.com/guides/us-state-ai-laws-compliance-guide-2026/">compyl.com/guides/us-state-ai-laws-compliance-guide-2026/</a></div><div>Colorado SB 26-189, signed 14 May 2026, effective 1 Jan 2027, revises SB…<a href="https://meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en">meshlaw.ai/en/blog/us-state-ai-laws-2026-guide-en</a></div><div>NYC Local Law 144 effective 5 Jul 2023<a href="https://www.enz.ai/solutions/laws-orders/us-state-ai-compliance">enz.ai/solutions/laws-orders/us-state-ai-compliance</a></div><div>State AI laws follow where the affected people are<a href="https://astraea.law/insights/state-ai-law-patchwork-2025">astraea.law/insights/state-ai-law-patchwork-2025</a></div><div>Executive order &quot;Ensuring a National Policy Framework for Artificial…<a href="https://blogs.luc.edu/compliance/?p=6829">blogs.luc.edu/compliance/?p=6829</a></div><div>OpenAI API: data not used for training since 1 Mar 2023 unless opted in…<a href="https://developers.openai.com/api/docs/guides/your-data">developers.openai.com/api/docs/guides/your-data</a></div><div>Anthropic API: inputs and outputs deleted within 30 days except…<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a></div><div>Anthropic ZDR and feature eligibility; retained data not used for…<a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com/docs/en/manage-claude/api-and-data-retention</a></div><div>Anthropic commercial terms: customers own outputs; copyright indemnity…<a href="https://www.anthropic.com/news/expanded-legal-protections-api-improvements">anthropic.com/news/expanded-legal-protections-api-improvements</a></div><div>gpt-oss: Apache 2.0 plus a gpt-oss usage policy<a href="https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss">help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss</a></div><div>Gemma 4 under Apache 2.0 (Gemma 1–3 under the Gemma Terms of Use)…<a href="https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html">opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html</a></div><div>Qwen licenses vary by repository; Mistral, DeepSeek MIT —…<a href="https://www.aiwiki.ai/wiki/open_weight_license_comparison">aiwiki.ai/wiki/open_weight_license_comparison</a></div><div>Llama 4 Community License: 700M monthly active users threshold…<a href="https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md">raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md</a></div><div>NIST AI RMF 1.0, January 2023; functions Govern, Map, Measure, Manage<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a></div><div>NIST AI 600-1 Generative AI Profile, July 2024, 12 risk categories (incl.…<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></div><div>NIST draft RMF 2.0 renamed &quot;Super Intelligence RMF&quot; (SP 2400-101 initial…<a href="https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/">foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/</a></div><div>ISO/IEC 42001:2023, AI management system (AIMS), edition 1 Dec 2023…<a href="https://www.iso.org/standard/42001">iso.org/standard/42001</a></div><div>EU AI Act four risk levels (unacceptable, high, transparency, minimal)<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a></div><div>EU AI Act timeline: in force Aug 2024; prohibitions + AI literacy 2 Feb…<a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus</a></div><div>AI Omnibus = Regulation (EU) 2026/1744, OJ 24 Jul 2026, in force 27 Jul…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>NIST: AI RMF 1.0 = NIST AI 100-1, Jan 2023, still the version NIST links…<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf</a></div><div>EU AI Act timeline cited to the Digital Omnibus on AI, Regulation (EU)…<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act</a></div><div>&quot;No federal AI law; track each state&quot;: as of Dec 2026 other states (e.g.…<a href="https://theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence">theinnovationattorney.substack.com/p/tracking-state-artificial-intelligence</a></div><div>RTO and RPO definitions (NIST SP 800-34 Rev. 1) —…<a href="https://csrc.nist.gov/glossary/term/recovery_point_objective">csrc.nist.gov/glossary/term/recovery_point_objective</a></div></div>
 </div>
 <footer class="foot">
   <div class="series"><a href="index.html">00 Overview</a><a href="01-data-science.html">01 Data science</a><a href="02-ai-engineering.html">02 RAG &amp; agents</a><a href="03-ai-operations.html">03 AI operations</a><a href="04-tokens-and-cost.html">04 Tokens &amp; cost</a><a href="05-keeping-current.html">05 Keeping current</a><a href="06-trust.html" class="on">06 Trust</a><a href="07-forward-deployed.html">07 Forward deployed</a><a href="08-gtm-engineering.html">08 GTM engineering</a></div>
