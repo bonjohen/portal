@@ -631,7 +631,7 @@ td.m{font:6.2pt/1.25 var(--mono);color:var(--muted)}
 .key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
 .key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
 .key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
-.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:3px;vertical-align:middle}
 .key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
 .key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
 .key .k-eq .k-c{color:var(--muted)}
@@ -788,7 +788,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 
 <div>
-  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <h2>Four jobs, one tag each <span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
   <div class="k-jobs">
     <div class="k-job">
       <span><span class="k-tag k-decide">DECIDE</span></span>
@@ -890,7 +890,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
   </div>
 </header>
 <div>
-<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<h2>Block finder <span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
 <div class="k-finder"><div><table><tr><th>FRONT · RUNNING AI AFTER LAUNCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Request path and failure tree <span class="lab">diagram</span></td><td>retry, queue, fall back, reject or escalate?</td></tr><tr><td>Monitoring matrix</td><td>what pages a person, and who acts</td></tr><tr><td>SLOs and burn rate</td><td>setting an error budget and its alerts</td></tr><tr><td>Retries and backoff</td><td>spacing retries without a stampede</td></tr><tr><td>Capacity planning</td><td>sizing workers against rate limits</td></tr></table></div><div><table><tr><th>BACK · WHEN IT BREAKS</th><th>USE IT WHEN</th></tr><tr><td>Troubleshooting by symptom</td><td>latency, errors or cost jump in production</td></tr><tr class="k-dia"><td>One incident, seven steps <span class="lab">diagram</span></td><td>running an incident from alert to write-up</td></tr><tr><td>Severity levels</td><td>how fast to respond, and who gets paged</td></tr><tr><td>Blameless write-up</td><td>after an outage, a loss or a rollback</td></tr><tr><td>Stop-the-bleeding moves</td><td>roll back, fail over, shed load, degrade or kill?</td></tr><tr><td>Runbook for each alert</td><td>writing what on-call does when an alert fires</td></tr><tr><td>Game day</td><td>practicing the moves before you need them</td></tr><tr><td>In short</td><td>the role in one line, its rules, shelf life and what to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
@@ -898,15 +898,15 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">request path</td><td>one deadline for the whole call; each hop has a timeout inside it</td></tr><tr><td class="mono">observability layer</td><td>OpenTelemetry traces, metrics and logs under every hop</td></tr><tr><td class="mono">failure tree</td><td>outcomes: retry, queue, fall back, escalate, reject</td></tr><tr><td class="mono">SEV1–3</td><td>severity: how fast to respond, who gets paged</td></tr></table></div>
 </div>
 <div>
-<h2>Terms on this sheet<span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<h2>Terms on this sheet <span class="k-tagline">5 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
 <div class="k-syms k-terms"><div><b>TTFT</b> time to first token: the wait before a reply starts streaming</div><div><b>PSI</b> population stability index: how far a distribution has shifted from its reference</div><div><b>SLI</b> service level indicator: the measured share of good events</div><div><b>SLO</b> service level objective: the target for an SLI over a window</div><div><b>DLQ</b> dead-letter queue: where items go after their retries run out, for a person or a later job</div></div>
 </div>
 <div>
-<h2>Starting assumptions on this sheet<span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
+<h2>Starting assumptions on this sheet <span class="k-tagline">8 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>Running AI after launch, diagram</b> · 1–5% of live calls</div><div><b>Monitoring matrix</b> · whole block</div><div><b>Running AI after launch, diagram</b> · every retry is new spend</div><div><b>Capacity planning</b> · WORKED · made-up limits · target ρ</div><div><b>When it breaks, diagram</b> · times are a</div><div><b>Severity levels</b> · whole block</div><div><b>Game day</b> · whole block</div><div><b>In short</b> · Shelf life</div></div>
 </div>
 <div class="bottom">
-<h2>Sources<span class="k-tagline">21 · ONE LINE PER FACT OR BLOCK</span></h2>
+<h2>Sources <span class="k-tagline">21 · ONE LINE PER FACT OR BLOCK</span></h2>
 <div class="k-srcs"><div>OpenTelemetry GenAI semantic conventions moved to their own repo; status…<a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md">github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md</a></div><div>Error budget = 100% − SLO; SLI = good events / total events; 99.9% over 4…<a href="https://sre.google/workbook/implementing-slos/">sre.google/workbook/implementing-slos/</a></div><div>Burn rate definition; multiwindow multi-burn-rate table (14.4 at 1h/5m =…<a href="https://sre.google/workbook/alerting-on-slos/">sre.google/workbook/alerting-on-slos/</a></div><div>Exponential backoff and jitter formulas (capped exp = min(cap, base·2^n)…<a href="https://jitter.hexdocs.pm/readme.html">jitter.hexdocs.pm/readme.html</a></div><div>Circuit breaker states closed / open / half-open and transitions<a href="https://martinfowler.com/bliki/CircuitBreaker.html">martinfowler.com/bliki/CircuitBreaker.html</a></div><div>Idempotency-Key header: IETF draft-ietf-httpapi-idempotency-key-header-09…<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/</a></div><div>Rate limits as RPM, input tokens/min, output tokens/min; token bucket…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Little&#x27;s law L = λW<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>Canary = partial, time-limited deployment plus evaluation against a…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>error.type and gen_ai.response.time_to_first_chunk on the inference span<a href="https://github.com/open-telemetry/semantic-conventions-genai">github.com/open-telemetry/semantic-conventions-genai</a></div><div>Monitoring matrix, infrastructure row = the four golden signals (latency…<a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google/sre-book/monitoring-distributed-systems/</a></div><div>Drift alert &quot;PSI over 0.25&quot;: heuristic bands &lt;0.1 little shift, 0.1–0.25…<a href="https://arize.com/glossary/population-stability-index-psi/">arize.com/glossary/population-stability-index-psi/</a></div><div>Failure tree error classes: 400 invalid_request, 401 authentication, 403…<a href="https://platform.claude.com/docs/en/api/errors">platform.claude.com/docs/en/api/errors</a></div><div>502/503 placed in the transient class as standard gateway/unavailable…<a href="https://www.rfc-editor.org/rfc/rfc9110.html">rfc-editor.org/rfc/rfc9110.html</a></div><div>Retry-After carries either delay-seconds or an HTTP date; used with 503…<a href="https://www.rfc-editor.org/rfc/rfc9110.html#field.retry-after">rfc-editor.org/rfc/rfc9110.html#field.retry-after</a></div><div>Utilization ρ = λ/(c·μ); queue stable only if ρ &lt; 1<a href="https://en.wikipedia.org/wiki/M/M/c_queue">en.wikipedia.org/wiki/M/M/c_queue</a></div><div>M/M/1 time in system W = 1/(μ − λ) = (1/μ)/(1 − ρ), so ρ = 0.9 gives 10×…<a href="https://en.wikipedia.org/wiki/M/M/1_queue">en.wikipedia.org/wiki/M/M/1_queue</a></div><div>Effective limit λmax = min(RPM, TPMin/T̄in, TPMout/T̄out, c·μ): RPM and…<a href="https://platform.claude.com/docs/en/api/rate-limits">platform.claude.com/docs/en/api/rate-limits</a></div><div>Queue wait ≈ depth / drain rate — Little&#x27;s law applied to the queue (W =…<a href="https://en.wikipedia.org/wiki/Little%27s_law">en.wikipedia.org/wiki/Little%27s_law</a></div><div>SVG links: &quot;SPAN ATTRIBUTES&quot; heading →…<a href="https://sre.google/workbook/canarying-releases/">sre.google/workbook/canarying-releases/</a></div><div>Blameless postmortem; triggers (user-visible downtime past a threshold…<a href="https://sre.google/sre-book/postmortem-culture/">sre.google/sre-book/postmortem-culture/</a></div></div>
 </div>
 <footer class="foot">

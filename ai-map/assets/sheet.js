@@ -46,11 +46,22 @@
       b.classList.add('tap');
       const h = b.querySelector('h2,h3');
       const lab = b.querySelector('.lab,th');
-      const hc = h && h.cloneNode(true); if (hc) hc.querySelectorAll('.jt,.sa').forEach(e => e.remove());
+      const hc = h && h.cloneNode(true); if (hc) hc.querySelectorAll('.jt,.sa,.k-tagline').forEach(e => e.remove());
       // a block that opens with a labelled diagram is named for the diagram, not the panel beside it
       const sv = b.querySelector('svg[role=img],svg[aria-label]');
       const lead = sv && (!h || (sv.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
-      const name = lead ? 'diagram' : h ? hc.textContent.trim() : (b.querySelector('svg') ? 'diagram' : lab ? lab.textContent.trim().toLowerCase() : 'section ' + (i + 1));
+      // no heading of its own: a formula box is named by its first line; anything else by the heading it follows
+      const prevH = () => {
+        const hs = [...b.closest('.sheet').querySelectorAll('h2')].filter(x => x.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const x = hs.length && hs[hs.length - 1].cloneNode(true); if (x) x.querySelectorAll('.jt,.sa,.k-tagline').forEach(e => e.remove());
+        return x ? x.textContent.trim() + ', continued' : null;
+      };
+      const eqName = () => {
+        const e = b.matches('.eq') ? b : b.querySelector(':scope > .eq'); if (!e || h) return null;
+        const first = (e.innerText || e.textContent).split('\n').map(t => t.trim()).find(Boolean) || '';
+        return 'formula ' + (first.length > 40 ? first.slice(0, 40) + '…' : first);
+      };
+      const name = lead ? 'diagram' : h ? hc.textContent.trim() : eqName() || (b.querySelector('svg') ? 'diagram' : lab ? lab.textContent.trim().toLowerCase() : prevH() || 'section ' + (i + 1));
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'xbtn'; x.textContent = '+';
       x.setAttribute('aria-label', 'Expand ' + name);
@@ -170,7 +181,7 @@
     }
     const want = decodeURIComponent(m[2]);
     for (const s of sides) for (const h of s.querySelectorAll('h2')) {
-      const c = h.cloneNode(true); c.querySelectorAll('.jt,.sa').forEach(e => e.remove());
+      const c = h.cloneNode(true); c.querySelectorAll('.jt,.sa,.k-tagline').forEach(e => e.remove());
       if (slug(c.textContent).startsWith(want)) return h;
     }
     return null;

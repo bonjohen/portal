@@ -410,7 +410,7 @@ a.src{color:var(--muted)}
 .key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
 .key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
 .key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
-.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:3px;vertical-align:middle}
 .key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
 .key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
 .key .k-eq .k-c{color:var(--muted)}
@@ -567,7 +567,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 </div>
 
 <div>
-  <h2>Four jobs, one tag each<span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <h2>Four jobs, one tag each <span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
   <div class="k-jobs">
     <div class="k-job">
       <span><span class="k-tag k-decide">DECIDE</span></span>
@@ -669,7 +669,7 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
   </div>
 </header>
 <div>
-<h2>Block finder<span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<h2>Block finder <span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
 <div class="k-finder"><div><table><tr><th>FRONT · INTERNAL KNOWLEDGE SEARCH</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Where a bad answer comes from <span class="lab">diagram</span></td><td>tracing one wrong answer to retrieval or generation</td></tr><tr><td>Readiness check</td><td>what internal search needs before the first source</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from question set to the next source</td></tr><tr><td>Source onboarding checklist</td><td>what to settle before a source is indexed</td></tr><tr><td>Search mode by question type</td><td>keyword, embeddings, hybrid, date filter or people directory</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · MEASURE THE SEARCH, THEN THE ANSWERS</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>How sure is a recall or acceptance number? <span class="lab">diagram</span></td><td>how many questions a trustworthy number needs</td></tr><tr><td>Recall@k</td><td>measuring retrieval on the question set</td></tr><tr><td>Margin of error</td><td>the uncertainty on any measured rate</td></tr><tr><td>Time saved</td><td>minutes saved a month from search</td></tr><tr><td>What the evidence says</td><td>hybrid search, reranking, context order</td></tr><tr><td>Measures and reporting</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>internal search misbehaves: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
 </div>
 <div class="k-two">
@@ -677,15 +677,15 @@ h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 <div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">black box</td><td>the first question for any wrong answer</td></tr><tr><td class="mono">blue boxes</td><td>retrieval problems</td></tr><tr><td class="mono">green boxes</td><td>generation problems</td></tr><tr><td class="mono">dashed purple box</td><td>the access rule that overrides every fix</td></tr><tr><td class="mono">blue line</td><td>margin of error by question-set size</td></tr><tr><td class="mono">orange point</td><td>the 50-question starting set</td></tr></table></div>
 </div>
 <div>
-<h2>Terms on this sheet<span class="k-tagline">3 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
+<h2>Terms on this sheet <span class="k-tagline">3 · ALSO SEE THE VOCABULARY ON SHEET 00</span></h2>
 <div class="k-syms k-terms"><div><b>BM25</b> a keyword ranking score: rare query terms count more, long documents are damped</div><div><b>rerank</b> re-score a short list of candidates with a slower, more accurate model</div><div><b>chunking</b> splitting documents into passages before indexing them</div></div>
 </div>
 <div>
-<h2>Starting assumptions on this sheet<span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
+<h2>Starting assumptions on this sheet <span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
 <div class="k-assume"><div><b>30/90 days and house rules</b> · Monthly</div><div><b>Time saved</b> · …t 0 minutes to find it today, t 1 minutes with search. Time t 0 on ten real questions</div><div><b>Measures and reporting</b> · Weekly and monthly cadences</div><div><b>In short</b> · …and the sample-size math hold. Embedding and reranking models improve every few months</div></div>
 </div>
 <div class="bottom">
-<h2>Sources<span class="k-tagline">2 · ONE LINE PER FACT OR BLOCK</span></h2>
+<h2>Sources <span class="k-tagline">2 · ONE LINE PER FACT OR BLOCK</span></h2>
 <div class="k-srcs"><div>Contextual embeddings cut top-20 retrieval failures (1 − recall@20) by…<a href="https://www.anthropic.com/news/contextual-retrieval">anthropic.com/news/contextual-retrieval</a></div><div>Models use relevant information best at the beginning or end of a long…<a href="https://arxiv.org/abs/2307.03172">arxiv.org/abs/2307.03172</a></div></div>
 </div>
 <footer class="foot">
