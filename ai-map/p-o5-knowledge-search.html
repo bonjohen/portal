@@ -63,7 +63,6 @@ b{font-weight:600}
 
 
 
-
 <!-- ================= FRONT ================= -->
 <section class="sheet">
 <style>
@@ -106,6 +105,7 @@ a.src{color:var(--muted)}
 .series span{font:6pt var(--mono)}
 .series .on{color:var(--signal-text);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+
 </style>
 
 <header class="mast">
@@ -213,7 +213,7 @@ a.src{color:var(--muted)}
         <tr><td>6 Next source</td><td>The miss log</td><td>Add the source that would have answered the most misses; repeat 3–5</td><td>Wider coverage, measured</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Source onboarding checklist<span class="jt k-rem">REMEMBER</span></h2>
+<h2 style="margin-top:7px">Source onboarding checklist<span class="jt k-rem">REMEMBER</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
       <tbody>
@@ -225,7 +225,7 @@ a.src{color:var(--muted)}
         <tr><td>Sensitive content</td><td>Personal or regulated data, and whether it may be indexed at all</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Search mode by question type<span class="jt k-decide">DECIDE</span></h2>
+<h2 style="margin-top:7px">Search mode by question type<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:32%"><col style="width:30%"><col style="width:38%"></colgroup>
       <thead><tr><th>QUESTION</th><th>SEARCH</th><th>EXAMPLE</th></tr></thead>
@@ -273,6 +273,7 @@ a.src{color:var(--muted)}
 .bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
 .bottom > div{font-size:7pt;line-height:1.28}
 .ts td:first-child{white-space:normal}
+
 </style>
 
 <header class="mast">
@@ -314,10 +315,10 @@ a.src{color:var(--muted)}
   <h2>Recall@k<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">recall@k = questions whose passage is in the top k ÷ all questions</div>
   <div class="eq">41 of 50 in the top 5 ⇒ <em>0.82</em>, ±0.11</div>
-  <h2 style="margin-top:5px">Margin of error<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Margin of error<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">± 1.96 · √( p(1 − p) / n )</div>
   <p>Normal approximation; p the measured rate, n questions. For ±m: n ≈ 1.96² · p(1 − p) / m².</p>
-  <h2 style="margin-top:5px">Time saved<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Time saved<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">S = Q · a · (t<sub>0</sub> − t<sub>1</sub>)</div>
   <p>Q questions a month, a share of answers used, t<sub>0</sub> minutes to find it today, t<sub>1</sub> minutes with search. Time t<sub>0</sub> on ten real questions <span class="sa">starting assumption</span>.</p>
 </div>
@@ -331,7 +332,7 @@ a.src{color:var(--muted)}
       <li>Models use a passage best at the start or end of a long context, and worse in the middle <a class="src" href="https://arxiv.org/abs/2307.03172">[Liu et al., 2023]</a>. Send fewer, better chunks.</li>
     </ul>
   </div>
-  <div>
+<div>
     <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
@@ -345,7 +346,7 @@ a.src{color:var(--muted)}
     </table>
     <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>.</p>
   </div>
-  <div>
+<div>
     <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
@@ -374,7 +375,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div class="dark">
+<div class="dark">
     <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">IN ONE LINE</div>
     <p style="margin:2px 0 4px"><i>Build the question set first, add sources one at a time with their permissions, and fix retrieval before answers.</i></p>

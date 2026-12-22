@@ -62,6 +62,7 @@ b{font-weight:600}
 
 
 
+
 <!-- ================= FRONT ================= -->
 <section class="sheet">
 <style>
@@ -104,6 +105,7 @@ a.src{color:var(--muted)}
 .series span{font:6pt var(--mono)}
 .series .on{color:var(--signal-text);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+
 </style>
 
 <header class="mast">
@@ -212,7 +214,7 @@ a.src{color:var(--muted)}
         <tr><td>6 Release</td><td>All gates passed</td><td>Widen the flag; pin the model; keep a fallback</td><td>Feature live, swap path ready</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Pricing models for an AI feature<span class="jt k-decide">DECIDE</span></h2>
+<h2 style="margin-top:7px">Pricing models for an AI feature<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
       <thead><tr><th>MODEL</th><th>FITS WHEN</th><th>WATCH</th></tr></thead>
@@ -223,7 +225,7 @@ a.src{color:var(--muted)}
         <tr><td>Customer's own key</td><td>Enterprise buyers with their own vendor terms</td><td>Support load; you lose the cost view</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Tenant isolation checklist<span class="jt k-rem">REMEMBER</span></h2>
+<h2 style="margin-top:7px">Tenant isolation checklist<span class="jt k-rem">REMEMBER</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
       <tbody>
@@ -270,6 +272,7 @@ a.src{color:var(--muted)}
 .bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
 .bottom > div{font-size:7pt;line-height:1.28}
 .ts td:first-child{white-space:normal}
+
 </style>
 
 <header class="mast">
@@ -315,7 +318,7 @@ a.src{color:var(--muted)}
   <div class="eq">c<sub>p</sub> = c<sub>50</sub> · e<sup>σ·z<sub>p</sub></sup>&nbsp;&nbsp;z<sub>95</sub> = 1.645</div>
   <p>c<sub>50</sub> median cost per user, σ spread of log cost (fit it from your meter), z<sub>p</sub> the normal quantile <a class="src" href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm">[NIST, lognormal]</a>.</p>
   <div class="eq">1 · e<sup>1.645</sup> = <em>5.18 u</em>; mean = e<sup>σ²/2</sup> = 1.65 u</div>
-  <h2 style="margin-top:5px">Who sits above the allowance A<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Who sits above the allowance A<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">users: 1 − Φ(ln(A/c<sub>50</sub>)/σ) = <em>8.3%</em><br>their cost: Φ(σ − ln(A/c<sub>50</sub>)/σ) = <em>35%</em></div>
   <p>c<sub>50</sub> = 1 u, σ = 1, A = 4 u <span class="sa">starting assumption</span>. Units, not prices: price them with <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>.</p>
 </div>
@@ -330,7 +333,7 @@ a.src{color:var(--muted)}
       <li>Watch canary and control separately: a 20% error rate in a 5% canary shows as about 1% overall <a class="src" href="https://sre.google/workbook/canarying-releases/">[Google SRE workbook]</a>.</li>
     </ul>
   </div>
-  <div>
+<div>
     <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
@@ -344,7 +347,7 @@ a.src{color:var(--muted)}
     </table>
     <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>.</p>
   </div>
-  <div>
+<div>
     <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
@@ -373,7 +376,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div class="dark">
+<div class="dark">
     <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">IN ONE LINE</div>
     <p style="margin:2px 0 4px"><i>Ship each AI feature behind a flag with an eval set, meter cost per user, and price from the heavy tail.</i></p>

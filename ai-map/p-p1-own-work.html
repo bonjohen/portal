@@ -61,6 +61,8 @@ b{font-weight:600}
 
 
 
+
+
 <!-- ================= FRONT ================= -->
 <section class="sheet">
 <style>
@@ -103,6 +105,7 @@ a.src{color:var(--muted)}
 .series span{font:6pt var(--mono)}
 .series .on{color:var(--signal-text);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+
 </style>
 
 <header class="mast">
@@ -180,7 +183,7 @@ a.src{color:var(--muted)}
         <tr><td>6 Measure</td><td>The run log</td><td>Weekly: minutes saved, cost per accepted output, errors</td><td>Keep it, fix it or drop it</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Keep it in chat, or make it a pipeline?<span class="jt k-decide">DECIDE</span></h2>
+<h2 style="margin-top:7px">Keep it in chat, or make it a pipeline?<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
       <thead><tr><th>QUESTION</th><th>YES</th><th>NO</th></tr></thead>
@@ -192,7 +195,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
     <p style="margin-top:3px">Subscription or API for each: <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>, "Where to run it".</p>
-    <h2 style="margin-top:7px">Task card: one per pipeline<span class="jt k-rem">REMEMBER</span></h2>
+<h2 style="margin-top:7px">Task card: one per pipeline<span class="jt k-rem">REMEMBER</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:22%"><col style="width:78%"></colgroup>
       <tbody>
@@ -241,6 +244,7 @@ a.src{color:var(--muted)}
 .bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
 .bottom > div{font-size:7pt;line-height:1.28}
 .ts td:first-child{white-space:normal}
+
 </style>
 
 <header class="mast">
@@ -282,7 +286,7 @@ a.src{color:var(--muted)}
   <p>B build hours, f runs a week, m<sub>0</sub> minutes by hand, m<sub>1</sub> minutes with the pipeline, your review included.</p>
   <div class="eq">60·6 / (10·(15 − 3)) = <em>3 weeks</em></div>
   <p>Example values <span class="sa">starting assumption</span>. If m<sub>1</sub> creeps to 12, W* is 12 weeks: m<sub>1</sub> matters more than B.</p>
-  <h2 style="margin-top:5px">Monthly budget<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Monthly budget<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">budget ≥ runs a month · cost per run · 1.5</div>
   <p>The 1.5 covers retries and reruns <span class="sa">starting assumption</span>. Cost per run from your log; set the cap on the API key (<a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: budgeting a pipeline).</p>
 </div>
@@ -298,7 +302,7 @@ a.src{color:var(--muted)}
       <li>Compare against the week you timed by hand.</li>
     </ul>
   </div>
-  <div>
+<div>
     <h2>Measures<span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>MEASURE</th><th>HOW</th></tr></thead>
@@ -310,7 +314,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div>
+<div>
     <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>SKILL</th><th>IF YOU LACK IT</th></tr></thead>
@@ -339,7 +343,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div class="dark">
+<div class="dark">
     <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">IN ONE LINE</div>
     <p style="margin:2px 0 4px"><i>Time a task, script it with one model call, keep a check set, and let the log say whether it paid.</i></p>

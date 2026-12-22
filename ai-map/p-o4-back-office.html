@@ -59,6 +59,10 @@ b{font-weight:600}
 <div class="wrap" id="wrap">
 
 
+
+
+
+
 <!-- ================= FRONT ================= -->
 <section class="sheet">
 <style>
@@ -89,7 +93,6 @@ a.src{color:var(--muted)}
 .dark .sa{color:#9A9EA5}
 .lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
 .lower > div{font-size:7pt;line-height:1.28}
-.lay td:nth-child(3){white-space:nowrap}
 .dark{background:var(--ink);color:var(--paper);padding:8px 9px}
 .dark h2{color:var(--paper)}
 .dark .lab{color:#9A9EA5}
@@ -102,6 +105,8 @@ a.src{color:var(--muted)}
 .series span{font:6pt var(--mono)}
 .series .on{color:var(--signal-text);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+
+.lay td:nth-child(3){white-space:nowrap}
 </style>
 
 <header class="mast">
@@ -241,7 +246,7 @@ a.src{color:var(--muted)}
         <tr><td>Business</td><td>Minutes and cost per case, turnaround, rework. Agree the switch-over rule first.</td><td><span class="dot" style="background:#14161A"></span>process owner</td><td>One number the owner already tracks moves</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
+<h2 style="margin-top:7px">Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:11%"><col style="width:22%"><col style="width:37%"><col style="width:30%"></colgroup>
       <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
@@ -253,7 +258,7 @@ a.src{color:var(--muted)}
         <tr><td>5 Switch</td><td>Shadow results</td><td>Move one case type at a time, highest volume first</td><td>Case types live, each with a rollback rule</td></tr>
       </tbody>
     </table>
-    <h2 style="margin-top:7px">Switch-over and rollback, per case type<span class="jt k-decide">DECIDE</span></h2>
+<h2 style="margin-top:7px">Switch-over and rollback, per case type<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:22%"><col style="width:78%"></colgroup>
       <tbody>
@@ -295,11 +300,12 @@ a.src{color:var(--muted)}
 .route svg{display:block;width:100%;height:auto}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
 .cols3 > div{font-size:6.9pt;line-height:1.28}
-.m td{font-family:var(--mono);white-space:nowrap}
-.m td:last-child{font-family:var(--sans);white-space:normal}
 .bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
 .bottom > div{font-size:7pt;line-height:1.28}
 .ts td:first-child{white-space:normal}
+
+.m td{font-family:var(--mono);white-space:nowrap}
+.m td:last-child{font-family:var(--sans);white-space:normal}
 </style>
 
 <header class="mast">
@@ -350,9 +356,9 @@ a.src{color:var(--muted)}
   <p>e exception rate, m<sub>x</sub> minutes per exception (the hard cases, so above m<sub>0</sub>), s spot-check share of posted cases, m<sub>s</sub> minutes per spot check.</p>
   <p>Example values: m<sub>0</sub> = 6, m<sub>x</sub> = 10, m<sub>s</sub> = 1 minute, e = 0.15, s = 0.05 <span class="sa">starting assumption</span>.</p>
   <div class="eq">0.15·10 + 0.85·0.05·1<br>= 1.5 + 0.0425 ≈ <em>1.54 min</em></div>
-  <h2 style="margin-top:5px">Break-even exception rate<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Break-even exception rate<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">e* = (m<sub>0</sub> − s·m<sub>s</sub>)<br>&nbsp;&nbsp;&nbsp;/ (m<sub>x</sub> − s·m<sub>s</sub>)<br>= 5.95 / 9.95 ≈ <em>0.60</em></div>
-  <h2 style="margin-top:5px">Cost per case<span class="jt k-calc">CALCULATE</span></h2>
+<h2 style="margin-top:5px">Cost per case<span class="jt k-calc">CALCULATE</span></h2>
   <div class="eq">C = m·k + c<sub>m</sub> + c<sub>run</sub></div>
   <p>k loaded cost of a minute of staff time, c<sub>m</sub> model cost per case (<a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: the full cost of one call), c<sub>run</sub> queue and hosting. Compare c<sub>m</sub> with k before tuning the model; check current pricing.</p>
 </div>
@@ -373,7 +379,7 @@ a.src{color:var(--muted)}
     </table>
     <p style="margin-top:3px">Same m<sub>x</sub>, s and m<sub>s</sub> as the example. Switch line at e = 0.30 <span class="sa">starting assumption</span>; set your own before the shadow run.</p>
   </div>
-  <div>
+<div>
     <h2>Measures and reporting<span class="jt k-rem">REMEMBER</span></h2>
     <table>
       <thead><tr><th>MEASURE</th><th>WHO SEES IT</th></tr></thead>
@@ -387,7 +393,7 @@ a.src{color:var(--muted)}
     </table>
     <p style="margin-top:3px">Weekly and monthly cadences <span class="sa">starting assumption</span>. Log every run (<a class="xref" href="03-ai-operations.html">AI operations (03)</a>).</p>
   </div>
-  <div>
+<div>
     <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
     <table>
       <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
@@ -416,7 +422,7 @@ a.src{color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div class="dark">
+<div class="dark">
     <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
     <div class="lab">IN ONE LINE</div>
     <p style="margin:2px 0 4px"><i>Move routine cases to a pipeline one case type at a time, and give people better tools for the rest.</i></p>
