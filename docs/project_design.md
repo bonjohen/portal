@@ -74,9 +74,7 @@ Navigation items (current):
 
 Home
 
-Portfolio (/portfolio/)
-
-Projects
+Projects (the old Portfolio page, /portfolio/, redirects here)
 
 Process (How I Build)
 
@@ -352,6 +350,14 @@ Required links:
 
 - Live site: https://hax.johnboen.com/
 - Repository: https://github.com/bonjohen/hax
+
+### 9.16 Model Analysis
+
+Four years of frontier model releases and their benchmark scores, served from this repo at `/model-analysis/`. A card under More projects (moved from the old Portfolio page when Portfolio and Projects were merged, 2026-12-21).
+
+Required links:
+
+- Live site: https://johnboen.com/model-analysis/
 
 ## 10. Functional Requirements
 

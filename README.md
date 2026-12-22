@@ -45,7 +45,7 @@ On the page, five are featured first (Builder's Map, Playbooks, Certification, L
 ## Site Features
 
 - Dark, technical aesthetic with responsive layout (mobile, tablet, desktop)
-- Fixed navigation (Home, Portfolio, Projects, Process, About, GitHub) with smooth scroll and mobile hamburger menu
+- Fixed navigation (Home, Projects, Process, About, GitHub) with smooth scroll and mobile hamburger menu
 - Project cards with technology tags, motivation lines, freshness dates, and expandable detail panels (architecture, tech stack, lessons learned)
 - "Recent Lessons" list of the latest ten lessons harvested from Lessons Hub
 - "How I Build" section covering AI-assisted development, agentic workflows, structured pipelines, and local model infrastructure
@@ -66,8 +66,8 @@ ai-map/                 The Builder's Map of AI (8 sheets, assets/, pdf/). Gener
 inks-berry/             Inks&Berry shop (source: inks-berry repo)
 lorekiln/               LoreKiln tour and player
 aml-trial/              AML Trial Watch
-portfolio/              Portfolio page (nav link)
-model-analysis/         Model analysis page and data (linked from Portfolio)
+portfolio/              Redirect to /#projects (merged into Projects)
+model-analysis/         Model analysis page and data (More projects card)
 ten-day-diff/           The Ten-Day Diff news brief (episodes, scripts, tools; not linked from the homepage)
 docs/
   project_design.md     Authoritative design document (content, URLs, visual direction)

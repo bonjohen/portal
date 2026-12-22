@@ -26,11 +26,11 @@ Single-page layout with these sections in order (ids in parentheses):
 6. **About** (`about`)
 7. **Footer** — GitHub and LinkedIn links, AI transparency note, copyright
 
-Navigation: Home, Portfolio (`/portfolio/`), Projects, Process, About, GitHub.
+Navigation: Home, Projects, Process, About, GitHub. `/portfolio/` was merged into Projects (Model Analysis is a More projects card) and now redirects to `/#projects`.
 
 ## Sub-sites served from this repo
 
-`ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `portfolio/`, `model-analysis/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
+`ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `model-analysis/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
 
 ## Project Card Data
 
