@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook O6: Customer support and service · AI role reference</title>
+<!-- OG:START -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Builder&#x27;s Map of AI">
+<meta property="og:title" content="Playbook O6: Customer support and service · AI role reference">
+<meta property="og:description" content="For a support team with ticket volume and a knowledge base. Triage every ticket, draft replies that agents edit and send, and let a ticket type auto-reply only once its edit rate proves it.">
+<meta property="og:url" content="https://johnboen.com/ai-map/p-o6-customer-support.html">
+<meta property="og:image" content="https://johnboen.com/ai-map/og/p-o6-customer-support.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://johnboen.com/ai-map/og/p-o6-customer-support.png">
+<!-- OG:END -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/600.css">
+<style>
+/* Signal brand tokens (C:\Projects\JohnBoen\css\tokens.css) + category colors for the reference series. Print is always light. */
+:root{
+  --paper:#F4F1EA; --raised:#FBF9F4; --ink:#14161A; --muted:#62666D; --rule:#D9D4C7;
+  --signal:#E0531F; --signal-text:#C2410C;
+  --ds:#3F6585; --aie:#5E7036; --fde:#2E6B66; --gtm:#A07A22; --ops:#74506B; --lab:#8A8D93;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist Sans","Geist",system-ui,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d8d4ca}
+body{font:7.1pt/1.3 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;background:var(--paper);margin:0 auto 24px;padding:.38in .4in .32in;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+h3{font:600 8.2pt/1.2 var(--sans)}
+.lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+p{margin-bottom:3px}
+b{font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono)}
+.sig{color:var(--signal-text)}
+@page{size:letter;margin:0}
+@media print{html{background:none}.sheet{margin:0;break-after:page}.wrap{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.series a{font:6pt var(--mono);color:inherit;text-decoration:none}.series a.on{color:var(--signal-text);font-weight:600}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/screen.css">
+</head>
+<body>
+<script>(function(){var r=document.documentElement,n=matchMedia("(max-width:820px)").matches,p=null;try{p=localStorage.getItem("ai-map-rail")}catch(e){}var o=!n&&p!=="closed";r.classList.add(o?"rail-open":"rail-closed");if(n)r.classList.add("rail-overlay")})()</script>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o1-small-business.html" class="pb"><b>O1</b>Small business</a><a href="p-o2-mid-size.html" class="pb"><b>O2</b>Mid-size capability</a><a href="p-o3-regulated.html" class="pb"><b>O3</b>Regulated organization</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a><a href="p-o5-knowledge-search.html" class="pb"><b>O5</b>Knowledge search</a><a href="p-o6-customer-support.html" class="pb" aria-current="page"><b>O6</b>Customer support</a><a href="p-p1-own-work.html" class="pb"><b>P1</b>Your own work</a><a href="p-v1-product-features.html" class="pb"><b>V1</b>AI in your product</a><span class="sgrp">Lenses</span><a href="lens.html" class="ln"><b>L</b>Lenses</a></span><span class="tools"><a href="#key" class="keyb" aria-label="Key to this sheet" title="Key"><b>KEY</b>Key to this sheet</a><button id="print" type="button" aria-label="Print this sheet" title="Print">Print</button><a href="pdf/p-o6-customer-support.pdf" class="pdf" aria-label="PDF of this sheet" title="PDF">PDF</a></span></nav>
+<p class="hint">Tap any section to read it. PDF prints the full sheet.</p>
+<div class="wrap" id="wrap">
+
+
+
+
+
+
+<!-- ================= FRONT ================= -->
+<section class="sheet">
+<style>
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.3in}
+.mast .meta{text-align:right}
+.mast svg{display:block;margin:0 0 4px auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.hero svg{display:block;width:100%;height:auto}
+.hpanel{border-left:1px solid var(--rule);padding:6px 8px;font-size:6.8pt;line-height:1.25}
+.hpanel h2{margin-bottom:2px}
+.rq{list-style:none;counter-reset:q}
+.rq li{counter-increment:q;display:grid;grid-template-columns:11px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.rq li::before{content:counter(q);font:600 6.8pt var(--mono);color:var(--signal-text)}
+.rq .no{color:var(--muted)}
+.rq .no b{color:var(--ink)}
+.eq{font:7.2pt/1.38 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.eq em{font-style:normal;color:var(--signal-text)}
+table{border-collapse:collapse;width:100%}
+table{font-size:6.7pt;line-height:1.24}th,td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+th{font:600 6.2pt var(--mono);color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.tl{list-style:none}
+.tl li{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.tl li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--ink)}
+.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+a.src{color:var(--muted)}
+.dark .sa{color:#9A9EA5}
+.lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.lower > div{font-size:7pt;line-height:1.28}
+.dark{background:var(--ink);color:var(--paper);padding:8px 9px}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#9A9EA5}
+.dark ul{list-style:none;margin:3px 0 5px}
+.dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.dark a.xref{color:#FF8A57}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px}
+.series{display:flex;gap:8px;flex-wrap:wrap}
+.series span{font:6pt var(--mono)}
+.series .on{color:var(--signal-text);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O6 · customer support</div>
+    <h1>Customer support and service</h1>
+    <div class="sub">For a support team with ticket volume and a knowledge base. Triage every ticket, draft replies that agents edit and send, and let a ticket type auto-reply only once its edit rate proves it.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+<svg role="img" aria-label="A ticket's three lanes: every ticket is triaged by a small model for type, urgency and language. Most go to the middle lane, a drafted reply that an agent edits and sends. A narrow lane, only for ticket types whose drafts are rarely edited, auto-replies with spot checks. Angry, legal, account-change and low-confidence tickets go straight to a person with no draft. Agents' edits and escalations feed the check set, which decides when a type may move lanes." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <defs><marker id="o6a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker>
+  <marker id="o6o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E0531F"/></marker></defs>
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">A ticket's three lanes</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Triage every ticket; draft most; auto-reply only the narrow types that the edit rate has cleared.</text>
+  <g font-size="7" fill="#14161A">
+    <rect x="10" y="118" width="74" height="40" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="18" y="134" font-weight="600">Ticket</text><text x="18" y="146" font-size="6.6" fill="#62666D">mail, chat, form</text>
+    <rect x="104" y="108" width="104" height="60" fill="#FBF9F4" stroke="#14161A"/>
+    <text x="112" y="123" font-weight="600">Triage</text>
+    <text x="112" y="135" font-size="6.6">small model: type,</text><text x="112" y="145" font-size="6.6">urgency, language,</text><text x="112" y="155" font-size="6.6">confidence</text>
+  </g>
+  <line x1="84" y1="138" x2="102" y2="138" stroke="#14161A" marker-end="url(#o6a)"/>
+  <g fill="none" stroke-width="1.2">
+    <path d="M208 120 C 228 120, 228 66, 248 66" stroke="#14161A" marker-end="url(#o6a)"/>
+    <path d="M208 138 L 246 138" stroke="#E0531F" stroke-width="2" marker-end="url(#o6o)"/>
+    <path d="M208 156 C 228 156, 228 210, 248 210" stroke="#14161A" marker-end="url(#o6a)"/>
+  </g>
+  <g font-size="7" fill="#14161A">
+    <rect x="250" y="42" width="260" height="50" fill="#E3E8D8" stroke="#5E7036"/>
+    <text x="258" y="56" font-weight="600">Auto-reply, then spot-check</text><text x="500" y="56" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">NARROW</text>
+    <text x="258" y="68" font-size="6.6">Only types whose drafts are rarely edited: order status, password</text>
+    <text x="258" y="78" font-size="6.6">reset. A person reads a sample of each day's replies.</text>
+    <rect x="250" y="110" width="260" height="56" fill="#FBF9F4" stroke="#E0531F" stroke-width="1.6"/>
+    <text x="258" y="124" font-weight="600" fill="#C2410C">Draft for an agent</text><text x="500" y="124" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">MOST</text>
+    <text x="258" y="136" font-size="6.6">A larger model drafts from the knowledge base and the customer's</text>
+    <text x="258" y="146" font-size="6.6">history; the agent edits and sends. The edit is the measurement.</text>
+    <text x="258" y="158" font-size="6.6" fill="#62666D">Start here: it saves minutes and can't send a wrong answer alone.</text>
+    <rect x="250" y="184" width="260" height="50" fill="#F1ECE0" stroke="#8A8D93"/>
+    <text x="258" y="198" font-weight="600">Straight to a person, no draft</text><text x="500" y="198" text-anchor="end" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D">ALWAYS</text>
+    <text x="258" y="210" font-size="6.6">Angry or vulnerable customers, legal threats, refunds over a limit,</text>
+    <text x="258" y="220" font-size="6.6">account changes, and any ticket triage isn't sure of.</text>
+  </g>
+  <path d="M380 236 L 380 252 L 156 252 L 156 172" fill="none" stroke="#8A8D93" stroke-dasharray="3 2" marker-end="url(#o6a)"/>
+  <text x="164" y="248" font-size="6.6" fill="#62666D">edits and escalations feed the check set; it decides when a type moves lanes</text>
+  <text x="10" y="276" font-size="6.6" font-weight="600" fill="#14161A">What a bot tells a customer binds the company.</text>
+  <text x="10" y="286" font-size="6.6" fill="#62666D">A tribunal held an airline to a refund rule its chatbot made up [Moffatt v. Air Canada, 2024]. Auto-replies quote policy, never invent it.</text>
+</svg>
+<div class="hpanel">
+  <h2>Readiness check<span class="jt k-decide">DECIDE</span></h2>
+  <p>One question per layer, for a support team. A <b>no</b> is the first piece of work.</p>
+  <ol class="rq">
+    <li><span><b>Data.</b> Is the knowledge base current, with an owner for each article? <span class="no">No: <b>fix the top 20 articles first.</b> Drafts repeat what it says.</span></span></li>
+    <li><span><b>Models.</b> Do the vendor's terms allow customer messages and account data? <span class="no">No: <b>settle them</b> (<a class="xref" href="06-trust.html">Trust (06)</a>).</span></span></li>
+    <li><span><b>Systems.</b> Can a tool read order and account data, read-only? <span class="no">No: <b>draft only what needs no account facts.</b></span></span></li>
+    <li><span><b>Operations.</b> Is there a fallback when the model is slow or down? <span class="no">No: <b>tickets go to the normal queue, undrafted.</b></span></span></li>
+    <li><span><b>Business.</b> Do you know handling minutes and first-response time by ticket type? <span class="no">No: <b>pull them from the help desk first.</b></span></span></li>
+  </ol>
+  <div class="lab" style="margin:5px 0 2px">WHO THIS IS FOR</div>
+  <p>A support team with a help desk, ticket volume and a knowledge base. Drafting from internal documents shares its retrieval with playbook O5.</p>
+</div>
+</div>
+
+<div class="lower">
+  <div>
+    <h2>Steps: inputs, process, outputs<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:13%"><col style="width:24%"><col style="width:37%"><col style="width:26%"></colgroup>
+      <thead><tr><th>STEP</th><th>INPUTS</th><th>PROCESS</th><th>OUTPUTS</th></tr></thead>
+      <tbody>
+        <tr><td>1 Baseline</td><td>Help desk data</td><td>Handling minutes, first-response time and satisfaction by ticket type</td><td>Baseline by type</td></tr>
+        <tr><td>2 Triage</td><td>500 labelled past tickets <span class="sa">starting assumption</span></td><td>Classify type, urgency, sentiment; check accuracy against the labels</td><td>Triage live, routing only</td></tr>
+        <tr><td>3 Draft</td><td>Knowledge base, account tools</td><td>Drafts for the top ticket types; agents edit and send</td><td>Edit rate by type</td></tr>
+        <tr><td>4 Learn</td><td>Agents' edits</td><td>Turn frequent edits into article fixes and check-set cases</td><td>Better drafts, a growing check set</td></tr>
+        <tr><td>5 Narrow auto</td><td>Types with the bound under the line</td><td>Auto-reply with a daily sample read by a person</td><td>A few types automated</td></tr>
+        <tr><td>6 Review</td><td>Weekly figures</td><td>Edit rate, escalations and satisfaction by type; move types between lanes</td><td>Lanes kept honest</td></tr>
+      </tbody>
+    </table>
+<h2 style="margin-top:7px">What triage returns<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+      <thead><tr><th>FIELD</th><th>VALUES</th><th>USED FOR</th></tr></thead>
+      <tbody>
+        <tr><td>Type</td><td>One of your ticket types, or "other"</td><td>The lane, and which drafts to write</td></tr>
+        <tr><td>Urgency</td><td>Outage, deadline, routine</td><td>Queue order and response targets</td></tr>
+        <tr><td>Language</td><td>Detected language</td><td>Routing to agents who read it</td></tr>
+        <tr><td>Sentiment</td><td>Angry, distressed or neutral</td><td>Angry or distressed: a person, no draft</td></tr>
+        <tr><td>Confidence</td><td>The type's score, checked in code</td><td>Below the cut: a person decides</td></tr>
+      </tbody>
+    </table>
+<h2 style="margin-top:7px">Draft rules<span class="jt k-rem">REMEMBER</span></h2>
+    <table class="stp" style="table-layout:fixed">
+      <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+      <tbody>
+        <tr><td>Policy</td><td>Quote the knowledge-base article and link it; never paraphrase a refund or a price</td></tr>
+        <tr><td>Promises</td><td>No credit, refund or date the policy doesn't give; the agent decides those</td></tr>
+        <tr><td>Account facts</td><td>Read by a tool from the order or account system, never guessed</td></tr>
+        <tr><td>Missing facts</td><td>Ask the customer for them; don't fill the gap</td></tr>
+        <tr><td>Disclosure</td><td>Say an automated reply is automated, where the law or your policy asks (<a class="xref" href="06-trust.html">06</a>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dark">
+    <h2>30/90 days and house rules<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab" style="margin-top:3px">FIRST 30 DAYS</div>
+    <p style="margin:2px 0 4px">Baseline by type; triage live for routing; drafts on for one ticket type.</p>
+    <div class="lab">FIRST 90 DAYS</div>
+    <p style="margin:2px 0 4px">Drafts for the top ticket types; edit rate tracked weekly; auto-reply only where the bound allows.</p>
+    <div class="lab">THEN REVISIT</div>
+    <p style="margin-top:2px">Weekly <span class="sa">starting assumption</span>: edit rate and escalations by type. After a model or knowledge-base change: rerun the check set.</p>
+    <div class="lab" style="margin-top:5px">HOUSE RULES</div>
+    <ul>
+      <li><span class="hr">Rule:</span> draft before you automate.</li>
+      <li><span class="hr">Rule:</span> auto-reply only when the edit rate's upper bound is under the line.</li>
+      <li><span class="hr">Rule:</span> angry, legal and account-change tickets go to a person.</li>
+      <li><span class="hr">Rule:</span> quote policy, never paraphrase it.</li>
+      <li><span class="hr">Rule:</span> fix the article, not the prompt.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o1-small-business.html">Playbook O1</a><a href="p-o2-mid-size.html">Playbook O2</a><a href="p-o3-regulated.html">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-o5-knowledge-search.html">Playbook O5</a><a href="p-o6-customer-support.html" class="on">Playbook O6</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">front</div>
+</footer>
+</section>
+
+<!-- ================= BACK ================= -->
+<section class="sheet">
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.route svg{display:block;width:100%;height:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.cols3 > div{font-size:6.9pt;line-height:1.28}
+.bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.bottom > div{font-size:7pt;line-height:1.28}
+.ts td:first-child{white-space:normal}
+
+</style>
+
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O6 · customer support, back</div>
+    <h1>When a draft may send itself</h1>
+    <div class="sub">Measure how often agents change drafts, put a bound on that rate before any ticket type auto-replies, and count the agent hours drafts save.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+
+<div class="route">
+<svg role="img" aria-label="Edit rate by ticket type, with its 95% upper bound, against a 5% line for auto-reply: order status at 2% on 400 drafts, upper bound 3.4%, may auto-reply; password reset at 3% on 150 drafts has an upper bound of 5.7%, so it needs more drafts first; shipping changes at 7%, refund questions at 12%, billing disputes at 28% and bug reports at 41% stay as drafts or go to a person." viewBox="0 0 520 280" font-family="Geist Sans, Geist, system-ui, sans-serif">
+  <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Which ticket types may auto-reply?</text>
+  <text x="10" y="27" font-size="7.2" fill="#62666D">Share of drafts agents changed in substance, by type, with the 95% upper bound. Auto-reply only when the bound is under the line.</text>
+  <rect x="170" y="42" width="33.0" height="160" fill="#E3E8D8"/>
+  <text x="162" y="57" font-size="6.8" fill="#14161A" text-anchor="end">Order status</text>
+  <text x="162" y="66" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">400 drafts</text>
+  <rect x="170" y="50" width="13.2" height="12" fill="#E0531F"/>
+  <line x1="183.2" y1="56" x2="192.3" y2="56" stroke="#14161A"/><line x1="192.3" y1="52" x2="192.3" y2="60" stroke="#14161A"/>
+  <text x="197.3" y="59" font-size="6.6" fill="#C2410C" font-weight="600">2%, up to 3.4% · may auto-reply</text>
+  <text x="162" y="83" font-size="6.8" fill="#14161A" text-anchor="end">Password reset</text>
+  <text x="162" y="92" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">150 drafts</text>
+  <rect x="170" y="76" width="19.8" height="12" fill="#5E7036"/>
+  <line x1="189.8" y1="82" x2="207.8" y2="82" stroke="#14161A"/><line x1="207.8" y1="78" x2="207.8" y2="86" stroke="#14161A"/>
+  <text x="212.8" y="85" font-size="6.6" fill="#14161A" font-weight="600">3%, up to 5.7% · needs more drafts first</text>
+  <text x="162" y="109" font-size="6.8" fill="#14161A" text-anchor="end">Shipping address change</text>
+  <text x="162" y="118" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">300 drafts</text>
+  <rect x="170" y="102" width="46.2" height="12" fill="#8A8D93"/>
+  <line x1="216.2" y1="108" x2="235.3" y2="108" stroke="#14161A"/><line x1="235.3" y1="104" x2="235.3" y2="112" stroke="#14161A"/>
+  <text x="240.3" y="111" font-size="6.6" fill="#14161A">7%, up to 9.9%</text>
+  <text x="162" y="135" font-size="6.8" fill="#14161A" text-anchor="end">Refund policy question</text>
+  <text x="162" y="144" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">250 drafts</text>
+  <rect x="170" y="128" width="79.2" height="12" fill="#8A8D93"/>
+  <line x1="249.2" y1="134" x2="275.8" y2="134" stroke="#14161A"/><line x1="275.8" y1="130" x2="275.8" y2="138" stroke="#14161A"/>
+  <text x="280.8" y="137" font-size="6.6" fill="#14161A">12%, up to 16.0%</text>
+  <text x="162" y="161" font-size="6.8" fill="#14161A" text-anchor="end">Billing dispute</text>
+  <text x="162" y="170" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">120 drafts</text>
+  <rect x="170" y="154" width="184.8" height="12" fill="#8A8D93"/>
+  <line x1="354.8" y1="160" x2="407.8" y2="160" stroke="#14161A"/><line x1="407.8" y1="156" x2="407.8" y2="164" stroke="#14161A"/>
+  <text x="176" y="163" font-size="6.6" fill="#FBF9F4" font-weight="600">28%, up to 36.0%</text>
+  <text x="162" y="187" font-size="6.8" fill="#14161A" text-anchor="end">Bug report</text>
+  <text x="162" y="196" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="end">200 drafts</text>
+  <rect x="170" y="180" width="270.6" height="12" fill="#8A8D93"/>
+  <line x1="440.6" y1="186" x2="485.6" y2="186" stroke="#14161A"/><line x1="485.6" y1="182" x2="485.6" y2="190" stroke="#14161A"/>
+  <text x="176" y="189" font-size="6.6" fill="#FBF9F4" font-weight="600">41%, up to 47.8%</text>
+  <line x1="170" y1="206" x2="500" y2="206" stroke="#14161A"/>
+  <text x="170.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">0%</text>
+  <text x="236.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">10%</text>
+  <text x="302.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">20%</text>
+  <text x="368.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">30%</text>
+  <text x="434.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">40%</text>
+  <text x="500.0" y="216" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">50%</text>
+  <line x1="203.0" y1="40" x2="203.0" y2="206" stroke="#E0531F" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="206.0" y="38" font-size="6.6" fill="#C2410C">5% line: a starting assumption; set your own</text>
+  <text x="335" y="228" font-family="Geist Mono, monospace" font-size="6.4" fill="#62666D" text-anchor="middle">share of drafts edited in substance</text>
+  <text x="10" y="246" font-size="6.6" fill="#14161A" font-weight="600">Below the line on its own is not enough:</text>
+  <text x="10" y="256" font-size="6.6" fill="#62666D">password reset looks fine at 3%, but 150 drafts can't rule out 5.7%. Keep drafting until the bound clears the line.</text>
+  <text x="10" y="276" font-size="6.4" fill="#62666D">Rates and counts are a worked example. Count only substantive edits, not typo fixes or greetings.</text>
+</svg>
+<div class="hpanel">
+  <h2>Edit rate and its bound<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">e = drafts edited in substance / drafts sent</div>
+  <div class="eq">upper = e + 1.96·√( e(1 − e) / n )</div>
+  <div class="eq">order status: 8 / 400 = 0.02 ⇒ upper <em>0.034</em> &lt; 0.05</div>
+  <p>Normal approximation. With no edits at all in n drafts, use the rule of three: the bound is 3/n (<a class="xref" href="p-o3-regulated.html">playbook O3</a>).</p>
+<h2 style="margin-top:5px">Agent hours saved<span class="jt k-calc">CALCULATE</span></h2>
+  <div class="eq">H = T · d · (m<sub>0</sub> − m<sub>1</sub>) / 60</div>
+  <div class="eq">6,000 · 0.6 · (8 − 5) / 60 = <em>180 h a month</em></div>
+  <p>T tickets a month, d share drafted, m<sub>0</sub> and m<sub>1</sub> handling minutes without and with a draft, from the help desk's own timings. Say before launch where the hours go: backlog, response time or headcount.</p>
+</div>
+</div>
+
+<div class="cols3">
+  <div>
+    <h2>What the evidence says<span class="jt k-rem">REMEMBER</span></h2>
+    <ul class="tl">
+      <li>Agents with an AI assistant resolved 14% more issues an hour, the newest 34% more, with little gain for the most experienced <a class="src" href="https://www.nber.org/papers/w31161">[NBER w31161]</a>. Drafts help most where staff turn over.</li>
+      <li>A tribunal held an airline liable for a refund rule its website chatbot gave a customer, rejecting the defence that the bot was responsible for itself <a class="src" href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">[Moffatt v. Air Canada, 2024]</a>.</li>
+    </ul>
+  </div>
+<div>
+    <h2>Measures<span class="jt k-rem">REMEMBER</span></h2>
+    <table>
+      <thead><tr><th>MEASURE</th><th>WHO, HOW OFTEN</th></tr></thead>
+      <tbody>
+        <tr><td>First response, by type</td><td>support lead, daily</td></tr>
+        <tr><td>Edit rate, by type</td><td>support lead, weekly</td></tr>
+        <tr><td>Escalations and reopens</td><td>support lead, weekly</td></tr>
+        <tr><td>Satisfaction: drafted or not</td><td>support lead, monthly</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:3px">Cadences <span class="sa">starting assumption</span>.</p>
+  </div>
+<div>
+    <h2>Skills<span class="jt k-decide">DECIDE</span></h2>
+    <table>
+      <thead><tr><th>ROLE</th><th>OWNS</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#5E7036"></span>AI engineering</td><td>Triage, drafting, account tools, the check set</td></tr>
+        <tr><td><span class="dot" style="background:#14161A"></span>Support lead</td><td>Quality: the lanes, the line, the daily sample</td></tr>
+        <tr><td><span class="dot" style="background:#14161A"></span>Article owners</td><td>Knowledge-base accuracy</td></tr>
+        <tr><td><span class="dot" style="background:#74506B"></span>AI operations</td><td>Latency, fallbacks, cost per ticket</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>Troubleshooting<span class="jt k-diag">DIAGNOSE</span></h2>
+    <table class="ts">
+      <thead><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr></thead>
+      <tbody>
+        <tr><td>Agents rewrite most drafts</td><td>Edit rate by type</td><td>Article out of date, or the wrong type</td><td>Fix the article; check triage accuracy for that type</td></tr>
+        <tr><td>A reply promised something off policy</td><td>The draft against the article</td><td>Model paraphrased or invented</td><td>Quote the article; refuse promises in code</td></tr>
+        <tr><td>Satisfaction fell after auto-reply</td><td>Satisfaction for that type, before and after</td><td>Bound was never under the line</td><td>Move the type back to drafts</td></tr>
+        <tr><td>Wrong account details in a reply</td><td>Tool calls in the trace</td><td>Facts guessed, not read</td><td>Read account data by tool, or leave it out</td></tr>
+        <tr><td>Queue stalls when the model is slow</td><td>Draft latency at p95</td><td>No fallback</td><td>Time out to the undrafted queue</td></tr>
+        <tr><td>Agents skim and send</td><td>Edit rate near zero on hard types</td><td>Review became a formality</td><td>Sample sent drafts; compare to the check set</td></tr>
+      </tbody>
+    </table>
+  </div>
+<div class="dark">
+    <h2>In short<span class="jt k-rem">REMEMBER</span></h2>
+    <div class="lab">IN ONE LINE</div>
+    <p style="margin:2px 0 4px"><i>Triage everything, draft most, and auto-reply only the narrow types whose edit rate has proved it.</i></p>
+    <div class="lab">COMMON FAILURE</div>
+    <p style="margin-top:2px">Auto-replying before the edit rate on drafts shows the quality is there.</p>
+    <div class="lab" style="margin-top:4px">SHEETS USED</div>
+    <p style="margin-top:2px"><a class="xref" href="02-ai-engineering.html">RAG &amp; agents (02)</a>: retrieval, tools · <a class="xref" href="03-ai-operations.html">AI operations (03)</a>: latency, fallbacks · <a class="xref" href="04-tokens-and-cost.html">Tokens and cost (04)</a>: routing math · <a class="xref" href="06-trust.html">Trust (06)</a>: data terms</p>
+    <div class="lab">SHELF LIFE</div>
+    <p style="margin-top:2px">The lanes and the edit-rate bound hold. Help desks add built-in AI every few months <span class="sa">starting assumption</span>; score it on your own check set like any other model.</p>
+    <div class="lab" style="margin-top:4px">RULES OF THUMB</div>
+    <p style="margin-top:2px">On the front panel.</p>
+    <div class="lab" style="margin-top:4px">ASK</div>
+    <p style="margin-top:2px"><i>Which ticket types have earned auto-reply, by the bound and not the average?</i></p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o1-small-business.html">Playbook O1</a><a href="p-o2-mid-size.html">Playbook O2</a><a href="p-o3-regulated.html">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-o5-knowledge-search.html">Playbook O5</a><a href="p-o6-customer-support.html" class="on">Playbook O6</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">back</div>
+</footer>
+</section>
+
+<!-- KEY:START -->
+<!-- generated by tools/build_keys.py from docs/keys/; edit those, not this -->
+<section class="sheet key" id="key">
+<style>
+/* Key cards: page 3 (common key, same on every card) and page 4 (this sheet's key).
+   Generated into each sheet and into keys.html by tools/build_keys.py. Scoped to .key. */
+.key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.key .mast .meta{text-align:right}
+.key .mast svg{display:block;margin:0 0 4px auto}
+.key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:3px;vertical-align:middle}
+.key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.key .k-eq .k-c{color:var(--muted)}
+.key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.key .sig{color:var(--signal-text);font-weight:600}
+.key table{border-collapse:collapse;width:100%}
+.key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.key td:first-child,.key th:first-child{padding-left:0}
+
+/* job tags */
+.key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.key .k-tag.k-calc{background:var(--raised)}
+.key .k-tag.k-diag{border-style:dashed}
+.key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+
+/* page 3: anatomy */
+.key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.key .k-anat svg{display:block;width:100%;height:auto}
+.key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.key .k-callouts b{font-weight:600}
+.key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.key .k-job .lab{margin-top:1px}
+.key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.key .k-mini table{table-layout:fixed}
+.key .k-mini td,.key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.key .k-mini.k-dark li::marker{color:var(--signal)}
+.key .k-mini ul,.key .k-mini ol{margin:0 0 0 11px}
+.key .k-mini svg{display:block;width:100%;height:auto}
+.key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.key .k-marks td{font-size:6.8pt;line-height:1.28}
+.key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.key .k-sw span{display:flex;align-items:center;gap:5px}
+.key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.key .k-use ul{list-style:none;margin:2px 0 0}
+.key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.key .lower,.key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+
+/* page 4: this sheet */
+.key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key .k-finder td{font-size:6.8pt;line-height:1.26}
+.key .k-finder td:first-child{font-weight:600;width:1.45in}
+.key .k-finder tr.k-dia td:first-child{font-style:italic}
+.key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.key .k-syms b{font:600 6.6pt var(--mono)}
+.key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.key .k-assume b{font-weight:600}
+.key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+
+/* job tags on the sheets' own headings (R5 58), written by build_keys.py */
+h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+h2 .jt.k-diag{border-style:dashed}
+h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.key h2 .jt{display:none}
+</style>
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O6 · key</div>
+    <h1>Reading the sheets</h1>
+    <div class="sub">The card for playbook O6, Playbook O6: customer support. This side is the same on every card: the parts of a sheet, the four jobs each section does, and the marks and colors used throughout.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">John Boen · edition Dec 2026</div>
+  </div>
+</header>
+<div class="k-anat">
+  <svg viewBox="0 0 200 250" role="img" aria-label="A miniature sheet with numbered parts: series line, title, subtitle, brand and byline, lead diagram, section heading, block label, equation box, table, dark panel and footer" font-family="Geist Mono, ui-monospace, monospace">
+    <rect x="6" y="4" width="180" height="238" fill="#FBF9F4" stroke="#14161A" stroke-width=".8"/>
+    <!-- masthead -->
+    <rect x="14" y="12" width="70" height="2.6" fill="#8A8D93"/>
+    <rect x="14" y="18" width="96" height="9" fill="#14161A"/>
+    <rect x="14" y="31" width="112" height="2.2" fill="#B9B5AA"/><rect x="14" y="35" width="84" height="2.2" fill="#B9B5AA"/>
+    <path d="M140 21h14l2-5 2 7 1.5-3h18" fill="none" stroke="#E0531F" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="26" width="28" height="3" fill="#C2410C"/>
+    <rect x="140" y="32" width="38" height="2.2" fill="#8A8D93"/>
+    <rect x="14" y="41" width="164" height="1.2" fill="#14161A"/>
+    <!-- lead diagram -->
+    <rect x="14" y="47" width="164" height="68" fill="#F4F1EA" stroke="#D9D4C7"/>
+    <rect x="22" y="56" width="30" height="16" fill="#3F6585"/><rect x="60" y="56" width="30" height="16" fill="#5E7036"/><rect x="98" y="56" width="30" height="16" fill="#2E6B66"/><rect x="136" y="56" width="34" height="16" fill="#E0531F"/>
+    <path d="M52 64h7M90 64h7M128 64h7" stroke="#14161A" stroke-width="1"/>
+    <rect x="22" y="82" width="56" height="24" fill="none" stroke="#A07A22" stroke-width="1"/><rect x="86" y="82" width="84" height="24" fill="none" stroke="#74506B" stroke-width="1"/>
+    <rect x="27" y="89" width="40" height="2" fill="#B9B5AA"/><rect x="27" y="95" width="30" height="2" fill="#B9B5AA"/><rect x="92" y="89" width="60" height="2" fill="#B9B5AA"/><rect x="92" y="95" width="48" height="2" fill="#B9B5AA"/>
+    <!-- three columns of blocks -->
+    <rect x="14" y="122" width="44" height="5" fill="#14161A"/><rect x="61" y="123.5" width="14" height="2.4" fill="#8A8D93"/>
+    <rect x="14" y="131" width="30" height="2" fill="#8A8D93"/>
+    <rect x="14" y="136" width="52" height="22" fill="#FBF9F4" stroke="#B9B5AA"/><rect x="18" y="141" width="40" height="2" fill="#14161A"/><rect x="18" y="146" width="32" height="2" fill="#14161A"/><rect x="18" y="151" width="22" height="2" fill="#C2410C"/>
+    <rect x="14" y="163" width="52" height="2" fill="#B9B5AA"/><rect x="14" y="167" width="46" height="2" fill="#B9B5AA"/><rect x="14" y="171" width="50" height="2" fill="#B9B5AA"/>
+    <rect x="74" y="122" width="48" height="5" fill="#14161A"/>
+    <rect x="74" y="133" width="50" height=".9" fill="#14161A"/>
+    <g fill="#B9B5AA"><rect x="74" y="137" width="14" height="2"/><rect x="92" y="137" width="14" height="2"/><rect x="110" y="137" width="14" height="2"/><rect x="74" y="144" width="14" height="2"/><rect x="92" y="144" width="14" height="2"/><rect x="110" y="144" width="14" height="2"/><rect x="74" y="151" width="14" height="2"/><rect x="92" y="151" width="14" height="2"/><rect x="110" y="151" width="14" height="2"/><rect x="74" y="158" width="14" height="2"/><rect x="92" y="158" width="14" height="2"/><rect x="110" y="158" width="14" height="2"/></g>
+    <g fill="#D9D4C7"><rect x="74" y="141" width="50" height=".6"/><rect x="74" y="148" width="50" height=".6"/><rect x="74" y="155" width="50" height=".6"/><rect x="74" y="162" width="50" height=".6"/></g>
+    <rect x="132" y="120" width="46" height="98" fill="#14161A"/><rect x="137" y="126" width="30" height="4" fill="#F4F1EA"/>
+    <g fill="#9A9EA5"><rect x="137" y="136" width="34" height="2"/><rect x="137" y="142" width="30" height="2"/><rect x="137" y="148" width="32" height="2"/><rect x="137" y="160" width="26" height="2"/><rect x="137" y="166" width="34" height="2"/></g>
+    <rect x="14" y="184" width="110" height="34" fill="none" stroke="#D9D4C7"/>
+    <g fill="#B9B5AA"><rect x="19" y="190" width="90" height="2"/><rect x="19" y="196" width="76" height="2"/><rect x="19" y="202" width="96" height="2"/><rect x="19" y="208" width="60" height="2"/></g>
+    <!-- footer -->
+    <rect x="14" y="227" width="164" height=".6" fill="#D9D4C7"/>
+    <g fill="#8A8D93"><rect x="14" y="231" width="16" height="2"/><rect x="33" y="231" width="16" height="2"/><rect x="52" y="231" width="16" height="2"/><rect x="71" y="231" width="16" height="2"/><rect x="90" y="231" width="16" height="2"/><rect x="109" y="231" width="16" height="2"/></g>
+    <rect x="154" y="231" width="24" height="2.4" fill="#C2410C"/>
+    <!-- callouts -->
+    <g font-size="6.4" font-weight="600" text-anchor="middle" fill="#F4F1EA">
+      <circle cx="91" cy="13" r="5" fill="#14161A"/><text x="91" y="15.3">1</text>
+      <circle cx="117" cy="22.5" r="5" fill="#14161A"/><text x="117" y="24.8">2</text>
+      <circle cx="133" cy="34" r="5" fill="#14161A"/><text x="133" y="36.3">3</text>
+      <circle cx="193" cy="27" r="5" fill="#14161A"/><text x="193" y="29.3">4</text>
+      <circle cx="193" cy="80" r="5" fill="#14161A"/><text x="193" y="82.3">5</text>
+      <circle cx="84" cy="124.5" r="5" fill="#14161A"/><text x="84" y="126.8">6</text>
+      <circle cx="51" cy="132" r="5" fill="#14161A"/><text x="51" y="134.3">7</text>
+      <circle cx="66" cy="147" r="5" fill="#14161A"/><text x="66" y="149.3">8</text>
+      <circle cx="126" cy="147" r="5" fill="#14161A"/><text x="126" y="149.3">9</text>
+      <circle cx="193" cy="168" r="5" fill="#14161A"/><text x="193" y="170.3">10</text>
+      <circle cx="131" cy="201" r="5" fill="#14161A"/><text x="131" y="203.3">11</text>
+      <circle cx="193" cy="232" r="5" fill="#14161A"/><text x="193" y="234.3">12</text>
+    </g>
+  </svg>
+  <ol class="k-callouts">
+    <li><i>1</i><span><b>Series line.</b> The series, the sheet number and which side. Printed only.</span></li>
+    <li><i>2</i><span><b>Title.</b> The topic of this side.</span></li>
+    <li><i>3</i><span><b>Subtitle.</b> What the side helps you do, in one or two sentences.</span></li>
+    <li><i>4</i><span><b>Site and byline.</b> johnboen.com, the author and the edition. The edition date applies to every volatile fact on the sheet.</span></li>
+    <li><i>5</i><span><b>Lead diagram.</b> The side's main idea; read it first. Labels sit in place, so most diagrams carry their own legend.</span></li>
+    <li><i>6</i><span><b>Section heading.</b> A serif title. A short capitalized tag after it limits its scope, such as AS OF DEC 2026 or NOT LEGAL ADVICE.</span></li>
+    <li><i>7</i><span><b>Block label.</b> Small capitals in mono that name the part below them.</span></li>
+    <li><i>8</i><span><b>Equation box.</b> A formula in mono, then a worked example in round numbers. The result that matters is in orange.</span></li>
+    <li><i>9</i><span><b>Table.</b> A comparison matrix or a troubleshooting guide. Read across a row.</span></li>
+    <li><i>10</i><span><b>Dark panel.</b> Rules of thumb, shelf life and the question to keep asking. These are judgment, not measurement.</span></li>
+    <li><i>11</i><span><b>Checklist or list.</b> Numbered when the order matters, bulleted when it doesn't.</span></li>
+    <li><i>12</i><span><b>Footer.</b> The series index and the site. Printed only; on screen the left rail does this job.</span></li>
+  </ol>
+</div>
+
+<div>
+  <h2>Four jobs, one tag each <span class="k-tagline">EVERY SECTION DOES AT LEAST ONE</span></h2>
+  <div class="k-jobs">
+    <div class="k-job">
+      <span><span class="k-tag k-decide">DECIDE</span></span>
+      <p>Which option, which tool, go or no-go. Start at the top and take the first branch that fits.</p>
+      <div class="lab">DECISION TREE · COMPARISON MATRIX</div>
+      <div class="k-mini"><svg viewBox="0 0 150 46" font-family="Geist Sans, system-ui, sans-serif" font-size="6.4"><rect x="1" y="1" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="12">Q1 rules can do it?</text><path d="M63 9.5h14" stroke="#14161A"/><text x="65" y="7.5" font-size="5.6" fill="#62666D">yes</text><rect x="77" y="1" width="70" height="17" fill="#14161A"/><text x="81" y="12" fill="#F4F1EA">deterministic code</text><path d="M20 18v9" stroke="#14161A"/><text x="23" y="25.5" font-size="5.6" fill="#62666D">no</text><rect x="1" y="27" width="62" height="17" fill="#FBF9F4" stroke="#14161A"/><text x="5" y="38">Q2 a small model?</text><path d="M63 35.5h14" stroke="#14161A"/><rect x="77" y="27" width="70" height="17" fill="none" stroke="#14161A"/><text x="81" y="38">first yes wins</text></svg></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-calc">CALCULATE</span></span>
+      <p>Cost, size, sample count, risk. Put your numbers into the formula; the worked line shows the scale.</p>
+      <div class="lab">EQUATION BOX · WORKED EXAMPLE</div>
+      <div class="k-eq">cost/call = (T<sub>in</sub>·P<sub>in</sub> + T<sub>out</sub>·P<sub>out</sub>) / 10<sup>6</sup><br><span class="k-c">worked:</span> 2,000 + 500×5 = <span class="sig">4,500</span></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-diag">DIAGNOSE</span></span>
+      <p>Something is wrong and you need to name it. Find the symptom, run the check, name the cause, then apply the fix.</p>
+      <div class="lab">SYMPTOM → CONFIRM → CAUSE → FIX</div>
+      <div class="k-mini"><table><tr><th>SYMPTOM</th><th>CONFIRM</th><th>CAUSE</th><th>FIX</th></tr><tr><td>Rising bill</td><td>tokens per output</td><td>history grows</td><td>budget alerts</td></tr></table></div>
+    </div>
+    <div class="k-job">
+      <span><span class="k-tag k-rem">REMEMBER</span></span>
+      <p>A constraint, a checklist or a habit to keep. Read it before you start, then tick it off.</p>
+      <div class="lab">CHECKLIST · DARK PANEL</div>
+      <div class="k-mini k-dark"><ul><li>Pin versions; validate outputs</li><li>Rerun evals before switching</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="k-two">
+  <div>
+    <h2>Marks you'll see</h2>
+    <table class="k-marks">
+      <tr><td><span class="sa">starting assumption</span></td><td>A default the series chose, not a fact from a source. Use it to start, then tune it on your own data.</td></tr>
+      <tr><td><a class="src" href="#key-back">[source, year]</a></td><td>Where a fact comes from. A year or month is when it was published; living pages (pricing, docs) carry no date and were checked on the edition date. On screen it's a link; on paper, the full address is on the back of this card.</td></tr>
+      <tr><td><span class="hr">Rule:</span></td><td>House practice: how the series recommends working. Not a measured fact; break it when your evals say so.</td></tr>
+      <tr><td><span class="lab">AS OF DEC 2026</span></td><td>Volatile: prices, dates, limits, versions. Check before you rely on it.</td></tr>
+      <tr><td><span class="sig">orange text</span></td><td>The number or path that matters most in a block. The single most important path on a page also gets a heavier line and an arrowhead.</td></tr>
+      <tr><td><a class="xref" href="index.html">sheet 05</a></td><td>The topic continues on that sheet.</td></tr>
+      <tr><td><span class="mono">160 u</span></td><td>Example units: made-up round numbers for worked examples, never prices.</td></tr>
+      <tr><td><span class="mono">T<sub>in</sub> · p̂ · λ</span></td><td>A variable in a formula. The back of this card defines every symbol on its sheet.</td></tr>
+      <tr><td><span class="mono">≈ · → · ⇔ · Σ</span></td><td>About equal · leads to · same condition as · sum over.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Colors</h2>
+    <div class="k-sw">
+      <span><i style="background:#3F6585"></i>Data science</span>
+      <span><i style="background:#5E7036"></i>AI engineering</span>
+      <span><i style="background:#2E6B66"></i>Forward deployed</span>
+      <span><i style="background:#A07A22"></i>GTM engineering</span>
+      <span><i style="background:#74506B"></i>AI operations</span>
+      <span><i style="background:#8A8D93"></i>Adjacent: data and ML engineering</span>
+      <span><i style="background:#E0531F"></i>The main path or result</span>
+      <span><i style="background:#14161A"></i>Rules of thumb, dark panels</span>
+    </div>
+    <p style="font-size:6.8pt;line-height:1.3;margin-top:6px">Each sheet uses its own role color for its diagrams, and the other role colors only when it refers to that role. Paper, ink and rules carry everything else.</p>
+  </div>
+</div>
+
+<div class="lower">
+  <h2>Using the set</h2>
+  <div class="k-use">
+    <div><span class="lab">ON SCREEN</span><ul>
+      <li>The left rail lists the sheets. The chevron at its top shows or hides their names.</li>
+      <li>Key jumps to this card for the sheet you're on.</li>
+      <li>On a phone, + opens one section full screen.</li>
+      <li>Print and PDF give the sheet with its key card.</li>
+    </ul></div>
+    <div><span class="lab">ON PAPER</span><ul>
+      <li>Each sheet's PDF has four pages: sheet front, sheet back, key front, key back.</li>
+      <li>Print at 100% with margins set to none and background graphics on. Flip on the long edge, then laminate.</li>
+      <li>The keys PDF prints this side once, then every sheet's key back.</li>
+    </ul></div>
+    <div><span class="lab">WHERE TO START</span><ul>
+      <li>Read a side top-down: title, lead diagram, then the block whose tag matches your job.</li>
+      <li>The back of sheet 00 lists common jobs and the path through the set for each one.</li>
+      <li>Every sheet says how fast it goes stale. The edition date is the clock.</li>
+    </ul></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o1-small-business.html">Playbook O1</a><a href="p-o2-mid-size.html">Playbook O2</a><a href="p-o3-regulated.html">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-o5-knowledge-search.html">Playbook O5</a><a href="p-o6-customer-support.html" class="on">Playbook O6</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+
+<section class="sheet key" id="key-back">
+<header class="mast">
+  <div>
+    <div class="lab">AI / ML engineering reference · playbook O6 · key, back</div>
+    <h1>Key to playbook O6</h1>
+    <div class="sub">Front: Customer support and service. Back: When a draft may send itself. What each block is for, the symbols in its formulas, its starting assumptions and its sources.</div>
+  </div>
+  <div class="meta">
+    <svg width="74" height="20" viewBox="0 0 74 20"><path d="M1 14h34l4-12 5 17 3-6h26" fill="none" stroke="#E0531F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="site">johnboen.com</div>
+    <div class="lab">feed the machine · improve the machine</div>
+  </div>
+</header>
+<div>
+<h2>Block finder <span class="k-tagline">TOP TO BOTTOM, LEFT TO RIGHT</span></h2>
+<div class="k-finder"><div><table><tr><th>FRONT · CUSTOMER SUPPORT AND SERVICE</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>A ticket&#x27;s three lanes <span class="lab">diagram</span></td><td>which tickets auto-reply, get a draft, or go straight to a person</td></tr><tr><td>Readiness check</td><td>what a support team needs before drafting replies</td></tr><tr><td>Steps: inputs, process, outputs</td><td>the order of work from baseline to narrow auto-reply</td></tr><tr><td>What triage returns</td><td>the fields triage sets and what each routes</td></tr><tr><td>Draft rules</td><td>what a drafted reply may and may not say</td></tr><tr><td>30/90 days and house rules</td><td>the 30/90-day goals and the rules this playbook holds to</td></tr></table></div><div><table><tr><th>BACK · WHEN A DRAFT MAY SEND ITSELF</th><th>USE IT WHEN</th></tr><tr class="k-dia"><td>Which ticket types may auto-reply? <span class="lab">diagram</span></td><td>edit rate and its bound by ticket type, against the line</td></tr><tr><td>Edit rate and its bound</td><td>how often drafts are changed, and how sure that is</td></tr><tr><td>Agent hours saved</td><td>hours a month drafts save agents</td></tr><tr><td>What the evidence says</td><td>AI help for support agents, and liability for what a bot says</td></tr><tr><td>Measures</td><td>what to track, who sees it, how often</td></tr><tr><td>Skills</td><td>which roles own which parts</td></tr><tr><td>Troubleshooting</td><td>support drafting misbehaves: confirm, cause, fix</td></tr><tr><td>In short</td><td>the playbook in one line, its common failure, sheets used, shelf life, the question to ask</td></tr></table></div></div>
+</div>
+<div class="k-two">
+<div><h2>Symbols in the formulas</h2><div class="k-syms"><div><b>e</b> edit rate: drafts edited in substance ÷ drafts sent</div><div><b>n</b> drafts sent for that ticket type</div><div><b>upper</b> the edit rate&#x27;s 95% upper bound</div><div><b>H</b> agent hours saved a month</div><div><b>T, d</b> tickets a month; share drafted</div><div><b>m<sub>0</sub>, m<sub>1</sub></b> handling minutes without and with a draft</div></div></div>
+<div><h2>Marks on this sheet</h2><table class="k-marks"><tr><td class="mono">orange lane</td><td>drafts for an agent: where to start</td></tr><tr><td class="mono">green lane</td><td>auto-reply, for types the bound has cleared</td></tr><tr><td class="mono">grey lane</td><td>straight to a person</td></tr><tr><td class="mono">orange bar</td><td>a type whose bound is under the line</td></tr><tr><td class="mono">whisker</td><td>the edit rate&#x27;s upper bound</td></tr><tr><td class="mono">dashed orange line</td><td>the auto-reply line</td></tr></table></div>
+</div>
+<div>
+<h2>Starting assumptions on this sheet <span class="k-tagline">4 · TUNE ON YOUR OWN DATA</span></h2>
+<div class="k-assume"><div><b>Steps: inputs, process, outputs</b> · 500 labelled past tickets</div><div><b>30/90 days and house rules</b> · Weekly</div><div><b>Measures</b> · Cadences</div><div><b>In short</b> · The lanes and the edit-rate bound hold. Help desks add built-in AI every few months</div></div>
+</div>
+<div class="bottom">
+<h2>Sources <span class="k-tagline">2 · ONE LINE PER FACT OR BLOCK</span></h2>
+<div class="k-srcs"><div>A generative AI assistant rolled out to 5,179 customer support agents…<a href="https://www.nber.org/papers/w31161">nber.org/papers/w31161</a></div><div>The British Columbia Civil Resolution Tribunal found Air Canada liable…<a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</a></div></div>
+</div>
+<footer class="foot">
+  <div class="series"><a href="index.html">00 Overview</a><span>Playbooks</span><a href="p-u1-org-rollout.html">Playbook U1</a><a href="p-o1-small-business.html">Playbook O1</a><a href="p-o2-mid-size.html">Playbook O2</a><a href="p-o3-regulated.html">Playbook O3</a><a href="p-o4-back-office.html">Playbook O4</a><a href="p-o5-knowledge-search.html">Playbook O5</a><a href="p-o6-customer-support.html" class="on">Playbook O6</a><a href="p-p1-own-work.html">Playbook P1</a><a href="p-v1-product-features.html">Playbook V1</a></div>
+  <div class="lab">key</div>
+</footer>
+</section>
+<!-- KEY:END -->
+
+</div>
+<script src="assets/sheet.js"></script>
+</body>
+</html>
