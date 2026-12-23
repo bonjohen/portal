@@ -122,7 +122,7 @@ a.src{color:var(--muted)}
 </header>
 
 <div class="hero">
-<svg role="img" aria-label="Build once, use everywhere: four team pipelines, for finance, support, sales and HR, run on one shared platform of four pieces: a gateway with one route to models and a budget per pipeline, an eval harness, a trace and cost log, and a retrieval service that honors permissions. Below the platform sit the data, with owners and access rules, and the model vendors, reached only through the gateway." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
+<svg role="img" aria-label="Build once, use everywhere: four team pipelines, for finance, support, sales and HR, run on one shared platform of four pieces: a gateway with one route to models and a budget per pipeline, an eval harness, a trace and cost log, and a retrieval service that honors permissions. Below the gateway sit the model vendors, reached only through it; below the other pieces sit the data, with owners and access rules." viewBox="0 0 520 300" font-family="Geist Sans, Geist, system-ui, sans-serif">
   <defs><marker id="o2a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14161A"/></marker></defs>
   <text x="10" y="15" font-family="Newsreader, Georgia, serif" font-size="12.5" font-weight="600" fill="#14161A">Build once, use everywhere</text>
   <text x="10" y="27" font-size="7.2" fill="#62666D">Teams build their pipelines on shared pieces. Each piece is built with the first two pipelines that need it, not ahead of them.</text>
@@ -167,12 +167,12 @@ a.src{color:var(--muted)}
   <line x1="450" y1="206" x2="450" y2="228" stroke="#14161A" marker-end="url(#o2a)"/>
   <line x1="69" y1="206" x2="69" y2="228" stroke="#14161A" marker-end="url(#o2a)"/>
   <line x1="323" y1="206" x2="323" y2="228" stroke="#14161A" marker-end="url(#o2a)"/>
-  <rect x="10" y="230" width="372" height="36" fill="#F1ECE0" stroke="#8A8D93"/>
-  <text x="18" y="244" font-size="7" font-weight="600" fill="#14161A">Data: the warehouse and systems of record</text>
-  <text x="18" y="256" font-size="6.6" fill="#62666D">owners, access rules and lineage first, before any pipeline reads a table</text>
-  <rect x="391" y="230" width="119" height="36" fill="#F1ECE0" stroke="#8A8D93"/>
-  <text x="399" y="244" font-size="7" font-weight="600" fill="#14161A">Model vendors</text>
-  <text x="399" y="256" font-size="6.6" fill="#62666D">through the gateway only</text>
+  <rect x="137" y="230" width="373" height="36" fill="#F1ECE0" stroke="#8A8D93"/>
+  <text x="145" y="244" font-size="7" font-weight="600" fill="#14161A">Data: the warehouse and systems of record</text>
+  <text x="145" y="256" font-size="6.6" fill="#62666D">owners, access rules and lineage first, before any pipeline reads a table</text>
+  <rect x="10" y="230" width="119" height="36" fill="#F1ECE0" stroke="#8A8D93"/>
+  <text x="18" y="244" font-size="7" font-weight="600" fill="#14161A">Model vendors</text>
+  <text x="18" y="256" font-size="6.6" fill="#62666D">through the gateway only</text>
   <text x="10" y="282" font-size="6.6" font-weight="600" fill="#14161A">The common failure is the opposite picture:</text>
   <text x="10" y="292" font-size="6.6" fill="#62666D">every team with its own keys, tools and logs, so there are no shared evals and no single view of cost.</text>
 </svg>
@@ -296,7 +296,7 @@ a.src{color:var(--muted)}
   <line x1="60" y1="240" x2="500" y2="90" stroke="#8A8D93" stroke-width="1.4" stroke-dasharray="4 2"/>
   <text x="494" y="84" font-size="6.6" fill="#62666D" text-anchor="end">dashed: a stack per team, 6 u per pipeline</text>
   <line x1="60" y1="190" x2="500" y2="152.5" stroke="#E0531F" stroke-width="2"/>
-  <text x="494" y="166" font-size="6.6" fill="#C2410C" text-anchor="end">shared: 20 u + 1.5 u per pipeline</text>
+  <text x="494" y="145" font-size="6.6" fill="#C2410C" text-anchor="end">shared: 20 u + 1.5 u per pipeline</text>
   <circle cx="255.6" cy="173.3" r="3.2" fill="#E0531F"/>
   <text x="262" y="200" font-size="6.6" font-weight="600" fill="#C2410C">cheaper from the 5th pipeline (n* ≈ 4.4)</text>
   <text x="70" y="108" font-size="6.6" fill="#14161A">Below n*, a stack per team costs less in money,</text>
