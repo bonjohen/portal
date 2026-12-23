@@ -47,7 +47,7 @@ html.rail-closed #print::before{content:"⎙";font-size:18px}
 html.rail-closed .snav a.pdf::before{content:"PDF";font:600 10px/1 "Geist Mono",ui-monospace,monospace}
 
 /* site name on every sheet, screen and print */
-.mast .site{font:700 9.5pt/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;color:#C2410C;text-align:right;margin:0 0 4px}
+.mast .site{font:600 9.5pt/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;color:#C2410C;text-align:right;margin:0 0 4px;padding-right:.08em}
 
 @media screen{
   /* print-only labels: "front", "back", "sheet NN · …, back" and the printed series line */
