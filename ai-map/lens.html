@@ -124,11 +124,11 @@ body{background:var(--paper)}
 .s-00 .ucases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
 .s-00 .pbx{border-top:1.5px solid var(--ink);padding-top:7px}
 .s-00 .pbx .start{margin-bottom:4px}
-.s-00 .pbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 14px;font-size:7pt;line-height:1.3}
-.s-00 .pbs div{border-top:1px solid var(--rule);padding-top:3px}
-.s-00 .pbs b{font:600 8.6pt/1.15 var(--serif)}
-.s-00 .pbs b a{color:var(--ink);text-decoration:none}
-.s-00 .pbs .code{font:italic 600 9pt/1 var(--serif);color:var(--signal-text);margin-right:2px}
+.s-00 .pbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;font-size:6.6pt;line-height:1.25}
+.s-00 .pbs ul{list-style:none;margin:0;padding:0}
+.s-00 .pbs li{border-top:1px solid var(--rule);padding:2px 0 3px}
+.s-00 .pbs li a{font:600 8.2pt/1.15 var(--serif);color:var(--ink);text-decoration:none;display:block}
+.s-00 .pbs .code{font:italic 600 8.6pt/1 var(--serif);color:var(--signal-text);margin-right:2px}
 .s-00 .motto{background:var(--ink);color:var(--paper);padding:8px 10px;display:flex;flex-direction:column;gap:5px}
 .s-00 .motto .big{font:italic 13pt/1.15 var(--serif)}
 .s-00 .motto .lab{color:#9A9EA5}
@@ -1454,6 +1454,142 @@ body{background:var(--paper)}
 .s-08 h2 .jt.k-diag{border-style:dashed}
 .s-08 h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
 .s-08 .key h2 .jt{display:none}
+.s-p-o1 .body{font:7.1pt/1.3 var(--sans)}
+.s-p-o1 *{box-sizing:border-box;margin:0;padding:0}
+.s-p-o1 h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
+.s-p-o1 h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.s-p-o1 h3{font:600 8.2pt/1.2 var(--sans)}
+.s-p-o1 .lab{font:600 6.4pt/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+.s-p-o1 p{margin-bottom:3px}
+.s-p-o1 b{font-weight:600}
+.s-p-o1 .rule{border-top:1px solid var(--rule)}
+.s-p-o1 .mono{font-family:var(--mono)}
+.s-p-o1 .sig{color:var(--signal-text)}
+@media (prefers-reduced-motion:reduce){.s-p-o1 *,.s-p-o1 *::before,.s-p-o1 *::after{animation:none!important;transition:none!important}}
+.s-p-o1 .series a{font:6pt var(--mono);color:inherit;text-decoration:none}
+.s-p-o1 .series a.on{color:var(--signal-text);font-weight:600}
+.s-p-o1 .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.s-p-o1 .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.3in}
+.s-p-o1 .mast .meta{text-align:right}
+.s-p-o1 .mast svg{display:block;margin:0 0 4px auto}
+.s-p-o1 .hero{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.s-p-o1 .hero svg{display:block;width:100%;height:auto}
+.s-p-o1 .hpanel{border-left:1px solid var(--rule);padding:6px 8px;font-size:6.8pt;line-height:1.25}
+.s-p-o1 .hpanel h2{margin-bottom:2px}
+.s-p-o1 .rq{list-style:none;counter-reset:q}
+.s-p-o1 .rq li{counter-increment:q;display:grid;grid-template-columns:11px 1fr;gap:3px;padding:2px 0;border-bottom:1px dotted var(--rule)}
+.s-p-o1 .rq li::before{content:counter(q);font:600 6.8pt var(--mono);color:var(--signal-text)}
+.s-p-o1 .rq .no{color:var(--muted)}
+.s-p-o1 .rq .no b{color:var(--ink)}
+.s-p-o1 .eq{font:7.2pt/1.38 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;margin:3px 0 4px}
+.s-p-o1 .eq em{font-style:normal;color:var(--signal-text)}
+.s-p-o1 table{border-collapse:collapse;width:100%}
+.s-p-o1 table{font-size:6.7pt;line-height:1.24}
+.s-p-o1 th,.s-p-o1 td{text-align:left;vertical-align:top;padding:2px 4px;border-bottom:1px solid var(--rule)}
+.s-p-o1 th{font:600 6.2pt var(--mono);color:var(--muted)}
+.s-p-o1 td:first-child{font-weight:600;white-space:nowrap}
+.s-p-o1 .tl{list-style:none}
+.s-p-o1 .tl li{padding:1.5px 0 1.5px 9px;position:relative;border-bottom:1px dotted var(--rule)}
+.s-p-o1 .tl li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--ink)}
+.s-p-o1 .src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.s-p-o1 a.src{color:var(--muted)}
+.s-p-o1 .dark .sa{color:#9A9EA5}
+.s-p-o1 .lower{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.s-p-o1 .lower > div{font-size:7pt;line-height:1.28}
+.s-p-o1 .dark{background:var(--ink);color:var(--paper);padding:8px 9px}
+.s-p-o1 .dark h2{color:var(--paper)}
+.s-p-o1 .dark .lab{color:#9A9EA5}
+.s-p-o1 .dark ul{list-style:none;margin:3px 0 5px}
+.s-p-o1 .dark li{padding:1.5px 0 1.5px 9px;position:relative}
+.s-p-o1 .dark li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--signal)}
+.s-p-o1 .dark a.xref{color:#FF8A57}
+.s-p-o1 .series{display:flex;gap:8px;flex-wrap:wrap}
+.s-p-o1 .series span{font:6pt var(--mono)}
+.s-p-o1 .series .on{color:var(--signal-text);font-weight:600}
+.s-p-o1 .dot{display:inline-block;width:7px;height:7px;vertical-align:-1px;margin-right:2px}
+.s-p-o1 .route{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;border:1px solid var(--rule);background:var(--raised)}
+.s-p-o1 .route svg{display:block;width:100%;height:auto}
+.s-p-o1 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid var(--ink);padding-top:7px}
+.s-p-o1 .cols3 > div{font-size:6.9pt;line-height:1.28}
+.s-p-o1 .bottom{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 2.05in;gap:12px;flex:1;min-height:0}
+.s-p-o1 .bottom > div{font-size:7pt;line-height:1.28}
+.s-p-o1 .ts td:first-child{white-space:normal}
+.s-p-o1 .key .mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+.s-p-o1 .key .mast .sub{font:italic 10pt/1.25 var(--serif);color:var(--muted);margin-top:4px;max-width:5.4in}
+.s-p-o1 .key .mast .meta{text-align:right}
+.s-p-o1 .key .mast svg{display:block;margin:0 0 4px auto}
+.s-p-o1 .key .foot .series{display:flex;flex-wrap:nowrap;gap:4px}
+.s-p-o1 .key .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:auto}
+.s-p-o1 .key h2{font:600 11.5pt/1.1 var(--serif);margin-bottom:4px}
+.s-p-o1 .key h2 .k-tagline{font:600 6.2pt var(--mono);color:var(--muted);letter-spacing:.04em;margin-left:3px;vertical-align:middle}
+.s-p-o1 .key .k-box{border:1px solid var(--rule);background:var(--raised);padding:7px 8px}
+.s-p-o1 .key .k-eq{font:6.9pt/1.45 var(--mono);background:var(--raised);border:1px solid var(--rule);padding:4px 6px}
+.s-p-o1 .key .k-eq .k-c{color:var(--muted)}
+.s-p-o1 .key a.src{font:5.6pt var(--mono);color:var(--muted);white-space:nowrap}
+.s-p-o1 .key .sig{color:var(--signal-text);font-weight:600}
+.s-p-o1 .key table{border-collapse:collapse;width:100%}
+.s-p-o1 .key th{font:600 6pt var(--mono);color:var(--muted);text-align:left;padding:2px 4px;border-bottom:1px solid var(--ink);letter-spacing:.03em}
+.s-p-o1 .key td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.s-p-o1 .key td:first-child,.s-p-o1 .key th:first-child{padding-left:0}
+.s-p-o1 .key .k-tag{display:inline-block;font:600 5.6pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);white-space:nowrap}
+.s-p-o1 .key .k-tag.k-decide{background:var(--ink);color:var(--paper)}
+.s-p-o1 .key .k-tag.k-calc{background:var(--raised)}
+.s-p-o1 .key .k-tag.k-diag{border-style:dashed}
+.s-p-o1 .key .k-tag.k-rem{border-color:var(--muted);color:var(--muted)}
+.s-p-o1 .key .k-anat{display:grid;grid-template-columns:2.05in minmax(0,1fr);gap:12px;align-items:start}
+.s-p-o1 .key .k-anat svg{display:block;width:100%;height:auto}
+.s-p-o1 .key .k-callouts{list-style:none;columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.9pt;line-height:1.3}
+.s-p-o1 .key .k-callouts li{break-inside:avoid;display:grid;grid-template-columns:13px 1fr;gap:4px;margin-bottom:4px}
+.s-p-o1 .key .k-callouts li > i{font:600 6pt/12px var(--mono);font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.s-p-o1 .key .k-callouts b{font-weight:600}
+.s-p-o1 .key .k-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.s-p-o1 .key .k-job{border-top:2px solid var(--ink);padding-top:5px;display:flex;flex-direction:column;gap:4px}
+.s-p-o1 .key .k-job p{font-size:6.8pt;line-height:1.3;margin:0}
+.s-p-o1 .key .k-job .lab{margin-top:1px}
+.s-p-o1 .key .k-mini{border:1px solid var(--rule);background:var(--raised);padding:4px 5px;font-size:6.4pt;overflow:hidden}
+.s-p-o1 .key .k-mini table{table-layout:fixed}
+.s-p-o1 .key .k-mini td,.s-p-o1 .key .k-mini th{font-size:6pt;padding:2px 3px 2px 0}
+.s-p-o1 .key .k-mini.k-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.s-p-o1 .key .k-mini.k-dark li::marker{color:var(--signal)}
+.s-p-o1 .key .k-mini ul,.s-p-o1 .key .k-mini ol{margin:0 0 0 11px}
+.s-p-o1 .key .k-mini svg{display:block;width:100%;height:auto}
+.s-p-o1 .key .k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.s-p-o1 .key .k-marks td{font-size:6.8pt;line-height:1.28}
+.s-p-o1 .key .k-marks td:first-child{white-space:nowrap;width:1.35in}
+.s-p-o1 .key .k-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:6.8pt}
+.s-p-o1 .key .k-sw span{display:flex;align-items:center;gap:5px}
+.s-p-o1 .key .k-sw i{flex:none;width:16px;height:9px;display:inline-block}
+.s-p-o1 .key .k-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:6.8pt;line-height:1.32}
+.s-p-o1 .key .k-use ul{list-style:none;margin:2px 0 0}
+.s-p-o1 .key .k-use li{padding:1.5px 0 1.5px 8px;position:relative}
+.s-p-o1 .key .k-use li::before{content:"";position:absolute;left:0;top:.6em;width:3.5px;height:3.5px;background:var(--ink)}
+.s-p-o1 .key .lower,.s-p-o1 .key .bottom{display:block;overflow:hidden;flex:1;min-height:0;columns:auto;padding:0;margin:0;background:none;border:0;grid-template-columns:none}
+.s-p-o1 .key .k-finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.s-p-o1 .key .k-finder td{font-size:6.8pt;line-height:1.26}
+.s-p-o1 .key .k-finder td:first-child{font-weight:600;width:1.45in}
+.s-p-o1 .key .k-finder tr.k-dia td:first-child{font-style:italic}
+.s-p-o1 .key .k-syms{columns:3;column-gap:12px;column-rule:1px solid var(--rule);font-size:6.6pt;line-height:1.28}
+.s-p-o1 .key .k-syms div{break-inside:avoid;margin-bottom:2px}
+.s-p-o1 .key .k-syms b{font:600 6.6pt var(--mono)}
+.s-p-o1 .key .k-terms{columns:4;font-size:6.3pt;line-height:1.24}
+.s-p-o1 .key .k-usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:6.7pt;line-height:1.28}
+.s-p-o1 .key .k-usecases div{border-top:1px solid var(--rule);padding-top:3px}
+.s-p-o1 .key .k-usecases b{display:block;font:600 8pt/1.15 var(--serif);margin-bottom:1px}
+.s-p-o1 .key .k-usecases .k-path{font:6.2pt/1.4 var(--mono);color:var(--muted)}
+.s-p-o1 .key .k-usecases .k-path em{font-style:normal;color:var(--ink);font-weight:600}
+.s-p-o1 .key .k-assume{columns:2;column-gap:14px;column-rule:1px solid var(--rule);font-size:6.4pt;line-height:1.27}
+.s-p-o1 .key .k-assume div{break-inside:avoid;margin-bottom:2px}
+.s-p-o1 .key .k-assume b{font-weight:600}
+.s-p-o1 .key .k-srcs{columns:3;column-gap:10px;column-rule:1px solid var(--rule);font-size:5.7pt;line-height:1.22}
+.s-p-o1 .key .k-srcs div{break-inside:avoid;margin-bottom:2.5px}
+.s-p-o1 .key .k-srcs a{font:5.3pt/1.2 var(--mono);color:var(--muted);text-decoration:none;word-break:break-all;display:block}
+@media screen{.s-p-o1 .key .k-srcs a{text-decoration:underline dotted;text-underline-offset:2px}}
+.s-p-o1 h2 .jt{display:inline-block;font:600 5.2pt/1 var(--mono);letter-spacing:.05em;padding:1.5px 3px 1px;border:1px solid var(--ink);margin-left:6px;vertical-align:middle;white-space:nowrap;float:right;background:var(--paper);color:var(--ink)}
+.s-p-o1 h2 .jt.k-decide{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:1px solid var(--ink)}
+.s-p-o1 h2 .jt.k-calc{background:var(--raised);color:var(--ink)}
+.s-p-o1 h2 .jt.k-diag{border-style:dashed}
+.s-p-o1 h2 .jt.k-rem{border-color:var(--muted);color:var(--muted)}
+.s-p-o1 .key h2 .jt{display:none}
 .s-p-o3 .body{font:7.1pt/1.3 var(--sans)}
 .s-p-o3 *{box-sizing:border-box;margin:0;padding:0}
 .s-p-o3 h1{font:600 25pt/1.02 var(--serif);letter-spacing:-.01em}
@@ -2276,7 +2412,7 @@ body{background:var(--paper)}
 </style>
 </head>
 <body>
-<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o3-regulated.html" class="pb"><b>O3</b>Regulated organization</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a><a href="p-o5-knowledge-search.html" class="pb"><b>O5</b>Knowledge search</a><a href="p-p1-own-work.html" class="pb"><b>P1</b>Your own work</a><a href="p-v1-product-features.html" class="pb"><b>V1</b>AI in your product</a><span class="sgrp">Lenses</span><a href="lens.html" class="ln" aria-current="page"><b>L</b>Lenses</a></span><span class="tools"><a href="keys.html" class="keyb" aria-label="Keys to every sheet" title="Keys"><b>KEY</b>Keys to every sheet</a></span></nav>
+<nav class="snav" aria-label="Sheets in this series"><button type="button" class="rtog" aria-expanded="true" aria-controls="snav-list" title="Show or hide sheet names"><i aria-hidden="true"></i><span>Hide names</span></button><a class="jb" href="https://johnboen.com/" title="johnboen.com"><b>JB</b><span>John Boen<small>johnboen.com</small></span></a><span id="snav-list" class="slist"><a href="index.html"><b>00</b>Overview</a><span class="sgrp">Foundations</span><a href="01-data-science.html"><b>01</b>Data science</a><a href="02-ai-engineering.html"><b>02</b>RAG &amp; agents</a><span class="sgrp">Production</span><a href="03-ai-operations.html"><b>03</b>AI operations</a><a href="04-tokens-and-cost.html"><b>04</b>Tokens &amp; cost</a><a href="05-keeping-current.html"><b>05</b>Keeping current</a><a href="06-trust.html"><b>06</b>Trust</a><span class="sgrp">Applications</span><a href="07-forward-deployed.html"><b>07</b>Forward deployed</a><a href="08-gtm-engineering.html"><b>08</b>GTM engineering</a><span class="sgrp">Playbooks</span><a href="p-u1-org-rollout.html" class="pb"><b>U1</b>Org-wide rollout</a><a href="p-o1-small-business.html" class="pb"><b>O1</b>Small business</a><a href="p-o3-regulated.html" class="pb"><b>O3</b>Regulated organization</a><a href="p-o4-back-office.html" class="pb"><b>O4</b>Back office to pipeline</a><a href="p-o5-knowledge-search.html" class="pb"><b>O5</b>Knowledge search</a><a href="p-p1-own-work.html" class="pb"><b>P1</b>Your own work</a><a href="p-v1-product-features.html" class="pb"><b>V1</b>AI in your product</a><span class="sgrp">Lenses</span><a href="lens.html" class="ln" aria-current="page"><b>L</b>Lenses</a></span><span class="tools"><a href="keys.html" class="keyb" aria-label="Keys to every sheet" title="Keys"><b>KEY</b>Keys to every sheet</a></span></nav>
 <main class="lwrap">
 <header class="lmast"><div class="lab">The Builder's Map of AI · lenses</div><h1>The map: who does what in AI</h1>
 <p class="promise">The layers of an AI system, the roles that build and run them, and when to call each one. Start here if you hire, manage or are moving into the field.</p></header>
@@ -2631,7 +2767,7 @@ body{background:var(--paper)}
       </tbody>
     </table>
     <div class="eq" style="font-family:var(--sans)"><b>Go-live call:</b> open box in permissions, data and law, recovery or ownership → <b>no go</b>; elsewhere → go, with an owner and fix date <span class="sa">starting assumption</span></div>
-</div></div><a class="deeper" href="06-trust.html#b=go-live-gate">Go deeper: Trust (06) →</a></article></section><section class="lsec"><h2 class="lh">Every other calculation</h2><p class="ltitle"><span class="lt">Data science · CALC</span><a href="01-data-science.html#d=1">Confusion matrix and curves</a></p><p class="ltitle"><span class="lt">AI engineering · CALC</span><a href="02-ai-engineering.html#b=retrieval-scoring">Retrieval scoring</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#d=0">One agent run, six turns</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=context-growth-as-a-sum">Context growth, as a sum</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=total-cost-not-token-cost">Total cost, not token cost</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=local-inference-memory">Local inference memory</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=triage-score">Triage score</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=deprecations">Deprecations</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=model-replacement-scorecard">Model replacement scorecard</a></p><p class="ltitle"><span class="lt">Forward deployed · CALC</span><a href="07-forward-deployed.html#b=success-metrics">Success metrics</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=fit-intent-tier">Fit × intent → tier</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=waterfall-enrichment">Waterfall enrichment</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=funnel-math-worked">Funnel math, worked</a></p><p class="ltitle"><span class="lt">Playbook O3: regulated organization · CALC</span><a href="p-o3-regulated.html#d=1">Clean test cases needed for an error-rate claim</a></p></section></div><div class="lens" id="l-playbooks" data-title="The playbooks: moving work into pipelines" data-promise="How work moves from people doing it by hand to pipelines that do it, one task, one process or a whole organization at a time. For whoever owns the work." role="tabpanel" aria-labelledby="t-playbooks" hidden><section class="lsec"><h2 class="lh">Start with your own work</h2><article class="rec full s-p-p1"><span class="lt">Playbook P1: your own work · DECIDE</span><div class="body"><h2 style="margin-top:7px">Keep it in chat, or make it a pipeline?<span class="jt k-decide">DECIDE</span></h2>
+</div></div><a class="deeper" href="06-trust.html#b=go-live-gate">Go deeper: Trust (06) →</a></article></section><section class="lsec"><h2 class="lh">Every other calculation</h2><p class="ltitle"><span class="lt">Data science · CALC</span><a href="01-data-science.html#d=1">Confusion matrix and curves</a></p><p class="ltitle"><span class="lt">AI engineering · CALC</span><a href="02-ai-engineering.html#b=retrieval-scoring">Retrieval scoring</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#d=0">One agent run, six turns</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=context-growth-as-a-sum">Context growth, as a sum</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=total-cost-not-token-cost">Total cost, not token cost</a></p><p class="ltitle"><span class="lt">Tokens and cost · CALC</span><a href="04-tokens-and-cost.html#b=local-inference-memory">Local inference memory</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=triage-score">Triage score</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=deprecations">Deprecations</a></p><p class="ltitle"><span class="lt">Keeping current · CALC</span><a href="05-keeping-current.html#b=model-replacement-scorecard">Model replacement scorecard</a></p><p class="ltitle"><span class="lt">Forward deployed · CALC</span><a href="07-forward-deployed.html#b=success-metrics">Success metrics</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=fit-intent-tier">Fit × intent → tier</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=waterfall-enrichment">Waterfall enrichment</a></p><p class="ltitle"><span class="lt">GTM engineering · CALC</span><a href="08-gtm-engineering.html#b=funnel-math-worked">Funnel math, worked</a></p><p class="ltitle"><span class="lt">Playbook O1: small business · CALC</span><a href="p-o1-small-business.html#d=1">Payback for the first process</a></p></section></div><div class="lens" id="l-playbooks" data-title="The playbooks: moving work into pipelines" data-promise="How work moves from people doing it by hand to pipelines that do it, one task, one process or a whole organization at a time. For whoever owns the work." role="tabpanel" aria-labelledby="t-playbooks" hidden><section class="lsec"><h2 class="lh">Start with your own work</h2><article class="rec full s-p-p1"><span class="lt">Playbook P1: your own work · DECIDE</span><div class="body"><h2 style="margin-top:7px">Keep it in chat, or make it a pipeline?<span class="jt k-decide">DECIDE</span></h2>
     <table class="stp" style="table-layout:fixed">
       <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
       <thead><tr><th>QUESTION</th><th>YES</th><th>NO</th></tr></thead>
