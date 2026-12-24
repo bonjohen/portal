@@ -68,6 +68,7 @@ lorekiln/               LoreKiln tour and player
 aml-trial/              AML Trial Watch
 portfolio/              Redirect to /#projects (merged into Projects)
 model-analysis/         Model analysis page and data (More projects card)
+sinawali/               Sinawali player: real-time Eskrima stick patterns (engine.js motion, draw.js picture, motion.js stored poses; not linked from the homepage)
 ten-day-diff/           The Ten-Day Diff news brief (episodes, scripts, tools; not linked from the homepage)
 docs/
   project_design.md     Authoritative design document (content, URLs, visual direction)

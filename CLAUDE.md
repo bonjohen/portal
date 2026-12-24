@@ -30,7 +30,7 @@ Navigation: Home, Projects, Process, About, GitHub. `/portfolio/` was merged int
 
 ## Sub-sites served from this repo
 
-`ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `model-analysis/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
+`ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `model-analysis/`, `sinawali/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
 
 ## Project Card Data
 

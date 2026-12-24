@@ -1,0 +1,89 @@
+// Draws the avatar from the 3D pose, back to front.
+let NAVY='#23273f',DARK='#191c30';const INK='#0c0d18',SKIN='#f7ae7c',PANT='#33343d',PDK='#25262d',WOOD='#e3b768',COL={R:'#f0621a',L:'#2f7fd6'};
+const A1=1774/1200,B1=1536/1200,SC=15.6/198,pic=(f,s,x,y)=>{const i=new Image;i.src=f;return{i,s,x,y}};
+const HEAD={front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1)},TEXT=pic('h_text.webp',1,0,0);
+let c,W=0,H=0,K=13;                            // K: pixels per inch at the body
+const FOC=260;
+let FP=null;                                     // first person: camera position, heading and scale
+function eye(v){if(FP){const d=ry(sub(v,FP.at),-FP.h),z=d[2]*FP.c-d[1]*FP.s,y=d[2]*FP.s+d[1]*FP.c,q=FP.f/max(z,3);return[W/2-d[0]*q,H/2-y*q,-z,q]}
+  let p=ry(sub(v,G.look),-G.cam),x=p[0],y=p[1]-43,z=p[2],yy=y*cos(G.pitch)-z*sin(G.pitch);z=y*sin(G.pitch)+z*cos(G.pitch);const q=FOC/max(30,FOC-z);return[W/2+x*q*K,H*.53-yy*q*K,z,q*K]}
+function spline(P,close){const n=P.length,g=i=>close?P[(i+n)%n]:P[clamp(i,0,n-1)];c.moveTo(P[0][0],P[0][1]);for(let i=0;i<(close?n:n-1);i++){const a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}if(close)c.closePath()}
+function limb(A,B,ra,rb){const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y);c.beginPath();if(n<1e-3||n<=abs(ra-rb)){const q=ra>rb?A:B;c.arc(q[0],q[1],max(ra,rb),0,7);return}const g=atan2(y,x),k=acos((ra-rb)/n);c.arc(A[0],A[1],ra,g+k,g-k+2*PI);c.arc(B[0],B[1],rb,g-k,g+k);c.closePath()}
+const fill=s=>{c.fillStyle=s;c.fill()},line=(s,w)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke()};
+const TY=[34.5,36.5,38.5,43,48,52.5,55.5,57.3],TA_=[7.3,7.4,7.9,7.7,7.7,8.1,7.2,3.6],TB_=[4.7,4.8,5.3,5.1,5.3,5.3,4.4,3.4];
+function sleeve(A,B,ra,rb,col,sh){limb(A,B,(ra+.21)*A[3],(rb+.21)*B[3]);fill(INK);limb(A,B,(ra-.21)*A[3],(rb-.21)*B[3]);fill(col);if(sh){c.save();c.clip();limb([A[0]+.2*A[3],A[1]+1.5*A[3]],[B[0]+.2*B[3],B[1]+1.3*B[3]],ra*.8*A[3],rb*.75*B[3]);c.globalAlpha=.75;fill(sh);c.restore()}}
+function torso(J,tw){
+  const R=(x,y,z)=>eye(J.at(V(x,y,z))),co=cos(tw),si=sin(tw),l=[],r=[];
+  TY.forEach((y,i)=>{const q=R(0,y,0),w=hypot(TA_[i]*co,TB_[i]*si)*q[3];l.push([q[0]-w,q[1]]);r.unshift([q[0]+w,q[1]])});
+  const O=l.concat(r),k=R(0,45,0)[3],cx=R(0,45,0)[0];c.beginPath();spline(O,1);fill(NAVY);c.save();c.clip();
+  c.beginPath();c.moveTo(l[0][0],l[0][1]+20);c.bezierCurveTo(l[2][0]+1.2*k,l[2][1],l[4][0]+1.6*k,l[4][1],l[5][0]+.6*k,l[5][1]);c.lineTo(l[5][0]-90,l[5][1]);c.lineTo(l[0][0]-90,l[0][1]+20);c.globalAlpha=.8;fill(DARK);c.globalAlpha=1;
+  c.beginPath();spline([[l[2][0],l[2][1]+.3*k],[cx,R(0,38.5,0)[1]+k],[r[5][0],r[5][1]+.3*k]]);line(INK,.34*k);
+  const on=(x,y,s=1)=>R(x,y,s*5.25*sqrt(max(0,1-(x/8.2)**2)));
+  if(co>.12){c.beginPath();[[-6.3,38.6],[-6.2,40.6],[-4.2,45.6],[0,45.7],[4.2,45.6],[6.2,40.6],[6.3,38.6]].forEach(([x,y],i)=>{const v=on(x,y);i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1])});line(INK,.36*k);
+    for(const x of[-1.5,1.5]){const a=on(x,54.3),b=on(x,48.2+(x>0?.5:0));for(const[w,s]of[[1,INK],[.55,'#f3e8d8']]){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);line(s,w*k)}}}
+  if(co<-.2&&TEXT.i.naturalWidth){const o=R(5.8,50.2,-5),x=R(-5.8,50.2,-5),y=R(5.8,43.6,-5),w=TEXT.i.naturalWidth,h=TEXT.i.naturalHeight;c.save();c.transform((x[0]-o[0])/w,(x[1]-o[1])/w,(y[0]-o[0])/h,(y[1]-o[1])/h,o[0],o[1]);c.drawImage(TEXT.i,0,0);c.restore()}
+  c.restore();c.beginPath();spline(O,1);line(INK,.44*k);
+  if(co<-.15){c.beginPath();spline([[-5.6,56.8,2.5],[-5.8,54,4.6],[-3.2,51.7,6.4],[0,51.1,6.9],[3.2,51.7,6.4],[5.8,54,4.6],[5.6,56.8,2.5],[0,58,2.5]].map(([x,y,z])=>R(x,y,-z)),1);fill(NAVY);line(INK,.42*k);c.beginPath();spline([[-4,55.4,5.2],[0,53.4,6.6],[4,55.4,5.2]].map(([x,y,z])=>R(x,y,-z)));line(INK,.3*k)}
+  if(co>.1){const v=on(0,56.3);c.beginPath();c.ellipse(v[0],v[1],2.7*max(co,.3)*v[3],2.4*v[3],0,0,7);fill('#fff7ea')}}
+function collar(J,front,tw){
+  const R=(x,y,z)=>eye(J.at(V(x,y,z))),zc=R(0,57,0)[2],k=R(0,57,0)[3],P=[];for(let i=0;i<=40;i++){const g=2*PI*i/40;P.push(R(4.6*sin(g),57.6-2.3*max(0,cos(g))**1.5+.3*max(0,-cos(g)),4.3*cos(g)))}
+  for(const[w,s,dy]of[[4.5,INK,0],[3.6,NAVY,0],[.3,INK,.5]]){c.beginPath();let on=0;for(const q of P){const v=(q[2]>=zc)==front;if(v)on?c.lineTo(q[0],q[1]+dy*k):c.moveTo(q[0],q[1]+dy*k);on=v}line(s,w*k)}
+  if(front)for(const x of[-2.9,2.9])if(cos(tw+(x>0?.5:-.5))>.05){const a=R(x,56.6,5.3),b=R(x*.92,53,6.3);limb(a,b,.95*a[3],.95*b[3]);fill(INK);c.lineCap='butt';c.beginPath();c.moveTo(mix(a[0],b[0],.3),mix(a[1],b[1],.3));c.lineTo(mix(a[0],b[0],.58),mix(a[1],b[1],.58));line(COL.R,1.7*a[3]);c.lineCap='round'}}
+function head(J){const g=wrap((J.gaze!=null?J.gaze:J.h+.35*(J.tw-J.h))-(FP?FP.h+PI:G.cam))*180/PI,a=abs(g),[n,f]=J.gaze!=null?(a<(FP?40:20)?['front',0]:a<135?[g>0?'right':'left',0]:['back',g<0]):a<17?['front',0]:a<58?['q',g<0]:a<128?[g>0?'right':'left',0]:['back',g<0],h=HEAD[n],v=eye(J.at(V(0,59,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);c.restore()}
+function drawBody(J,trail,L,cloth){
+  const put=(z,f)=>L.push([z,()=>{[NAVY,DARK]=cloth;f()}]),tw=wrap(J.tw-(FP?FP.h+PI:G.cam)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
+  for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),z=mid-70+.1*h[2],q=(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
+    put(z-.5,()=>{limb(t,e,2.35*t[3],2*e[3]);fill(INK);limb(t,e,1.95*t[3],1.6*e[3]);fill(COL[s])});put(z,()=>sleeve(k,a,2.9,2.2,PANT,PDK));put(z+1,()=>{sleeve(h,k,3.7,3,PANT,PDK);c.beginPath();c.arc(k[0],k[1],2.5*k[3],0,7);fill(PANT)})}
+  put(mid,()=>torso(J,tw));put(mid-.6,()=>collar(J,false,tw));put(mid+.3,()=>head(J));put(mid+.35,()=>collar(J,true,tw));
+  for(const s of'RL'){const a=J[s],S=eye(a.S),E=eye(a.E),F=eye(a.F),cu=eye(add(a.E,mul(sub(a.F,a.E),.8))),cb=eye(add(a.E,mul(sub(a.F,a.E),.68))),z1=(S[2]+E[2])/2+1.2,z2=(E[2]+F[2])/2+1.2;
+    put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>sleeve(cu,F,1.35,1.45,SKIN));put(z2,()=>sleeve(E,cu,2.3,1.75,NAVY,DARK));
+    put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
+    put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});
+    const d=mul(sub(a.T,a.B),1/STICK),p=eye(sub(a.F,mul(d,1.6))),q=eye(add(a.F,mul(d,1.6)));
+    put(F[2]+1.3,()=>{limb(p,q,1.95*F[3],1.95*F[3]);fill(INK);limb(p,q,1.55*F[3],1.55*F[3]);fill(SKIN);const x=q[0]-p[0],y=q[1]-p[1],n=hypot(x,y);if(n>1.4*F[3])for(const w of[0,.36,.74]){const X=p[0]+x*w,Y=p[1]+y*w;c.beginPath();c.moveTo(X-y/n*1.45*F[3],Y+x/n*1.45*F[3]);c.lineTo(X+y/n*.5*F[3],Y-x/n*.5*F[3]);line(INK,.27*F[3])}else{c.beginPath();c.arc(F[0],F[1],.8*F[3],.4,3.6);line(INK,.27*F[3])}});
+    const N=20,[from,to]=RANGE[G.aim.r].sec;for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
+      put((A[2]+B[2])/2,()=>{c.lineCap=end?'round':'butt';for(const[w,q,e]of[[1.75*k,INK,end?0:.2],[1.15*k,col,.8]]){c.beginPath();c.moveTo(A[0]-x*e,A[1]-y*e);c.lineTo(B[0]+x*e,B[1]+y*e);line(q,w)}if((i==6||i==11||i==16)&&col==WOOD){c.lineCap='butt';c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0]+x*.35*k,A[1]+y*.35*k);line('#b98a3e',1.15*k)}c.lineCap='round'})}
+    const T=trail[s];for(let i=1;i<T.length;i++){const A=eye(T[i-1].p),B=eye(T[i].p),f=1-(G.clock-T[i].t)/.22;if(f>0)put((A[2]+B[2])/2-.6,()=>{c.lineCap='butt';c.globalAlpha=.45*f;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(COL[s],1.6*f*A[3]);c.globalAlpha=1;c.lineCap='round'})}}
+}
+function hands(J,L){                            // your own arms and sticks, seen from your eyes
+  const near=5,depth=v=>-eye(v)[2],put=(z,f)=>L.push([z,()=>{[NAVY,DARK]=['#23273f','#191c30'];f()}]);
+  const cut=(a,b)=>{const p=depth(a),q=depth(b);if(p<near&&q<near)return null;if(p<near)a=add(b,mul(sub(a,b),(q-near)/(q-p)));else if(q<near)b=add(a,mul(sub(b,a),(p-near)/(p-q)));return[eye(a),eye(b)]};
+  c.lineCap='round';c.lineJoin='round';
+  for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.8)),F=eye(a.F),d=mul(sub(a.T,a.B),1/STICK),[from,to]=RANGE[G.aim.r].sec;
+    const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],2.6,2.3,NAVY,DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>sleeve(fo[0],fo[1],2.3,1.75,NAVY,DARK));if(wr)put((wr[0][2]+wr[1][2])/2+.4,()=>sleeve(wr[0],wr[1],1.35,1.45,SKIN));
+    for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
+      const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
+      put((A[2]+B[2])/2,()=>{if(i==0||i==19){const q=i?B:A;c.beginPath();c.arc(q[0],q[1],.875*q[3],0,7);fill(INK);c.beginPath();c.arc(q[0],q[1],.575*q[3],0,7);fill(col)}bar(.875,INK,.3);bar(.575,col,1)})}
+    if(-F[2]>near)put(F[2]+1.3,()=>{const p=eye(sub(a.F,mul(d,1.6))),q=eye(add(a.F,mul(d,1.6)));limb(p,q,1.95*F[3],1.95*F[3]);fill(INK);limb(p,q,1.6*F[3],1.6*F[3]);fill(SKIN);const x=q[0]-p[0],y=q[1]-p[1],n=hypot(x,y)||1;for(const w of[0,.36,.74]){const X=p[0]+x*w,Y=p[1]+y*w;c.beginPath();c.moveTo(X-y/n*1.2*F[3],Y+x/n*1.2*F[3]);c.lineTo(X+y/n*1.2*F[3],Y-x/n*1.2*F[3]);line(INK,.2*F[3])}})}}
+function room(){
+  if(FP)K=FP.f/210;const hz=FP?H/2-FP.f*tan(FP.p)+68*K:H*.53+(18-(G.pitch-.09)*170)*K;c.fillStyle='#f3e6cd';c.fillRect(0,0,W,H);            // wall with a row of capiz-shell windows that slides as the view turns
+  const w=17*K,off=(((-(FP?FP.h:G.cam)*120-G.look[0]*cos(G.cam)*.5+G.look[2]*sin(G.cam)*.5)*K*.45)%w+w)%w,top=hz-80*K;
+  for(let x=off-w;x<W+w;x+=w){c.fillStyle='#8a5a34';c.fillRect(x,top,w-1.6*K,52*K);for(let i=0;i<4;i++)for(let j=0;j<13;j++){c.fillStyle=['#fff9e8','#f7eccd','#fdf3da'][(i*5+j*3)%3];c.fillRect(x+.7*K+i*3.55*K,top+.8*K+j*3.9*K,3.2*K,3.55*K)}}
+  c.fillStyle='#d9b27a';c.fillRect(0,hz,W,H-hz);c.fillStyle='#8a5a34';c.fillRect(0,hz-1.4*K,W,1.4*K);
+  c.save();c.beginPath();c.rect(0,hz,W,H-hz);c.clip();const S=28,gx=floor(G.look[0]/S)*S,gz=floor(G.look[2]/S)*S;
+  for(const ax of[0,1])for(let i=-7;i<=8;i++){c.beginPath();let on=0;for(let j=-14;j<=16;j++){const v=ax?V(gx+i*S,0,gz+j*S/2):V(gx+j*S/2,0,gz+i*S),q=eye(v),ok=(FP?q[2]<-14:q[2]<FOC-50)&&q[1]>hz;if(ok)on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=ok}line('#bd945c',1.5)}c.restore()}
+function star(q,e,col){const k=q[3],f=e/.34,r=(e<.05?.6+e*8:1)*5.6*k;c.save();c.translate(q[0],q[1]);
+  c.globalAlpha=1-f;c.beginPath();c.arc(0,0,(5+9*f)*k,0,7);line(col,(1.5*(1-f)+.2)*k);c.globalAlpha=e<.16?1:1-(e-.16)/.18;
+  for(const[R,s]of[[r,'#ffcf1f'],[r*.55,'#fffdf0']]){c.beginPath();for(let j=0;j<18;j++){const w=j%2?R*.45:R*(j%4?1:.8);c.lineTo(w*cos(j*PI/9+.15),w*sin(j*PI/9+.15))}c.closePath();fill(s);if(R==r)line(INK,.42*k)}c.restore()}
+function flash(h,J){                           // drawn last, over everything, so it shows from every side
+  const e=G.clock-h.t;if(e>.5)return;
+  if(h.slice){                                 // short range: the contact slides along the stick, so the flash follows it
+    const a=J[h.s],d=sub(a.T,a.B),u=clamp(dot(sub(h.p,a.B),d)/dot(d,d),0,1),q=add(a.B,mul(d,u));if(e<.3&&len(sub(q,h.p))<7)h.run.push(q);
+    const R=h.run.map(eye);if(R.length>1){c.save();c.globalAlpha=1-e/.5;for(const[w,s]of[[3.2,INK],[2.4,'#ffcf1f'],[1,'#fffdf0']]){c.beginPath();R.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));line(s,w*R[0][3])}c.restore()}
+    if(e<.34&&h.run.length)star(eye(h.run[h.run.length-1]),e,COL[h.s])}
+  else if(e<.34)star(eye(h.p),e,COL[h.s])}
+function spots(){                              // all 45 targets, one grid for each range. Tap one to aim
+  const a=G.me,p=G.moving?a.plan:{P1:a.P,h1:a.h},n=G.moving?G.count+1:G.count,o=[];
+  RANGE.forEach((g,r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(p.P1,mul(fwd(p.h1),reach(r,n))),mul(side(p.h1),x*g.wide)),V(0,y,0)))}))));return o}
+function drawSpots(){const o=spots(),grid=[2,1,0].sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
+  for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==G.aim.r,seen=v=>!FP||v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
+    for(let h=0;h<5;h++)for(let s=0;s<3;s++){const v=g[h*3+s];for(const w of[s<2&&g[h*3+s+1],h<4&&g[h*3+s+3]])if(w&&seen(v)&&seen(w)){c.beginPath();c.moveTo(v.q[0],v.q[1]);c.lineTo(w.q[0],w.q[1]);line('#1b1f38',live?2:1.2)}}
+    for(const v of g){if(!seen(v))continue;const on=live&&v.h==G.aim.h&&v.s==G.aim.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}
+  c.globalAlpha=1}
+function draw(J,E){
+  FP=null;K=min(W/G.wide,H/98);if(G.join){const p=.2;FP={at:J.eye,h:J.look,p,c:cos(p),s:sin(p),f:min(W,H*1.05)*.62}}
+  room();for(const b of FP?[E]:[J,E])if(b){const g=eye(V(b.P[0],0,b.P[2]));c.beginPath();c.ellipse(g[0],g[1],13*g[3],3.6*g[3],0,0,7);fill('rgba(60,30,0,.2)')}
+  for(const h of G.hits)for(const f of h.feet){if(FP)break;const e=(G.clock-h.t)/.35;if(e<1){const q=eye(f.p);c.globalAlpha=1-e;c.beginPath();c.ellipse(q[0],q[1],(5+9*e)*q[3],(1.6+3*e)*q[3],0,0,7);line(COL[f.s],(1-e)*.8*q[3]+1);c.globalAlpha=1}}
+  const behind=FP||abs(wrap(G.cam-J.h))>PI/2;if(behind)drawSpots();       // seen from the back, the targets are on his far side
+  const L=[];FP?hands(J,L):drawBody(J,G.me.trail,L,['#23273f','#191c30']);if(E)drawBody(E,G.foe.trail,L,['#7a2436','#5c1a28']);L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
+  if(!behind)drawSpots();G.hits.forEach(h=>flash(h,J))}
