@@ -4,6 +4,13 @@ John, 2026-12-23: run a Claude Design session to evaluate johnboen.com. The root
 
 **Updated 2026-12-23 15:06 with John's decisions (section 8).** The old homepage moves to `/work/`, the animated J mark is in the first release, the new site is built in `bonjohen/JohnBoen`, and one session (`site`, batch S3 in the inspector queue) owns the work.
 
+**Updated 2026-12-23 19:25. These replace anything below that disagrees:**
+
+- **Design picked:** hero B, the line running full width under the role line (canvas: https://claude.ai/artifact/28NVvJEm2zEZJTnqYPnThC).
+- **Mark:** no animated J. The mark is a pulse between John's first and last name that goes down, then up. The certification site and the AI map still use the older pulse; change all of them together.
+- **Selected work at release:** the Builder's Map, the playbooks, LoreKiln and the certification site. Artemis is no longer one of the four.
+- **Portfolio demos** appear on `/work/`. There is no second portfolio site.
+
 ## 1. Where things stand
 
 The current homepage (`index.html`, last changed 2026-12-21):
@@ -141,7 +148,7 @@ Show each page at 1280 px and 390 px wide, in light and dark. On the phone, the 
 From John, 2026-12-23:
 
 1. **Owner:** one session takes over the homepage from the earlier `site` session.
-2. **Animated J mark:** in the first release.
+2. **Mark:** a pulse between his first and last name, down then up. Replaces the animated J mark decided earlier the same day.
 3. **Old homepage's new address:** `/work/`.
 4. **Engagements to name:** all of them: contract, full-time and fixed-scope work.
 5. **Contact:** placeholders for now; John sets up email on johnboen.com himself.
@@ -149,5 +156,5 @@ From John, 2026-12-23:
 
 Settled from the above, and easy to change:
 
-7. **Selected work at release:** the Builder's Map, the playbooks, LoreKiln and Artemis.
+7. **Selected work at release:** the Builder's Map, the playbooks, LoreKiln and the certification site (John, 2026-12-23 19:25).
 8. **Theme:** follow the reader's system setting, as the tokens already do.
