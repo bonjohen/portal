@@ -46,7 +46,9 @@ const want={...CAST_ON};loadCast(CAST_ON.me);
 for(const[box,k]of[['w1','me'],['w2','foe']]){const el=$(box),show=()=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==CAST_ON[k]));
   for(const id in CAST){const b=document.createElement('button'),m=new Image;m.src=`face_${id}.webp`;m.alt='';b.dataset.c=id;b.append(m,CAST[id].name);b.onclick=()=>{want[k]=id;loadCast(id).then(()=>{if(want[k]!=id)return;CAST_ON[k]=id;show();shown='';keep()})};el.append(b)}show()}}
 function size(){$('w2').hidden=!G.foe||G.ghost;const r=$('stage').getBoundingClientRect(),q=min(devicePixelRatio||1,2);cv.width=r.width*q;cv.height=r.height*q;W=cv.width;H=cv.height}
-const ro=new ResizeObserver(size);ro.observe($('stage'));size();
+// resizing wipes the canvas, so draw again at once or the figures blink when a tab changes the panel's height
+const paint=()=>{draw(body(G.me),G.foe&&!G.ghost&&body(G.foe));drawGame()};let up=0;
+const ro=new ResizeObserver(()=>{size();if(up)paint()});ro.observe($('stage'));size();
 // ---- Join moves the camera to his eyes. The wheel or a pinch does the same thing in small steps
 $('joinb').onchange=e=>{if(!e.target.checked)G.z=0;else{if(!G.twelve&&!G.foe)mate(true);G.z=2}};
 const zoom=v=>{if(G.play)return;G.z=clamp(G.z+v,-1,G.kick?1:2)};cv.addEventListener('wheel',e=>{e.preventDefault();zoom(-clamp(e.deltaY*(e.deltaMode?30:1),-120,120)*.0022)},{passive:false});
@@ -63,5 +65,5 @@ $('play').onclick=()=>play(!G.play);
 cv.addEventListener('pointerdown',e=>{if(G.play&&e.isPrimary)swipeDown(...at(e))});cv.addEventListener('pointermove',e=>{if(G.play&&e.isPrimary)for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])swipeMove(...at(p))});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,e=>{if(e.isPrimary)swipeUp()});
 function tell(){const m=GAME.said,e=$('judge').firstChild,w=m&&G.clock<m.until?m.w:'';if(e.textContent!=w){e.textContent=w;e.style.background=m&&m.good?'#ffcf1f':'#fff6e6'}G.fov+=((G.play?.95:.62)-G.fov)*.08}
 const trace=window.trace=(a,J)=>{for(const s of'RL'){const T=a.trail[s];if(G.kick&&a===G.me){if(J.toe&&J.leg==s)T.push({p:J.toe,t:G.clock})}else if(J[s].T)T.push({p:J[s].T,t:G.clock});while(T.length&&G.clock-T[0].t>.22)T.shift()}};
-let t0=0;function loop(t){const dt=min(.05,(t-t0)/1000||0);t0=t;tick(dt);const J=body(G.me),E=G.foe&&!G.ghost&&body(G.foe);trace(G.me,J);if(E)trace(G.foe,E);draw(J,E);drawGame();ui();tell();$('joinb').checked=G.z>1.5;if(!window.HOLD)requestAnimationFrame(loop)}
+let t0=0;function loop(t){const dt=min(.05,(t-t0)/1000||0);t0=t;up=1;tick(dt);const J=body(G.me),E=G.foe&&!G.ghost&&body(G.foe);trace(G.me,J);if(E)trace(G.foe,E);draw(J,E);drawGame();ui();tell();$('joinb').checked=G.z>1.5;if(!window.HOLD)requestAnimationFrame(loop)}
 show();requestAnimationFrame(loop)}

@@ -114,8 +114,10 @@ function fist(a,d,s,skin){                      // closed hand around the stick.
   L.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]())}
 function drawBody(J,trail,L,cloth){
   const put=(z,f)=>L.push([z,()=>{wear(cloth);f()}]),bot=cloth.id=='chip',tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
-  for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),high=f.d&&f.A[1]>9,z=high?(k[2]+a[2])/2:mid-70+.1*h[2],z2=high?max((h[2]+k[2])/2,min(mid+1,z)):z+1,q=f.d?(y,z)=>eye(add(f.A,add(mul(f.n,y),mul(f.d,z)))):(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
-    put(z-.5,()=>{limb(t,e,2.35*t[3],2*e[3]);fill(INK);limb(t,e,1.95*t[3],1.6*e[3]);fill(COL[s])});put(z,()=>sleeve(k,a,2.9,2.2,PANT,PDK));put(z2,()=>{sleeve(h,k,3.7,3,PANT,PDK);c.beginPath();c.arc(k[0],k[1],2.5*k[3],0,7);fill(PANT)})}
+  // the shirt is always on top of the legs (John, 2026-12-25). Only a shin and foot kicked out toward the camera, well in front of him, are drawn over it
+  for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),high=f.d&&f.A[1]>9,near=high&&min(k[2],a[2])>mid+9,z=near?(k[2]+a[2])/2:high?mid-1.4:mid-70+.1*h[2],z2=high?mid-.8:z+1,q=f.d?(y,z)=>eye(add(f.A,add(mul(f.n,y),mul(f.d,z)))):(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
+    put(z-.5,()=>{limb(t,e,2.35*t[3],2*e[3]);fill(INK);limb(t,e,1.95*t[3],1.6*e[3]);fill(COL[s])});put(z,()=>sleeve(k,a,2.9,2.2,PANT,PDK));put(z2,()=>{sleeve(h,k,3.7,3,PANT,PDK);c.beginPath();c.arc(k[0],k[1],2.5*k[3],0,7);fill(PANT)});
+    if(near){const m=eye(add(f.H,mul(sub(f.K,f.H),.42)));put(z-.2,()=>{knob(k,3.2);fill(INK);flush(k,m,3,3.4,PANT)});put(z+.1,()=>{knob(k,2.5);fill(PANT)})}}
   put(mid,()=>torso(J,tw));put(mid-.6,()=>collar(J,false,tw));put(mid+.3,()=>head(J));put(mid+.35,()=>collar(J,true,tw));
   for(const s of'RL'){const a=J[s],S=eye(a.S),E=eye(a.E),F=eye(a.F),cu=eye(add(a.E,mul(sub(a.F,a.E),.76))),cb=eye(add(a.E,mul(sub(a.F,a.E),.68))),z1=(S[2]+E[2])/2+1.2,z2=(E[2]+F[2])/2+1.2;
     if(bot){const hs=eye(add(a.S,mul(sub(a.E,a.S),.58)));put(z1,()=>{sleeve(S,E,1.9,1.7,SKIN);sleeve(S,hs,2.75,2.75,NAVY,DARK)});put(z2,()=>{flush(E,F,1.75,1.35,SKIN);sleeve(cu,eye(add(a.E,mul(sub(a.F,a.E),.87))),1.6,1.6,WHO.joint)});put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.1*E[3],0,7);fill(WHO.joint);line(INK,.42*E[3])})}
