@@ -32,13 +32,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #kc{grid-template-columns:repeat(4,minmax(0,1fr))}
 #kc span{height:46px;display:grid;place-items:center;border:3px solid var(--c,var(--r));border-radius:12px;font-weight:700;font-size:15px}
 #kc .on{background:var(--c,var(--r))}
-#kl{grid-template-columns:repeat(3,minmax(0,1fr))}
+#kl,#kt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kicking .pad,.kicking #low>span{display:none}
+.kicking #low{grid-template-columns:1fr}
+.kicking #autobox,.kicking #strike{grid-area:auto;min-height:62px}
 #seq{grid-template-columns:repeat(4,minmax(0,.8fr)) minmax(0,1.35fr) minmax(0,.7fr)}
 #pats button,#seq button{padding:0 2px;font-size:14px}
 #pats button{font-size:13px}
 #rng{grid-template-columns:repeat(5,minmax(0,1fr))}
 #rng button{padding:0 2px;font-size:15px}
-.playing #kc,.playing #kl,.playing #six,.playing #pats,.playing #rng,.playing #low,.playing #joinb,.playing #auto,.playing #any,.playing .who{display:none}
+.playing #kc,.playing #kl,.playing #kt,.playing #six,.playing #pats,.playing #rng,.playing #low,.playing #joinb,.playing #auto,.playing #any,.playing .who{display:none}
 .playing #modes{grid-template-columns:2fr 1fr}
 .playing #cv{cursor:crosshair}
 .playing #score{top:14px}

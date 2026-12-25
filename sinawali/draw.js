@@ -16,7 +16,7 @@ const FOC=260;
 let C={at:[0,43,260],h:PI,c:1,s:0,p:0,f:1,y:0},INSIDE=false;      // camera: place, direction, tilt, focal length, middle of the picture
 function eye(v){const d=ry(sub(v,C.at),-C.h),z=d[2]*C.c-d[1]*C.s,y=d[2]*C.s+d[1]*C.c,q=C.f/max(z,3);return[W/2-d[0]*q,C.y-y*q,-z,q]}
 function aimCamera(J){
-  const s=min(G.zs,1),b=clamp(G.zs-1,0,1),e=smooth(b),k=min(W/G.wide,H/98)*2**(.7*s),look=43+9*max(0,s),P=G.pitch;
+  const s=min(G.zs,1),b=clamp(G.zs-1,0,1),e=smooth(b),k=min(W/G.wide,H/98)*2**(.7*s),look=43+9*max(0,s),P=clamp(G.pitch+G.lift,-PI/4,PI/4);
   const far=add([G.look[0],look+FOC*sin(P),G.look[2]],mul(fwd(G.cam),FOC*cos(P))),near=J.eye,f0=k*FOC,f1=min(W,H*1.05)*G.fov,h0=G.cam+PI;
   const at=add(far,mul(sub(near,far),e)),h=h0+wrap(J.look-h0)*e,p=mix(P,G.tilt,e),f=Math.exp(mix(Math.log(f0),Math.log(f1),e));
   C={at,h,p,c:cos(p),s:sin(p),f,y:H*mix(G.mid,.5,e)};INSIDE=len(sub(at,J.at(V(0,64,0))))<34;
@@ -119,8 +119,8 @@ function hands(J,L){                            // your own arms and sticks, see
     if(-F[2]>near)put(F[2]+1.3,()=>fist(a,d,s,SKIN))}}
 function room(){
   const hz=C.hz;c.fillStyle='#f3e6cd';c.fillRect(0,0,W,H);            // wall with a row of capiz-shell windows that slides as the view turns
-  const w=17*K,off=(((-C.h*120-C.at[0]*cos(C.h)*.3+C.at[2]*sin(C.h)*.3)*K*.45)%w+w)%w,top=hz-80*K;
-  for(let x=off-w;x<W+w;x+=w){c.fillStyle='#8a5a34';c.fillRect(x,top,w-1.6*K,52*K);for(let i=0;i<4;i++)for(let j=0;j<13;j++){c.fillStyle=['#fff9e8','#f7eccd','#fdf3da'][(i*5+j*3)%3];c.fillRect(x+.7*K+i*3.55*K,top+.8*K+j*3.9*K,3.2*K,3.55*K)}}
+  const w=17*K,off=(((-C.h*120-C.at[0]*cos(C.h)*.3+C.at[2]*sin(C.h)*.3)*K*.45)%w+w)%w,base=hz-80*K;
+  for(let top=base;top>-52*K;top-=66*K)if(top<H)for(let x=off-w;x<W+w;x+=w){c.fillStyle='#8a5a34';c.fillRect(x,top,w-1.6*K,52*K);for(let i=0;i<4;i++)for(let j=0;j<13;j++){c.fillStyle=['#fff9e8','#f7eccd','#fdf3da'][(i*5+j*3)%3];c.fillRect(x+.7*K+i*3.55*K,top+.8*K+j*3.9*K,3.2*K,3.55*K)}}
   c.fillStyle='#d9b27a';c.fillRect(0,hz,W,H-hz);c.fillStyle='#8a5a34';c.fillRect(0,hz-1.4*K,W,1.4*K);
   c.save();c.beginPath();c.rect(0,hz,W,H-hz);c.clip();const S=28,gx=floor(G.look[0]/S)*S,gz=floor(G.look[2]/S)*S;
   for(const ax of[0,1])for(let i=-7;i<=8;i++){c.beginPath();let on=0;for(let j=-14;j<=16;j++){const v=ax?V(gx+i*S,0,gz+j*S/2):V(gx+j*S/2,0,gz+i*S),q=eye(v),ok=q[2]<-14&&q[1]>hz;if(ok)on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=ok}line('#bd945c',1.5)}c.restore()}
