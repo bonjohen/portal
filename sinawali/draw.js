@@ -19,8 +19,8 @@ function aimCamera(J){
   const s=min(G.zs,1),b=clamp(G.zs-1,0,1),e=smooth(b),k=min(W/G.wide,H/98)*2**(.7*s),look=43+9*max(0,s),P=G.pitch;
   const far=add([G.look[0],look+FOC*sin(P),G.look[2]],mul(fwd(G.cam),FOC*cos(P))),near=J.eye,f0=k*FOC,f1=min(W,H*1.05)*.62,h0=G.cam+PI;
   const at=add(far,mul(sub(near,far),e)),h=h0+wrap(J.look-h0)*e,p=mix(P,G.tilt,e),f=Math.exp(mix(Math.log(f0),Math.log(f1),e));
-  C={at,h,p,c:cos(p),s:sin(p),f,y:H*mix(.53,.5,e)};INSIDE=len(sub(at,J.at(V(0,64,0))))<34;
-  K=mix(k,f1/210,e);C.hz=mix(H*.53+(18-(P-.09)*170+(look-43))*k,H/2-f1*tan(p)+68*f1/210,e)}
+  C={at,h,p,c:cos(p),s:sin(p),f,y:H*mix(G.mid,.5,e)};INSIDE=len(sub(at,J.at(V(0,64,0))))<34;
+  K=mix(k,f1/210,e);C.hz=mix(H*G.mid+(18-(P-.09)*170+(look-43))*k,H/2-f1*tan(p)+68*f1/210,e)}
 function spline(P,close){const n=P.length,g=i=>close?P[(i+n)%n]:P[clamp(i,0,n-1)];c.moveTo(P[0][0],P[0][1]);for(let i=0;i<(close?n:n-1);i++){const a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}if(close)c.closePath()}
 function limb(A,B,ra,rb){const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y);c.beginPath();if(n<1e-3||n<=abs(ra-rb)){const q=ra>rb?A:B;c.arc(q[0],q[1],max(ra,rb),0,7);return}const g=atan2(y,x),k=acos((ra-rb)/n);c.arc(A[0],A[1],ra,g+k,g-k+2*PI);c.arc(B[0],B[1],rb,g-k,g+k);c.closePath()}
 const fill=s=>{c.fillStyle=s;c.fill()},line=(s,w)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke()};
@@ -80,7 +80,7 @@ function head(J){
   const dir=J.gaze!=null?J.gaze:J.h+.35*(J.tw-J.h),g=wrap(dir-(C.h+PI))*180/PI,a=abs(g),john=WHO.id=='john',near=J.gaze!=null?(INSIDE?40:20):17,q=J.gaze!=null&&john?0:58;
   let n,f=false;if(a<near)n='front';else if(a<q){n='q';if(g<0){if(WHO.head.ql)n='ql';else f=true}}else if(a<(J.gaze!=null?135:128))n=g>0?'right':'left';else{n='back';f=john&&g<0}
   if(WHO.id=='chip')antenna(J,dir);
-  const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);c.restore()}
+  const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
 function drawBody(J,trail,L,cloth){
   const put=(z,f)=>L.push([z,()=>{wear(cloth);f()}]),bot=cloth.id=='chip',tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
   for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),z=mid-70+.1*h[2],q=(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);

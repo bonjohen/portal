@@ -18,9 +18,14 @@ function steps(n,R,L){                        // John's footwork. Takes and retu
   else if(n==10){if(lead!='L')r=L-16}                                         // rock back
   else if(lead!='L')l=R+16;                                                   // 9 steps through under the stick, 11 and 12 stay forward
   return{R:r,L:l,hop}}
-const pose12=(c,u)=>{const t=c.t,n=t.length,x=u*c.D;let i=1;while(i<n-3&&x>t[i+1])i++;const dt=t[i+1]-t[i],q=(x-t[i])/dt,q2=q*q,q3=q2*q,o=[],K=c.K;
+const pose12=(c,u)=>rawPose(c,c.warp?c.warp(u*c.D):u*c.D);
+const rawPose=(c,x)=>{const t=c.t,n=t.length;let i=1;while(i<n-3&&x>t[i+1])i++;const dt=t[i+1]-t[i],q=(x-t[i])/dt,q2=q*q,q3=q2*q,o=[],K=c.K;
   for(let j=0;j<12;j++){const M=k=>{const a=t[k]-t[k-1],b=t[k+1]-t[k];return((K[k][j]-K[k-1][j])/a*b+(K[k+1][j]-K[k][j])/b*a)/(a+b)};o[j]=(2*q3-3*q2+1)*K[i][j]+(q3-2*q2+q)*dt*M(i)+(3*q2-2*q3)*K[i+1][j]+(q3-q2)*dt*M(i+1)}return o};
-function clip12(a,b){const A=TWELVE.hit[a],B=TWELVE.hit[b],[D,m]=TWELVE.clip[a+'>'+b];return{D,t:[-A[0],0,A[3],...m.map(q=>q[0]),D-B[0],D,D+B[3]],K:[A[1],A[2],A[4],...m.map(q=>q[1]),B[1],B[2],B[4]]}}
+// 8, 11 and 12 wind up in a circle. The last part is paced by how far the tip travels, so it keeps speeding up until it lands
+const WIND={8:.88,11:.8,12:.72};
+function speedUp(c,w){const x0=c.D-w,N=48,S=[0];let p=null;for(let i=0;i<=N;i++){const o=rawPose(c,x0+w*i/N),q=add(V(o[0],o[1],o[2]),mul(nrm(V(o[3],o[4],o[5])),27));if(p)S.push(S[i-1]+len(sub(q,p)));p=q}
+  return x=>{if(x<=x0||x>=c.D)return x;const v=(x-x0)/w,s=S[N]*(.3*v+.7*v**2.3);let i=1;while(i<N&&S[i]<s)i++;return x0+w*(i-1+(s-S[i-1])/max(S[i]-S[i-1],1e-6))/N}}
+function clip12(a,b){const A=TWELVE.hit[a],B=TWELVE.hit[b],[D,m]=TWELVE.clip[a+'>'+b];const c={D,t:[-A[0],0,A[3],...m.map(q=>q[0]),D-B[0],D,D+B[3]],K:[A[1],A[2],A[4],...m.map(q=>q[1]),B[1],B[2],B[4]]};if(WIND[b])c.warp=speedUp(c,WIND[b]);return c}
 function arms12(o){const y=o[11],R=arm(o,y),L=flip(arm([-o[7],o[8],o[9],0,0,1,o[10]],-y)),f=nrm(sub(L.F,L.E));return{R,L:{S:L.S,E:L.E,F:L.F,D:nrm(add(mul(f,.75),V(-.1,.55,.25)))},yaw:y}}
 const crouch=g=>1.9+max(0,g-14)*.24;
 function setTwelve(seq){                      // turn the 12 angles on, change the sequence, or (null) go back to two sticks
@@ -40,12 +45,12 @@ land=function(){const T=G.twelve;if(!T)return land6();
   G.count++;G.u=0;G.moving=false;G.hits.push({t:G.clock,p:G.T,s:'R',slice:false,run:[],feet});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit('R',1)};
 body=function(a){
   let J;if(!G.twelve||a!==G.me)J=body6(a);else{
-    const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,w=smooth(u),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
-    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((u-.2)/.75,0,1)):0,up=add(V(0,-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=arms12(pose12(T.clip,u)),W=v=>add(add(ry(v,h),P),up);
+    const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,uf=T.uf??u,w=smooth(uf),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
+    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=arms12((T.mod||(o=>o))(pose12(T.clip,u))),W=v=>add(add(ry(v,h),P),up);
     J={feet:{},h,tw:h+U.yaw,P,gaze:null,at:v=>add(add(ry(ry(v,U.yaw),h),P),up)};
     for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='D'?ry(v,h):W(v)]));
     J.eye=add(add(ry(V(0,68,-9),h),P),V(up[0],up[1]*.6,up[2]));J.look=h;
-    const zf={},legs={};for(const s of'RL'){let F=a.feet[s].p,fh=a.feet[s].h,lift=0;if(go){const to=p.moves[s];if(to){const e=p.through?clamp((u-.12)/.6,0,1):clamp((u-.2)/.75,0,1),k=smooth(e);lift=(p.hop?2:3.4)*sin(PI*e);F=add(p.from[s].p,mul(sub(to,p.from[s].p),k))}fh=mix(a.feet[s].h,p.h1,w)}legs[s]={F,fh,lift};zf[s]=dot(F,fwd(h))}
+    const zf={},legs={};for(const s of'RL'){let F=a.feet[s].p,fh=a.feet[s].h,lift=0;if(go){const to=p.moves[s];if(to){const e=p.through?clamp((uf-.12)/.6,0,1):clamp((uf-.2)/.75,0,1),k=smooth(e);lift=(p.hop?2:3.4)*sin(PI*e);F=add(p.from[s].p,mul(sub(to,p.from[s].p),k))}fh=mix(a.feet[s].h,p.h1,w)}legs[s]={F,fh,lift};zf[s]=dot(F,fwd(h))}
     const hip=clamp((zf.R-zf.L)/16,-1,1)*.26+U.yaw*.35;
     for(const s of'RL'){const{F,fh,lift}=legs[s],H=add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hip),P),up);let K=add(F,V(0,3.2+lift,0));const x=K[0]-H[0],z=K[2]-H[2],q=hypot(x,z),r=sqrt(max(34.5**2-(K[1]-H[1])**2,1));if(q>r)K=V(H[0]+x*r/q,K[1],H[2]+z*r/q);
       const v=sub(K,H),n=min(len(v),34.7),d=nrm(v),b=sqrt(max(17.4**2-n*n/4,0));let k=ry(V(s=='L'?.25:-.25,0,1),fh);k=nrm(sub(k,mul(d,dot(k,d))));J.feet[s]={H,K:add(add(H,mul(d,n/2)),mul(k,b)),A:K,h:fh+(s=='L'?.24:-.24)}}}

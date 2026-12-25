@@ -48,7 +48,7 @@ function place(hit,T,P,h){                    // turn and shift the whole upper 
 // ---- game state
 const agent=(P,h)=>({P,h,lead:'L',feet:{R:{p:add(P,ry(V(-5.6,0,-7),h)),h},L:{p:add(P,ry(V(5.6,0,7),h)),h}},plan:null,A:null,B:null,trail:{R:[],L:[]}});
 const G={count:-1,u:0,cur:[0,0,0,0,0,0],want:[0,0,0,0,0,0],free:false,anyCount:false,auto:true,queue:0,speed:1.1,move:'',moving:false,hits:[],clock:0,aim:{h:4,s:1,r:1},
-  me:agent([0,0,0],0),foe:null,wide:78,pitch:.09,follow:0,z:0,zs:0,play:false,tilt:.2,cam:0,camTo:0,dur:1,look:[0,0,0],T:[0,62,24]};
+  me:agent([0,0,0],0),foe:null,wide:78,pitch:.09,follow:0,z:0,zs:0,play:false,tilt:.2,cam:0,camTo:0,dur:1,mid:.53,look:[0,0,0],T:[0,62,24]};
 const D=14,LAT=5.6,fwd=h=>V(sin(h),0,cos(h)),side=h=>V(cos(h),0,-sin(h)),striker=c=>G.twelve?'R':((c%2)+2)%2?'L':'R',other=s=>s=='R'?'L':'R';
 const slot=(P,h,s,front)=>add(add(P,mul(fwd(h),front?D/2:-D/2)),mul(side(h),s=='R'?-LAT:LAT)),flat=(a,b)=>hypot(a[0]-b[0],a[2]-b[2]);
 function planMe(mv,dist){                     // which foot moves on this count, and where it lands. It lands with the stick
