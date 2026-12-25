@@ -1,7 +1,14 @@
 // Draws the avatar from the 3D pose, back to front.
-let NAVY='#23273f',DARK='#191c30';const INK='#0c0d18',SKIN='#f7ae7c',PANT='#33343d',PDK='#25262d',WOOD='#e3b768',COL={R:'#f0621a',L:'#2f7fd6'};
+let NAVY,DARK,SKIN,PANT,PDK,WHO;const INK='#0c0d18',WOOD='#e3b768',COL={R:'#f0621a',L:'#2f7fd6'};
 const A1=1774/1200,B1=1536/1200,SC=15.6/198,pic=(f,s,x,y)=>{const i=new Image;i.src=f;return{i,s,x,y}};
-const HEAD={front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1)},TEXT=pic('h_text.webp',1,0,0);
+const TEXT=pic('h_text.webp',1,0,0);
+// Who can be drawn: heads by view, then clothes [main, shade], skin, trousers. `alt` is worn when both players are the same person
+const CAST={
+  john:{name:'John',y:59,head:{front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1)},cloth:['#23273f','#191c30'],alt:['#7a2436','#5c1a28'],skin:'#f7ae7c',pant:['#33343d','#25262d']},
+  nora:{name:'Nora',y:59.2,head:{front:pic('nora_front.webp',.0407,230,366),ql:pic('nora_ql.webp',.0407,246,366),right:pic('nora_right.webp',.0407,256,364),left:pic('nora_left.webp',.0407,198,364),back:pic('nora_back.webp',.0407,230,368),q:pic('nora_q.webp',.0308,326,486)},cloth:['#d8920f','#b4740a'],alt:['#7d5596','#5f3d75'],skin:'#ea9148',pant:['#33323a','#25242b']},
+  chip:{name:'Chip',y:60.6,head:{front:pic('chip_front.webp',.0425,212,272),right:pic('chip_right.webp',.0425,150,272),left:pic('chip_left.webp',.0425,190,272),back:pic('chip_back.webp',.0425,210,272),q:pic('chip_q.webp',.0279,276,404)},cloth:['#f1ebec','#cfc7cc'],alt:['#a9cde6','#7fa9c8'],skin:'#fbe6c0',pant:['#3b3a42','#2a2930'],joint:'#55504f'}};
+const outfit=(id,same)=>{const o=CAST[id];return{...o,id,main:same?o.alt:o.cloth}},wear=o=>{WHO=o;[NAVY,DARK]=o.main;SKIN=o.skin;[PANT,PDK]=o.pant};
+const CAST_ON={me:'john',foe:'john'},myself=()=>outfit(CAST_ON.me),mate=()=>outfit(CAST_ON.foe,CAST_ON.foe==CAST_ON.me);
 let c,W=0,H=0,K=13;                            // K: pixels per inch at the body
 const FOC=260;
 let C={at:[0,43,260],h:PI,c:1,s:0,p:0,f:1,y:0},INSIDE=false;      // camera: place, direction, tilt, focal length, middle of the picture
@@ -24,26 +31,64 @@ function torso(J,tw){
   c.beginPath();c.moveTo(l[0][0],l[0][1]+20);c.bezierCurveTo(l[2][0]+1.2*k,l[2][1],l[4][0]+1.6*k,l[4][1],l[5][0]+.6*k,l[5][1]);c.lineTo(l[5][0]-90,l[5][1]);c.lineTo(l[0][0]-90,l[0][1]+20);c.globalAlpha=.8;fill(DARK);c.globalAlpha=1;
   c.beginPath();spline([[l[2][0],l[2][1]+.3*k],[cx,R(0,38.5,0)[1]+k],[r[5][0],r[5][1]+.3*k]]);line(INK,.34*k);
   const on=(x,y,s=1)=>R(x,y,s*5.25*sqrt(max(0,1-(x/8.2)**2)));
-  if(co>.12){c.beginPath();[[-6.3,38.6],[-6.2,40.6],[-4.2,45.6],[0,45.7],[4.2,45.6],[6.2,40.6],[6.3,38.6]].forEach(([x,y],i)=>{const v=on(x,y);i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1])});line(INK,.36*k);
+  if(WHO.id!='john')clothes(R,on,co,k,l,r);
+  else if(co>.12){c.beginPath();[[-6.3,38.6],[-6.2,40.6],[-4.2,45.6],[0,45.7],[4.2,45.6],[6.2,40.6],[6.3,38.6]].forEach(([x,y],i)=>{const v=on(x,y);i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1])});line(INK,.36*k);
     for(const x of[-1.5,1.5]){const a=on(x,54.3),b=on(x,48.2+(x>0?.5:0));for(const[w,s]of[[1,INK],[.55,'#f3e8d8']]){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);line(s,w*k)}}}
-  if(co<-.2&&TEXT.i.naturalWidth){const o=R(5.8,50.2,-5),x=R(-5.8,50.2,-5),y=R(5.8,43.6,-5),w=TEXT.i.naturalWidth,h=TEXT.i.naturalHeight;c.save();c.transform((x[0]-o[0])/w,(x[1]-o[1])/w,(y[0]-o[0])/h,(y[1]-o[1])/h,o[0],o[1]);c.drawImage(TEXT.i,0,0);c.restore()}
+  if(WHO.id=='john'&&co<-.2&&TEXT.i.naturalWidth){const o=R(5.8,50.2,-5),x=R(-5.8,50.2,-5),y=R(5.8,43.6,-5),w=TEXT.i.naturalWidth,h=TEXT.i.naturalHeight;c.save();c.transform((x[0]-o[0])/w,(x[1]-o[1])/w,(y[0]-o[0])/h,(y[1]-o[1])/h,o[0],o[1]);c.drawImage(TEXT.i,0,0);c.restore()}
   c.restore();c.beginPath();spline(O,1);line(INK,.44*k);
+  if(WHO.id!='john')return;
   if(co<-.15){c.beginPath();spline([[-5.6,56.8,2.5],[-5.8,54,4.6],[-3.2,51.7,6.4],[0,51.1,6.9],[3.2,51.7,6.4],[5.8,54,4.6],[5.6,56.8,2.5],[0,58,2.5]].map(([x,y,z])=>R(x,y,-z)),1);fill(NAVY);line(INK,.42*k);c.beginPath();spline([[-4,55.4,5.2],[0,53.4,6.6],[4,55.4,5.2]].map(([x,y,z])=>R(x,y,-z)));line(INK,.3*k)}
   if(co>.1){const v=on(0,56.3);c.beginPath();c.ellipse(v[0],v[1],2.7*max(co,.3)*v[3],2.4*v[3],0,0,7);fill('#fff7ea')}}
+function path(P,close){c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(close)c.closePath()}
+function clothes(R,on,co,k,l,r){                // drawn inside the outline of the body
+  const seen=co>.12,lerp=(y,a)=>{const q=R(0,y,0);return q[1]};
+  if(WHO.id=='nora'){
+    const hem=lerp(36.9);c.beginPath();c.moveTo(l[0][0]-20,hem);c.quadraticCurveTo(R(0,36.9,0)[0],hem+.9*k,r[0][0]+20,hem);line(INK,.3*k);
+    for(let i=0;i<15;i++){const g=(i-7)/7*1.45,a=hypot(7.4*co,4.8*sqrt(max(0,1-co*co)))*sin(g),x=R(0,36,0)[0]+a*k;c.beginPath();c.moveTo(x,hem+(.9*cos(g))*k);c.lineTo(x,hem+4*k);line(DARK,.28*k)}
+    if(!seen)return;
+    const V1=[[-3.6,57.4],[-2.2,51],[-1.25,46.5],[-1.2,40],[-1.5,33]],a=V1.map(([x,y])=>on(x,y)),b=V1.map(([x,y])=>on(-x,y));
+    path([...a,...[...b].reverse()],1);fill('#fdf0de');c.save();c.clip();path([on(-3,37),on(3,37),on(3,30),on(-3,30)],1);fill(PANT);line(INK,.35*k);c.restore();
+    for(const q of[a,b]){path(q);line(INK,.4*k)}for(const s of[-1,1]){path(V1.map(([x,y])=>on(s*(-x+1.45),y)));line(DARK,.34*k)}
+    for(const y of[46,42.6,39.2]){const q=on(1.95,y);c.beginPath();c.arc(q[0],q[1],.52*k,0,7);fill('#2b2523');line(INK,.2*k)}
+    for(const s of[-1,1]){path([[3.2,42.6],[6.5,42.4],[6.4,37.7],[3.5,37.6]].map(([x,y])=>on(s*x,y)),1);line(INK,.32*k)}
+  }else{
+    const y0=lerp(37.6),y1=lerp(36);c.fillStyle=PANT;c.fillRect(l[0][0]-40,y1,r[0][0]-l[0][0]+80,20*k);c.fillStyle='#1d1c22';c.fillRect(l[0][0]-40,y0,r[0][0]-l[0][0]+80,y1-y0);for(const y of[y0,y1]){path([[l[0][0]-40,y],[r[0][0]+40,y]]);line(INK,.3*k)}
+    path([[-3,44],[-5.4,40.5]].map(([x,y])=>on(x,y,seen?1:-1)));line(DARK,.35*k);
+    if(!seen)return;
+    path([[-1.1,37.4],[1.1,37.4],[1.1,36.2],[-1.1,36.2]].map(([x,y])=>on(x,y)),1);fill('#9a9698');line(INK,.28*k);
+    path([[2.7,51.6],[5.3,51.6],[5.3,48.5],[2.7,48.5]].map(([x,y])=>on(x,y)),1);fill('#fff');line(INK,.32*k);path([[4,52.4],[4,51.2]].map(([x,y])=>on(x,y)));line('#55504f',.75*k);
+    path([[-.75,54],[.75,54],[.9,42],[-.7,39.4],[-2.2,42.4]].map(([x,y])=>on(x,y)),1);fill('#ff7a1c');line(INK,.38*k)}}
+function neckline(J,front){                     // neck and collar of Nora and Chip. The near half is drawn over the head, the far half behind it
+  const R=(x,y,z)=>eye(J.at(V(x,y,z))),m=R(0,57,0),zc=m[2],k=m[3],chip=WHO.id=='chip',rx=chip?3.5:3.9,rz=chip?3.4:3.6;
+  if(!front){const a=R(0,56,0),b=R(0,WHO.y+1.2,.2),w=chip?2:1.75;limb(a,b,w*k+.21*k,w*k+.21*k);fill(INK);limb(a,b,w*k-.21*k,w*k-.21*k);fill(chip?WHO.joint:'#d27a35');if(chip)for(const y of[58.4,59.6]){const q=R(0,y,0);path([[q[0]-1.9*k,q[1]],[q[0],q[1]+.4*k],[q[0]+1.9*k,q[1]]]);line(INK,.25*k)}}
+  const P=[];for(let i=0;i<=48;i++){const g=2*PI*i/48,f=max(0,cos(g));P.push([...R(rx*sin(g),57.2-(chip?.9:1.5)*f**1.5,rz*cos(g)),cos(g)])}
+  const T=chip?[[2.5,INK,0],[1.8,NAVY,0]]:[[1.9,INK,0],[1.25,NAVY,0]];
+  for(const[w,s]of T)for(let i=0;i<48;i++){const a=P[i],b=P[i+1];if((a[2]+b[2]>=2*zc)!=front)continue;path([a,b]);line(!chip&&s!=INK&&a[4]>.35?'#fdf0de':s,w*k)}
+  if(chip&&front&&dot(sub(J.at(V(0,57,4)),J.at(V(0,57,0))),fwd(C.h+PI))>.6){for(const s of[-1,1]){path([[.2,56.2,4.4],[3.3,57.6,2.6],[3.7,54.2,4.6],[1.7,53.2,5.4]].map(([x,y,z])=>R(s*x,y,z)),1);fill(NAVY);line(INK,.36*k)}
+    path([[-1.1,56,5.2],[1.1,56,5.2],[.7,53.6,5.7],[-.7,53.6,5.7]].map(v=>R(...v)),1);fill('#ff7a1c');line(INK,.36*k)}}
+function antenna(J,h){                          // on his right, so it is placed in space and stays right from every side
+  const o=J.at(V(0,59,.3)),at=(x,y,z)=>eye(add(o,ry(V(x,y-59,z),h))),a=at(-3.7,70.9,0),m=at(-4.3,72.8,-1),b=at(-5.8,74.4,-2.4),k=a[3];
+  for(const[w,s]of[[1.5,INK],[.85,WHO.joint]]){c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(m[0],m[1],b[0],b[1]);line(s,w*k)}c.beginPath();c.arc(b[0],b[1],1.05*k,0,7);fill('#ff7a1c');line(INK,.4*k)}
 function collar(J,front,tw){
+  if(WHO.id!='john')return neckline(J,front);
   const R=(x,y,z)=>eye(J.at(V(x,y,z))),zc=R(0,57,0)[2],k=R(0,57,0)[3],P=[];for(let i=0;i<=40;i++){const g=2*PI*i/40;P.push(R(4.6*sin(g),57.6-2.3*max(0,cos(g))**1.5+.3*max(0,-cos(g)),4.3*cos(g)))}
   for(const[w,s,dy]of[[4.5,INK,0],[3.6,NAVY,0],[.3,INK,.5]]){c.beginPath();let on=0;for(const q of P){const v=(q[2]>=zc)==front;if(v)on?c.lineTo(q[0],q[1]+dy*k):c.moveTo(q[0],q[1]+dy*k);on=v}line(s,w*k)}
   if(front)for(const x of[-2.9,2.9])if(cos(tw+(x>0?.5:-.5))>.05){const a=R(x,56.6,5.3),b=R(x*.92,53,6.3);limb(a,b,.95*a[3],.95*b[3]);fill(INK);c.lineCap='butt';c.beginPath();c.moveTo(mix(a[0],b[0],.3),mix(a[1],b[1],.3));c.lineTo(mix(a[0],b[0],.58),mix(a[1],b[1],.58));line(COL.R,1.7*a[3]);c.lineCap='round'}}
-function head(J){const g=wrap((J.gaze!=null?J.gaze:J.h+.35*(J.tw-J.h))-(C.h+PI))*180/PI,a=abs(g),[n,f]=J.gaze!=null?(a<(INSIDE?40:20)?['front',0]:a<135?[g>0?'right':'left',0]:['back',g<0]):a<17?['front',0]:a<58?['q',g<0]:a<128?[g>0?'right':'left',0]:['back',g<0],h=HEAD[n],v=eye(J.at(V(0,59,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);c.restore()}
+function head(J){
+  const dir=J.gaze!=null?J.gaze:J.h+.35*(J.tw-J.h),g=wrap(dir-(C.h+PI))*180/PI,a=abs(g),john=WHO.id=='john',near=J.gaze!=null?(INSIDE?40:20):17,q=J.gaze!=null&&john?0:58;
+  let n,f=false;if(a<near)n='front';else if(a<q){n='q';if(g<0){if(WHO.head.ql)n='ql';else f=true}}else if(a<(J.gaze!=null?135:128))n=g>0?'right':'left';else{n='back';f=john&&g<0}
+  if(WHO.id=='chip')antenna(J,dir);
+  const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);c.restore()}
 function drawBody(J,trail,L,cloth){
-  const put=(z,f)=>L.push([z,()=>{[NAVY,DARK]=cloth;f()}]),tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
+  const put=(z,f)=>L.push([z,()=>{wear(cloth);f()}]),bot=cloth.id=='chip',tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
   for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),z=mid-70+.1*h[2],q=(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
     put(z-.5,()=>{limb(t,e,2.35*t[3],2*e[3]);fill(INK);limb(t,e,1.95*t[3],1.6*e[3]);fill(COL[s])});put(z,()=>sleeve(k,a,2.9,2.2,PANT,PDK));put(z+1,()=>{sleeve(h,k,3.7,3,PANT,PDK);c.beginPath();c.arc(k[0],k[1],2.5*k[3],0,7);fill(PANT)})}
   put(mid,()=>torso(J,tw));put(mid-.6,()=>collar(J,false,tw));put(mid+.3,()=>head(J));put(mid+.35,()=>collar(J,true,tw));
   for(const s of'RL'){const a=J[s],S=eye(a.S),E=eye(a.E),F=eye(a.F),cu=eye(add(a.E,mul(sub(a.F,a.E),.8))),cb=eye(add(a.E,mul(sub(a.F,a.E),.68))),z1=(S[2]+E[2])/2+1.2,z2=(E[2]+F[2])/2+1.2;
-    put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>sleeve(cu,F,1.35,1.45,SKIN));put(z2,()=>sleeve(E,cu,2.3,1.75,NAVY,DARK));
+    if(bot){const hs=eye(add(a.S,mul(sub(a.E,a.S),.58)));put(z1,()=>{sleeve(S,E,1.9,1.7,SKIN);sleeve(S,hs,2.75,2.75,NAVY,DARK)});put(z2,()=>{sleeve(E,F,1.75,1.35,SKIN);sleeve(cu,eye(add(a.E,mul(sub(a.F,a.E),.87))),1.6,1.6,WHO.joint)});put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.1*E[3],0,7);fill(WHO.joint);line(INK,.42*E[3])})}
+    else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>sleeve(cu,F,1.35,1.45,SKIN));put(z2,()=>sleeve(E,cu,2.3,1.75,NAVY,DARK));
     put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
-    put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});
+    put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});}
     const d=mul(sub(a.T,a.B),1/STICK),p=eye(sub(a.F,mul(d,1.6))),q=eye(add(a.F,mul(d,1.6)));
     put(F[2]+1.3,()=>{limb(p,q,1.95*F[3],1.95*F[3]);fill(INK);limb(p,q,1.55*F[3],1.55*F[3]);fill(SKIN);const x=q[0]-p[0],y=q[1]-p[1],n=hypot(x,y);if(n>1.4*F[3])for(const w of[0,.36,.74]){const X=p[0]+x*w,Y=p[1]+y*w;c.beginPath();c.moveTo(X-y/n*1.45*F[3],Y+x/n*1.45*F[3]);c.lineTo(X+y/n*.5*F[3],Y-x/n*.5*F[3]);line(INK,.27*F[3])}else{c.beginPath();c.arc(F[0],F[1],.8*F[3],.4,3.6);line(INK,.27*F[3])}});
     const N=20,[from,to]=RANGE[G.aim.r].sec;for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
@@ -51,11 +96,11 @@ function drawBody(J,trail,L,cloth){
     const T=trail[s];for(let i=1;i<T.length;i++){const A=eye(T[i-1].p),B=eye(T[i].p),f=1-(G.clock-T[i].t)/.22;if(f>0)put((A[2]+B[2])/2-.6,()=>{c.lineCap='butt';c.globalAlpha=.45*f;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(COL[s],1.6*f*A[3]);c.globalAlpha=1;c.lineCap='round'})}}
 }
 function hands(J,L){                            // your own arms and sticks, seen from your eyes
-  const near=5,depth=v=>-eye(v)[2],put=(z,f)=>L.push([z,()=>{[NAVY,DARK]=['#23273f','#191c30'];f()}]);
+  const own=myself(),bot=own.id=='chip',near=5,depth=v=>-eye(v)[2],put=(z,f)=>L.push([z,()=>{wear(own);f()}]);
   const cut=(a,b)=>{const p=depth(a),q=depth(b);if(p<near&&q<near)return null;if(p<near)a=add(b,mul(sub(a,b),(q-near)/(q-p)));else if(q<near)b=add(a,mul(sub(b,a),(p-near)/(p-q)));return[eye(a),eye(b)]};
   c.lineCap='round';c.lineJoin='round';
   for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.8)),F=eye(a.F),d=mul(sub(a.T,a.B),1/STICK),[from,to]=RANGE[G.aim.r].sec;
-    const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],2.6,2.3,NAVY,DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>sleeve(fo[0],fo[1],2.3,1.75,NAVY,DARK));if(wr)put((wr[0][2]+wr[1][2])/2+.4,()=>sleeve(wr[0],wr[1],1.35,1.45,SKIN));
+    const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>sleeve(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put((wr[0][2]+wr[1][2])/2+.4,()=>{sleeve(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
     for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
       const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
       put((A[2]+B[2])/2,()=>{if(i==0||i==19){const q=i?B:A;c.beginPath();c.arc(q[0],q[1],.875*q[3],0,7);fill(INK);c.beginPath();c.arc(q[0],q[1],.575*q[3],0,7);fill(col)}bar(.875,INK,.3);bar(.575,col,1)})}
@@ -90,7 +135,7 @@ function draw(J,E){
   room();for(const b of INSIDE?[E]:[J,E])if(b){const g=eye(V(b.P[0],0,b.P[2]));c.beginPath();c.ellipse(g[0],g[1],13*g[3],3.6*g[3],0,0,7);fill('rgba(60,30,0,.2)')}
   for(const h of G.hits)for(const f of h.feet){if(INSIDE)break;const e=(G.clock-h.t)/.35;if(e<1){const q=eye(f.p);c.globalAlpha=1-e;c.beginPath();c.ellipse(q[0],q[1],(5+9*e)*q[3],(1.6+3*e)*q[3],0,0,7);line(COL[f.s],(1-e)*.8*q[3]+1);c.globalAlpha=1}}
   const behind=INSIDE||abs(wrap(C.h+PI-J.h))>PI/2;if(behind)drawSpots();       // seen from the back, the targets are on his far side
-  const L=[];INSIDE?hands(J,L):drawBody(J,G.me.trail,L,['#23273f','#191c30']);if(E)drawBody(E,G.foe.trail,L,['#7a2436','#5c1a28']);L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
+  const L=[];INSIDE?hands(J,L):drawBody(J,G.me.trail,L,myself());if(E)drawBody(E,G.foe.trail,L,mate());L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
   if(!behind)drawSpots();G.hits.forEach(h=>flash(h,J));if(G.play||G.zs>1.5)drawNumber()}
 const angle=n=>(KN[((n%3)+3)%3]==0?1:2)+(G.cur[((n%6)+6)%6]?8:0);      // forehand 1, backhand 2; rising 9 and 10
 const numberAt=()=>{const q=eye(G.T);return{x:q[0],y:q[1],r:clamp(3.4*q[3],W*.045,W*.085),seen:q[2]<-7}};
