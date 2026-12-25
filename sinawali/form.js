@@ -15,11 +15,11 @@ function formKick(t,first){                    // stands where the last angle le
   const [kind,leg]=FORM_KICK[t],a=G.me,T=G.twelve,z=s=>dot(sub(a.feet[s].p,a.P),fwd(a.h)),yaw=pose12(T.clip,0)[11],hip=clamp((z('R')-z('L'))/16,-1,1)*.26+yaw*.35;
   return{leg,kind,tap:true,at:0,to:0,form:true,arms:[first?0:1,0],home:{h:a.h,P:add(a.P,mul(fwd(a.h),T.rock)),crouch:crouch(abs(z('R')-z('L')))+.8,yaw:hip/1.5}}}
 function formArms(K,go,u){                     // one stick: from the last angle to a guard while he kicks, and back
-  const T=G.twelve,w=!go?(K.at?1:K.arms[0]):K.at==0?mix(K.arms[0],1,smooth(u)):K.to==0?mix(1,K.arms[1],smooth(u)):1,p=pose12(T.clip,0),o=p.map((v,i)=>mix(v,FORM_GUARD[i],w)),U=arms12(o);U.R.N=turn12(T.clip,0,U.R,w);U.w=w;return U}
+  const T=G.twelve,w=!go?(K.at?1:K.arms[0]):K.at==0?mix(K.arms[0],1,smooth(u)):K.to==0?mix(1,K.arms[1],smooth(u)):1,p=pose12(T.clip,0),o=p.map((v,i)=>mix(v,FORM_GUARD[i],w)),U=holdForm(o,T.at,w,R=>turn12(T.clip,0,R,w));U.w=w;return U}
 {const begin0=begin,land0=land;
 begin=function(){const f=G.form;if(!f)return begin0();const K=G.kick,L=f.list,next=L[f.i],isKick=t=>FORM_KICK[t];
   if(K&&K.at){if(K.at==3){const go=isKick(next)&&FORM_KICK[next][1]==K.leg;K.tap=!go;if(go){K.kind=FORM_KICK[next][0];f.now=f.i++}K.arms[1]=isKick(L[f.i])&&!go?1:0}return begin0()}      // same leg again: straight from the chamber
-  if(f.i>=L.length){f.i=0;f.now=-1;G.kick=null;f.wait=G.clock+1.1;return}
+  if(f.i>=L.length){f.i=0;f.now=-1;G.kick=null;f.wait=G.clock+1.1;salute(.8);return}      // every time through starts with the salute
   if(G.auto&&G.clock<f.wait)return;
   if(isKick(next))G.kick=formKick(next,!K);else{G.kick=null;G.twelve.want=next}
   f.now=f.i++;begin0()}}

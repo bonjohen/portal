@@ -72,3 +72,9 @@ button:disabled{opacity:.35;cursor:default}
 #autobox{background:var(--key);border-radius:12px;padding:2px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}
 #home{position:absolute;left:0;bottom:0;padding:14px 12px 10px;color:#1b1f38;font-size:14px;font-weight:700}
+#prow,#hrow{grid-template-columns:minmax(0,1fr) auto}
+#prow .seg button,#hrow .seg button,.bow{font-size:14px}
+.bow{padding:0 12px}
+.bow.on{background:var(--ink);color:#1b1f38}
+.kicking #hrow{grid-template-columns:1fr}
+.kicking #hrow .bow{display:none}

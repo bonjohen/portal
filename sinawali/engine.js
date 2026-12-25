@@ -67,6 +67,7 @@ function place(hit,T,P,h){                    // turn and shift the whole upper 
   const v=ry(sub(T,P),-h),psi=atan2(v[0],v[2])-atan2(hit.q[0],hit.q[2]),o=sub(v,ry(hit.q,psi)),n=hypot(o[0],o[2]),k=n>32?32/n:1;return{...hit,psi,o:V(o[0]*k,clamp(o[1]-BOBHIT,-11,3.6),o[2]*k)}}
 
 // ---- game state
+let tall=()=>0;                               // how much straighter than usual he stands, in inches (the salute)
 const agent=(P,h)=>({P,h,lead:'L',feet:{R:{p:add(P,ry(V(-5.6,0,-7),h)),h},L:{p:add(P,ry(V(5.6,0,7),h)),h}},plan:null,A:null,B:null,trail:{R:[],L:[]}});
 const G={count:-1,u:0,cur:[0,0,0,0,0,0],want:[0,0,0,0,0,0],free:false,anyCount:false,auto:true,queue:0,speed:1.1,move:'',r0:0,r1:0,moving:false,hits:[],clock:0,aim:{h:4,s:1,r:1},
   me:agent([0,0,0],0),foe:null,wide:78,pitch:.09,lift:0,follow:0,z:0,zs:0,play:false,tilt:.2,cam:0,camTo:0,dur:1,mid:.53,fov:.62,flow:0,ghost:false,look:[0,0,0],T:[0,62,24]};
@@ -105,7 +106,7 @@ function body(a){
   const p=a.plan,go=G.moving&&p,u=go?G.u:0,c=((G.count%6)+6)%6,A=a.A,B=go?a.B:{...a.A,dir:0},gate=a===G.me&&G.gate,v=!gate?u:gate.us==null?min(u,.3):gate.us<=.3?u:.3+.7*clamp((u-gate.us)/(1-gate.us),0,1),U=upper(c,A,B,u,v,!!(gate&&a.lost)),J={feet:{}};let P=a.P,h=a.h;
   if(go){const m0=p.mv=='F'?.5:p.mv=='B'?1.4:.6,m1=p.mv=='F'?1.55:.4,w=(u**3-2*u*u+u)*m0+(3*u*u-2*u**3)+(u**3-u*u)*m1;P=add(p.P0,mul(sub(p.P1,p.P0),w));h=mix(p.h0,p.h1,smooth(u))}
   const out=1-smooth(min(1,u/.55)),inn=go?smooth(max(0,(u-.45)/.55)):0,off=add(mul(A.o,out),mul(B.o,inn)),psi=go?mix(A.psi,B.psi,smooth(u)):A.psi;    // in and back out on every strike
-  const near=u<.5?u:1-u,up=add(V(0,-1.9-1.1*exp(-((near/.16)**2))+.5*sin(PI*u),0),ry(off,h)),t=h+psi,W=v=>add(add(ry(v,t),P),up);
+  const near=u<.5?u:1-u,up=add(V(0,tall()-1.9-1.1*exp(-((near/.16)**2))+.5*sin(PI*u),0),ry(off,h)),t=h+psi,W=v=>add(add(ry(v,t),P),up);
   for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='N'?ry(v,t):W(v)]));
   const lead=k=>k=='R'?.26:-.26,hip=(go?mix(lead(p.lead0),lead(p.lead1),smooth(u)):lead(a.lead))+psi*.5;
   const mate=a===G.me?G.foe:G.me;J.h=t;J.tw=t+U.yaw;J.P=P;J.gaze=mate&&mate!==a?atan2(mate.P[0]-P[0]-up[0],mate.P[2]-P[2]-up[2]):null;J.eye=add(add(ry(V(0,68,-9),h+psi*.4),P),V(up[0],up[1]*.6,up[2]));J.look=h+psi*.4;J.at=v=>add(add(ry(ry(v,U.yaw),t),P),up);

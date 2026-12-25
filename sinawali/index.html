@@ -6,13 +6,14 @@
 <meta property="og:title" content="Sinawali player"><meta property="og:description" content="A cartoon Eskrima player you control in real time. Practice six-count double-stick sinawali up close, at medium and at long range, with a partner, from any angle or through his eyes, and test your timing."><meta property="og:url" content="https://johnboen.com/sinawali/"><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=ccdba942">
+<link rel="stylesheet" href="style.css?v=f7b7d792">
 </head><body>
 <div id="stage"><canvas id="cv" aria-label="Avatar performing the pattern. Drag to turn the view."></canvas><div class="who" id="w1" role="group" aria-label="Your character"></div><div class="who" id="w2" role="group" aria-label="Your partner" hidden></div><div class="num" id="num" aria-hidden="true"></div><div class="num" id="num2" aria-hidden="true"></div><div id="line" aria-hidden="true"></div><a id="home" href="/">johnboen.com</a><div id="score"></div>
 <div id="judge" aria-live="polite"><span></span></div></div>
 <div id="panel">
 <div class="row" id="tabs"><div class="seg"><button id="si">Sinawali</button><button id="tw">12 angles</button><button id="ki">Kicks</button><button id="fo">Form</button></div><button id="play" aria-pressed="false">Play</button></div>
-<div class="seg" id="pats"><button data-p="000000">Heaven</button><button data-p="010010">Standard</button><button data-p="111111">Earth</button><button data-p="free">Free</button></div>
+<div class="row" id="prow"><div class="seg" id="pats"><button data-p="000000">Heaven</button><button data-p="010010">Standard</button><button data-p="111111">Earth</button><button data-p="free">Free</button></div><button class="bow">Salute</button></div>
+<div class="row" id="hrow" hidden><div class="seg" id="hold"><button data-h="0">No sticks</button><button data-h="1">1 stick</button><button data-h="2">2 sticks</button></div><button class="bow">Salute</button></div>
 <div class="seg" id="seq" hidden><button data-s="all">All</button><button data-s="1-2">1, 2</button><button data-s="8-9">8, 9</button><button data-s="9-10">9, 10</button><button data-s="fan">Abanico</button><button data-s="free">Pick</button></div>
 <div class="row" id="ang" hidden></div>
 <div class="row" id="fm" hidden><input id="form" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Your form: angles 1 to 12, and kicks fr fl rr rl" placeholder="4 8 4 2 12 fr rl"><div class="seg" id="add"><button data-a="fr">Front R</button><button data-a="fl">Front L</button><button data-a="rr">Round R</button><button data-a="rl">Round L</button><button data-a="" aria-label="Remove the last one">⌫</button></div></div>
@@ -22,5 +23,5 @@
 <label id="autobox"><span id="sp"></span><input id="speed" type="range" min="0.5" max="5" step="0.1" value="1.1" aria-label="Speed"></label><button id="strike" hidden>Strike</button></div>
 <div id="checks"><label><input type="checkbox" id="mate">Partner</label><label><input type="checkbox" id="flow">Flow</label><label><input type="checkbox" id="joinb">Join</label><label><input type="checkbox" id="tap">Tap floor</label><label><input type="checkbox" id="snd">Sound</label><label><input type="checkbox" id="dots" checked>Targets</label><label><input type="checkbox" id="numb" checked>Number</label><label><input type="checkbox" id="auto">By hand</label><label><input type="checkbox" id="any">Any time</label></div>
 </div>
-<script src="motion.js?v=68fd8ed7"></script><script src="twelve-data.js?v=6e50a77c"></script><script src="engine.js?v=fa8f8f4a"></script><script src="draw.js?v=06bab994"></script><script src="twelve.js?v=d47cb1f3"></script><script src="pair.js?v=e56885c1"></script><script src="kick.js?v=d22794eb"></script><script src="form.js?v=f595039d"></script><script src="game.js?v=2912ca2a"></script>
-<script src="app.js?v=1a27318d"></script></body></html>
+<script src="motion.js?v=68fd8ed7"></script><script src="twelve-data.js?v=6e50a77c"></script><script src="engine.js?v=2f5a8186"></script><script src="draw.js?v=72a5f7fc"></script><script src="twelve.js?v=ec2ee1ca"></script><script src="pair.js?v=e56885c1"></script><script src="kick.js?v=2251f9f3"></script><script src="form.js?v=765dd484"></script><script src="hold.js?v=6c4d9200"></script><script src="game.js?v=2912ca2a"></script>
+<script src="app.js?v=276a1ebd"></script></body></html>

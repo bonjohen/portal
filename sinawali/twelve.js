@@ -49,26 +49,25 @@ begin=function(){const T=G.twelve;if(!T)return begin6();
   const mid=(q.R+q.L)/2,off=mul(side(h1),dot(sub(mul(add(a.feet.R.p,a.feet.L.p),.5),a.P),side(h1))*.0);
   for(const s of'RL'){const p=add(add(add(a.P,mul(f,q[s])),mul(side(h1),s=='R'?-LAT:LAT)),off);to[s]=flat(p,a.feet[s].p)>3?p:null}
   a.plan={foot:null,moves:to,from:{R:a.feet.R,L:a.feet.L},hop:q.hop,through:n==9,P0:a.P,P1:add(a.P,mul(f,mid)),r0:T.rock,r1:g.rock,h0:a.h,h1,g0:abs(z('R')-z('L')),g1:abs(q.R-q.L),mv:''};
-  G.moving=true;G.u=0;const e=G.u;G.u=.99999;const J=body(a),A=J.R;G.T=add(A.B,mul(sub(A.T,A.B),g.w));G.u=e;G.next={...G.aim,r:1}};
+  G.moving=true;G.u=0;G.T=target12();G.next={...G.aim,r:1}};
 land=function(){const T=G.twelve;if(!T)return land6();
   const a=G.me,p=a.plan,feet=[];for(const s of'RL')if(p.moves[s]){a.feet[s]={p:p.moves[s],h:p.h1};feet.push({p:p.moves[s],s})}else a.feet[s]={p:a.feet[s].p,h:p.h1};a.P=p.P1;a.h=p.h1;T.rock=p.r1;T.at=T.to;T.clip=clip12(T.at,SEQ.all(T.at));
   G.count++;G.u=0;G.moving=false;G.hits.push({t:G.clock,p:G.T,s:'R',slice:false,run:[],feet});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit('R',1)};
 body=function(a){
   let J;if(!G.twelve||a!==G.me)J=body6(a);else{
     const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,uf=T.uf??u,w=smooth(uf),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
-    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=arms12((T.mod||(o=>o))(pose12(T.clip,u))),W=v=>add(add(ry(v,h),P),up);
-    U.R.N=turn12(T.clip,u,U.R,T.loose||0);
+    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,tall()-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=hold12(T.clip,u,R=>turn12(T.clip,u,R,T.loose||0),T.mod||(o=>o)),W=v=>add(add(ry(v,h),P),up);
     J={feet:{},h,tw:h+U.yaw,P,gaze:null,at:v=>add(add(ry(ry(v,U.yaw),h),P),up)};
-    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='D'||k=='N'?ry(v,h):W(v)]));
+    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='bare'?v:k=='D'||k=='N'?ry(v,h):W(v)]));
     J.eye=add(add(ry(V(0,68,-9),h),P),V(up[0],up[1]*.6,up[2]));J.look=h;
     const zf={},legs={};for(const s of'RL'){let F=a.feet[s].p,fh=a.feet[s].h,lift=0;if(go){const to=p.moves[s];if(to){const e=p.through?clamp((uf-.12)/.6,0,1):clamp((uf-.2)/.75,0,1),k=smooth(e);lift=(p.hop?2:3.4)*sin(PI*e);F=add(p.from[s].p,mul(sub(to,p.from[s].p),k))}fh=mix(a.feet[s].h,p.h1,w)}legs[s]={F,fh,lift};zf[s]=dot(F,fwd(h))}
     const hip=clamp((zf.R-zf.L)/16,-1,1)*.26+U.yaw*.35;
     for(const s of'RL'){const{F,fh,lift}=legs[s],H=add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hip),P),up);let K=add(F,V(0,3.2+lift,0));const x=K[0]-H[0],z=K[2]-H[2],q=hypot(x,z),r=sqrt(max(34.5**2-(K[1]-H[1])**2,1));if(q>r)K=V(H[0]+x*r/q,K[1],H[2]+z*r/q);
       const v=sub(K,H),n=min(len(v),34.7),d=nrm(v),b=sqrt(max(17.4**2-n*n/4,0));let k=ry(V(s=='L'?.25:-.25,0,1),fh);k=nrm(sub(k,mul(d,dot(k,d))));J.feet[s]={H,K:add(add(H,mul(d,n/2)),mul(k,b)),A:K,h:fh+(s=='L'?.24:-.24)}}}
-  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
+  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&k!='bare'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
   return J}}
 let THEIRS=false;                             // while the partner is being drawn. In the game only the stick that is coming at you wears colour
-const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
+const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?s=='L'?[2,2]:ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
 function openHand(c,a,F,skin){                // hooked, not grabbing: palm, three fingers curling over, thumb
   const f=nrm(sub(a.F,a.E)),out=nrm(cross(a.D,f)),k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
   const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7),mul(f,1.1)),mul(out,o*1.35))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6))))];
