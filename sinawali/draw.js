@@ -4,10 +4,10 @@ const A1=1774/1200,B1=1536/1200,SC=15.6/198,pic=(f,s,x,y)=>({i:new Image,f,s,x,y
 const TEXT=pic('h_text.webp',1,0,0);
 // Who can be drawn: heads by view, then clothes [main, shade], skin, trousers. `alt` is worn when both players are the same person
 const CAST={
-  john:{name:'John',y:59,head:{front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1)},cloth:['#23273f','#191c30'],alt:['#7a2436','#5c1a28'],skin:'#f7ae7c',pant:['#33343d','#25262d']},
-  nora:{name:'Nora',y:59.2,head:{front:pic('nora_front.webp',0.054267,172.5,274.5),ql:pic('nora_ql.webp',0.054267,184.5,274.5),right:pic('nora_right.webp',0.054267,192,273),left:pic('nora_left.webp',0.054267,148.5,273),back:pic('nora_back.webp',0.054267,172.5,276),q:pic('nora_q.webp',0.041067,244.5,364.5)},cloth:['#d8920f','#b4740a'],alt:['#7d5596','#5f3d75'],skin:'#ea9148',pant:['#33323a','#25242b']},
+  john:{name:'John',y:59,head:{front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1),qa:pic('h_qa.webp',SC*1.2/B1,76*B1,174*B1)},cloth:['#23273f','#191c30'],alt:['#7a2436','#5c1a28'],skin:'#f7ae7c',pant:['#33343d','#25262d']},
+  nora:{name:'Nora',y:59.2,head:{front:pic('nora_front.webp',0.054267,172.5,274.5),ql:pic('nora_ql.webp',0.054267,184.5,274.5),qla:pic('nora_qla.webp',0.054267,184.5,274.5),right:pic('nora_right.webp',0.054267,192,273),left:pic('nora_left.webp',0.054267,148.5,273),back:pic('nora_back.webp',0.054267,172.5,276),q:pic('nora_q.webp',0.041067,244.5,364.5),qa:pic('nora_qa.webp',0.041067,244.5,364.5)},cloth:['#d8920f','#b4740a'],alt:['#7d5596','#5f3d75'],skin:'#ea9148',pant:['#33323a','#25242b']},
   chip:{name:'Chip',y:60.6,head:{front:pic('chip_front.webp',0.056667,159,204),right:pic('chip_right.webp',0.056667,112.5,204),left:pic('chip_left.webp',0.056667,142.5,204),back:pic('chip_back.webp',0.056667,157.5,204),q:pic('chip_q.webp',0.0372,207,303)},cloth:['#f1ebec','#cfc7cc'],alt:['#a9cde6','#7fa9c8'],skin:'#fbe6c0',pant:['#3b3a42','#2a2930'],joint:'#55504f'},
-  doug:{name:'Doug',y:59,head:{front:pic('doug_front.webp',.0622,126,261),ql:pic('doug_ql.webp',.0622,146,261),right:pic('doug_right.webp',.0622,130,263),left:pic('doug_left.webp',.0622,149,263),back:pic('doug_back.webp',.0622,129,248),q:pic('doug_q.webp',.0416,184,383)},cloth:['#383338','#262228'],alt:['#3f6152','#2c473b'],skin:'#fba351',pant:['#4a434b','#39333b'],short:true,neck:'#dd8636'}};
+  doug:{name:'Doug',y:59,head:{front:pic('doug_front.webp',.0622,126,261),ql:pic('doug_ql.webp',.0622,146,261),qla:pic('doug_qla.webp',.0622,146,261),right:pic('doug_right.webp',.0622,130,263),left:pic('doug_left.webp',.0622,149,263),back:pic('doug_back.webp',.0622,129,248),q:pic('doug_q.webp',.0416,184,383)},cloth:['#383338','#262228'],alt:['#3f6152','#2c473b'],skin:'#fba351',pant:['#4a434b','#39333b'],short:true,neck:'#dd8636'}};
 // pictures are fetched the first time someone is chosen
 const loadCast=id=>CAST[id].ready||=Promise.all([...Object.values(CAST[id].head),...(id=='john'?[TEXT]:[])].map(h=>{h.i.src=h.f;return h.i.decode().catch(()=>{})}));
 const outfit=(id,same)=>{const o=CAST[id];return{...o,id,main:same?o.alt:o.cloth}},wear=o=>{WHO=o;[NAVY,DARK]=o.main;SKIN=o.skin;[PANT,PDK]=o.pant};
@@ -17,7 +17,7 @@ const FOC=260;
 let C={at:[0,43,260],h:PI,c:1,s:0,p:0,f:1,y:0},INSIDE=false;      // camera: place, direction, tilt, focal length, middle of the picture
 function eye(v){const d=ry(sub(v,C.at),-C.h),z=d[2]*C.c-d[1]*C.s,y=d[2]*C.s+d[1]*C.c,q=C.f/max(z,3);return[W/2-d[0]*q,C.y-y*q,-z,q]}
 function aimCamera(J){
-  const s=min(G.zs,1),b=clamp(G.zs-1,0,1),e=smooth(b),k=min(W/G.wide,H/98)*2**(.7*s),look=43+9*max(0,s),P=clamp(G.pitch+G.lift,-PI/4,PI/4);
+  const s=min(G.zs,1),b=clamp(G.zs-1,0,1),e=smooth(b),k=min(W/G.wide,H/98)*2**(.7*s),look=43+9*max(0,s),P=clamp(G.pitch+G.lift,0,PI/4);
   const far=add([G.look[0],look+FOC*sin(P),G.look[2]],mul(fwd(G.cam),FOC*cos(P))),near=J.eye,f0=k*FOC,f1=min(W,H*1.05)*G.fov,h0=G.cam+PI;
   const at=add(far,mul(sub(near,far),e)),h=h0+wrap(J.look-h0)*e,p=mix(P,G.tilt,e),f=Math.exp(mix(Math.log(f0),Math.log(f1),e));
   C={at,h,p,c:cos(p),s:sin(p),f,y:H*mix(G.mid,.5,e)};INSIDE=len(sub(at,J.at(V(0,64,0))))<34;
@@ -86,8 +86,9 @@ function collar(J,front,tw){
   if(front)for(const x of[-2.9,2.9])if(cos(tw+(x>0?.5:-.5))>.05){const a=R(x,56.6,5.3),b=R(x*.92,53,6.3);limb(a,b,.95*a[3],.95*b[3]);fill(INK);c.lineCap='butt';c.beginPath();c.moveTo(mix(a[0],b[0],.3),mix(a[1],b[1],.3));c.lineTo(mix(a[0],b[0],.58),mix(a[1],b[1],.58));line(COL.R,1.7*a[3]);c.lineCap='round'}}
 function head(J){
   const dir=J.gaze!=null?J.gaze:J.h+.35*(J.tw-J.h),g=wrap(dir-(C.h+PI))*180/PI,a=abs(g),john=WHO.id=='john',near=J.gaze!=null?(INSIDE?40:24):17,q=J.gaze!=null&&john&&!G.flow?0:58;
-  let n,f=false;const turned=wrap(J.h-(C.h+PI)),beat=G.clock/5+(THEIRS?.45:0),away=!INSIDE&&!J.face&&beat%1>.25;      // facing the camera, his eyes are on it a quarter of the time. In Join your partner still watches you
+  let n,f=false;const turned=wrap(J.h-(C.h+PI)),beat=G.clock/5+(THEIRS?.45:0),away=!INSIDE&&!J.face&&beat%1>.25;      // from the front and from three quarters, his eyes are on the camera a quarter of the time. In Join your partner still watches you
   if(a<near&&away){n='q';if(abs(turned)>.06?turned<0:floor(beat)%2){if(WHO.head.ql)n='ql';else f=true}}else if(a<near)n='front';else if(a<q){n='q';if(g<0){if(WHO.head.ql)n='ql';else f=true}}else if(a<(J.gaze!=null?135:128))n=g>0?'right':'left';else{n='back';f=john&&g<0}
+  if(away&&n[0]=='q'&&WHO.head[n+'a'])n+='a';      // in some of these pictures the eyes were on the camera as well
   if(WHO.id=='chip')antenna(J,dir);
   const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
 const FINGER=[[.3,1.5],[1.3,1.12],[1.72,.05],[1.25,-1.15],[.3,-1.62],[-.5,-1.45]],THUMB=[[-1.55,-.35,1.2],[-.75,-1.75,1.8],[.95,-2.15,1.15]];      // across the palm, toward the back of the hand (and along the stick for the thumb), in inches from the middle of the grip

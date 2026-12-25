@@ -73,14 +73,8 @@ button:disabled{opacity:.35;cursor:default}
 #autobox{background:var(--key);border-radius:12px;padding:2px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}
 #home{position:absolute;left:0;bottom:0;padding:14px 12px 10px;color:#1b1f38;font-size:14px;font-weight:700}
-#prow,#hrow{grid-template-columns:minmax(0,1fr) auto}
-#prow .seg button,#hrow .seg button,.bow{font-size:14px}
-.bow{padding:0 12px}
-.bow.on{background:var(--ink);color:#1b1f38}
-.kicking #hrow{grid-template-columns:1fr}
-.kicking #hrow .bow{display:none}
-.punching #hold{display:none}
-.punching #hrow{grid-template-columns:1fr}
+#prow .seg button,#hrow .seg button{font-size:14px}
+#checks button{min-height:34px;margin:2px 0;font-size:14px;padding:0 4px}
 #aim{position:absolute;right:8px;bottom:8px;min-height:34px;padding:0 12px;border-radius:17px;background:#fff6e6;color:#1b1f38;font-size:13px}
 #aim[hidden],.playing #aim{display:none}
 #aim:disabled{opacity:.92;pointer-events:none;font-weight:500}

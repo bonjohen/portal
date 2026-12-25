@@ -64,7 +64,7 @@ function kickBody(a){
   const wk=walk?smooth(u):0,floor={...(walk?{h:walk.h0+(walk.h1-walk.h0)*wk,P:add(walk.P0,mul(sub(walk.P1,walk.P0),wk))}:K.home),lean:0,tip:0,crouch:K.home.crouch||1.9,yaw:K.home.yaw||0,rise:0},A=walk||!p||!i?floor:rest(i,old),B=!go?A:j?rest(j,p):floor;
   // The hit snaps: slow to leave, fast to land. The way back leaves fast
   const v=again?clamp((u-K.pre)/(1-K.pre),0,1):u,snap=.25*v+.75*v**2.6;
-  const w=!go?0:j==2?(again&&K.pre?.45*smooth(clamp(u/K.pre,0,1))+.55*snap:snap):i==2?1-(.25*(1-u)+.75*(1-u)**2.6):smooth(u),M=(x,y)=>mix(x,y,w),b={h:A.h+wrap(B.h-A.h)*w,lean:M(A.lean,B.lean),tip:M(A.tip,B.tip),crouch:M(A.crouch,B.crouch),yaw:M(A.yaw,B.yaw),rise:M(A.rise,B.rise),P:add(A.P,mul(sub(B.P,A.P),w))};
+  const w=!go?0:j==2?(again&&K.pre?.45*smooth(clamp(u/K.pre,0,1))+.55*snap:snap):i==2?1-(.25*(1-u)+.75*(1-u)**2.6):smooth(u),M=(x,y)=>mix(x,y,w),b={h:A.h+wrap(B.h-A.h)*w,lean:M(A.lean,B.lean),tip:M(A.tip,B.tip),crouch:M(A.crouch,B.crouch)-tall(),yaw:M(A.yaw,B.yaw),rise:M(A.rise,B.rise),P:add(A.P,mul(sub(B.P,A.P),w))};
   const bow=v=>{const c=cos(b.lean),s=sin(b.lean),y=v[1]*c+v[2]*s,z=v[2]*c-v[1]*s,C=cos(b.tip),S=sin(b.tip);return V(v[0]*C+y*S,y*C-v[0]*S,z)},turn=v=>ry(bow(v),b.h),W=v=>add(add(turn(sub(v,V(0,35,0))),b.P),V(0,35-b.crouch,0));      // leans back, and tips away from the kicking leg
   const J={feet:{},h:b.h,tw:b.h+b.yaw,P:b.P,gaze:null,at:v=>W(ry(v,b.yaw))};
   for(const s of'RL'){const o=guard(s,.35*sin(G.clock*2.2)),n=wantTurn(s=='R'?o:flip(o),V(-1,-.1,.3),1).n,N=s=='R'?nrm(n):flip({n:nrm(n)}).n;J[s]={N:turn(ry(N,b.yaw))};for(const k in o)J[s][k]=J.at(o[k])}

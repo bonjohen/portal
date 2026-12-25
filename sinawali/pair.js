@@ -37,7 +37,8 @@ tick=function(dt){tick1(dt);if(!paired())return;const p=PAIR,m=G.move;
   if((G.flow||abs(p.w)>.1)&&G.z<1.05)G.follow=null;                 // the camera stays put, so you can see them circle
   for(const a of[G.me,G.foe])stepFeet(a,dt)}}
 function stepFeet(a,dt){                       // a foot lifts when it is too far from where it belongs, and lands ahead of where the body is going
-  const v=a.was?mul(sub(a.P,a.was),1/max(dt,1e-3)):V(0,0,0),sp=min(len(v),160);a.was=a.P;const w=PAIR.w,home=(s,ahead)=>slot(add(a.P,mul(v,min(1,160/max(len(v),1))*ahead)),a.h+w*ahead,s,s==a.lead);
-  a.step||={};for(const s of'RL'){const q=a.step[s];if(!q)continue;q.u+=dt/q.d;const left=(1-min(q.u,1))*q.d;q.to=home(s,left+q.d*.5);q.h1=a.h+w*(left+q.d*.5);if(q.u>=1){a.feet[s]={p:q.to,h:q.h1};a.step[s]=null}}
+  const v=a.was?mul(sub(a.P,a.was),1/max(dt,1e-3)):V(0,0,0),sp=min(len(v),160);a.was=a.P;const w=PAIR.w,home=(s,ahead,front=s==a.lead,k)=>slot(add(a.P,mul(v,min(1,160/max(len(v),1))*ahead)),a.h+w*ahead,s,front,k);
+  a.step||={};for(const s of'RL'){const q=a.step[s];if(!q)continue;q.u+=dt/q.d;const left=(1-min(q.u,1))*q.d;q.to=home(s,left+q.d*.5,q.front,q.k);      // a foot in the air keeps the place it set out for, even if the lead changes
+    q.h1=a.h+w*(left+q.d*.5);if(q.u>=1){a.feet[s]={p:q.to,h:q.h1};a.step[s]=null}}
   const off=s=>a.step[s]?0:flat(a.feet[s].p,home(s,0))+9*abs(wrap(a.feet[s].h-a.h)),s=off('R')>off('L')?'R':'L',o=a.step[other(s)];
-  if(off(s)>(sp>50?3.5:5.5)&&(!o||o.u>(sp>60?.45:.8)))a.step[s]={u:0,d:clamp(.29-sp*.0015,.12,.29),from:a.feet[s].p,h0:a.feet[s].h,to:home(s,.2),h1:a.h}}
+  if(off(s)>(sp>50?3.5:5.5)&&(!o||o.u>(sp>60?.45:.8)))a.step[s]={u:0,d:clamp(.29-sp*.0015,.12,.29),from:a.feet[s].p,h0:a.feet[s].h,to:home(s,.2),front:s==a.lead,k:together(),h1:a.h}}

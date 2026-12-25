@@ -19,7 +19,7 @@ begin=function(){const Q=G.punch;if(!Q||G.salute)return begin0();const a=G.me;Q.
 land=function(){const Q=G.punch;if(!Q)return land0();Q.now=Q.next;Q.s=Q.now.s;G.count++;G.u=0;G.moving=false;G.hits.push({t:G.clock,p:Q.now.T,s:Q.s,slice:false,run:[],feet:[]});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit(Q.s,1)};
 function punchBody(a){
   const Q=G.punch,A=Q.now,B=G.moving?Q.next:A,v=G.moving?clamp((G.u-REST)/(1-REST),0,1):0,g=goOut(v),wh=G.moving?hipGo(v):0,ws=G.moving?shoulderGo(v):0,M=(k,w)=>mix(A[k],B[k],w),h=a.h,yaw=M('yaw',ws),hips=M('yaw',wh)*.72,
-    P=add(a.P,mul(fwd(h),M('go',smooth(v)))),up=V(0,tall()-M('crouch',smooth(v))-.5*sin(PI*v),0),at=q=>add(add(ry(q,h+yaw),P),up),at0=q=>ry(q,h+yaw),J={feet:{},h,tw:h+yaw,P,gaze:h,at,look:h};
+    bent=1-tall()/TALL,P=add(a.P,mul(fwd(h),M('go',smooth(v))*bent)),up=V(0,(1-bent)*.9-M('crouch',smooth(v))*bent-.5*sin(PI*v),0),at=q=>add(add(ry(q,h+yaw),P),up),at0=q=>ry(q,h+yaw),J={feet:{},h,tw:h+yaw,P,gaze:h,at,look:h};
   for(const s of'RL'){const out_=s==B.s,m=s=='L'?mx:q=>q,home=at(m(CHAMBER)),Q0=out_?B:A,k=G.moving?(out_?g:1-goOut(v)**.8):s==A.s?1:0,T=Q0.T,S=at(m(V(-8,56,0)));
     const F1=sub(T,mul(nrm(sub(T,S)),KNUCK)),F=add(add(home,mul(sub(F1,home),k)),mul(at0(m(PASS[out_?0:1])),sin(PI*k))),turn=G.moving?(out_?smooth(clamp((v-.58)/.42,0,1)):1-smooth(clamp(v/.45,0,1))):s==A.s?1:0;      // out: turns over at the end. In: turns back at the start
     const l=m(ry(sub(sub(F,P),up),-h-yaw)),c=arm([...l,0,0,1,.1+.12*k],0),r=sub(l,c.S),n=len(r);if(n>22.55)c.F=add(c.S,mul(r,22.55/n));
@@ -27,7 +27,7 @@ function punchBody(a){
   J.eye=add(add(ry(V(0,68,-9),h),P),up);
   for(const s of'RL')J.feet[s]=stand(add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hips),P),up),add(a.feet[s].p,V(0,3.2,0)),a.feet[s].h,s);
   return J}
-body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=punchBody(a),B=G.blend;
+body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=punchBody(a),B=G.blend;if(G.salute&&G.salute.t>=0)bow(J,a);
   if(B){const e=smooth(clamp((G.clock-B.t)/.45,0,1));if(e>=1)G.blend=null;else for(const s of'RL'){for(const k of'SEF')J[s][k]=add(mul(B.J[s][k],1-e),mul(J[s][k],e));for(const k of'HKA')J.feet[s][k]=add(mul(B.J.feet[s][k],1-e),mul(J.feet[s][k],e))}}
   return J};
 spots=function(){if(!G.punch)return spots0();const a=G.me,o=[];PREACH.forEach(([d,w],r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),x*w)),V(0,y,0)))}))));return o}}
