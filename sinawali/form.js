@@ -12,10 +12,10 @@ function setForm(list){                        // a list to play, or null to sto
 function dropKick(){G.blend={t:G.clock,J:body(G.me)};G.kick=null;G.moving=false;G.u=0}
 const FORM_GUARD=[-7,52.5,12,.05,.84,.54,.3,3.5,52,10,.15,0];
 function formKick(t,first){                    // stands where the last angle left him
-  const [kind,leg]=FORM_KICK[t],a=G.me,T=G.twelve,z=s=>dot(sub(a.feet[s].p,a.P),fwd(a.h)),yaw=pose12(T.clip,0)[11],hip=clamp((z('R')-z('L'))/16,-1,1)*.26+yaw*.35;
+  const [kind,leg]=FORM_KICK[t],a=G.me,T=G.twelve,z=s=>dot(sub(a.feet[s].p,a.P),fwd(a.h)),yaw=T.ready?READY[11]:pose12(T.clip,0)[11],hip=clamp((z('R')-z('L'))/16,-1,1)*.26+yaw*.35;
   return{leg,kind,tap:true,at:0,to:0,form:true,arms:[first?0:1,0],home:{h:a.h,P:add(a.P,mul(fwd(a.h),T.rock)),crouch:crouch(abs(z('R')-z('L')))+.8,yaw:hip/1.5}}}
 function formArms(K,go,u){                     // one stick: from the last angle to a guard while he kicks, and back
-  const T=G.twelve,w=!go?(K.at?1:K.arms[0]):K.at==0?mix(K.arms[0],1,smooth(u)):K.to==0?mix(1,K.arms[1],smooth(u)):1,p=pose12(T.clip,0),o=p.map((v,i)=>mix(v,FORM_GUARD[i],w)),U=holdForm(o,T.at,w,R=>turn12(T.clip,0,R,w));U.w=w;return U}
+  const T=G.twelve,w=!go?(K.at?1:K.arms[0]):K.at==0?mix(K.arms[0],1,smooth(u)):K.to==0?mix(1,K.arms[1],smooth(u)):1,p=T.ready?READY:pose12(T.clip,0),o=p.map((v,i)=>mix(v,FORM_GUARD[i],w)),U=holdForm(o,T.at,w,R=>turn12(T.clip,0,R,T.ready?1:w));U.w=w;return U}
 {const begin0=begin,land0=land;
 begin=function(){const f=G.form;if(!f)return begin0();const K=G.kick,L=f.list,next=L[f.i],isKick=t=>FORM_KICK[t];
   if(K&&K.at){if(K.at==3){const go=isKick(next)&&FORM_KICK[next][1]==K.leg;K.tap=!go;if(go){K.kind=FORM_KICK[next][0];f.now=f.i++}K.arms[1]=isKick(L[f.i])&&!go?1:0}return begin0()}      // same leg again: straight from the chamber

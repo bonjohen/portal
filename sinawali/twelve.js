@@ -51,12 +51,12 @@ begin=function(){const T=G.twelve;if(!T)return begin6();
   a.plan={foot:null,moves:to,from:{R:a.feet.R,L:a.feet.L},hop:q.hop,through:n==9,P0:a.P,P1:add(a.P,mul(f,mid)),r0:T.rock,r1:g.rock,h0:a.h,h1,g0:abs(z('R')-z('L')),g1:abs(q.R-q.L),mv:''};
   G.moving=true;G.u=0;G.T=target12();G.next={...G.aim,r:1}};
 land=function(){const T=G.twelve;if(!T)return land6();
-  const a=G.me,p=a.plan,feet=[];for(const s of'RL')if(p.moves[s]){a.feet[s]={p:p.moves[s],h:p.h1};feet.push({p:p.moves[s],s})}else a.feet[s]={p:a.feet[s].p,h:p.h1};a.P=p.P1;a.h=p.h1;T.rock=p.r1;T.at=T.to;T.clip=clip12(T.at,SEQ.all(T.at));
+  const a=G.me,p=a.plan,feet=[];for(const s of'RL')if(p.moves[s]){a.feet[s]={p:p.moves[s],h:p.h1};feet.push({p:p.moves[s],s})}else a.feet[s]={p:a.feet[s].p,h:p.h1};a.P=p.P1;a.h=p.h1;T.rock=p.r1;T.at=T.to;T.ready=false;T.clip=clip12(T.at,SEQ.all(T.at));
   G.count++;G.u=0;G.moving=false;G.hits.push({t:G.clock,p:G.T,s:'R',slice:false,run:[],feet});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit('R',1)};
 body=function(a){
   let J;if(!G.twelve||a!==G.me)J=body6(a);else{
     const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,uf=T.uf??u,w=smooth(uf),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
-    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,tall()-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=hold12(T.clip,u,R=>turn12(T.clip,u,R,T.loose||0),T.mod||(o=>o)),W=v=>add(add(ry(v,h),P),up);
+    const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,tall()-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=hold12(T.clip,u,R=>turn12(T.clip,u,R,max(T.loose||0,readyW(u))),T.mod||(o=>o)),W=v=>add(add(ry(v,h),P),up);
     J={feet:{},h,tw:h+U.yaw,P,gaze:null,at:v=>add(add(ry(ry(v,U.yaw),h),P),up)};
     for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='bare'?v:k=='D'||k=='N'?ry(v,h):W(v)]));
     J.eye=add(add(ry(V(0,68,-9),h),P),V(up[0],up[1]*.6,up[2]));J.look=h;
@@ -69,8 +69,8 @@ body=function(a){
 let THEIRS=false;                             // while the partner is being drawn. In the game only the stick that is coming at you wears colour
 const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?s=='L'?[2,2]:ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
 function openHand(c,a,F,skin){                // hooked, not grabbing: palm, three fingers curling over, thumb
-  const f=nrm(sub(a.F,a.E)),out=nrm(cross(a.D,f)),k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
-  const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7),mul(f,1.1)),mul(out,o*1.35))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6))))];
+  const flat=a.flat||0,f=mul(nrm(sub(a.F,a.E)),1),o0=cross(a.D,f),out=nrm(flat?add(mul(o0,1-flat),mul(a.out,flat)):o0),long=1+.32*flat,side_=1-.42*flat,k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
+  const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4*long),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7*long),mul(f,1.1*(1-flat))),mul(out,o*1.35*(1-.15*flat)))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5*side_)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6*side_))))];
   for(const[w,s]of[[1.75,INK],[1.05,skin]]){for(const t of[...tips,th]){c.beginPath();c.moveTo(t[0][0],t[0][1]);c.quadraticCurveTo(t[1][0],t[1][1],t[2][0],t[2][1]);line(s,w*k)}limb(F,p,(w==1.75?2:1.65)*k,(w==1.75?1.95:1.6)*k);fill(s)}const q=eye(sub(a.F,mul(f,2.3)));c.lineCap='butt';c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(mix(F[0],p[0],.3),mix(F[1],p[1],.3));line(skin,2.3*k);c.lineCap='round'}
 // the abanico needs something to bounce off: a ball on a stand, straight ahead at head height
 function fanBall(){const T=G.twelve;if(!T||(T.at<13&&!(G.moving&&T.to>12)))return;const h=G.me.h,P=G.moving?G.me.plan.P1:G.me.P,o=add(add(P,mul(fwd(h),42.5)),V(0,58,0)),q=eye(o),g=eye(V(o[0],0,o[2])),k=q[3];if(q[2]>-7)return;

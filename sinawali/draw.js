@@ -151,7 +151,7 @@ function room(){
   c.fillStyle='#d9b27a';c.fillRect(0,hz,W,H-hz);c.fillStyle='#8a5a34';c.fillRect(0,hz-1.4*K,W,1.4*K);
   c.save();c.beginPath();c.rect(0,hz,W,H-hz);c.clip();const S=28,gx=floor(G.look[0]/S)*S,gz=floor(G.look[2]/S)*S;
   for(const ax of[0,1])for(let i=-7;i<=8;i++){c.beginPath();let on=0;for(let j=-14;j<=16;j++){const v=ax?V(gx+i*S,0,gz+j*S/2):V(gx+j*S/2,0,gz+i*S),q=eye(v),ok=q[2]<-14&&q[1]>hz;if(ok)on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=ok}line('#bd945c',1.5)}c.restore()}
-function star(q,e,col){const k=q[3],f=e/.34,r=(e<.05?.6+e*8:1)*5.6*k*(G.twelve&&!G.kick&&!holding()?.55:1);      // smaller over a bare fist, so the hand still shows
+function star(q,e,col){const k=q[3],f=e/.34,r=(e<.05?.6+e*8:1)*5.6*k*(G.punch||G.twelve&&!G.kick&&!holding()?.55:1);      // smaller over a bare fist, so the hand still shows
   c.save();c.translate(q[0],q[1]);
   c.globalAlpha=1-f;c.beginPath();c.arc(0,0,(5+9*f)*k,0,7);line(col,(1.5*(1-f)+.2)*k);c.globalAlpha=e<.16?1:1-(e-.16)/.18;
   for(const[R,s]of[[r,'#ffcf1f'],[r*.55,'#fffdf0']]){c.beginPath();for(let j=0;j<18;j++){const w=j%2?R*.45:R*(j%4?1:.8);c.lineTo(w*cos(j*PI/9+.15),w*sin(j*PI/9+.15))}c.closePath();fill(s);if(R==r)line(INK,.42*k)}c.restore()}
@@ -165,7 +165,7 @@ function flash(h,J){                           // drawn last, over everything, s
 function spots(){                              // all 45 targets, one grid for each range. Tap one to aim
   const a=G.me,p=G.moving?a.plan:{P1:a.P,h1:a.h},n=G.moving?G.count+1:G.count,o=[];
   RANGE.forEach((g,r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(p.P1,mul(fwd(p.h1),G.kick?REACH[r][0]:reach(r,n))),mul(side(p.h1),x*(G.kick?REACH[r][1]:g.wide))),V(0,y,0)))}))));return o}
-function drawSpots(){if(G.play||(G.flow&&G.foe)||G.bare)return;const my=G.flow&&G.kick&&G.next||G.aim;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick?my:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=[2,1,0].sort((a,b)=>(a==my.r)-(b==my.r)||o[a*15].q[2]-o[b*15].q[2]);
+function drawSpots(){if(G.play||(G.flow&&G.foe)||G.bare)return;const my=G.punch?{...(G.flow&&G.next||G.aim),h:max(1,(G.flow&&G.next||G.aim).h)}:G.flow&&G.kick&&G.next||G.aim;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick||G.punch?my:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=[2,1,0].sort((a,b)=>(a==my.r)-(b==my.r)||o[a*15].q[2]-o[b*15].q[2]);
   for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==my.r,seen=v=>v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
     for(let h=0;h<5;h++)for(let s=0;s<3;s++){const v=g[h*3+s];for(const w of[s<2&&g[h*3+s+1],h<4&&g[h*3+s+3]])if(w&&seen(v)&&seen(w)){c.beginPath();c.moveTo(v.q[0],v.q[1]);c.lineTo(w.q[0],w.q[1]);line('#1b1f38',live?2:1.2)}}
     for(const v of g){if(!seen(v))continue;const on=live&&v.h==aimAt.h&&v.s==my.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}

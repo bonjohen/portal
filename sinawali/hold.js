@@ -36,14 +36,17 @@ function leftPath(c){if(c.left)return c.left;const M=36,n=LDIR.length,E=[],near=
 const leftWant=(L,d)=>wantTurn(flip({S:L.S,E:L.E,F:L.F,B:sub(L.F,mul(d,GRIP)),T:add(L.F,mul(d,STICK-GRIP))}),V(0,0,0),0),mx=v=>V(-v[0],v[1],v[2]);
 const armed=(L,d,N)=>({S:L.S,E:L.E,F:L.F,B:sub(L.F,mul(d,GRIP)),T:add(L.F,mul(d,STICK-GRIP)),N});
 // ---- both hands on the way through a move of the 12 angles
+// Fighting stance (John, 2026-12-25): one side turned forward about 60 degrees, feet on his triangle. He stands like this after the salute, until the first strike
+const READY=[-5,52,8,0,.82,.57,.3,-4,53,18,.3,-1.05];
+const readyW=u=>G.twelve&&G.twelve.ready?(G.moving&&!G.kick?1-smooth(min(1,u/.55)):1):0,ready=(o,w)=>w?o.map((v,i)=>mix(v,READY[i],w)):o;
 function hold12(c,u,R,mod){                   // R: turn12, for the hand with a stick
-  let o=mod(pose12(c,u));const k=holding();if(k)return hold1(c,u,o,R,k);
-  o=bared(o,c,u);const U=arms12(o),hint=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x),q=bared(pose12(c,u),c,u);return wantBare(arm(q,q[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b)*5)};
-  c.bare||=planTurn(hint,1);U.R=bareArm(U.R,c.bare(u,nrm(sub(U.R.F,U.R.E))));return U}
+  const w=readyW(u);let o=mod(pose12(c,u));const k=holding();if(k)o=ready(o,w);if(k)return hold1(c,u,o,R,k);
+  o=ready(bared(o,c,u),w);const U=arms12(o),hint=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x),q=bared(pose12(c,u),c,u);return wantBare(arm(q,q[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b)*5)};
+  c.bare||=planTurn(hint,1);const f=nrm(sub(U.R.F,U.R.E));let n=c.bare(u,f);if(w)n=nrm(add(mul(n,1-w),mul(nrm(wantBare(U.R,V(0,0,0),0).n),w)));U.R=bareArm(U.R,nrm(sub(n,mul(f,dot(n,f)))));return U}
 function hold1(c,u,o,R,k){const U=arms12(k==2?give(o,c,u):o);U.R.N=R(U.R);if(k==2){const p=leftPath(c),d=p.dir(u);U.L=armed(U.L,d,mx(p.turn(u,mx(d))))}return U}
 // ---- and while he kicks inside a form: w is 0 at the last angle, 1 on guard
-function holdForm(o,at,w,turn){const k=holding();if(!k){const p=empty(at);o=[...o];for(let i=0;i<3;i++)o[i]+=p[i]*(1-w)}
-  const U=arms12(o);if(k)U.R.N=turn(U.R);else U.R=bareArm(U.R,nrm(wantBare(U.R,nrm(PALM[at]),5*(1-w)).n));
+function holdForm(o,at,w,turn){const k=holding(),rd=G.twelve.ready;if(!k&&!rd){const p=empty(at);o=[...o];for(let i=0;i<3;i++)o[i]+=p[i]*(1-w)}
+  const U=arms12(o);if(k)U.R.N=turn(U.R);else U.R=bareArm(U.R,nrm(wantBare(U.R,nrm(PALM[at]),rd?0:5*(1-w)).n));
   if(k==2){const d=nrm(add(mul(LDIR[leftRest(at)],1-w),mul(V(-.05,.84,.54),w)));U.L=armed(U.L,d,mx(nrm(leftWant(U.L,d).n)))}return U}
 const openD=(a,tw)=>nrm(add(mul(nrm(sub(a.F,a.E)),.75),ry(V(-.1,.55,.25),tw)));
 function holdKick(J){const k=G.hold.kick;for(const s of'RL'){if(k>(s=='L'?1:0))continue;const a=J[s];if(k){J[s]={S:a.S,E:a.E,F:a.F,D:openD(a,J.tw)};continue}
@@ -55,21 +58,21 @@ const target12=()=>{const T=G.twelve,u=G.u,f=G.fade;G.u=.99999;G.fade=null;const
 // Everyone on the floor does it together, in whatever hands they are holding. G.salute.wait counts down first; nothing else starts until it is over.
 tall=()=>{const q=G.salute;return q&&q.t>=0?3.2*bowed(q.t):0};
 const bowed=t=>smooth(clamp(t/BOW[1],0,1))*(1-smooth(clamp((t-BOW[4])/(BOW[5]-BOW[4]),0,1)));
-const BOW=[0,.9,1.5,2.35,3,3.8],LEVEL=5;
-const BOW_R=[[-12,68.6,6.2,1,0,0,.75],[0,43.6,8.8,0,.27,.963,.55]],BOW_BARE=[[-2.5,67.6,7.2,1,0,0,.75],[0,43.5,7.6,0,.27,.963,.55]],BOW_L=[-11,35.2,3.5,0,-.42,.91,.1];
-function salute(wait=0){if(G.play||(G.kick&&!G.form))return;G.salute={wait,t:-1}}
-function startSalute(){const q=G.salute;q.t=0;G.u=0;PAIR.wT=PAIR.vT=0;const a=G.me;if(!G.foe){q.feet={};for(const s of'RL')q.feet[s]=[a.feet[s],{p:add(a.P,mul(side(a.h),s=='R'?-LEVEL:LEVEL)),h:a.h}]}}
+const BOW=[0,.95,1.45,1.83,2.6,3.4],LEVEL=3.6;      // up, held, down fast, held, and out to the stance
+const BOW_R=[[-12,68.6,6.2,1,0,0,.75],[0,43.6,8.8,0,.27,.963,.55]],BOW_BARE=[[-2.5,67.6,7.2,1,0,0,.75],[0,43.5,7.6,0,.27,.963,.55]],BOW_L=[-9.6,34.2,1.2,0,-.42,.91,.1];
+function salute(wait=0){if(G.play||(G.kick&&!G.form))return;if(G.fade&&G.twelve)G.twelve.ready=true;G.salute={wait,t:-1}}
+function startSalute(){const q=G.salute,T=G.twelve;if(T&&!T.ready){G.fade={t:G.clock,J:body(G.me)};T.ready=true;return}q.t=0;G.u=0;PAIR.wT=PAIR.vT=0;const a=G.me;if(!G.foe&&!G.punch){q.feet={};for(const s of'RL')q.feet[s]=[a.feet[s],{p:add(a.P,mul(side(a.h),s=='R'?-LEVEL:LEVEL)),h:a.h}]}}
 const swingOf=a=>{const u=nrm(sub(a.F,a.S)),v=sub(a.E,a.S),e=nrm(sub(v,mul(u,dot(u,v)))),dn=nrm(sub(V(0,-1,0),mul(u,-u[1])));let ot=cross(u,dn);if(ot[0]>0)ot=mul(ot,-1);return atan2(dot(e,ot),dot(e,dn))};
 const swing=(a,b,e)=>{a=nrm(a);b=nrm(b);const x=add(cross(a,b),V(dot(a,b)<0?.004:0,1e-9,0)),k=nrm(sub(x,mul(a,dot(x,a)))),g=acos(clamp(dot(a,b),-1,1))*e;return nrm(add(mul(a,cos(g)),mul(cross(k,a),sin(g))))};      // turn at an even rate, even when the stick has to come nearly all the way round
 function bowPose(s,base,t,bare){               // the seven numbers of one arm, t seconds in
-  const K=s=='L'?[BOW_L,BOW_L]:bare?BOW_BARE:BOW_R,apart=k=>G.foe?[k[0],k[1],k[2],k[3]-(k[3]<.5?.15:0),...k.slice(4)]:k,P=[base,apart(K[0]),apart(K[0]),apart(K[1]),apart(K[1]),base];let i=0;while(i<4&&t>BOW[i+1])i++;const v=clamp((t-BOW[i])/(BOW[i+1]-BOW[i]),0,1),e=smooth(v),o=P[i].map((x,j)=>mix(x,P[i+1][j],e));o[2]+=(i==0||i==4?3.5:2)*(i==1||i==3?0:s=='L'&&i==2?0:sin(PI*v));const d=swing(V(P[i][3],P[i][4],P[i][5]),V(P[i+1][3],P[i+1][4],P[i+1][5]),e);o[3]=d[0];o[4]=d[1];o[5]=d[2];return o}
+  const K=s=='L'?[BOW_L,BOW_L]:bare?BOW_BARE:BOW_R,apart=k=>G.foe?[k[0],k[1],k[2],k[3]-(k[3]<.5?.15:0),...k.slice(4)]:k,P=[base,apart(K[0]),apart(K[0]),apart(K[1]),apart(K[1]),base];let i=0;while(i<4&&t>BOW[i+1])i++;const v=clamp((t-BOW[i])/(BOW[i+1]-BOW[i]),0,1),e=i==2?.1*v+.9*v**1.9:smooth(v),o=P[i].map((x,j)=>mix(x,P[i+1][j],e));o[2]+=(i==0||i==4?3.5:2)*(i==1||i==3?0:s=='L'&&i==2?0:sin(PI*(i==2?e:v))*(i==2?3.2:1));const d=swing(V(P[i][3],P[i][4],P[i][5]),V(P[i+1][3],P[i+1][4],P[i+1][5]),e);o[3]=d[0];o[4]=d[1];o[5]=d[2];return o}
 function bow(J,a){
   const q=G.salute,t=q.t,w=bowed(t),y=wrap(J.tw-J.h),at0=J.at,o0=at0(V(0,0,0)),tw0=J.tw,tw=tw0-y*w,at=v=>at0(ry(v,-y*w)),mine=q[a===G.me?'me':'foe']||={};
   for(const s of'RL'){const A=J[s],m=s=='L'?mx:v=>v;
     if(!mine[s]){const L=v=>m(ry(sub(v,o0),-tw0)),b={S:L(A.S),E:L(A.E),F:L(A.F)},d=m(ry(A.T?stickDir(A):A.D,-tw0)),base=[...b.F,...d,swingOf(b)],N=A.N&&m(ry(A.N,-tw0));
       const hint=(s=='R'?[V(0,0,-1),V(-.9,.45,0)]:[V(-1,0,0),V(-1,0,0)]),plan=N&&planTurn(u=>{const t=u*BOW[5],p=arm(bowPose(s,base,t,A.bare),0),g=smooth(clamp((t-BOW[2])/(BOW[3]-BOW[2]),0,1)),hn=add(mul(hint[0],1-g),mul(hint[1],g)),z=(A.bare?wantBare:wantTurn)(p,hn,3),k=max(1-smooth(clamp(t/BOW[1],0,1)),smooth(clamp((t-BOW[4])/(BOW[5]-BOW[4]),0,1)));z.n=add(mul(nrm(z.n),1-k),mul(N,k));z.n=sub(z.n,mul(z.d,dot(z.n,z.d)));return z},14);mine[s]={base,plan}}
     const p=bowPose(s,mine[s].base,t,A.bare),u=arm(p,0),out=v=>at(m(v)),dir=v=>ry(m(v),tw),f=nrm(sub(u.F,u.E)),r={S:out(u.S),E:out(u.E),F:out(u.F)};
-    if(A.T){r.B=out(u.B);r.T=out(u.T);r.N=dir(mine[s].plan(t/BOW[5],stickDir(u)))}else if(A.bare){const n=mine[s].plan(t/BOW[5],f);r.N=dir(n);r.D=dir(cross(n,f));r.bare=true}else r.D=dir(nrm(add(mul(V(p[3],p[4],p[5]),1-w),mul(f,w))));
+    if(A.T){r.B=out(u.B);r.T=out(u.T);r.N=dir(mine[s].plan(t/BOW[5],stickDir(u)))}else if(A.bare){const n=mine[s].plan(t/BOW[5],f);r.N=dir(n);r.D=dir(cross(n,f));r.bare=true}else{const d=nrm(add(mul(V(p[3],p[4],p[5]),1-w),mul(f,w)));r.D=dir(d);r.flat=w;r.out=dir(V(0,0,-1))}      // flat against the leg, thumb to the front
     J[s]=r}
   J.at=at;J.tw=tw}
 {const begin0=begin,body0=body,tick0=tick,form0=setForm;
@@ -77,6 +80,8 @@ begin=function(){if(G.salute)return;begin0()};
 setForm=function(list){form0(list);if(G.form)salute(.4);else if(G.salute)G.salute=null};
 tick=function(dt){const q=G.salute;tick0(dt);if(!q||q!==G.salute)return;
   if(q.t<0){if(G.moving||G.fade||G.blend)return;if((q.wait-=dt)<=0)startSalute();return}
-  q.t+=dt;if(q.feet){const a=G.me;for(const s of'RL'){const e=clamp((q.t-(s=='L'?0:.32))/.5,0,1),[A,B]=q.feet[s],w=smooth(e),far=flat(A.p,B.p)>1;a.feet[s]={p:add(add(A.p,mul(sub(B.p,A.p),w)),V(0,far?2.4*sin(PI*e):0,0)),h:A.h+wrap(B.h-A.h)*w}}}
-  if(q.t>=BOW[5]){if(q.feet)for(const s of'RL')G.me.feet[s]=q.feet[s][1];G.salute=null;if(G.form)G.form.wait=G.clock+.15}};
+  q.t+=dt;if(q.feet&&!q.step){const a=G.me;for(const s of'RL'){const e=clamp((q.t-(s=='L'?0:.32))/.5,0,1),[A,B]=q.feet[s],w=smooth(e),far=flat(A.p,B.p)>1;a.feet[s]={p:add(add(A.p,mul(sub(B.p,A.p),w)),V(0,far?2.4*sin(PI*e):0,0)),h:A.h+wrap(B.h-A.h)*w}}}
+  if(G.twelve){const a=G.me,e=clamp((q.t-BOW[4])/(BOW[5]-BOW[4]-.1),0,1),w=smooth(e);if(e>0&&q.feet){q.step||={P:a.P,R:a.feet.R,L:a.feet.L,to:{p:add(a.feet.L.p,ry(V(9.8,0,17),a.h)),h:a.h+.08}};const s=q.step;      // half a meter, 30 degrees off the line
+      a.feet.L={p:add(add(s.L.p,mul(sub(s.to.p,s.L.p),w)),V(0,2.6*sin(PI*e),0)),h:mix(s.L.h,s.to.h,w)};a.feet.R={p:s.R.p,h:s.R.h-.55*w};const m=mul(add(s.to.p,s.R.p),.5);a.P=add(s.P,mul(sub(V(m[0],s.P[1],m[2]),s.P),w))}}
+  if(q.t>=BOW[5]){if(q.feet&&!q.step)for(const s of'RL')G.me.feet[s]=q.feet[s][1];G.salute=null;if(G.form)G.form.wait=G.clock+.15}};
 body=function(a){const J=body0(a);if(a===G.me&&G.kick&&!G.form&&G.hold.kick<2)holdKick(J);if(G.salute&&G.salute.t>=0)bow(J,a);return J}}

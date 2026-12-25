@@ -28,8 +28,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .seg button{min-height:40px;border-radius:9px;padding:0 2px;font-size:15px;background:none}
 .seg button[aria-pressed=true]{background:var(--ink)}
 #tabs{grid-template-columns:minmax(0,1fr) 62px}
-#tabs .seg{grid-auto-columns:auto;grid-template-columns:auto auto auto auto}
-#tabs button{font-size:14px;white-space:nowrap}
+#tabs .seg{grid-auto-columns:auto;grid-template-columns:repeat(5,auto)}
+#tabs button{font-size:14px;white-space:nowrap;padding:0 4px}
+@media (max-width:420px){#tabs{gap:4px;grid-template-columns:minmax(0,1fr) 50px!important}#tabs button{font-size:13px;padding:0 1px}}
 #play{background:var(--go);color:#1b1f38}
 #pats{grid-auto-columns:auto;grid-template-columns:1fr 1.15fr .85fr .75fr}
 #seq{grid-template-columns:.7fr .8fr .8fr .9fr 1.4fr .8fr}
@@ -53,7 +54,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .num:empty{display:none}
 @media (min-width:700px){.num{top:90px}}
 .kicking .pad{display:none}
-.kicking #autobox,.kicking #strike{grid-column:1/-1}
+.kicking #autobox,.kicking #strike,.punching #autobox,.punching #strike{grid-column:1/-1}
 .playing #panel>:not(#tabs),.playing #tabs .seg,.playing .who,.playing .num,.playing #line{display:none}
 .playing #tabs{grid-template-columns:1fr}
 .playing #cv{cursor:crosshair}
@@ -78,3 +79,5 @@ input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}
 .bow.on{background:var(--ink);color:#1b1f38}
 .kicking #hrow{grid-template-columns:1fr}
 .kicking #hrow .bow{display:none}
+.punching #hold{display:none}
+.punching #hrow{grid-template-columns:1fr}
