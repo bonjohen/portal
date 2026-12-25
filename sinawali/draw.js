@@ -81,14 +81,15 @@ function head(J){
   let n,f=false;if(a<near)n='front';else if(a<q){n='q';if(g<0){if(WHO.head.ql)n='ql';else f=true}}else if(a<(J.gaze!=null?135:128))n=g>0?'right':'left';else{n='back';f=john&&g<0}
   if(WHO.id=='chip')antenna(J,dir);
   const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
-function fist(a,d,s,skin){                      // closed hand around the stick: four fingers from the knuckles round to the palm, thumb locked over them near the tip end
-  const n=a.N,k=s=='R'?cross(d,n):cross(n,d),F=eye(a.F),z=F[3],at=(x,y,t)=>add(a.F,add(add(mul(k,x),mul(n,y)),mul(d,t))),to=nrm(sub(C.at,a.F)),see=(x,y)=>x*dot(k,to)+y*dot(n,to);
-  const stroke=(P,w,col)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));line(col,w*z)};c.lineCap='round';c.lineJoin='round';
-  const p=eye(at(-.35,.1,-1.75)),q=eye(at(-.35,.1,1.75));limb(p,q,1.95*z,1.95*z);fill(INK);limb(p,q,1.58*z,1.58*z);fill(skin);
-  const arc=[];for(let i=0;i<=16;i++){const g=mix(1.15,-3.0,i/16);arc.push([1.72*cos(g)*.95+.12,1.72*sin(g)])}      // from the knuckle, round the front, to the palm
-  const fingers=[-1.5,-.5,.5,1.5].map(t=>({t,z:eye(at(0,0,t))[2]})).sort((a,b)=>a.z-b.z);
-  for(const{t}of fingers){const r=t==-1.5?.88:1,P=arc.filter(([x,y])=>see(x,y)>.12).map(([x,y])=>eye(at(x*r,y*r,t)));if(P.length>1){stroke(P,1.42,INK);stroke(P,.84,skin)}}
-  if(see(0,-1)>-.25||dot(d,to)>.45){const P=[[-1.5,-.7,1.5],[-.6,-1.75,1.75],[.5,-2.05,1.35],[1.25,-1.75,.75]].map(v=>eye(at(...v)));stroke(P,1.62,INK);stroke(P,1.0,skin)}}
+const FINGER=[[.3,1.5],[1.3,1.12],[1.72,.05],[1.25,-1.15],[.3,-1.62],[-.5,-1.45]],THUMB=[[-1.55,-.35,1.2],[-.75,-1.75,1.8],[.95,-2.15,1.15]];      // across the palm, toward the back of the hand (and along the stick for the thumb), in inches from the middle of the grip
+function fist(a,d,s,skin){                      // closed hand around the stick. Every part is always drawn, the far ones first, so nothing pops in or out as the hand turns
+  const n=a.N,k=s=='R'?cross(d,n):cross(n,d),at=(x,y,t)=>eye(add(a.F,add(add(mul(k,x),mul(n,y)),mul(d,t)))),L=[];c.lineCap='round';c.lineJoin='round';
+  const bar=(A,B,w,col)=>{c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(col,w*(A[3]+B[3])/2)},tube=(P,w)=>{for(let i=0;i<P.length-1;i++){const A=P[i],B=P[i+1];
+    L.push([(A[2]+B[2])/2,()=>{bar(A,B,w+.56,INK);bar(A,B,w,skin);for(const[X,Y]of[[A,P[i-1]],[B,P[i+2]]])if(Y)bar(X,[mix(X[0],Y[0],.3),mix(X[1],Y[1],.3),0,X[3]],w,skin)}])}};      // the last bars run the skin over the joint, so a finger reads as one piece
+  const back=[-1.5,-.5,.5,1.5].map(t=>[at(-1.55,.35,t*.8),at(FINGER[0][0]*.6,1.3,t)]),heel=[at(-1.35,-.6,-1.15),at(-1.35,-.55,1.05)],palm=(all,rows)=>L.push([all.reduce((z,[A,B])=>z+A[2]+B[2],0)/all.length/2,()=>{for(const[w,col]of[[1.86,INK],[1.3,skin]]){for(const[A,B]of all)bar(A,B,w,col);for(const[A,B]of rows)bar(A,B,w,col)}}]);
+  palm([...back,heel],[[back[0][0],back[3][0]],[back[0][1],back[3][1]],[back[0][0],heel[0]],[back[3][0],heel[1]]]);
+  for(const t of[-1.5,-.5,.5,1.5]){const r=t==-1.5?.9:1;tube(FINGER.map(([x,y])=>at(x*r,y*r,t)),t==-1.5?.76:.86)}
+  tube(THUMB.map(v=>at(...v)),1.02);L.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]())}
 function drawBody(J,trail,L,cloth){
   const put=(z,f)=>L.push([z,()=>{wear(cloth);f()}]),bot=cloth.id=='chip',tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
   for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),high=f.d&&f.A[1]>9,z=high?(k[2]+a[2])/2:mid-70+.1*h[2],z2=high?max((h[2]+k[2])/2,min(mid+1,z)):z+1,q=f.d?(y,z)=>eye(add(f.A,add(mul(f.n,y),mul(f.d,z)))):(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
