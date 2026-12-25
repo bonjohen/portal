@@ -66,8 +66,9 @@ body=function(a){
       const v=sub(K,H),n=min(len(v),34.7),d=nrm(v),b=sqrt(max(17.4**2-n*n/4,0));let k=ry(V(s=='L'?.25:-.25,0,1),fh);k=nrm(sub(k,mul(d,dot(k,d))));J.feet[s]={H,K:add(add(H,mul(d,n/2)),mul(k,b)),A:K,h:fh+(s=='L'?.24:-.24)}}}
   const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&k!='bare'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
   return J}}
+const sinSec=s=>{const a=G.me,h=G.moving&&s==striker(G.count+1)?a.B:s==striker(G.count)?a.A:null;return h&&h.lo&&h.w>.62?[h.w-.16,min(1,h.w+.1)]:RANGE[G.aim.r].sec};      // a low strike lands nearer the tip
 let THEIRS=false;                             // while the partner is being drawn. In the game only the stick that is coming at you wears colour
-const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?s=='L'?[2,2]:ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
+const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?s=='L'?[2,2]:ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:sinSec(s);     // the part of the stick that is meant to land
 function openHand(c,a,F,skin){                // hooked, not grabbing: palm, three fingers curling over, thumb
   const flat=a.flat||0,f=mul(nrm(sub(a.F,a.E)),1),o0=cross(a.D,f),out=nrm(flat?add(mul(o0,1-flat),mul(a.out,flat)):o0),long=1+.32*flat,side_=1-.42*flat,k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
   const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4*long),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7*long),mul(f,1.1*(1-flat))),mul(out,o*1.35*(1-.15*flat)))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5*side_)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6*side_))))];

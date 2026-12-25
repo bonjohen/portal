@@ -8,8 +8,8 @@ const wrap=d=>((d+PI)%(2*PI)+2*PI)%(2*PI)-PI;
 
 const KN=[0,2,1],CTO=[0,1,2],CFR=[2,0,1],TA=[0,.14,.5,1],TB=[0,.45,.75,1],UA=12,FA=11,GRIP=3,STICK=30;
 let RISE=0;                                   // 0 at arm's length, 1 really close. Close in, the hands come up between mid chest and shoulder, so there is less to get jammed up (John, 2026-12-25)
-const num=(i,r)=>r==2?MOTIONS[2][i]:mix(MOTIONS[1][i],MOTIONS[0][i],RISE),m=(i,r=1)=>[0,1,2,3,4,5,6].map(j=>num(i+j,r)),LOW=[2,1],HIGH=[0,1],LIFT=[0,.8,1,.9,0];      // which stored line is the low and the high one. Up strikes have one line, raised whole, so the hand stays above the target and the tip hangs down
-const stroke=(k,d,j,t,r)=>{const a=m(42+(k*4+LOW[d])*35+j*7,r),b=m(42+(k*4+HIGH[d])*35+j*7,r);if(d)b[1]+=27*LIFT[j];return a.map((v,i)=>mix(v,b[i],t))};
+const num=(i,r)=>r==2?MOTIONS[2][i]:mix(MOTIONS[1][i],MOTIONS[0][i],RISE),m=(i,r=1)=>[0,1,2,3,4,5,6].map(j=>num(i+j,r)),LOW=[2,1],HIGH=[0,1],LIFT=[0,.8,1,.9,0],SINK=[0,.25,1,.5,0];      // which stored line is the low and the high one. Up strikes have one line, raised whole, so the hand stays above the target and the tip hangs down
+const stroke=(k,d,j,t,r,lo)=>{const a=m(42+(k*4+LOW[d])*35+j*7,r),b=m(42+(k*4+HIGH[d])*35+j*7,r);if(d)b[1]+=27*LIFT[j];const o=a.map((v,i)=>mix(v,b[i],t));if(lo){o[1]-=lo[0]*SINK[j];o[2]+=lo[1]*SINK[j]}return o};      // lo: how far the hand itself comes down, and out, for a low target
 function curve(P,T,t0,t1,k0,k1,u){           // smooth path through four stored poses
   const i=u<T[1]?0:u<T[2]?1:2,dt=T[i+1]-T[i],q=(u-T[i])/dt,q2=q*q,q3=q2*q,o=[];
   for(let c=0;c<7;c++){
@@ -17,8 +17,8 @@ function curve(P,T,t0,t1,k0,k1,u){           // smooth path through four stored 
     for(let j=1;j<3;j++){const a=T[j]-T[j-1],b=T[j+1]-T[j];M[j]=(S[j-1]*b+S[j]*a)/(a+b)}
     o[c]=(2*q3-3*q2+1)*P[i][c]+(q3-2*q2+q)*dt*M[i]+(3*q2-2*q3)*P[i+1][c]+(q3-q2)*dt*M[i+1]}
   return o}
-const back=(k,{dir:d,t,r},u)=>curve([stroke(k,d,2,t,r),stroke(k,d,3,t,r),stroke(k,d,4,t,r),m(CTO[k]*7)],TA,null,m(21+CTO[k]*7),1,0,u);      // return: target -> chamber
-const strike=(k,{dir:d,t,r},u)=>curve([m(CFR[k]*7),stroke(k,d,0,t,r),stroke(k,d,1,t,r),stroke(k,d,2,t,r)],TB,m(21+CFR[k]*7),null,0,1.35,u);   // strike: chamber -> target
+const back=(k,{dir:d,t,r,lo},u)=>curve([stroke(k,d,2,t,r,lo),stroke(k,d,3,t,r,lo),stroke(k,d,4,t,r,lo),m(CTO[k]*7)],TA,null,m(21+CTO[k]*7),1,0,u);      // return: target -> chamber
+const strike=(k,{dir:d,t,r,lo},u)=>curve([m(CFR[k]*7),stroke(k,d,0,t,r,lo),stroke(k,d,1,t,r,lo),stroke(k,d,2,t,r,lo)],TB,m(21+CFR[k]*7),null,0,1.35,u);   // strike: chamber -> target
 const hitTwist=(k,d,t,r)=>mix(num(462+k*4+LOW[d],r),num(462+k*4+HIGH[d],r),t);
 function twist(n,{dir:a,t:ta,r:ra},{dir:b,t:tb,r:rb},u){const s=hitTwist(KN[n],a,ta,ra),e=-hitTwist(KN[(n+1)%3],b,tb,rb),q=(i,j)=>(num(474+n*16+i*4+j,ra)+num(474+n*16+i*4+j,rb))/2,t=e-s,h=mix(mix(q(LOW[a],LOW[b]),q(LOW[a],HIGH[b]),tb),mix(q(HIGH[a],LOW[b]),q(HIGH[a],HIGH[b]),tb),ta);
   if(u<.5){const d=u*2;return s+(h-s)*smooth(d)+(d**3-d*d)*.5*t}const d=u*2-1;return h+(e-h)*smooth(d)+(d**3-2*d*d+d)*.5*t}
@@ -58,11 +58,17 @@ const attacker=count=>(((count%6)+6)%6)<3;   // long range with a partner: you j
 const reach=(r,count)=>r==2&&G.foe&&!attacker(count)?RANGE[2].sep-RANGE[2].dist:RANGE[r].dist;
 const BOBHIT=-3;
 const UPMOST=1,lower=(aim,dir)=>dir?{...aim,h:min(aim.h,UPMOST)}:aim;      // up strikes meet tip down with the hand above the target, so they aim at the hip or the knee whatever height is picked
+// Down strikes at the hip and the knee (John, 2026-12-25): don't fold the wrist and don't lean in. Lower the body, bring the hand down, and land nearer the tip
+const LOWHIT={},LOWS=[];for(const y of[0,2,4,6,8,10,12])for(const z of[0,2,4])LOWS.push([y,z]);
+function lowHit(k,r,y){const key=[k,r,y,G.r1.toFixed(2)];if(LOWHIT[key])return LOWHIT[key];const w0=r==1?mix(RANGE[1].w,RANGE[0].w,G.r1):RANGE[r].w;let best=null,m=1e9;
+  for(let t=-.1;t<=1;t+=.1)for(const lo of LOWS){const a=arm(stroke(k,0,2,t,r,lo),hitTwist(k,0,t,r)),far=len(sub(a.F,a.S));if(far>22)continue;const d=stickDir(a),f=nrm(sub(a.F,a.E)),fold=acos(clamp(dot(d,f),-1,1))*57.3,z0=a.B[2]+(a.T[2]-a.B[2])*w0;
+    for(let w=w0;w<=.93;w+=.02){const q=add(a.B,mul(sub(a.T,a.B),w)),drop=q[1]-y,e=(max(0,fold-22)/9)**2+(max(0,drop)/5.5)**2+(max(0,-drop)/2)**2+((w-w0)/.3)**2+((q[2]-z0)/9)**2+(G.r1>.5?(max(0,.27+d[1])/.07)**2:0)+(lo[0]/9)**2+(lo[1]/6)**2+(drop>10.5?(drop-10.5)**2*9:0);if(e<m){m=e;best={t,w,lo}}}}
+  return LOWHIT[key]=best}
 function aimHit(count,dir,aim){               // pick the line that reaches this height
-  RISE=G.r1;const k=KN[((count%3)+3)%3],r=aim.r,w=r==1?mix(RANGE[1].w,RANGE[0].w,G.r1):RANGE[r].w,y=HEIGHT[aim.h][1]-BOBHIT,at=t=>{const a=arm(stroke(k,dir,2,t,r),hitTwist(k,dir,t,r));return add(a.B,mul(sub(a.T,a.B),w))};
-  const lo=at(0)[1],hi=at(1)[1],T0=mix(dir&&r?0:-.25,-.15,G.r1);let t=clamp((y-lo)/(hi-lo),T0,1.26);for(let i=0;i<3;i++)t=clamp(t+(y-at(t)[1])/(hi-lo),T0,1.26);const q=at(t);
+  RISE=G.r1;const k=KN[((count%3)+3)%3],r=aim.r,y=HEIGHT[aim.h][1]-BOBHIT,low=!dir&&r<2&&aim.h<(G.r1>.5?3:2)&&lowHit(k,r,y),w=low?low.w:r==1?mix(RANGE[1].w,RANGE[0].w,G.r1):RANGE[r].w,at=t=>{const a=arm(stroke(k,dir,2,t,r,low&&low.lo),hitTwist(k,dir,t,r));return add(a.B,mul(sub(a.T,a.B),w))};
+  const lo=at(0)[1],hi=at(1)[1],T0=mix(dir&&r?0:-.25,-.15,G.r1);let t=clamp((y-lo)/(hi-lo),T0,1.26);for(let i=0;i<3;i++)t=clamp(t+(y-at(t)[1])/(hi-lo),T0,1.26);if(low)t=low.t;const q=at(t);
   q[0]+=k==0?.72:-.72;if(((count%2)+2)%2)q[0]=-q[0];      // half a stick to one side, so partners' sticks meet surface to surface
-  return{dir,t,q,w,r}}
+  return{dir,t,q,w,r,lo:low?low.lo:null}}
 function place(hit,T,P,h){                    // turn and shift the whole upper body so the contact point lands exactly on the target
   const v=ry(sub(T,P),-h),psi=atan2(v[0],v[2])-atan2(hit.q[0],hit.q[2]),o=sub(v,ry(hit.q,psi)),n=hypot(o[0],o[2]),k=n>32?32/n:1;return{...hit,psi,o:V(o[0]*k,clamp(o[1]-BOBHIT,-11,3.6),o[2]*k)}}
 
