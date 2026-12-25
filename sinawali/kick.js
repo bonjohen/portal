@@ -24,7 +24,7 @@ function kickStep(){const K=G.kick,a=G.me,go=floor(Math.random()*4),d=REACH[1][0
   K.step={P0:a.P,h0:a.h,P1,h1,first:go==0?'R':go==1?'L':coin(.5)?'R':'L',feet:kickStance(P1,h1)}}
 const kickStance=(P,h)=>Object.fromEntries([...'RL'].map(s=>[s,{p:add(add(P,mul(side(h),out(s)*5.5)),mul(fwd(h),out(s)*2)),h:h+out(s)*.12}]));
 function planKick(from){                      // choose the leg and work out how far he has to stretch. His feet stay where they are (John, 2026-12-25)
-  const K=G.kick,a=G.me,aim=K.form?{h:K.kind=='front'?2:3,s:1,r:1}:G.flow?kickAim():{...G.aim},k=KICK[G.flow?(coin(.5)?'front':'round'):K.kind],s=from?from.s:G.flow?(coin(.65)?(K.used=='R'?'L':'R'):K.used||'R'):K.leg!='both'?K.leg:K.used=='R'?'L':'R';K.used=s;
+  const K=G.kick,a=G.me,aim=K.form?{h:K.kind=='front'?2:3,s:1,r:1}:G.flow?kickAim():nextAim(),k=KICK[G.flow?(coin(.5)?'front':'round'):K.kind],s=from?from.s:G.flow?(coin(.65)?(K.used=='R'?'L':'R'):K.used||'R'):K.leg!='both'?K.leg:K.used=='R'?'L':'R';K.used=s;
   const o=other(s),[dist,wide]=REACH[aim.r],H=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),dist)),mul(side(a.h),SIDE[aim.s][1]*wide)),V(0,H,0)),F1=a.feet[o].p,mid=add(F1,mul(side(a.h),out(s)*2.6));if(K.form)T.splice(0,3,...add(add(mid,mul(fwd(a.h),41)),V(0,H,0)));const h=atan2(T[0]-mid[0],T[2]-mid[2]),f=fwd(h);
   let go=0,hipY=36.2,rise=0,yaw=k.yaw[1],P=mid;
   for(let i=0;i<30;i++){                      // the hips drive forward over the standing foot until the straight leg reaches. The standing leg slants, and the heel comes up

@@ -25,7 +25,7 @@ begin=function(){if(!paired())return begin1();
   const c=(G.count+1)%6,p=PAIR;if(c==0&&G.free&&!G.anyCount)G.want=G.want.map(()=>coin(.5)?0:1);if(G.free&&G.anyCount)G.want[c]=coin(.5)?0:1;
   if(c==0&&G.flow&&!G.play&&!G.free)G.want=coin(.75)?[0,0,0,0,0,0]:[...[[0,1,0,0,1,0],[1,1,1,1,1,1],[0,0,0,1,1,1]][floor(Math.random()*3)]];      // mostly Heaven
   if(c==0||G.anyCount)G.cur=[...G.want];if(c==0&&G.play&&window.gameRound){gameRound();G.cur=[...G.want]}
-  const aim=lower(G.flow?roam(G.aim):{...G.aim},G.cur[c]),goal=G.flow?p.want:RANGE[aim.r].sep,most=clamp(75/G.speed,14,34);p.s0=p.sep;p.s1=p.s0+clamp(goal-p.s0,-most,most);
+  const aim=lower(G.flow?roam(G.aim):G.play?{...G.aim}:nextAim(),G.cur[c]),goal=G.flow?p.want:RANGE[aim.r].sep,most=clamp(75/G.speed,14,34);p.s0=p.sep;p.s1=p.s0+clamp(goal-p.s0,-most,most);
   if(G.flow){if(p.s1>69&&p.s1<82)p.s1=goal>75?82:p.s0>75?69:p.s1;aim.r=p.s1>75?2:1}
   p.d=aim.r==2?(attacker(G.count+1)?p.s1-35:35):p.s1/2;p.x=SIDE[aim.s][1]*RANGE[aim.r].wide;G.r0=G.r1;G.r1=aim.r==2?0:closeness(p.s1);p.y=HEIGHT[aim.h][1];G.next=aim;
   const hit=aimHit(G.count+1,G.cur[c],aim),O=V(0,0,0);G.me.B=place(hit,V(p.x,p.y,p.d),O,0);G.foe.B=place(hit,V(-p.x,p.y,p.s1-p.d),O,0);G.moving=true;G.u=0;pairPlace()};

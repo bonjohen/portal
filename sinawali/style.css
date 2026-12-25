@@ -81,3 +81,7 @@ input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}
 .kicking #hrow .bow{display:none}
 .punching #hold{display:none}
 .punching #hrow{grid-template-columns:1fr}
+#aim{position:absolute;right:8px;bottom:8px;min-height:34px;padding:0 12px;border-radius:17px;background:#fff6e6;color:#1b1f38;font-size:13px}
+#aim[hidden],.playing #aim{display:none}
+#aim:disabled{opacity:.92;pointer-events:none;font-weight:500}
+#aim.set{background:var(--go)}

@@ -8,10 +8,10 @@ const REST=.3;                                // the part of each beat the punch
 const goOut=v=>.12*v+.88*v**2.3,hipGo=v=>{const x=clamp(v/.86,0,1);return x**2.4*(3.4-2.4*x)-.1*sin(PI*clamp(v/.45,0,1))},shoulderGo=v=>v**1.9*(1.9-.9*v**1.9);      // the hips load a touch the other way, then whip round ahead of the shoulders
 const stanceFeet=(P,h,s='L')=>{const o=other(s),k=s=='L'?1:-1;return{[s]:{p:add(P,ry(V(4.9*k,0,8.5),h)),h:h+.08*k},[o]:{p:add(P,ry(V(-4.9*k,0,-8.5),h)),h:h-.55*k}}};      // John's triangle: half a meter, 30 degrees off the line to the opponent
 function setPunch(on){const a=G.me;if(!!on==!!G.punch)return;G.blend={t:G.clock,J:body(a)};G.moving=false;G.u=0;G.hits=[];a.trail={R:[],L:[]};
-  if(on){if(G.foe)setPartner(false);G.aim={h:3,s:1,r:1};a.feet=stanceFeet(a.P,a.h);G.punch={};const q=planPunch('L');G.punch={s:'L',now:q,next:q};G.dur=1}
+  if(on){if(G.foe)setPartner(false);a.feet=stanceFeet(a.P,a.h);G.punch={};const q=planPunch('L');G.punch={s:'L',now:q,next:q};G.dur=1}
   else{G.punch=null;G.dur=1;a.plan=null;a.lead='L';a.feet=Object.fromEntries([...'RL'].map(s=>[s,{p:slot(a.P,a.h,s,s=='L'),h:a.h}]));reset()}}
 function planPunch(s){                        // how far the body has to come forward and down for this target
-  const a=G.me,aim=G.flow?{h:[4,4,3,3,3,2,2,1][floor(Math.random()*8)],s:[0,1,1,2][floor(Math.random()*4)],r:[0,1,1,2][floor(Math.random()*4)]}:{...G.aim,h:max(1,G.aim.h)},[d,w]=PREACH[aim.r],y=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),SIDE[aim.s][1]*w)),V(0,y,0)),o=s=='R'?1:-1;
+  const a=G.me,aim=G.flow?{h:[4,4,3,3,3,2,2,1][floor(Math.random()*8)],s:[0,1,1,2][floor(Math.random()*4)],r:[0,1,1,2][floor(Math.random()*4)]}:(A=>({...A,h:max(1,A.h)}))(nextAim(1)),[d,w]=PREACH[aim.r],y=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),SIDE[aim.s][1]*w)),V(0,y,0)),o=s=='R'?1:-1;
   let crouch=3,go=0;const yaw=o*.8;for(let i=0;i<30;i++){crouch=3+max(0,50-y)*.42+max(0,go-4)*.42;const S=add(add(add(a.P,mul(fwd(a.h),go)),ry(V(-o*8,56,0),a.h+yaw)),V(0,-crouch,0)),r=len(sub(T,S));go=clamp(go+(r-OUT-KNUCK),-7,13)}
   return{s,T,aim,crouch,go,yaw}}
 {const begin0=begin,land0=land,body0=body,spots0=spots;

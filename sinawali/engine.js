@@ -69,7 +69,7 @@ function place(hit,T,P,h){                    // turn and shift the whole upper 
 // ---- game state
 let tall=()=>0;                               // how much straighter than usual he stands, in inches (the salute)
 const agent=(P,h)=>({P,h,lead:'L',feet:{R:{p:add(P,ry(V(-5.6,0,-7),h)),h},L:{p:add(P,ry(V(5.6,0,7),h)),h}},plan:null,A:null,B:null,trail:{R:[],L:[]}});
-const G={count:-1,u:0,cur:[0,0,0,0,0,0],want:[0,0,0,0,0,0],free:false,anyCount:false,auto:true,queue:0,speed:1.1,move:'',r0:0,r1:0,moving:false,hits:[],clock:0,aim:{h:4,s:1,r:1},
+const G={count:-1,u:0,cur:[0,0,0,0,0,0],want:[0,0,0,0,0,0],free:false,anyCount:false,auto:true,queue:0,speed:1.1,move:'',r0:0,r1:0,moving:false,hits:[],clock:0,aim:{h:4,s:1,r:1,any:true},
   me:agent([0,0,0],0),foe:null,wide:78,pitch:.09,lift:0,follow:0,z:0,zs:0,play:false,tilt:.2,cam:0,camTo:0,dur:1,mid:.53,fov:.62,flow:0,ghost:false,look:[0,0,0],T:[0,62,24]};
 const D=14,LAT=5.6,fwd=h=>V(sin(h),0,cos(h)),side=h=>V(cos(h),0,-sin(h)),striker=c=>G.twelve?'R':((c%2)+2)%2?'L':'R',other=s=>s=='R'?'L':'R';
 const slot=(P,h,s,front)=>add(add(P,mul(fwd(h),front?D/2:-D/2)),mul(side(h),s=='R'?-LAT:LAT)),flat=(a,b)=>hypot(a[0]-b[0],a[2]-b[2]);
@@ -83,6 +83,8 @@ function finish(a,P1,h1,lead,foot,to,mv,exact){
   if(!foot){const off=k=>flat(a.feet[k].p,slot(P1,h1,k,k==lead));foot=off('R')>off('L')?'R':'L';if(off(foot)<5)foot=null;else to=slot(P1,h1,foot,foot==lead)}
   if(foot&&!exact){const q=a.feet[other(foot)].p,c=mul(add(q,to),.5);P1=mv=='l'||mv=='r'?mul(add(P1,c),.5):c;P1[1]=0}
   a.plan={foot,from:foot&&{...a.feet[foot]},to,h0:a.h,h1,P0:a.P,P1,mv,lead0:a.lead,lead1:lead}}
+// With no target picked (G.aim.any), every strike, punch or kick gets a new one, at the range that is selected (John, 2026-12-25)
+const nextAim=(low=0)=>{if(G.aim.any){let h,s;do{h=low+floor(Math.random()*(5-low));s=floor(Math.random()*3)}while(h==G.aim.h&&s==G.aim.s);G.aim={h,s,r:G.aim.r,any:true}}return{...G.aim}};
 const swap={F:'B',B:'F'};
 function begin(){                             // a count starts: choose the next strike, its target and the step
   const c=(G.count+1)%6;
@@ -90,7 +92,7 @@ function begin(){                             // a count starts: choose the next
   if(G.free&&G.anyCount)G.want[c]=Math.random()<.5?0:1;
   if(c==0||G.anyCount)G.cur=[...G.want];
   if(c==0&&G.play&&window.gameRound){gameRound();G.cur=[...G.want]}
-  const aim=lower({...G.aim},G.cur[c]),R=reach(aim.r,G.count+1);G.r0=G.r1;G.r1=aim.r?0:1;planMe(G.move,G.foe?RANGE[aim.r].sep/2:R);
+  const aim=lower(nextAim(),G.cur[c]),R=reach(aim.r,G.count+1);G.r0=G.r1;G.r1=aim.r?0:1;planMe(G.move,G.foe?RANGE[aim.r].sep/2:R);
   const p=G.me.plan,axis=add(p.P1,mul(fwd(p.h1),R));G.T=add(add(axis,mul(side(p.h1),SIDE[aim.s][1]*RANGE[aim.r].wide)),V(0,HEIGHT[aim.h][1],0));G.next=aim;
   const hit=aimHit(G.count+1,G.cur[c],aim);G.me.B=place(hit,G.T,p.P1,p.h1);
   if(G.foe){finish(G.foe,add(p.P1,mul(fwd(p.h1),RANGE[aim.r].sep)),p.h1+PI,p.lead1,null,null,swap[p.mv]||p.mv,true);G.foe.B=place(hit,G.T,G.foe.plan.P1,G.foe.plan.h1)}
