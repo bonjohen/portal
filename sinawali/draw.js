@@ -1,12 +1,14 @@
 // Draws the avatar from the 3D pose, back to front.
 let NAVY,DARK,SKIN,PANT,PDK,WHO;const INK='#0c0d18',WOOD='#e3b768',COL={R:'#f0621a',L:'#2f7fd6'};
-const A1=1774/1200,B1=1536/1200,SC=15.6/198,pic=(f,s,x,y)=>{const i=new Image;i.src=f;return{i,s,x,y}};
+const A1=1774/1200,B1=1536/1200,SC=15.6/198,pic=(f,s,x,y)=>({i:new Image,f,s,x,y});
 const TEXT=pic('h_text.webp',1,0,0);
 // Who can be drawn: heads by view, then clothes [main, shade], skin, trousers. `alt` is worn when both players are the same person
 const CAST={
   john:{name:'John',y:59,head:{front:pic('h_front.webp',SC/A1,85*A1,202*A1),left:pic('h_left.webp',SC/A1,99*A1,201*A1),right:pic('h_right.webp',SC/A1,89*A1,201*A1),back:pic('h_back.webp',SC/A1,89*A1,195*A1),q:pic('h_q.webp',SC*1.2/B1,76*B1,174*B1)},cloth:['#23273f','#191c30'],alt:['#7a2436','#5c1a28'],skin:'#f7ae7c',pant:['#33343d','#25262d']},
-  nora:{name:'Nora',y:59.2,head:{front:pic('nora_front.webp',.0407,230,366),ql:pic('nora_ql.webp',.0407,246,366),right:pic('nora_right.webp',.0407,256,364),left:pic('nora_left.webp',.0407,198,364),back:pic('nora_back.webp',.0407,230,368),q:pic('nora_q.webp',.0308,326,486)},cloth:['#d8920f','#b4740a'],alt:['#7d5596','#5f3d75'],skin:'#ea9148',pant:['#33323a','#25242b']},
-  chip:{name:'Chip',y:60.6,head:{front:pic('chip_front.webp',.0425,212,272),right:pic('chip_right.webp',.0425,150,272),left:pic('chip_left.webp',.0425,190,272),back:pic('chip_back.webp',.0425,210,272),q:pic('chip_q.webp',.0279,276,404)},cloth:['#f1ebec','#cfc7cc'],alt:['#a9cde6','#7fa9c8'],skin:'#fbe6c0',pant:['#3b3a42','#2a2930'],joint:'#55504f'}};
+  nora:{name:'Nora',y:59.2,head:{front:pic('nora_front.webp',0.054267,172.5,274.5),ql:pic('nora_ql.webp',0.054267,184.5,274.5),right:pic('nora_right.webp',0.054267,192,273),left:pic('nora_left.webp',0.054267,148.5,273),back:pic('nora_back.webp',0.054267,172.5,276),q:pic('nora_q.webp',0.041067,244.5,364.5)},cloth:['#d8920f','#b4740a'],alt:['#7d5596','#5f3d75'],skin:'#ea9148',pant:['#33323a','#25242b']},
+  chip:{name:'Chip',y:60.6,head:{front:pic('chip_front.webp',0.056667,159,204),right:pic('chip_right.webp',0.056667,112.5,204),left:pic('chip_left.webp',0.056667,142.5,204),back:pic('chip_back.webp',0.056667,157.5,204),q:pic('chip_q.webp',0.0372,207,303)},cloth:['#f1ebec','#cfc7cc'],alt:['#a9cde6','#7fa9c8'],skin:'#fbe6c0',pant:['#3b3a42','#2a2930'],joint:'#55504f'}};
+// pictures are fetched the first time someone is chosen
+const loadCast=id=>CAST[id].ready||=Promise.all([...Object.values(CAST[id].head),...(id=='john'?[TEXT]:[])].map(h=>{h.i.src=h.f;return h.i.decode().catch(()=>{})}));
 const outfit=(id,same)=>{const o=CAST[id];return{...o,id,main:same?o.alt:o.cloth}},wear=o=>{WHO=o;[NAVY,DARK]=o.main;SKIN=o.skin;[PANT,PDK]=o.pant};
 const CAST_ON={me:'john',foe:'john'},myself=()=>outfit(CAST_ON.me),mate=()=>outfit(CAST_ON.foe,CAST_ON.foe==CAST_ON.me);
 let c,W=0,H=0,K=13;                            // K: pixels per inch at the body
@@ -89,9 +91,10 @@ function drawBody(J,trail,L,cloth){
     else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>sleeve(cu,F,1.35,1.45,SKIN));put(z2,()=>sleeve(E,cu,2.3,1.75,NAVY,DARK));
     put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
     put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});}
+    if(!a.T){put(F[2]+1.3,()=>openHand(c,a,F,SKIN));continue}
     const d=mul(sub(a.T,a.B),1/STICK),p=eye(sub(a.F,mul(d,1.6))),q=eye(add(a.F,mul(d,1.6)));
     put(F[2]+1.3,()=>{limb(p,q,1.95*F[3],1.95*F[3]);fill(INK);limb(p,q,1.55*F[3],1.55*F[3]);fill(SKIN);const x=q[0]-p[0],y=q[1]-p[1],n=hypot(x,y);if(n>1.4*F[3])for(const w of[0,.36,.74]){const X=p[0]+x*w,Y=p[1]+y*w;c.beginPath();c.moveTo(X-y/n*1.45*F[3],Y+x/n*1.45*F[3]);c.lineTo(X+y/n*.5*F[3],Y-x/n*.5*F[3]);line(INK,.27*F[3])}else{c.beginPath();c.arc(F[0],F[1],.8*F[3],.4,3.6);line(INK,.27*F[3])}});
-    const N=20,[from,to]=RANGE[G.aim.r].sec;for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
+    const N=20,[from,to]=section();for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
       put((A[2]+B[2])/2,()=>{c.lineCap=end?'round':'butt';for(const[w,q,e]of[[1.75*k,INK,end?0:.2],[1.15*k,col,.8]]){c.beginPath();c.moveTo(A[0]-x*e,A[1]-y*e);c.lineTo(B[0]+x*e,B[1]+y*e);line(q,w)}if((i==6||i==11||i==16)&&col==WOOD){c.lineCap='butt';c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0]+x*.35*k,A[1]+y*.35*k);line('#b98a3e',1.15*k)}c.lineCap='round'})}
     const T=trail[s];for(let i=1;i<T.length;i++){const A=eye(T[i-1].p),B=eye(T[i].p),f=1-(G.clock-T[i].t)/.22;if(f>0)put((A[2]+B[2])/2-.6,()=>{c.lineCap='butt';c.globalAlpha=.45*f;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(COL[s],1.6*f*A[3]);c.globalAlpha=1;c.lineCap='round'})}}
 }
@@ -99,8 +102,9 @@ function hands(J,L){                            // your own arms and sticks, see
   const own=myself(),bot=own.id=='chip',near=5,depth=v=>-eye(v)[2],put=(z,f)=>L.push([z,()=>{wear(own);f()}]);
   const cut=(a,b)=>{const p=depth(a),q=depth(b);if(p<near&&q<near)return null;if(p<near)a=add(b,mul(sub(a,b),(q-near)/(q-p)));else if(q<near)b=add(a,mul(sub(b,a),(p-near)/(p-q)));return[eye(a),eye(b)]};
   c.lineCap='round';c.lineJoin='round';
-  for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.8)),F=eye(a.F),d=mul(sub(a.T,a.B),1/STICK),[from,to]=RANGE[G.aim.r].sec;
+  for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.8)),F=eye(a.F),d=a.T&&mul(sub(a.T,a.B),1/STICK),[from,to]=section();
     const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>sleeve(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put((wr[0][2]+wr[1][2])/2+.4,()=>{sleeve(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
+    if(!d){if(-F[2]>near)put(F[2]+1.3,()=>openHand(c,a,F,SKIN));continue}
     for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
       const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
       put((A[2]+B[2])/2,()=>{if(i==0||i==19){const q=i?B:A;c.beginPath();c.arc(q[0],q[1],.875*q[3],0,7);fill(INK);c.beginPath();c.arc(q[0],q[1],.575*q[3],0,7);fill(col)}bar(.875,INK,.3);bar(.575,col,1)})}
@@ -125,7 +129,7 @@ function flash(h,J){                           // drawn last, over everything, s
 function spots(){                              // all 45 targets, one grid for each range. Tap one to aim
   const a=G.me,p=G.moving?a.plan:{P1:a.P,h1:a.h},n=G.moving?G.count+1:G.count,o=[];
   RANGE.forEach((g,r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(p.P1,mul(fwd(p.h1),reach(r,n))),mul(side(p.h1),x*g.wide)),V(0,y,0)))}))));return o}
-function drawSpots(){const o=spots(),grid=[2,1,0].sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
+function drawSpots(){if(G.twelve){const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),grid=[2,1,0].sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
   for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==G.aim.r,seen=v=>v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
     for(let h=0;h<5;h++)for(let s=0;s<3;s++){const v=g[h*3+s];for(const w of[s<2&&g[h*3+s+1],h<4&&g[h*3+s+3]])if(w&&seen(v)&&seen(w)){c.beginPath();c.moveTo(v.q[0],v.q[1]);c.lineTo(w.q[0],w.q[1]);line('#1b1f38',live?2:1.2)}}
     for(const v of g){if(!seen(v))continue;const on=live&&v.h==G.aim.h&&v.s==G.aim.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}
@@ -137,7 +141,7 @@ function draw(J,E){
   const behind=INSIDE||abs(wrap(C.h+PI-J.h))>PI/2;if(behind)drawSpots();       // seen from the back, the targets are on his far side
   const L=[];INSIDE?hands(J,L):drawBody(J,G.me.trail,L,myself());if(E)drawBody(E,G.foe.trail,L,mate());L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
   if(!behind)drawSpots();G.hits.forEach(h=>flash(h,J));if(G.play||G.zs>1.5)drawNumber()}
-const angle=n=>(KN[((n%3)+3)%3]==0?1:2)+(G.cur[((n%6)+6)%6]?8:0);      // forehand 1, backhand 2; rising 9 and 10
+const angle=n=>G.twelve?(n>G.count?G.twelve.to||SEQ[G.twelve.seq](G.twelve.at):G.twelve.at):(KN[((n%3)+3)%3]==0?1:2)+(G.cur[((n%6)+6)%6]?8:0);      // forehand 1, backhand 2; rising 9 and 10
 const numberAt=()=>{const q=eye(G.T);return{x:q[0],y:q[1],r:clamp(3.4*q[3],W*.045,W*.085),seen:q[2]<-7}};
 function drawNumber(){                         // the angle number on the target. In Play a ring closes in and touches it as the strike lands
   if(!G.moving)return;const m=numberAt();if(!m.seen)return;const n=G.count+1,done=G.play&&G.tapped>=n,left=1-G.u;c.save();c.translate(m.x,m.y);

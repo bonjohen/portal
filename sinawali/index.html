@@ -6,96 +6,19 @@
 <meta property="og:title" content="Sinawali player"><meta property="og:description" content="A cartoon Eskrima player you control in real time. Practice six-count double-stick sinawali at short, medium and long range, with a partner, from any angle or through his eyes, and test your timing."><meta property="og:url" content="https://johnboen.com/sinawali/"><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#1b1f38;--key:#2c3256;--ink:#fff6e6;--dim:#b9bfda;--r:#f0621a;--l:#2f7fd6;--go:#ffcf1f}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.3 Figtree,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button{font:700 16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--key);border:0;border-radius:12px;min-height:44px;padding:0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:#1b1f38}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<style>
-#stage{flex:1;position:relative;min-height:0;background:#f3e6cd}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#score{position:absolute;left:50%;transform:translateX(-50%);top:78px;white-space:nowrap;padding:6px 14px;border-radius:12px;background:#fff6e6;color:#1b1f38;font-size:17px;font-weight:700;pointer-events:none}#score:empty{display:none}
-.who{position:absolute;top:8px;left:8px;display:flex;gap:4px;align-items:flex-end}#w2{left:auto;right:8px}.who[hidden]{display:none}
-.who button{width:46px;height:60px;padding:0;background:#fff6e6;color:#1b1f38;font-size:12px;line-height:1;overflow:hidden;display:grid;grid-template-rows:40px 1fr;place-items:center;border:3px solid transparent}.who button[aria-pressed=true]{background:#fff;border-color:#1b1f38}.who img{height:36px;max-width:40px;object-fit:contain;pointer-events:none}
-@media (min-width:700px){.who button{width:60px;height:74px;font-size:14px;grid-template-rows:52px 1fr}.who img{height:48px;max-width:54px}}
-
-#home{position:absolute;left:0;bottom:0;padding:14px 12px 10px;color:#1b1f38;font-size:14px;font-weight:700}
-#judge{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none;font-weight:800;font-size:30px;color:#1b1f38}#judge span{display:inline-block;background:#fff6e6;border-radius:12px;padding:4px 16px}#judge span:empty{display:none}
-</style>
+<link rel="stylesheet" href="style.css?v=91905bd2">
+</head><body>
 <div id="stage"><canvas id="cv" aria-label="Avatar performing the pattern. Drag to turn the view."></canvas><div class="who" id="w1" role="group" aria-label="Your character"></div><div class="who" id="w2" role="group" aria-label="Your partner" hidden></div><a id="home" href="/">johnboen.com</a><div id="score"></div>
 <div id="judge" aria-live="polite"><span></span></div></div>
-<style>
-#panel{padding:8px 10px 10px;display:grid;gap:6px;width:100%;max-width:760px;margin:0 auto}.row{display:grid;gap:6px}
-#six{grid-template-columns:repeat(6,minmax(0,1fr))}#six button{height:46px;padding:0;border:3px solid var(--c);display:flex;align-items:center;justify-content:center;gap:5px;font-size:20px}#six .on{background:var(--c)}#six svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}#six .up svg{transform:rotate(180deg)}
-#pats,#rng{grid-template-columns:repeat(4,minmax(0,1fr))}
-#low{grid-template-columns:repeat(3,minmax(0,66px)) minmax(0,1fr);align-items:stretch}#low .pad{height:44px;font-size:13px;padding:0}#strike{grid-column:4;grid-row:1/3;background:var(--go);color:#1b1f38;font-size:22px;font-weight:800}#strike[hidden]{display:none}#autobox{grid-column:4;grid-row:1/3;background:var(--key);border-radius:12px;padding:8px 12px;display:grid;align-content:center;gap:4px;font-weight:700;font-size:15px}#autobox[hidden]{display:none}
-input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}#modes{grid-template-columns:repeat(5,minmax(0,1fr))}#modes button{font-size:14px;padding:0 4px}#play{background:var(--go);color:#1b1f38}
-</style>
 <div id="panel">
 <div class="row" id="six"></div>
-<div class="row" id="pats"><button data-p="000000">Heaven</button><button data-p="010010">Standard</button><button data-p="111111">Earth</button><button data-p="free">Free</button></div>
+<div class="row" id="pats"><button data-p="000000">Heaven</button><button data-p="010010">Standard</button><button data-p="111111">Earth</button><button data-p="free">Free</button><button id="tw" aria-pressed="false">12 angles</button></div>
+<div class="row" id="ang" hidden></div>
+<div class="row" id="seq" hidden><button data-s="all">All 12</button><button data-s="1-2">1, 2</button><button data-s="8-9">8, 9</button><button data-s="9-10">9, 10</button><button data-s="free">Any</button></div>
 <div class="row" id="rng"><button data-r="0">Short</button><button data-r="1">Medium</button><button data-r="2">Long</button><button id="mate" aria-pressed="false">Partner</button></div>
 <div class="row" id="low"><button class="pad" data-m="l">Circle ←</button><button class="pad" data-m="F">Forward</button><button class="pad" data-m="r">Circle →</button><span></span><button class="pad" data-m="B">Back</button><span></span>
 <label id="autobox"><span>Speed: <span id="sp"></span></span><input id="speed" type="range" min="0.5" max="3.4" step="0.1" value="1.1"></label><button id="strike" hidden>Strike</button></div>
 <div class="row" id="modes"><button id="joinb" aria-pressed="false">Join</button><button id="play" aria-pressed="false">Play</button><button id="auto" aria-pressed="false">By hand</button><button id="any" aria-pressed="false">Any time</button><button id="snd" aria-pressed="false">Sound</button></div>
 </div>
-<script src="motion.js?v=27de769c"></script><script src="engine.js?v=df4a8e09"></script><script src="draw.js?v=3f2fde1d"></script>
-<script>
-{const $=i=>document.getElementById(i),cv=$('cv');c=cv.getContext('2d');let ac=null,drag=null;const held=new Set;
-const six=$('six');six.innerHTML=[1,2,3,4,5,6].map((n,i)=>`<button style="--c:var(--${i%2?'l':'r'})" data-i="${i}">${n}<svg viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>`).join('');const chips=[...six.children],pats=[...document.querySelectorAll('[data-p]')];
-const nameOf=a=>({'000000':'Heaven','010010':'Standard','111111':'Earth'})[a.join('')]||'Mixed';
-let shown='';const rng=[...document.querySelectorAll('[data-r]')];rng.forEach(b=>b.onclick=()=>{G.aim.r=+b.dataset.r;shown=''});
-$('mate').onclick=e=>{setPartner(!G.foe);e.target.setAttribute('aria-pressed',!!G.foe);if(G.foe&&G.follow==0)G.follow=PI/2;size()};function ui(){const w=G.want.join(''),wait=!G.anyCount&&!G.free&&w!=G.cur.join(''),k=[w,G.cur.join(''),G.count,G.free,wait,G.anyCount,G.play&&tally()].join();if(k==shown)return;shown=k;
-  chips.forEach((b,i)=>{b.classList.toggle('up',!!G.want[i]);b.classList.toggle('on',G.count>=0&&G.count%6==i);b.setAttribute('aria-label',`Count ${i+1}, ${i%2?'left':'right'}, ${G.want[i]?'up':'down'}. Tap to flip.`)});
-  rng.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==G.aim.r));pats.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p=='free'?G.free:!G.free&&b.dataset.p==w));$('score').textContent=G.play?tally():''}
-window.uiNow=ui;
-pats.forEach(b=>b.onclick=()=>{G.free=b.dataset.p=='free';if(!G.free)G.want=[...b.dataset.p].map(Number)});
-six.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.free=false;G.want=G.want.map((v,i)=>i==b.dataset.i?1-v:v)};
-$('any').onclick=e=>{G.anyCount=!G.anyCount;e.target.setAttribute('aria-pressed',G.anyCount)};
-const setAuto=v=>{G.auto=v;G.queue=0;$('auto').setAttribute('aria-pressed',!v);$('autobox').hidden=!v;$('strike').hidden=v};$('auto').onclick=()=>setAuto(!G.auto);
-const strike=()=>{G.queue=min(G.queue+1,2)};$('strike').onpointerdown=e=>{e.preventDefault();strike()};$('strike').onclick=e=>{if(e.detail==0)strike()};
-const sp=()=>{G.speed=+$('speed').value;$('sp').textContent=G.speed.toFixed(1)+' a second'};$('speed').oninput=sp;sp();
-const steer=()=>{G.move=[...held].pop()||'';document.querySelectorAll('.pad').forEach(b=>b.classList.toggle('held',held.has(b.dataset.m)))};
-document.querySelectorAll('.pad').forEach(b=>{const m=b.dataset.m;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(m);steer()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{held.delete(m);steer()};b.oncontextmenu=e=>e.preventDefault()});
-const keys={ArrowUp:'F',w:'F',ArrowDown:'B',s:'B',ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
-addEventListener('keydown',e=>{if(G.play&&/^[0-9]$/.test(e.key)){if(!e.repeat)beat(+e.key||10);return}if(e.key=='Escape'){if(G.play)play(false);else if(G.z>1)G.z=0;return}if(e.target.type=='range'&&e.key.startsWith('Arrow'))return;const m=keys[e.key];if(m){held.add(m);steer();e.preventDefault()}else if(e.key>='1'&&e.key<='4')pats[e.key-1].click();else if(e.key==' '&&e.target.tagName!='BUTTON'&&!e.repeat){e.preventDefault();G.auto?setAuto(false):strike()}});
-addEventListener('keyup',e=>{const m=keys[e.key];if(m){held.delete(m);steer()}});addEventListener('blur',()=>{held.clear();steer()});
-let far=0;cv.onpointerdown=e=>{drag=e.clientX;far=0;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!=null){far+=abs(e.clientX-drag);if(far<6)return;G.follow=null;G.camTo-=(e.clientX-drag)*.009;G.cam=G.camTo;drag=e.clientX}};cv.onpointercancel=()=>{drag=null};
-cv.onpointerup=e=>{drag=null;if(far>=6||G.play)return;const r=cv.getBoundingClientRect(),q=W/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q,o=spots().map(s=>({...s,d:hypot(s.q[0]-x,s.q[1]-y)})).sort((a,b)=>a.d-b.d);{const m=o.find(s=>s.r==G.aim.r);if(m.d<26*q&&m!=o[0]&&m.d<o[0].d+14*q){o.splice(o.indexOf(m),1);o.unshift(m)}}if(o[0].d>30*q)return;
-  const near=o.filter(s=>s.r==o[0].r&&s.h==o[0].h&&hypot(s.q[0]-o[0].q[0],s.q[1]-o[0].q[1])<16*q);let t=o[0];if(near.length>1&&G.aim.h==t.h)t=near.sort((a,b)=>a.s-b.s)[(near.findIndex(s=>s.s==G.aim.s)+1)%near.length];G.aim={h:t.h,s:t.s,r:t.r}};
-$('snd').onclick=e=>{if(ac){ac.close();ac=null}else ac=new(window.AudioContext||webkitAudioContext);e.target.setAttribute('aria-pressed',!!ac)};
-window.onHit=(s,r)=>{if(!ac)return;const t=ac.currentTime,n=(f,d,v,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.7,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};n(s=='R'?1150:960,.07,.35,'triangle');n(s=='R'?2900:2500,.03,.15,'square');if(r==0)n(5200,.22,.05,'sawtooth');if(G.move||r==2)n(70,.13,.5,'sine')};
-// ---- who you are, and who your partner is
-{const keep=()=>{try{localStorage.setItem('sinawali-cast',JSON.stringify(CAST_ON))}catch(e){}};try{const o=JSON.parse(localStorage.getItem('sinawali-cast'))||{};for(const k in CAST_ON)if(CAST[o[k]])CAST_ON[k]=o[k]}catch(e){}
-for(const[box,k]of[['w1','me'],['w2','foe']]){const el=$(box),show=()=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==CAST_ON[k]));
-  for(const id in CAST){const b=document.createElement('button'),m=new Image;m.src=CAST[id].head.front.i.src;m.alt='';b.dataset.c=id;b.append(m,CAST[id].name);b.onclick=()=>{CAST_ON[k]=id;show();keep()};el.append(b)}show()}}
-function size(){$('w2').hidden=!G.foe;const r=$('stage').getBoundingClientRect(),q=min(devicePixelRatio||1,2);cv.width=r.width*q;cv.height=r.height*q;W=cv.width;H=cv.height}
-const ro=new ResizeObserver(size);ro.observe($('stage'));size();
-// ---- Join moves the camera to his eyes. The wheel or a pinch does the same thing in small steps
-$('joinb').onclick=()=>{if(G.z>1.5)G.z=0;else{if(!G.foe)$('mate').click();G.z=2}};
-const zoom=v=>{G.z=clamp(G.z+v,-1,2)};cv.addEventListener('wheel',e=>{e.preventDefault();zoom(-clamp(e.deltaY*(e.deltaMode?30:1),-120,120)*.0022)},{passive:false});
-{const pts=new Map;let gap=0;const span=()=>{const[a,b]=[...pts.values()];return hypot(a[0]-b[0],a[1]-b[1])};
-cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){gap=span();drag=null;far=99}});
-cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){drag=null;const g=span();zoom((g-gap)*.008);gap=g}});
-for(const t of['pointerup','pointercancel'])cv.addEventListener(t,e=>pts.delete(e.pointerId))}
-// ---- Play: hit the number on the target as the strike lands, by touch or with that number key (0 for 10)
-const J1={from:0,good:0,all:0,run:0,best:0,t:0};G.tapped=-1;const say=(w,col)=>{const e=$('judge').firstChild;e.textContent=w;e.style.background=col;J1.t=G.clock},tally=()=>J1.all?`${J1.good} of ${J1.all}, best run ${J1.best}`:'Hit the number';
-const mark=(ok,n)=>{G.tapped=n;J1.all++;if(ok){J1.good++;J1.run++;J1.best=max(J1.best,J1.run)}else J1.run=0};
-function beat(k){                              // compare with the nearest strike, the one just landed or the one coming
-  const past=G.clock-(G.landed||-9),next=G.moving?(1-G.u)/G.speed:9,n=past<next&&G.tapped<G.count?G.count:G.count+1,off=n==G.count?past:-next,win=min(.16,.32/G.speed);if(n<=G.tapped||n<J1.from)return;
-  if(k&&angle(n)!=k){say(`That was a ${angle(n)}`,'#ffd0b8');mark(false,n);return}
-  if(abs(off)<=win){say(J1.run>2?`On time, ${J1.run+1} in a row`:'On time','#ffcf1f');mark(true,n)}else{say(off<0?'Early':'Late','#fff6e6');mark(false,n)}}
-function late(){if(G.count>G.tapped&&G.count>=J1.from&&G.clock-G.landed>min(.3,.5/G.speed)){say('Missed','#fff6e6');mark(false,G.count)}if(G.clock-J1.t>.8)$('judge').firstChild.textContent=''}
-let kept=null;function play(on){G.play=on;$('play').setAttribute('aria-pressed',on);$('play').textContent=on?'Stop':'Play';$('judge').firstChild.textContent='';if(on){setAuto(true);kept={...G.aim};Object.assign(J1,{from:G.count+3,good:0,all:0,run:0,best:0});G.tapped=G.count+2}else{if(kept)G.aim={...kept,r:G.aim.r};if(J1.all){say(tally(),'#ffcf1f');setTimeout(()=>{if(!G.play)$('judge').firstChild.textContent=''},4000)}}}
-$('play').onclick=()=>play(!G.play);
-window.moveTarget=()=>{                         // after each 6, the target moves to another point that is in view
-  const o=spots().filter(s=>s.r==G.aim.r&&s.q[2]<-7&&s.q[0]>W*.1&&s.q[0]<W*.9&&s.q[1]>H*.16&&s.q[1]<H*.9&&(s.h!=G.aim.h||s.s!=G.aim.s));if(o.length){const t=o[floor(Math.random()*o.length)];G.aim={h:t.h,s:t.s,r:t.r}}};
-cv.addEventListener('pointerdown',e=>{if(!G.play||!e.isPrimary)return;const r=cv.getBoundingClientRect(),q=W/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q,near=p=>{const v=eye(p);return hypot(v[0]-x,v[1]-y)<max(46*q,numberAt().r*1.4)},H0=G.hits[G.hits.length-1];
-  if(near(G.T)||H0&&G.clock-H0.t<.3&&near(H0.p)){beat(0);drag=null;far=99}});
-window.beat=beat;window.J1=J1;
-const trace=window.trace=(a,J)=>{for(const s of'RL'){const T=a.trail[s];T.push({p:J[s].T,t:G.clock});while(T.length&&G.clock-T[0].t>.22)T.shift()}};
-let t0=0;function loop(t){const dt=min(.05,(t-t0)/1000||0);t0=t;tick(dt);const J=body(G.me),E=G.foe&&body(G.foe);trace(G.me,J);if(E)trace(G.foe,E);draw(J,E);ui();if(G.play)late();$('joinb').setAttribute('aria-pressed',G.z>1.5);if(!window.HOLD)requestAnimationFrame(loop)}
-requestAnimationFrame(loop)}
-</script></body></html>
+<script src="motion.js?v=27de769c"></script><script src="twelve-data.js?v=b914d01e"></script><script src="engine.js?v=79d2e69a"></script><script src="draw.js?v=9f417073"></script><script src="twelve.js?v=d9477b8a"></script>
+<script src="app.js?v=798cc66e"></script></body></html>
