@@ -18,7 +18,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .who img{height:36px;max-width:40px;object-fit:contain;pointer-events:none}
 @media (min-width:700px){.who button{width:60px;height:74px;font-size:14px;grid-template-rows:52px 1fr}
 .who img{height:48px;max-width:54px}}
-#judge{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none;font-weight:800;font-size:30px;color:#1b1f38}
+#judge{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none;font-weight:800;font-size:24px;color:#1b1f38}
 #judge span{display:inline-block;background:#fff6e6;border-radius:12px;padding:4px 16px}
 #judge span:empty{display:none}
 #panel{padding:8px 10px 10px;display:grid;gap:6px;width:100%;max-width:760px;margin:0 auto}
@@ -28,9 +28,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #six .on{background:var(--c)}
 #six svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 #six .up svg{transform:rotate(180deg)}
-#pats,#seq{grid-template-columns:repeat(5,minmax(0,1fr))}
+#pats{grid-template-columns:repeat(3,minmax(0,1.15fr)) minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.8fr)}
+#kc{grid-template-columns:repeat(4,minmax(0,1fr))}
+#kc span{height:46px;display:grid;place-items:center;border:3px solid var(--c,var(--r));border-radius:12px;font-weight:700;font-size:15px}
+#kc .on{background:var(--c,var(--r))}
+#kl{grid-template-columns:repeat(3,minmax(0,1fr))}
+#seq{grid-template-columns:repeat(4,minmax(0,.8fr)) minmax(0,1.35fr) minmax(0,.7fr)}
 #pats button,#seq button{padding:0 2px;font-size:14px}
-#rng{grid-template-columns:repeat(4,minmax(0,1fr))}
+#pats button{font-size:13px}
+#rng{grid-template-columns:repeat(5,minmax(0,1fr))}
+#rng button{padding:0 2px;font-size:15px}
+.playing #kc,.playing #kl,.playing #six,.playing #pats,.playing #rng,.playing #low,.playing #joinb,.playing #auto,.playing #any,.playing .who{display:none}
+.playing #modes{grid-template-columns:2fr 1fr}
+.playing #cv{cursor:crosshair}
+.playing #score{top:14px}
 #ang{grid-template-columns:repeat(6,minmax(0,1fr))}
 #ang button{height:44px;padding:0;font-size:19px;border:3px solid var(--r)}
 #ang .on{background:var(--r)}

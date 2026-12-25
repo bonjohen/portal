@@ -1,13 +1,17 @@
 // The 12 angles: one stick in the right hand, a live left hand, and footwork of their own. Poses come from twelve-data.js.
 // Every angle connects to every other one, so a sequence is any path through the 12.
-const SEQ={all:n=>n%12+1,'1-2':n=>n==1?2:1,'9-10':n=>n==9?10:9,'8-9':n=>n==8?9:8,free:n=>{let k;do k=1+floor(Math.random()*12);while(k==n);return k}};
+// how the back of the hand faces as each angle lands: palm up on 1 3 5 7 9, palm down on 2 4 6 10, thumb up on 8 11 12
+const PALM=[null,V(-1,-1,0),V(-1,.6,0),V(-.2,-1,0),V(-.2,1,0),V(-.2,-1,0),V(-.1,1,0),V(.1,-1,0),V(-1,-.1,0),V(-.35,-1,0),V(-.3,1,0),V(-1,-.2,0),V(-1,-.1,0),V(-.1,-1,0),V(-.1,1,0)];
+const SEQ={all:n=>n%12+1,'1-2':n=>n==1?2:1,'9-10':n=>n==9?10:9,'8-9':n=>n==8?9:8,fan:n=>n==13?14:13,free:n=>{let k;do k=1+floor(Math.random()*12);while(k==n);return k}};
 // what lands (w: 0 butt, 1 tip), the section to highlight, the lead foot (R, L, E even), how the weight rocks at the hit
 const ANG=[null,
   {w:.85,sec:[.75,1],lead:'R',rock:4},{w:.65,sec:[.5,.8],lead:'R',rock:-2},{w:.75,sec:[.6,.9],lead:'R',rock:3},{w:.75,sec:[.6,.9],lead:'L',rock:-1},
   {w:1,sec:[.9,1],lead:'R',rock:4},{w:1,sec:[.9,1],lead:'E',rock:1},{w:1,sec:[.9,1],lead:'R',rock:3},{w:.8,sec:[.65,.95],lead:'R',rock:-1},
-  {w:.75,sec:[.6,.9],lead:'L',rock:4},{w:.75,sec:[.6,.9],lead:'L',rock:-4},{w:.85,sec:[.7,1],lead:'L',rock:4},{w:.8,sec:[.65,.95],lead:'L',rock:4}];
+  {w:.75,sec:[.6,.9],lead:'L',rock:4},{w:.75,sec:[.6,.9],lead:'L',rock:-4},{w:.85,sec:[.7,1],lead:'L',rock:4},{w:.8,sec:[.65,.95],lead:'L',rock:4},
+  {w:.8,sec:[.65,.95],rock:2,name:'palm up'},{w:.8,sec:[.65,.95],rock:2,name:'palm down'}];      // 13 and 14, the horizontal abanico: right side of the target, then left
 function steps(n,R,L){                        // John's footwork. Takes and returns how far forward each foot is, and whether both hop
   const lead=R>L+4?'R':L>R+4?'L':'E';let r=R,l=L,hop=false;
+  if(n>12)return{R,L,hop};
   if(n==1){if(lead=='R'){r=R+14;l=r-26;hop=true}else r=L+23}                  // long lunge
   else if(n==2){if(lead=='R'){r=R-15;l=r-14;hop=true}else if(lead=='L')l=R-14;else l=R-14}      // hop back, defensive
   else if(n==3){if(lead=='R'){r=R+14;l=r-16;hop=true}else r=L+16}             // hop forward
@@ -22,12 +26,15 @@ const pose12=(c,u)=>rawPose(c,c.warp?c.warp(u*c.D):u*c.D);
 const rawPose=(c,x)=>{const t=c.t,n=t.length;let i=1;while(i<n-3&&x>t[i+1])i++;const dt=t[i+1]-t[i],q=(x-t[i])/dt,q2=q*q,q3=q2*q,o=[],K=c.K;
   for(let j=0;j<12;j++){const M=k=>{const a=t[k]-t[k-1],b=t[k+1]-t[k];return((K[k][j]-K[k-1][j])/a*b+(K[k+1][j]-K[k][j])/b*a)/(a+b)};o[j]=(2*q3-3*q2+1)*K[i][j]+(q3-2*q2+q)*dt*M(i)+(3*q2-2*q3)*K[i+1][j]+(q3-q2)*dt*M(i+1)}return o};
 // 8, 11 and 12 wind up in a circle. The last part is paced by how far the tip travels, so it keeps speeding up until it lands
-const WIND={8:.88,11:.8,12:.72};
+const WIND={8:.88,11:.8,12:.72,13:.95,14:.95};
 function speedUp(c,w){const x0=c.D-w,N=48,S=[0];let p=null;for(let i=0;i<=N;i++){const o=rawPose(c,x0+w*i/N),q=add(V(o[0],o[1],o[2]),mul(nrm(V(o[3],o[4],o[5])),27));if(p)S.push(S[i-1]+len(sub(q,p)));p=q}
-  return x=>{if(x<=x0||x>=c.D)return x;const v=(x-x0)/w,s=S[N]*(.3*v+.7*v**2.3);let i=1;while(i<N&&S[i]<s)i++;return x0+w*(i-1+(s-S[i-1])/max(S[i]-S[i-1],1e-6))/N}}
-function clip12(a,b){const A=TWELVE.hit[a],B=TWELVE.hit[b],[D,m]=TWELVE.clip[a+'>'+b];const c={D,t:[-A[0],0,A[3],...m.map(q=>q[0]),D-B[0],D,D+B[3]],K:[A[1],A[2],A[4],...m.map(q=>q[1]),B[1],B[2],B[4]]};if(WIND[b])c.warp=speedUp(c,WIND[b]);return c}
+  return x=>{if(x<=x0||x>=c.D)return x;const v=(x-x0)/w,s=S[N]*(c.b>12?.7*v+.3*v*v:.3*v+.7*v**2.3);let i=1;while(i<N&&S[i]<s)i++;return x0+w*(i-1+(s-S[i-1])/max(S[i]-S[i-1],1e-6))/N}}
+function clip12(a,b){const A=TWELVE.hit[a],B=TWELVE.hit[b],[D,m]=TWELVE.clip[a+'>'+b];const c={a,b,D,t:[-A[0],0,A[3],...m.map(q=>q[0]),D-B[0],D,D+B[3]],K:[A[1],A[2],A[4],...m.map(q=>q[1]),B[1],B[2],B[4]]};if(a>12){c.t[0]=-c.t[2];c.K[0]=A[2].map((v,i)=>2*v-A[4][i])}if(b>12){c.t[c.t.length-1]=D+B[0];c.K[c.K.length-1]=B[2].map((v,i)=>2*v-B[1][i])}if(WIND[b])c.warp=speedUp(c,WIND[b]);return c}
 function arms12(o){const y=o[11],R=arm(o,y),L=flip(arm([-o[7],o[8],o[9],0,0,1,o[10]],-y)),f=nrm(sub(L.F,L.E));return{R,L:{S:L.S,E:L.E,F:L.F,D:nrm(add(mul(f,.75),V(-.1,.55,.25)))},yaw:y}}
 const crouch=g=>1.9+max(0,g-14)*.24;
+// loose (0 to 1) is for lessons, when he leaves the stored move to stand on guard
+function turn12(c,u,R,loose){const want=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x);return wantTurn(arm(pose12(c,u),pose12(c,u)[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b))};
+  c.turn||=planTurn(want);const d=stickDir(R),n=c.turn(u,d);return loose?nrm(add(mul(n,1-loose),mul(nrm(wantTurn(R,n,0).n),loose))):n}
 function setTwelve(seq){                      // turn the 12 angles on, change the sequence, or (null) go back to two sticks
   if(seq&&G.twelve){G.twelve.seq=seq;return}
   const a=G.me;G.fade={t:G.clock,J:body(a)};G.moving=false;G.u=0;a.trail={R:[],L:[]};G.hits=[];
@@ -47,17 +54,23 @@ body=function(a){
   let J;if(!G.twelve||a!==G.me)J=body6(a);else{
     const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,uf=T.uf??u,w=smooth(uf),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
     const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=arms12((T.mod||(o=>o))(pose12(T.clip,u))),W=v=>add(add(ry(v,h),P),up);
+    U.R.N=turn12(T.clip,u,U.R,T.loose||0);
     J={feet:{},h,tw:h+U.yaw,P,gaze:null,at:v=>add(add(ry(ry(v,U.yaw),h),P),up)};
-    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='D'?ry(v,h):W(v)]));
+    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='D'||k=='N'?ry(v,h):W(v)]));
     J.eye=add(add(ry(V(0,68,-9),h),P),V(up[0],up[1]*.6,up[2]));J.look=h;
     const zf={},legs={};for(const s of'RL'){let F=a.feet[s].p,fh=a.feet[s].h,lift=0;if(go){const to=p.moves[s];if(to){const e=p.through?clamp((uf-.12)/.6,0,1):clamp((uf-.2)/.75,0,1),k=smooth(e);lift=(p.hop?2:3.4)*sin(PI*e);F=add(p.from[s].p,mul(sub(to,p.from[s].p),k))}fh=mix(a.feet[s].h,p.h1,w)}legs[s]={F,fh,lift};zf[s]=dot(F,fwd(h))}
     const hip=clamp((zf.R-zf.L)/16,-1,1)*.26+U.yaw*.35;
     for(const s of'RL'){const{F,fh,lift}=legs[s],H=add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hip),P),up);let K=add(F,V(0,3.2+lift,0));const x=K[0]-H[0],z=K[2]-H[2],q=hypot(x,z),r=sqrt(max(34.5**2-(K[1]-H[1])**2,1));if(q>r)K=V(H[0]+x*r/q,K[1],H[2]+z*r/q);
       const v=sub(K,H),n=min(len(v),34.7),d=nrm(v),b=sqrt(max(17.4**2-n*n/4,0));let k=ry(V(s=='L'?.25:-.25,0,1),fh);k=nrm(sub(k,mul(d,dot(k,d))));J.feet[s]={H,K:add(add(H,mul(d,n/2)),mul(k,b)),A:K,h:fh+(s=='L'?.24:-.24)}}}
-  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
+  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
   return J}}
-const section=()=>G.twelve?ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
+let THEIRS=false;                             // while the partner is being drawn. In the game only the stick that is coming at you wears colour
+const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:RANGE[G.aim.r].sec;     // the part of the stick that is meant to land
 function openHand(c,a,F,skin){                // hooked, not grabbing: palm, three fingers curling over, thumb
   const f=nrm(sub(a.F,a.E)),out=nrm(cross(a.D,f)),k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
   const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7),mul(f,1.1)),mul(out,o*1.35))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6))))];
   for(const[w,s]of[[1.75,INK],[1.05,skin]]){for(const t of[...tips,th]){c.beginPath();c.moveTo(t[0][0],t[0][1]);c.quadraticCurveTo(t[1][0],t[1][1],t[2][0],t[2][1]);line(s,w*k)}limb(F,p,(w==1.75?2:1.65)*k,(w==1.75?1.95:1.6)*k);fill(s)}}
+// the abanico needs something to bounce off: a ball on a stand, straight ahead at head height
+function fanBall(){const T=G.twelve;if(!T||(T.at<13&&!(G.moving&&T.to>12)))return;const h=G.me.h,P=G.moving?G.me.plan.P1:G.me.P,o=add(add(P,mul(fwd(h),42.5)),V(0,58,0)),q=eye(o),g=eye(V(o[0],0,o[2])),k=q[3];if(q[2]>-7)return;
+  c.lineCap='round';for(const[w,s]of[[1.9,INK],[1.1,'#8a5a34']]){c.beginPath();c.moveTo(g[0],g[1]);c.lineTo(q[0],q[1]);line(s,w*k)}c.beginPath();c.ellipse(g[0],g[1],6*g[3],1.8*g[3],0,0,7);fill('#8a5a34');line(INK,.4*g[3]);
+  const e=G.hits.length?G.clock-G.hits[G.hits.length-1].t:9,s=e<.25?(T.at==13?1:-1)*.9*sin(PI*e/.25):0,sd=mul(side(h),s),b=eye(add(o,sd));c.beginPath();c.arc(b[0],b[1],3.3*k,0,7);fill('#c8443a');line(INK,.45*k);c.beginPath();c.arc(b[0]-1*k,b[1]-1.1*k,.8*k,0,7);fill('#f0968c')}
