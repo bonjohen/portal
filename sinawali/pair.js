@@ -1,3 +1,4 @@
+// Flow works with the partner hidden too (G.ghost): he moves just as he would with someone there.
 // Two partners moving together. The pair has a middle, a direction and a distance; strikes are aimed inside the pair, so they land however fast it circles. Feet step on their own to keep up.
 // Flow lets the pair roam: circling, closing and opening, trading sides, changing height. Level 1 to 6 decides how much. From John's example of two experienced people, 2026-12-24.
 const FLOW=[null,
@@ -18,7 +19,7 @@ function roam(aim){                            // once a count: what the pair do
   return{h:p.lastH??4,s:L.sides&&coin(L.sides)?(coin(.5)?0:2):1,r:1}}
 function startPair(){const p=PAIR;Object.assign(p,{h:G.me.h,sep:RANGE[G.aim.r].sep,w:0,wT:0,v:0,vT:0,left:0,lastH:4});p.s0=p.s1=p.want=p.sep;p.C=add(G.me.P,mul(fwd(p.h),p.sep/2));for(const a of[G.me,G.foe]){a.step=null;a.was=null}}
 {const begin1=begin,land1=land,tick1=tick,partner1=setPartner;
-setPartner=function(on){partner1(on);if(on){startPair();pairPlace()}else{G.flow=0;G.me.step=null;G.me.plan=null;G.moving=false;G.u=0}};
+setPartner=function(on){partner1(on);if(on){startPair();pairPlace()}else{G.flow=0;G.ghost=false;G.me.step=null;G.me.plan=null;G.moving=false;G.u=0}};
 const paired=()=>G.foe&&!G.twelve;
 begin=function(){if(!paired())return begin1();
   const c=(G.count+1)%6,p=PAIR;if(c==0&&G.free&&!G.anyCount)G.want=G.want.map(()=>coin(.5)?0:1);if(G.free&&G.anyCount)G.want[c]=coin(.5)?0:1;

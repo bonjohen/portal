@@ -9,6 +9,9 @@ const ANG=[null,
   {w:1,sec:[.9,1],lead:'R',rock:4},{w:1,sec:[.9,1],lead:'E',rock:1},{w:1,sec:[.9,1],lead:'R',rock:3},{w:.8,sec:[.65,.95],lead:'R',rock:-1},
   {w:.75,sec:[.6,.9],lead:'L',rock:4},{w:.75,sec:[.6,.9],lead:'L',rock:-4},{w:.85,sec:[.7,1],lead:'L',rock:4},{w:.8,sec:[.65,.95],lead:'L',rock:4},
   {w:.8,sec:[.65,.95],rock:2,name:'palm up'},{w:.8,sec:[.65,.95],rock:2,name:'palm down'}];      // 13 and 14, the horizontal abanico: right side of the target, then left
+// Flow through the 12 angles: short combinations in any order, 4-8-4-2-12 among them, turning a little as he goes
+const COMBO=[[1,2],[1,2,3,4],[9,10],[8,9],[8,9,10],[4,8,4,2,12],[11,12],[5,6,7],[1,2,5],[3,4,6],[13,14,13,14]];
+function flow12(T){if(!T.line||!T.line.length){let q;do q=COMBO[floor(Math.random()*COMBO.length)];while(q[0]==T.at||q==T.last);T.last=q;T.line=[...q];T.turn=coin(.6)?pick(-.32,.32):0}return T.line.shift()}
 function steps(n,R,L){                        // John's footwork. Takes and returns how far forward each foot is, and whether both hop
   const lead=R>L+4?'R':L>R+4?'L':'E';let r=R,l=L,hop=false;
   if(n>12)return{R,L,hop};
@@ -42,13 +45,13 @@ function setTwelve(seq){                      // turn the 12 angles on, change t
   else{G.twelve=null;G.dur=1;G.count=6*Math.ceil((G.count+1)/6)-1;const m=mul(add(a.feet.R.p,a.feet.L.p),.5);a.P=V(m[0],0,m[2]);a.lead=dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))>0?'R':'L';a.plan=null;reset()}}
 {const begin6=begin,land6=land,body6=body;
 begin=function(){const T=G.twelve;if(!T)return begin6();
-  const a=G.me,n=T.to=T.want||SEQ[T.seq](T.at);T.want=0;T.clip=clip12(T.at,n);G.dur=T.clip.D;const g=ANG[n],h1=a.h+(G.move=='l'?-.3:G.move=='r'?.3:0),f=fwd(h1),z=s=>dot(sub(a.feet[s].p,a.P),f),q=steps(n,z('R'),z('L')),to={};
+  const a=G.me,n=T.to=T.want||(G.flow?flow12(T):SEQ[T.seq](T.at));T.want=0;T.clip=clip12(T.at,n);G.dur=T.clip.D;const g=ANG[n],h1=a.h+(G.move=='l'?-.3:G.move=='r'?.3:G.flow?T.turn||0:0),f=fwd(h1),z=s=>dot(sub(a.feet[s].p,a.P),f),q=steps(n,z('R'),z('L')),to={};
   const mid=(q.R+q.L)/2,off=mul(side(h1),dot(sub(mul(add(a.feet.R.p,a.feet.L.p),.5),a.P),side(h1))*.0);
   for(const s of'RL'){const p=add(add(add(a.P,mul(f,q[s])),mul(side(h1),s=='R'?-LAT:LAT)),off);to[s]=flat(p,a.feet[s].p)>3?p:null}
   a.plan={foot:null,moves:to,from:{R:a.feet.R,L:a.feet.L},hop:q.hop,through:n==9,P0:a.P,P1:add(a.P,mul(f,mid)),r0:T.rock,r1:g.rock,h0:a.h,h1,g0:abs(z('R')-z('L')),g1:abs(q.R-q.L),mv:''};
   G.moving=true;G.u=0;const e=G.u;G.u=.99999;const J=body(a),A=J.R;G.T=add(A.B,mul(sub(A.T,A.B),g.w));G.u=e;G.next={...G.aim,r:1}};
 land=function(){const T=G.twelve;if(!T)return land6();
-  const a=G.me,p=a.plan,feet=[];for(const s of'RL')if(p.moves[s]){a.feet[s]={p:p.moves[s],h:p.h1};feet.push({p:p.moves[s],s})}a.P=p.P1;a.h=p.h1;T.rock=p.r1;T.at=T.to;T.clip=clip12(T.at,SEQ.all(T.at));
+  const a=G.me,p=a.plan,feet=[];for(const s of'RL')if(p.moves[s]){a.feet[s]={p:p.moves[s],h:p.h1};feet.push({p:p.moves[s],s})}else a.feet[s]={p:a.feet[s].p,h:p.h1};a.P=p.P1;a.h=p.h1;T.rock=p.r1;T.at=T.to;T.clip=clip12(T.at,SEQ.all(T.at));
   G.count++;G.u=0;G.moving=false;G.hits.push({t:G.clock,p:G.T,s:'R',slice:false,run:[],feet});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit('R',1)};
 body=function(a){
   let J;if(!G.twelve||a!==G.me)J=body6(a);else{

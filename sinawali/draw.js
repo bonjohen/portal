@@ -161,10 +161,10 @@ function flash(h,J){                           // drawn last, over everything, s
 function spots(){                              // all 45 targets, one grid for each range. Tap one to aim
   const a=G.me,p=G.moving?a.plan:{P1:a.P,h1:a.h},n=G.moving?G.count+1:G.count,o=[];
   RANGE.forEach((g,r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(p.P1,mul(fwd(p.h1),G.kick?REACH[r][0]:reach(r,n))),mul(side(p.h1),x*(G.kick?REACH[r][1]:g.wide))),V(0,y,0)))}))));return o}
-function drawSpots(){if(G.play||G.flow||G.bare)return;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick?G.aim:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=[2,1,0].sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
-  for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==G.aim.r,seen=v=>v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
+function drawSpots(){if(G.play||(G.flow&&G.foe)||G.bare)return;const my=G.flow&&G.kick&&G.next||G.aim;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick?my:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=[2,1,0].sort((a,b)=>(a==my.r)-(b==my.r)||o[a*15].q[2]-o[b*15].q[2]);
+  for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==my.r,seen=v=>v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
     for(let h=0;h<5;h++)for(let s=0;s<3;s++){const v=g[h*3+s];for(const w of[s<2&&g[h*3+s+1],h<4&&g[h*3+s+3]])if(w&&seen(v)&&seen(w)){c.beginPath();c.moveTo(v.q[0],v.q[1]);c.lineTo(w.q[0],w.q[1]);line('#1b1f38',live?2:1.2)}}
-    for(const v of g){if(!seen(v))continue;const on=live&&v.h==aimAt.h&&v.s==G.aim.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}
+    for(const v of g){if(!seen(v))continue;const on=live&&v.h==aimAt.h&&v.s==my.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}
   c.globalAlpha=1}
 function draw(J,E){
   aimCamera(J);
