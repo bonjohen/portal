@@ -48,6 +48,16 @@ Each project card needs: name, value statement, description, live site link, and
 
 Several Claude sessions push to this repo (the AI map sessions sync `ai-map/`). The homepage and the other sub-sites belong to the `site` session; its queue is batch S1 and later in https://github.com/bonjohen/inspector/blob/main/ai-role/docs/WORKQUEUE.md. Pull before work, push after. The favicon is the pulse mark, `favicon.svg`, copied from `ai-role/docs/assets/favicon.svg` in inspector.
 
+## Search the lessons first
+
+Before you start a task or fix a bug, search John's lessons for it. Describe the problem in plain words, and run this from the repo root:
+
+```bash
+node ../lessons/scripts/find-lesson.mjs "links 404 after moving the site"
+```
+
+`bonjohen/lessons` needs to be cloned beside this repo, and pulled. If it is missing, clone it. If you can't, say so and carry on. When a lesson fits, follow it and name it in your report.
+
 ## Key Constraints
 
 - No server-side logic — everything must work as static files
