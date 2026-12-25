@@ -82,22 +82,34 @@ function head(J){
   if(WHO.id=='chip')antenna(J,dir);
   const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
 const FINGER=[[.3,1.5],[1.3,1.12],[1.72,.05],[1.25,-1.15],[.3,-1.62],[-.5,-1.45]],THUMB=[[-1.55,-.35,1.2],[-.75,-1.75,1.8],[.95,-2.15,1.15]];      // across the palm, toward the back of the hand (and along the stick for the thumb), in inches from the middle of the grip
+// Where two parts meet, the one on top has no outline: its lines stop short and its skin runs on into the other (John, 2026-12-25)
+const sides=(A,B,ra,rb,w,from=0,to=1)=>{      // just the two long edges of a part, with soft pen ends
+  const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y);if(n<1)return;c.lineCap='round';for(const o of[-1,1]){const at=q=>[mix(A[0],B[0],q)-o*y/n*mix(ra*A[3],rb*B[3],q),mix(A[1],B[1],q)+o*x/n*mix(ra*A[3],rb*B[3],q)],P=at(from),Q=at(to);c.beginPath();c.moveTo(P[0],P[1]);c.lineTo(Q[0],Q[1]);line(INK,w*(A[3]+B[3])/2)}};
+const flush=(A,B,ra,rb,col)=>{                 // a wrist, or a forearm with no sleeve: outlined along its sides, open at the hand end
+  const n=hypot(B[0]-A[0],B[1]-A[1]);sides(A,B,ra,rb,.42,0,max(0,1-1.4*B[3]/max(n,1)));limb(A,B,(ra-.21)*A[3],(rb-.21)*B[3]);fill(col)};
+function cuffed(A,B,ra,rb,col,sh){             // a forearm in a sleeve. The far end is a round opening seen at an angle, and the wrist comes out of it
+  const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y)||1,g=atan2(y,x),dz=abs(A[2]-B[2]),f=dz/(hypot(dz,n/A[3])||1),u=-y/n,v=x/n;
+  const shape=e=>{const p=(ra+e)*A[3],q=(rb+e)*B[3],h=e*B[3],X=B[0]+x/n*h,Y=B[1]+y/n*h;c.beginPath();c.arc(A[0],A[1],p,0,7);c.closePath();c.moveTo(A[0]-u*p,A[1]-v*p);c.lineTo(X-u*q,Y-v*q);c.lineTo(X+u*q,Y+v*q);c.lineTo(A[0]+u*p,A[1]+v*p);c.closePath();c.moveTo(X+cos(g)*q*f,Y+sin(g)*q*f);c.ellipse(X,Y,q*f,q,g,0,2*PI);c.closePath()};
+  shape(.21);fill(INK);shape(-.21);fill(col);if(sh){c.save();c.clip();limb([A[0]+.2*A[3],A[1]+1.5*A[3]],[B[0]+.2*B[3],B[1]+1.3*B[3]],ra*.8*A[3],rb*.75*B[3]);c.globalAlpha=.75;fill(sh);c.restore()}}
 function fist(a,d,s,skin){                      // closed hand around the stick. Every part is always drawn, the far ones first, so nothing pops in or out as the hand turns
   const n=a.N,k=s=='R'?cross(d,n):cross(n,d),at=(x,y,t)=>eye(add(a.F,add(add(mul(k,x),mul(n,y)),mul(d,t)))),L=[];c.lineCap='round';c.lineJoin='round';
-  const bar=(A,B,w,col)=>{c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(col,w*(A[3]+B[3])/2)},tube=(P,w)=>{for(let i=0;i<P.length-1;i++){const A=P[i],B=P[i+1];
-    L.push([(A[2]+B[2])/2,()=>{bar(A,B,w+.56,INK);bar(A,B,w,skin);for(const[X,Y]of[[A,P[i-1]],[B,P[i+2]]])if(Y)bar(X,[mix(X[0],Y[0],.3),mix(X[1],Y[1],.3),0,X[3]],w,skin)}])}};      // the last bars run the skin over the joint, so a finger reads as one piece
-  const back=[-1.5,-.5,.5,1.5].map(t=>[at(-1.55,.35,t*.8),at(FINGER[0][0]*.6,1.3,t)]),heel=[at(-1.35,-.6,-1.15),at(-1.35,-.55,1.05)],palm=(all,rows)=>L.push([all.reduce((z,[A,B])=>z+A[2]+B[2],0)/all.length/2,()=>{for(const[w,col]of[[1.86,INK],[1.3,skin]]){for(const[A,B]of all)bar(A,B,w,col);for(const[A,B]of rows)bar(A,B,w,col)}}]);
-  palm([...back,heel],[[back[0][0],back[3][0]],[back[0][1],back[3][1]],[back[0][0],heel[0]],[back[3][0],heel[1]]]);
-  for(const t of[-1.5,-.5,.5,1.5]){const r=t==-1.5?.9:1;tube(FINGER.map(([x,y])=>at(x*r,y*r,t)),t==-1.5?.76:.86)}
-  tube(THUMB.map(v=>at(...v)),1.02);L.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]())}
+  const bar=(A,B,w,col)=>{c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(col,w*(A[3]+B[3])/2)},part=(A,B,q)=>[mix(A[0],B[0],q),mix(A[1],B[1],q),0,A[3]],roots=[];
+  const tube=(P,w,root)=>{roots.push([root,part(P[0],P[1],.45),w]);for(let i=0;i<P.length-1;i++){const A=P[i],B=P[i+1];
+    L.push([(A[2]+B[2])/2,()=>{if(i)bar(A,B,w+.56,INK);else{sides(A,B,w/2+.13,w/2+.13,.3,.2);c.beginPath();c.arc(B[0],B[1],(w+.56)/2*B[3],0,7);fill(INK)}bar(A,B,w,skin);bar(A,i?part(A,P[i-1],.3):root,w,skin);if(P[i+2])bar(B,part(B,P[i+2],.3),w,skin)}])}};      // the skin runs over each joint, so a finger reads as one piece
+  const T4=[-1.5,-.5,.5,1.5],back=T4.map(t=>[at(-1.15,.35,t*.8),at(FINGER[0][0]*.6,1.3,t)]),heel=[at(-1.05,-.6,-1.1),at(-1.05,-.55,1)],all=[...back,heel,[back[0][0],back[3][0]],[back[0][1],back[3][1]],[back[0][0],heel[0]],[back[3][0],heel[1]]];
+  for(const t of T4){const r=t==-1.5?.9:1;tube(FINGER.map(([x,y])=>at(x*r,y*r,t)),t==-1.5?.76:.86,at(-.45,1.25,t*.95))}
+  tube(THUMB.map(v=>at(...v)),1.02,at(-1.4,.1,.75));
+  const f=nrm(sub(a.F,a.E)),w0=eye(sub(a.F,mul(f,2.3))),w1=at(-.6,.35,0);
+  L.push([[...back,heel].reduce((z,[A,B])=>z+A[2]+B[2],0)/10,()=>{for(const[w,col]of[[1.86,INK],[1.3,skin]])for(const[A,B]of all)bar(A,B,w,col);c.lineCap='butt';bar(w0,w1,2.4,skin);c.lineCap='round';for(const[A,B,w]of roots)bar(A,B,w,skin)}]);      // palm, opened toward the wrist and toward each finger
+  L.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]())}
 function drawBody(J,trail,L,cloth){
   const put=(z,f)=>L.push([z,()=>{wear(cloth);f()}]),bot=cloth.id=='chip',tw=wrap(J.tw-(C.h+PI)),mid=eye(J.at(V(0,47,0)))[2];c.lineCap='round';c.lineJoin='round';
   for(const s of'RL'){const f=J.feet[s],h=eye(f.H),k=eye(f.K),a=eye(f.A),high=f.d&&f.A[1]>9,z=high?(k[2]+a[2])/2:mid-70+.1*h[2],z2=high?max((h[2]+k[2])/2,min(mid+1,z)):z+1,q=f.d?(y,z)=>eye(add(f.A,add(mul(f.n,y),mul(f.d,z)))):(y,z)=>eye(add(f.A,ry(V(0,y,z),f.h))),t=q(-1.7,-2.2),e=q(-1.9,6);
     put(z-.5,()=>{limb(t,e,2.35*t[3],2*e[3]);fill(INK);limb(t,e,1.95*t[3],1.6*e[3]);fill(COL[s])});put(z,()=>sleeve(k,a,2.9,2.2,PANT,PDK));put(z2,()=>{sleeve(h,k,3.7,3,PANT,PDK);c.beginPath();c.arc(k[0],k[1],2.5*k[3],0,7);fill(PANT)})}
   put(mid,()=>torso(J,tw));put(mid-.6,()=>collar(J,false,tw));put(mid+.3,()=>head(J));put(mid+.35,()=>collar(J,true,tw));
-  for(const s of'RL'){const a=J[s],S=eye(a.S),E=eye(a.E),F=eye(a.F),cu=eye(add(a.E,mul(sub(a.F,a.E),.8))),cb=eye(add(a.E,mul(sub(a.F,a.E),.68))),z1=(S[2]+E[2])/2+1.2,z2=(E[2]+F[2])/2+1.2;
-    if(bot){const hs=eye(add(a.S,mul(sub(a.E,a.S),.58)));put(z1,()=>{sleeve(S,E,1.9,1.7,SKIN);sleeve(S,hs,2.75,2.75,NAVY,DARK)});put(z2,()=>{sleeve(E,F,1.75,1.35,SKIN);sleeve(cu,eye(add(a.E,mul(sub(a.F,a.E),.87))),1.6,1.6,WHO.joint)});put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.1*E[3],0,7);fill(WHO.joint);line(INK,.42*E[3])})}
-    else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>sleeve(cu,F,1.35,1.45,SKIN));put(z2,()=>sleeve(E,cu,2.3,1.75,NAVY,DARK));
+  for(const s of'RL'){const a=J[s],S=eye(a.S),E=eye(a.E),F=eye(a.F),cu=eye(add(a.E,mul(sub(a.F,a.E),.76))),cb=eye(add(a.E,mul(sub(a.F,a.E),.68))),z1=(S[2]+E[2])/2+1.2,z2=(E[2]+F[2])/2+1.2;
+    if(bot){const hs=eye(add(a.S,mul(sub(a.E,a.S),.58)));put(z1,()=>{sleeve(S,E,1.9,1.7,SKIN);sleeve(S,hs,2.75,2.75,NAVY,DARK)});put(z2,()=>{flush(E,F,1.75,1.35,SKIN);sleeve(cu,eye(add(a.E,mul(sub(a.F,a.E),.87))),1.6,1.6,WHO.joint)});put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.1*E[3],0,7);fill(WHO.joint);line(INK,.42*E[3])})}
+    else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>flush(cu,F,1.35,1.45,SKIN));put(z2,()=>cuffed(E,cu,2.3,1.75,NAVY,DARK));
     put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
     put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});}
     if(!a.T){put(F[2]+1.3,()=>openHand(c,a,F,SKIN));continue}
@@ -111,8 +123,8 @@ function hands(J,L){                            // your own arms and sticks, see
   const own=myself(),bot=own.id=='chip',near=5,depth=v=>-eye(v)[2],put=(z,f)=>L.push([z,()=>{wear(own);f()}]);
   const cut=(a,b)=>{const p=depth(a),q=depth(b);if(p<near&&q<near)return null;if(p<near)a=add(b,mul(sub(a,b),(q-near)/(q-p)));else if(q<near)b=add(a,mul(sub(b,a),(p-near)/(p-q)));return[eye(a),eye(b)]};
   c.lineCap='round';c.lineJoin='round';
-  for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.8)),F=eye(a.F),d=a.T&&mul(sub(a.T,a.B),1/STICK),[from,to]=section();
-    const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>sleeve(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put((wr[0][2]+wr[1][2])/2+.4,()=>{sleeve(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
+  for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.76)),F=eye(a.F),d=a.T&&mul(sub(a.T,a.B),1/STICK),[from,to]=section();
+    const up=cut(a.S,a.E),fo=cut(a.E,w),wr=cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>(bot?sleeve:cuffed)(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put(fo&&!bot?(fo[0][2]+fo[1][2])/2+.49:(wr[0][2]+wr[1][2])/2+.4,()=>{flush(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
     if(!d){if(-F[2]>near)put(F[2]+1.3,()=>openHand(c,a,F,SKIN));continue}
     for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
       const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
@@ -138,7 +150,7 @@ function flash(h,J){                           // drawn last, over everything, s
 function spots(){                              // all 45 targets, one grid for each range. Tap one to aim
   const a=G.me,p=G.moving?a.plan:{P1:a.P,h1:a.h},n=G.moving?G.count+1:G.count,o=[];
   RANGE.forEach((g,r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(p.P1,mul(fwd(p.h1),G.kick?REACH[r][0]:reach(r,n))),mul(side(p.h1),x*(G.kick?REACH[r][1]:g.wide))),V(0,y,0)))}))));return o}
-function drawSpots(){if(G.play||G.flow)return;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick?G.aim:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=(G.aim.r?[2,1]:[2,1,0]).sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
+function drawSpots(){if(G.play||G.flow||G.bare)return;if(G.twelve){fanBall();const q=eye(G.T),k=q[3];if(G.moving&&q[2]<-7&&G.twelve.to<13){c.beginPath();c.arc(q[0],q[1],2.6*k,0,7);line('#ffcf1f',.9*k);line(INK,.25*k)}return}const o=spots(),nx=(G.count+7)%6,aimAt=G.kick?G.aim:lower(G.aim,(nx?G.cur:G.want)[nx]),grid=(G.aim.r?[2,1]:[2,1,0]).sort((a,b)=>(a==G.aim.r)-(b==G.aim.r)||o[a*15].q[2]-o[b*15].q[2]);
   for(const r of grid){const g=o.slice(r*15,r*15+15),live=r==G.aim.r,seen=v=>v.q[2]<-7;c.lineCap='round';c.globalAlpha=live?.55:.28;
     for(let h=0;h<5;h++)for(let s=0;s<3;s++){const v=g[h*3+s];for(const w of[s<2&&g[h*3+s+1],h<4&&g[h*3+s+3]])if(w&&seen(v)&&seen(w)){c.beginPath();c.moveTo(v.q[0],v.q[1]);c.lineTo(w.q[0],w.q[1]);line('#1b1f38',live?2:1.2)}}
     for(const v of g){if(!seen(v))continue;const on=live&&v.h==aimAt.h&&v.s==G.aim.s,k=v.q[3];c.beginPath();c.arc(v.q[0],v.q[1],(on?2.6:1.15)*k,0,7);if(on){c.globalAlpha=.95;line('#ffcf1f',.9*k);line(INK,.25*k)}else{c.globalAlpha=live?.75:.4;fill('#fffdf0');line(INK,.3*k)}}}
@@ -149,10 +161,6 @@ function draw(J,E){
   for(const h of G.hits)for(const f of h.feet){if(INSIDE)break;const e=(G.clock-h.t)/.35;if(e<1){const q=eye(f.p);c.globalAlpha=1-e;c.beginPath();c.ellipse(q[0],q[1],(5+9*e)*q[3],(1.6+3*e)*q[3],0,0,7);line(COL[f.s],(1-e)*.8*q[3]+1);c.globalAlpha=1}}
   const behind=INSIDE||abs(wrap(C.h+PI-J.h))>PI/2;if(behind)drawSpots();       // seen from the back, the targets are on his far side
   const L=[];INSIDE?hands(J,L):drawBody(J,G.me.trail,L,myself());if(E){THEIRS=true;drawBody(E,G.foe.trail,L,mate());THEIRS=false}L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
-  if(!behind)drawSpots();G.hits.forEach(h=>flash(h,J));if(G.zs>1.5&&!G.play&&!G.kick)drawNumber()}
+  if(!behind)drawSpots();G.hits.forEach(h=>flash(h,J));}
 const angle=n=>G.twelve?(n>G.count?G.twelve.to||SEQ[G.twelve.seq](G.twelve.at):G.twelve.at):(KN[((n%3)+3)%3]==0?1:2)+(G.cur[((n%6)+6)%6]?8:0);      // forehand 1, backhand 2; rising 9 and 10
 const label=n=>n==13?'\u21b6':n==14?'\u21b7':n;                              // the abanico shows which way the fist turns
-const numberAt=()=>{const q=eye(G.T);return{x:q[0],y:q[1],r:clamp(3.4*q[3],W*.045,W*.085),seen:q[2]<-7}};
-function drawNumber(){                         // the angle number on the target. In Play a ring closes in and touches it as the strike lands
-  if(!G.moving)return;const m=numberAt();if(!m.seen)return;const n=G.count+1,done=false;c.save();c.translate(m.x,m.y);
-  c.globalAlpha=done?.45:1;c.beginPath();c.arc(0,0,m.r,0,7);fill('#fffdf0');line(COL[striker(n)],m.r*.2);c.fillStyle=INK;c.font=`800 ${m.r*1.25}px Figtree,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(label(angle(n)),0,m.r*.06);c.restore()}
