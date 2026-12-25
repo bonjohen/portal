@@ -31,9 +31,9 @@ function arm(k,yaw){                          // fist and stick come from the da
 const LEADS=[[V(-1,-1,0),V(-.35,-1,0)],[V(-1,.6,0),V(-.3,1,0)]];      // forehand down and up (palm up), backhand down and up (palm down)
 function wantTurn(a,hint,w){const d=nrm(sub(a.T,a.B)),f=nrm(sub(a.F,a.E)),h=nrm(cross(sub(a.E,a.S),f));let n=add(cross(f,d),mul(h,.3));if(w)n=add(n,mul(hint,w*.8));return{d,f,h,n:sub(n,mul(d,dot(n,d)))}}
 // Plans the turn over a whole move: follow the wish above, never past what a wrist (about 45 degrees) and forearm can do, and never in a sudden flip
-function planTurn(at){const M=48,A=72,Q=[],e=[];let best=null;const from=[];
-  for(let i=0;i<=M;i++){const q=at(i/M);Q.push(q);let r=i?sub(e[i-1],mul(q.d,dot(e[i-1],q.d))):q.n;e.push(nrm(r));const g=cross(q.d,e[i]),pin=i==0||i==M?30:1,E=new Float64Array(A);
-    for(let j=0;j<A;j++){const p=j/A*2*PI,n=add(mul(e[i],cos(p)),mul(g,sin(p))),bend=abs(asin1(dot(q.f,n))),t=sub(n,mul(q.f,dot(n,q.f))),tw=dot(nrm(t),q.h)*min(1,len(t)*2);E[j]=-dot(pin>1?nrm(q.n):q.n,n)*pin+(pin>1?0:9*max(0,bend-.8)**2+2.5*max(0,-.3-tw)**2)}
+function planTurn(at,limit=1){const M=48,A=72,Q=[],e=[];let best=null;const from=[];
+  for(let i=0;i<=M;i++){const q=at(i/M);Q.push(q);let r=i?sub(e[i-1],mul(q.d,dot(e[i-1],q.d))):q.n;e.push(nrm(r));const g=cross(q.d,e[i]),pin=i==0||i==M?30*limit:1,E=new Float64Array(A);
+    for(let j=0;j<A;j++){const p=j/A*2*PI,n=add(mul(e[i],cos(p)),mul(g,sin(p))),bend=abs(asin1(dot(q.f,n))),t=sub(n,mul(q.f,dot(n,q.f))),tw=dot(nrm(t),q.h)*min(1,len(t)*2);E[j]=-dot(pin>1?nrm(q.n):q.n,n)*pin+(pin>1?0:9*limit*max(0,bend-.8)**2+2.5*max(0,-.3-tw)**2)}
     if(!i){best=E;continue}const nb=new Float64Array(A),fr=new Int16Array(A);for(let j=0;j<A;j++){let m=1e9,k=0;for(let o=-7;o<=7;o++){const v=best[(j+o+A)%A]+.035*o*o;if(v<m){m=v;k=o}}nb[j]=m+E[j];fr[j]=k}best=nb;from.push(fr)}
   let j=best.indexOf(Math.min(...best)),p=j;const P=[p];for(let i=M-1;i>=0;i--){const o=from[i][((p%A)+A)%A];p+=o;P.unshift(p)}
   for(let r=0;r<3;r++)for(let i=1;i<M;i++)P[i]=(P[i-1]+2*P[i]+P[i+1])/4;

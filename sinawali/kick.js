@@ -24,8 +24,8 @@ function kickStep(){const K=G.kick,a=G.me,go=floor(Math.random()*4),d=REACH[1][0
   K.step={P0:a.P,h0:a.h,P1,h1,first:go==0?'R':go==1?'L':coin(.5)?'R':'L',feet:kickStance(P1,h1)}}
 const kickStance=(P,h)=>Object.fromEntries([...'RL'].map(s=>[s,{p:add(add(P,mul(side(h),out(s)*5.5)),mul(fwd(h),out(s)*2)),h:h+out(s)*.12}]));
 function planKick(from){                      // choose the leg and work out how far he has to stretch. His feet stay where they are (John, 2026-12-25)
-  const K=G.kick,a=G.me,aim=G.flow?kickAim():{...G.aim},k=KICK[G.flow?(coin(.5)?'front':'round'):K.kind],s=from?from.s:G.flow?(coin(.65)?(K.used=='R'?'L':'R'):K.used||'R'):K.leg!='both'?K.leg:K.used=='R'?'L':'R';K.used=s;
-  const o=other(s),[dist,wide]=REACH[aim.r],H=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),dist)),mul(side(a.h),SIDE[aim.s][1]*wide)),V(0,H,0)),F1=a.feet[o].p,mid=add(F1,mul(side(a.h),out(s)*2.6)),h=atan2(T[0]-mid[0],T[2]-mid[2]),f=fwd(h);
+  const K=G.kick,a=G.me,aim=K.form?{h:K.kind=='front'?2:3,s:1,r:1}:G.flow?kickAim():{...G.aim},k=KICK[G.flow?(coin(.5)?'front':'round'):K.kind],s=from?from.s:G.flow?(coin(.65)?(K.used=='R'?'L':'R'):K.used||'R'):K.leg!='both'?K.leg:K.used=='R'?'L':'R';K.used=s;
+  const o=other(s),[dist,wide]=REACH[aim.r],H=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),dist)),mul(side(a.h),SIDE[aim.s][1]*wide)),V(0,H,0)),F1=a.feet[o].p,mid=add(F1,mul(side(a.h),out(s)*2.6));if(K.form)T.splice(0,3,...add(add(mid,mul(fwd(a.h),41)),V(0,H,0)));const h=atan2(T[0]-mid[0],T[2]-mid[2]),f=fwd(h);
   let go=0,hipY=36.2,rise=0,yaw=k.yaw[1],P=mid;
   for(let i=0;i<30;i++){                      // the hips drive forward over the standing foot until the straight leg reaches. The standing leg slants, and the heel comes up
     const x=max(go,0);yaw=k.yaw[1]+.018*x;rise=3.4*smooth(clamp((x-3)/9,0,1));P=add(mid,mul(f,go));const own=add(P,ry(V(-out(s)*3.7,0,0),h-out(s)*yaw*1.5));hipY=min(36.2,3.2+rise+sqrt(max(34.3**2-flat(own,add(F1,mul(f,rise*.25)))**2,400)));
@@ -61,13 +61,14 @@ land=function(){const K=G.kick;if(!K)return land0();const p=K.p,a=G.me;if(K.step
 const guard=(s,t)=>{const o=arm([-6.8,51.5+t,11,.08,.84,.54,.25],0);return s=='R'?o:flip(o)};
 function kickBody(a){
   const K=G.kick,p=K.p,go=G.moving,i=K.at,j=go?K.to:i,u=go?G.u:0,again=go&&i==3&&j==2,walk=go&&K.step,up=go&&i==0&&!walk,down=go&&j==0&&!walk,old=again?K.q:p;
-  const wk=walk?smooth(u):0,floor={...(walk?{h:walk.h0+(walk.h1-walk.h0)*wk,P:add(walk.P0,mul(sub(walk.P1,walk.P0),wk))}:K.home),lean:0,tip:0,crouch:1.9,yaw:0,rise:0},A=walk||!p||!i?floor:rest(i,old),B=!go?A:j?rest(j,p):floor;
+  const wk=walk?smooth(u):0,floor={...(walk?{h:walk.h0+(walk.h1-walk.h0)*wk,P:add(walk.P0,mul(sub(walk.P1,walk.P0),wk))}:K.home),lean:0,tip:0,crouch:K.home.crouch||1.9,yaw:K.home.yaw||0,rise:0},A=walk||!p||!i?floor:rest(i,old),B=!go?A:j?rest(j,p):floor;
   // The hit snaps: slow to leave, fast to land. The way back leaves fast
   const v=again?clamp((u-K.pre)/(1-K.pre),0,1):u,snap=.25*v+.75*v**2.6;
   const w=!go?0:j==2?(again&&K.pre?.45*smooth(clamp(u/K.pre,0,1))+.55*snap:snap):i==2?1-(.25*(1-u)+.75*(1-u)**2.6):smooth(u),M=(x,y)=>mix(x,y,w),b={h:A.h+wrap(B.h-A.h)*w,lean:M(A.lean,B.lean),tip:M(A.tip,B.tip),crouch:M(A.crouch,B.crouch),yaw:M(A.yaw,B.yaw),rise:M(A.rise,B.rise),P:add(A.P,mul(sub(B.P,A.P),w))};
   const bow=v=>{const c=cos(b.lean),s=sin(b.lean),y=v[1]*c+v[2]*s,z=v[2]*c-v[1]*s,C=cos(b.tip),S=sin(b.tip);return V(v[0]*C+y*S,y*C-v[0]*S,z)},turn=v=>ry(bow(v),b.h),W=v=>add(add(turn(sub(v,V(0,35,0))),b.P),V(0,35-b.crouch,0));      // leans back, and tips away from the kicking leg
   const J={feet:{},h:b.h,tw:b.h+b.yaw,P:b.P,gaze:null,at:v=>W(ry(v,b.yaw))};
   for(const s of'RL'){const o=guard(s,.35*sin(G.clock*2.2)),n=wantTurn(s=='R'?o:flip(o),V(-1,-.1,.3),1).n,N=s=='R'?nrm(n):flip({n:nrm(n)}).n;J[s]={N:turn(ry(N,b.yaw))};for(const k in o)J[s][k]=J.at(o[k])}
+  if(K.form){const U=formArms(K,go,u),q=b.yaw-(K.home.yaw||0)*(1-U.w),t=q+U.yaw;J.tw=b.h+t;J.at=v=>W(ry(v,t));for(const s of'RL'){J[s]={};for(const k in U[s])J[s][k]=k=='D'||k=='N'?turn(ry(U[s][k],q)):W(ry(U[s][k],q))}}
   J.eye=W(V(0,68,-9));J.look=b.h;
   for(const s of'RL'){const H=hipOf(b,s),foot=a.feet[s];
     if(walk){const e=clamp(s==walk.first?u/.55:(u-.45)/.55,0,1),t=walk.feet[s],w=smooth(e);J.feet[s]=stand(H,add(add(foot.p,mul(sub(t.p,foot.p),w)),V(0,3.2+2.8*sin(PI*e),0)),foot.h+(t.h-foot.h)*w,s);continue}

@@ -27,7 +27,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .seg[hidden]{display:none}
 .seg button{min-height:40px;border-radius:9px;padding:0 2px;font-size:15px;background:none}
 .seg button[aria-pressed=true]{background:var(--ink)}
-#tabs{grid-template-columns:minmax(0,1fr) 84px}
+#tabs{grid-template-columns:minmax(0,1fr) 62px}
+#tabs .seg{grid-auto-columns:auto;grid-template-columns:auto auto auto auto}
+#tabs button{font-size:14px;white-space:nowrap}
 #play{background:var(--go);color:#1b1f38}
 #pats{grid-auto-columns:auto;grid-template-columns:1fr 1.15fr .85fr .75fr}
 #seq{grid-template-columns:.7fr .8fr .8fr .9fr 1.4fr .8fr}
@@ -38,12 +40,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #checks label{display:flex;align-items:center;gap:7px;min-height:36px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 #checks label:has(:disabled){display:none}
 #checks input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--go);cursor:pointer}
-#num{position:absolute;left:8px;top:76px;min-width:40px;height:40px;padding:0 6px;border-radius:20px;display:grid;place-items:center;background:#fffdf0;color:#1b1f38;border:4px solid var(--c);font-weight:800;font-size:20px;line-height:1;pointer-events:none}
-#num:empty{display:none}
-@media (min-width:700px){#num{top:90px}}
+.num{position:absolute;left:8px;top:76px;min-width:40px;height:40px;padding:0 6px;border-radius:20px;display:grid;place-items:center;background:#fffdf0;color:#1b1f38;border:4px solid var(--c);font-weight:800;font-size:20px;line-height:1;pointer-events:none}
+#line{position:absolute;left:0;right:0;bottom:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:0 10px;pointer-events:none}
+#line[hidden]{display:none}
+#line span{background:#fff6e6;color:#1b1f38;border-radius:8px;padding:2px 6px;font-weight:700;font-size:13px}
+#line .on{background:var(--r);color:#fff}
+#fm{gap:6px}
+#form{font:700 18px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--key);border:2px solid transparent;border-radius:12px;height:46px;padding:0 12px;width:100%;-webkit-user-select:text;user-select:text}
+#form.bad{border-color:var(--r)}
+#add{grid-template-columns:repeat(4,1fr) .5fr}
+#add button{font-size:14px}
+.num:empty{display:none}
+@media (min-width:700px){.num{top:90px}}
 .kicking .pad{display:none}
 .kicking #autobox,.kicking #strike{grid-column:1/-1}
-.playing #panel>:not(#tabs),.playing #tabs .seg,.playing .who,.playing #num{display:none}
+.playing #panel>:not(#tabs),.playing #tabs .seg,.playing .who,.playing .num,.playing #line{display:none}
 .playing #tabs{grid-template-columns:1fr}
 .playing #cv{cursor:crosshair}
 .playing #score{top:14px}

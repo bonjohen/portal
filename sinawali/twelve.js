@@ -1,7 +1,7 @@
 // The 12 angles: one stick in the right hand, a live left hand, and footwork of their own. Poses come from twelve-data.js.
 // Every angle connects to every other one, so a sequence is any path through the 12.
 // how the back of the hand faces as each angle lands: palm up on 1 3 5 7 9, palm down on 2 4 6 10, thumb up on 8 11 12
-const PALM=[null,V(-1,-1,0),V(-1,.6,0),V(-.2,-1,0),V(-.2,1,0),V(-.2,-1,0),V(-.1,1,0),V(.1,-1,0),V(-1,-.1,0),V(-.35,-1,0),V(-.3,1,0),V(-1,-.2,0),V(-1,-.1,0),V(-.1,-1,0),V(-.1,1,0)];
+const PALM=[null,V(-1,-1,0),V(-.6,1,0),V(-.2,-1,0),V(-.2,1,0),V(-.2,-1,0),V(-.45,1,0),V(.1,-1,0),V(-1,-.1,0),V(-.35,-1,0),V(-.3,1,0),V(-1,-.2,0),V(-1,-.1,0),V(-.1,-1,0),V(-.1,1,0)];
 const SEQ={all:n=>n%12+1,'1-2':n=>n==1?2:1,'9-10':n=>n==9?10:9,'8-9':n=>n==8?9:8,fan:n=>n==13?14:13,free:n=>{let k;do k=1+floor(Math.random()*12);while(k==n);return k}};
 // what lands (w: 0 butt, 1 tip), the section to highlight, the lead foot (R, L, E even), how the weight rocks at the hit
 const ANG=[null,
@@ -36,8 +36,8 @@ function clip12(a,b){const A=TWELVE.hit[a],B=TWELVE.hit[b],[D,m]=TWELVE.clip[a+'
 function arms12(o){const y=o[11],R=arm(o,y),L=flip(arm([-o[7],o[8],o[9],0,0,1,o[10]],-y)),f=nrm(sub(L.F,L.E));return{R,L:{S:L.S,E:L.E,F:L.F,D:nrm(add(mul(f,.75),V(-.1,.55,.25)))},yaw:y}}
 const crouch=g=>1.9+max(0,g-14)*.24;
 // loose (0 to 1) is for lessons, when he leaves the stored move to stand on guard
-function turn12(c,u,R,loose){const want=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x);return wantTurn(arm(pose12(c,u),pose12(c,u)[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b))};
-  c.turn||=planTurn(want);const d=stickDir(R),n=c.turn(u,d);return loose?nrm(add(mul(n,1-loose),mul(nrm(wantTurn(R,n,0).n),loose))):n}
+function turn12(c,u,R,loose){const want=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x);return wantTurn(arm(pose12(c,u),pose12(c,u)[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b)*5)};
+  c.turn||=planTurn(want,14);const d=stickDir(R),n=c.turn(u,d);return loose?nrm(add(mul(n,1-loose),mul(nrm(wantTurn(R,n,0).n),loose))):n}
 function setTwelve(seq){                      // turn the 12 angles on, change the sequence, or (null) go back to two sticks
   if(seq&&G.twelve){G.twelve.seq=seq;return}
   const a=G.me;G.fade={t:G.clock,J:body(a)};G.moving=false;G.u=0;a.trail={R:[],L:[]};G.hits=[];
