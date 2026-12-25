@@ -3,7 +3,7 @@ const six=$('six');six.innerHTML=[1,2,3,4,5,6].map((n,i)=>`<button style="--c:va
 const nameOf=a=>({'000000':'Heaven','010010':'Standard','111111':'Earth'})[a.join('')]||'Mixed';
 // ---- the 12 angles: tap a number to go straight to it, or pick a sequence
 const ang=$('ang'),seqs=[...document.querySelectorAll('[data-s]')];ang.innerHTML=[...Array(12)].map((_,i)=>`<button data-n="${i+1}" aria-label="Angle ${i+1}">${i+1}</button>`).join('');
-const kick=s=>{if(G.play)play(false);if(s&&G.twelve)twelve(null);if(s&&G.flow)flow(false);setKick(s);const on=!!G.kick;$('six').hidden=on;$('kc').hidden=$('kl').hidden=$('kt').hidden=!on;document.body.classList.toggle('kicking',on);$('mate').setAttribute('aria-pressed',!!G.foe);[...document.querySelectorAll('.pad'),$('any'),$('mate'),$('flow'),$('joinb')].forEach(b=>b.disabled=on);if(on&&(G.follow==0||G.follow==null))G.follow=.95;shown='';size()};
+const kick=s=>{if(G.play)play(false);if(s&&G.twelve)twelve(null);if(s&&G.flow)flow(false);setKick(s);const on=!!G.kick;$('six').hidden=on;$('kc').hidden=$('kl').hidden=$('kt').hidden=!on;document.body.classList.toggle('kicking',on);sp();$('mate').setAttribute('aria-pressed',!!G.foe);[...document.querySelectorAll('.pad'),$('any'),$('mate'),$('flow'),$('joinb')].forEach(b=>b.disabled=on);if(on&&(G.follow==0||G.follow==null))G.follow=.95;shown='';size()};
 $('ki').onclick=()=>kick(G.kick?null:'both');$('kt').onclick=e=>{const K=G.kick,t=e.target;if(t.dataset.t)K.kind=t.dataset.t;else if(t.id=='tap')K.tap=!K.tap;shown=''};$('kl').onclick=e=>{if(e.target.dataset.k){setKick(e.target.dataset.k);shown=''}};
 const twelve=s=>{if(G.play)play(false);if(s&&G.kick)kick(null);setTwelve(s);const on=!!G.twelve;$('six').hidden=$('rng').hidden=on;ang.hidden=$('seq').hidden=!on;$('mate').setAttribute('aria-pressed',!!G.foe);document.querySelectorAll('[data-m=F],[data-m=B],#any').forEach(b=>b.disabled=on);if(on&&G.follow==0)G.follow=.75;shown='';size()};
 ang.onclick=e=>{const n=+e.target.dataset.n;if(n)G.twelve.want=n};seqs.forEach(b=>b.onclick=()=>{setTwelve(b.dataset.s);shown=''});$('tw').onclick=()=>twelve(G.twelve?null:'all');
@@ -19,7 +19,7 @@ six.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.free=false;G.w
 $('any').onclick=e=>{G.anyCount=!G.anyCount;e.target.setAttribute('aria-pressed',G.anyCount)};
 const setAuto=v=>{G.auto=v;G.queue=0;$('auto').setAttribute('aria-pressed',!v);$('autobox').hidden=!v;$('strike').hidden=v};$('auto').onclick=()=>setAuto(!G.auto);
 const strike=()=>{G.queue=min(G.queue+1,2)};$('strike').onpointerdown=e=>{e.preventDefault();strike()};$('strike').onclick=e=>{if(e.detail==0)strike()};
-const sp=()=>{G.speed=+$('speed').value;$('sp').textContent=G.speed.toFixed(1)+' a second'};$('speed').oninput=sp;sp();
+const sp=()=>{G.speed=+$('speed').value;$('sp').textContent=G.kick?(G.speed/3/BEAT).toFixed(1)+' kicks a second':G.speed.toFixed(1)+' a second'};$('speed').oninput=sp;sp();
 const steer=()=>{G.move=[...held].pop()||'';document.querySelectorAll('.pad').forEach(b=>b.classList.toggle('held',held.has(b.dataset.m)))};
 document.querySelectorAll('.pad').forEach(b=>{const m=b.dataset.m;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(m);steer()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{held.delete(m);steer()};b.oncontextmenu=e=>e.preventDefault()});
 const keys={ArrowUp:'F',w:'F',ArrowDown:'B',s:'B',ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};

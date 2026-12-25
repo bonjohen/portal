@@ -7,6 +7,7 @@ const LEG=17.4,KICK={
     foot:[PI/2-.1,.62],lean:h=>[.07,clamp(.12+(h-36)*.011,.05,.42)],tip:()=>[0,0],yaw:[.05,.16]},      // at the hit the toes pull back and the ball of the foot lands
   round:{toe:3,roll:PI/2,chamber:()=>({el:0,th:-.62,bend:2.05}),                                      // thigh level and out to the side, knee folded, so the shin can sweep across
     foot:[.75,.22],lean:h=>[.06,clamp(.1+(h-36)*.006,.05,.26)],tip:h=>[.16,clamp(.2+(h-36)*.009,.14,.46)],yaw:[.12,.5]}};      // toes pointed, the top of the foot lands
+const BEAT=.5;                                // a kick's beat, against the beat of the sticks. Lift is one beat, kick and back share one beat, down is one beat (John, 2026-12-25)
 const plane=(f,g)=>add(mul(f,cos(g)),V(0,sin(g),0)),out=s=>s=='R'?-1:1;
 function setKick(leg){                        // 'R', 'L', 'both', or null to go back to the sticks
   if(leg&&G.kick){G.kick.leg=leg;return}
@@ -45,6 +46,7 @@ begin=function(){const K=G.kick;if(!K)return begin0();
   if(K.at==0){K.p=planKick();K.to=1;K.pre=0}
   else if(K.at==3&&!K.tap&&K.leg==K.p.s){const p=K.p;K.q=p;K.p=planKick(p);K.to=2;K.pre=K.p.k!=p.k||K.p.step||K.p.aim.h!=p.aim.h||K.p.aim.s!=p.aim.s?.42:0}      // again, without touching the floor
   else{K.to=(K.at+1)%4;K.pre=0}
+  G.dur=BEAT*(K.to==2?.5/(1-K.pre):K.at==2?.5:1);      // a hop to a new target comes before the kick and doesn't slow it
   G.T=K.p.T;G.next=K.p.aim;const a=G.me;a.plan={foot:null,P0:a.P,P1:a.P,h0:a.h,h1:a.h,lead0:a.lead,lead1:a.lead,mv:''};G.moving=true;G.u=0};
 land=function(){const K=G.kick;if(!K)return land0();const p=K.p,a=G.me;K.at=K.to;K.q=null;G.count++;G.u=0;G.moving=false;G.landed=G.clock;
   if(K.at==1)a.feet[p.o]={p:p.F1,h:p.fh};
