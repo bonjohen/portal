@@ -5,8 +5,8 @@ const GUARDS={R:V(-4.9,64,8.4),L:V(-4.7,64,12.2)};        // written for a right
 const BLOW={0:{s:null,yaw:-.45,hips:-.3},1:{s:'L',yaw:-.85,hips:-.45},2:{s:'R',yaw:.8,hips:.62},3:{s:'L',yaw:-1.0,hips:-.8,hook:1}};
 const FACE_={guard:V(-.85,.1,.5),down:V(0,1,0)};              // which way the back of the hand looks
 const FLURRY=[[1,0],[1,2,0],[1,2,0],[1,2,3,0],[1,2,3,0],[1,2,3,2,0],[2,3,0],[2,3,2,0],[3,2,0],[1,0,1,2,0]];
-function setBox(name){const a=G.me,list=name?BOXES[name]:null;G.boxName=name||null;G.box=list;if(!G.punch)return;G.blend={t:G.clock,J:body(a)};G.moving=false;G.u=0;G.dur=1;G.hits=[];a.trail={R:[],L:[]};startStance()}
-function startStance(){const a=G.me;a.feet=stanceFeet(a.P,a.h,G.box?'L':'R');if(G.box){const q=planBox(0);G.punch={s:'L',now:q,next:q,i:-1,line:G.box}}else{G.punch={};const q=planPunch('L');G.punch={s:'L',now:q,next:q}}}
+function setBox(name){const a=G.me,was=G.punch&&body(a),list=name?BOXES[name]:null;G.boxName=name||null;G.block=G.blockName=null;G.box=list;if(!G.punch)return;G.blend={t:G.clock,J:was};G.moving=false;G.u=0;G.dur=1;G.hits=[];a.trail={R:[],L:[]};startStance()}
+function startStance(){const a=G.me;a.feet=stanceFeet(a.P,a.h,G.box?'L':'R');if(G.box){const q=planBox(0);G.punch={s:'L',now:q,next:q,i:-1,line:G.box}}else if(G.block){const q=planBlock('L',G.block[0]);G.punch={s:'L',now:q,next:q,i:-1}}else{G.punch={};const q=planPunch('L');G.punch={s:'L',now:q,next:q}}}
 function planBox(n){
   const a=G.me,B=BLOW[n],Q=G.punch,old=Q&&Q.next;if(!n)return{n,...B,T:old&&old.T||G.T,aim:old&&old.aim||{...G.aim},crouch:3,go:0};
   const aim=G.flow?{h:[4,4,4,4,3,2][floor(Math.random()*6)],s:[0,1,1,1,2][floor(Math.random()*5)],r:[0,1,1][floor(Math.random()*3)]}:(A=>({...A,h:max(1,A.h)}))(nextAim(1)),[d,w]=PREACH[aim.r],y=HEIGHT[aim.h][1],T=add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),SIDE[aim.s][1]*w)),V(0,y,0)),o=B.s=='R'?1:-1,want=B.hook?16.5:OUT+KNUCK;

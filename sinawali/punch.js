@@ -15,8 +15,8 @@ function planPunch(s){                        // how far the body has to come fo
   let crouch=3,go=0;const yaw=o*.8;for(let i=0;i<30;i++){crouch=3+max(0,50-y)*.42+max(0,go-4)*.42;const S=add(add(add(a.P,mul(fwd(a.h),go)),ry(V(-o*8,56,0),a.h+yaw)),V(0,-crouch,0)),r=len(sub(T,S));go=clamp(go+(r-OUT-KNUCK),-7,13)}
   return{s,T,aim,crouch,go,yaw}}
 {const begin0=begin,land0=land,body0=body,spots0=spots;
-begin=function(){const Q=G.punch;if(!Q||G.salute)return begin0();const a=G.me;G.dur=1;Q.next=G.box?nextBox():planPunch(other(Q.s));G.T=Q.next.T;G.next=Q.next.aim;a.plan={foot:null,P0:a.P,P1:a.P,h0:a.h,h1:a.h,lead0:a.lead,lead1:a.lead,mv:''};G.moving=true;G.u=0};
-land=function(){const Q=G.punch;if(!Q)return land0();Q.now=Q.next;Q.s=Q.now.s||Q.s;G.count++;G.u=0;G.moving=false;if(G.box&&!Q.now.n)return;G.hits.push({t:G.clock,p:Q.now.T,s:Q.s,slice:false,run:[],feet:[]});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit(Q.s,1)};
+begin=function(){const Q=G.punch;if(!Q||G.salute)return begin0();const a=G.me;G.dur=1;Q.next=G.block?nextBlock():G.box?nextBox():planPunch(other(Q.s));G.T=Q.next.T;G.next=Q.next.aim;a.plan={foot:null,P0:a.P,P1:a.P,h0:a.h,h1:a.h,lead0:a.lead,lead1:a.lead,mv:''};G.moving=true;G.u=0};
+land=function(){const Q=G.punch;if(!Q)return land0();Q.now=Q.next;Q.s=Q.now.s||Q.s;G.count++;G.u=0;G.moving=false;if(G.box&&!Q.now.n)return;if(G.block)Q.now.T=metAt();G.hits.push({t:G.clock,p:Q.now.T,s:Q.s,slice:false,run:[],feet:[]});if(G.hits.length>4)G.hits.shift();G.landed=G.clock;onHit(Q.s,1)};
 function punchBody(a){
   const Q=G.punch,A=Q.now,B=G.moving?Q.next:A,v=G.moving?clamp((G.u-REST)/(1-REST),0,1):0,g=goOut(v),wh=G.moving?hipGo(v):0,ws=G.moving?shoulderGo(v):0,M=(k,w)=>mix(A[k],B[k],w),h=a.h,yaw=M('yaw',ws),hips=M('yaw',wh)*.72,
     bent=1-tall()/TALL,P=add(a.P,mul(fwd(h),M('go',smooth(v))*bent)),up=V(0,(1-bent)*.9-M('crouch',smooth(v))*bent-.5*sin(PI*v),0),at=q=>add(add(ry(q,h+yaw),P),up),at0=q=>ry(q,h+yaw),J={feet:{},h,tw:h+yaw,P,gaze:h,at,look:h};
@@ -27,7 +27,7 @@ function punchBody(a){
   J.eye=add(add(ry(V(0,68,-9),h),P),up);
   for(const s of'RL')J.feet[s]=stand(add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hips),P),up),add(a.feet[s].p,V(0,3.2,0)),a.feet[s].h,s);
   return J}
-body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=(G.box?boxBody:punchBody)(a),B=G.blend;if(bowing())bow(J,a);
+body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=(G.block?blockBody:G.box?boxBody:punchBody)(a),B=G.blend;if(bowing())bow(J,a);
   if(B){const e=smooth(clamp((G.clock-B.t)/.45,0,1));if(e>=1)G.blend=null;else for(const s of'RL'){for(const k of'SEF')J[s][k]=add(mul(B.J[s][k],1-e),mul(J[s][k],e));for(const k of'HKA')J.feet[s][k]=add(mul(B.J.feet[s][k],1-e),mul(J.feet[s][k],e))}}
   return J};
 spots=function(){if(!G.punch)return spots0();const a=G.me,o=[];PREACH.forEach(([d,w],r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),x*w)),V(0,y,0)))}))));return o}}

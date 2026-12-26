@@ -80,3 +80,4 @@ input[type=range]{width:100%;accent-color:var(--go);height:28px;margin:0}
 #aim:disabled{opacity:.92;pointer-events:none;font-weight:500}
 #aim.set{background:var(--go)}
 #bx .seg{display:flex}#bx .seg button{flex:1 1 auto}
+#bl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}#bl[hidden]{display:none}#bl span{font-weight:700;font-size:15px;padding-left:4px}#bl .seg{display:flex}#bl .seg button{flex:1 1 auto}
