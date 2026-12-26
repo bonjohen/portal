@@ -92,6 +92,8 @@ function head(J){
   if(WHO.id=='chip')antenna(J,dir);
   const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);if(J.nod){const r=g*PI/180;c.translate(sin(r)*J.nod*2.2*v[3],cos(r)*J.nod*3.4*v[3]);c.rotate(J.nod*sin(r));c.scale(1,1-.2*J.nod*max(0,cos(r)))}c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
 const FINGER=[[.3,1.5],[1.3,1.12],[1.72,.05],[1.25,-1.15],[.3,-1.62],[-.5,-1.45]],THUMB=[[-1.55,-.35,1.2],[-.75,-1.75,1.8],[.95,-2.15,1.15]];      // across the palm, toward the back of the hand (and along the stick for the thumb), in inches from the middle of the grip
+// the same hand opened out: a.open goes from 0, a fist, to 1, flat. In between the fingers are hooked
+const FLAT=[[.7,.75],[1.9,.72],[2.8,.62],[3.6,.48],[4.2,.3],[4.75,.1]],THUMBO=[[-1.3,-.2,1.3],[-.05,-.45,2.45],[1.35,-.6,3]];
 // Where two parts meet, the one on top has no outline: its lines stop short and its skin runs on into the other (John, 2026-12-25)
 const sides=(A,B,ra,rb,w,from=0,to=1)=>{      // just the two long edges of a part, with soft pen ends
   const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y);if(n<1)return;c.lineCap='round';for(const o of[-1,1]){const at=q=>[mix(A[0],B[0],q)-o*y/n*mix(ra*A[3],rb*B[3],q),mix(A[1],B[1],q)+o*x/n*mix(ra*A[3],rb*B[3],q)],P=at(from),Q=at(to);c.beginPath();c.moveTo(P[0],P[1]);c.lineTo(Q[0],Q[1]);line(INK,w*(A[3]+B[3])/2)}};
@@ -102,14 +104,14 @@ function cuffed(A,B,ra,rb,col,sh){             // a forearm in a sleeve. The far
   const x=B[0]-A[0],y=B[1]-A[1],n=hypot(x,y)||1,g=atan2(y,x),dz=abs(A[2]-B[2]),f=dz/(hypot(dz,n/A[3])||1),u=-y/n,v=x/n;
   const shape=e=>{const p=(ra+e)*A[3],q=(rb+e)*B[3],h=e*B[3],X=B[0]+x/n*h,Y=B[1]+y/n*h;c.beginPath();c.arc(A[0],A[1],p,0,7);c.closePath();c.moveTo(A[0]-u*p,A[1]-v*p);c.lineTo(X-u*q,Y-v*q);c.lineTo(X+u*q,Y+v*q);c.lineTo(A[0]+u*p,A[1]+v*p);c.closePath();c.moveTo(X+cos(g)*q*f,Y+sin(g)*q*f);c.ellipse(X,Y,q*f,q,g,0,2*PI);c.closePath()};
   shape(.21);fill(INK);shape(-.21);fill(col);if(sh){c.save();c.clip();limb([A[0]+.2*A[3],A[1]+1.5*A[3]],[B[0]+.2*B[3],B[1]+1.3*B[3]],ra*.8*A[3],rb*.75*B[3]);c.globalAlpha=.75;fill(sh);c.restore()}}
-function fist(a,d,s,skin){                      // closed hand around the stick. Every part is always drawn, the far ones first, so nothing pops in or out as the hand turns
+function fist(a,d,s,skin){const o=a.open||0,mx3=(p,q)=>p.map((v,i)=>mix(v,q[i],o));                      // closed hand around the stick. Every part is always drawn, the far ones first, so nothing pops in or out as the hand turns
   const n=a.N,k=s=='R'?cross(d,n):cross(n,d),at=(x,y,t)=>eye(add(a.F,add(add(mul(k,x),mul(n,y)),mul(d,t)))),L=[];c.lineCap='round';c.lineJoin='round';
   const bar=(A,B,w,col)=>{c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(col,w*(A[3]+B[3])/2)},part=(A,B,q)=>[mix(A[0],B[0],q),mix(A[1],B[1],q),0,A[3]],roots=[];
   const tube=(P,w,root)=>{roots.push([root,part(P[0],P[1],.45),w]);for(let i=0;i<P.length-1;i++){const A=P[i],B=P[i+1];
     L.push([(A[2]+B[2])/2,()=>{if(i)bar(A,B,w+.56,INK);else{sides(A,B,w/2+.13,w/2+.13,.3,.2);c.beginPath();c.arc(B[0],B[1],(w+.56)/2*B[3],0,7);fill(INK)}bar(A,B,w,skin);bar(A,i?part(A,P[i-1],.3):root,w,skin);if(P[i+2])bar(B,part(B,P[i+2],.3),w,skin)}])}};      // the skin runs over each joint, so a finger reads as one piece
   const T4=[-1.5,-.5,.5,1.5],back=T4.map(t=>[at(-1.15,.35,t*.8),at(FINGER[0][0]*.6,1.3,t)]),heel=[at(-1.05,-.6,-1.1),at(-1.05,-.55,1)],all=[...back,heel,[back[0][0],back[3][0]],[back[0][1],back[3][1]],[back[0][0],heel[0]],[back[3][0],heel[1]]];
-  for(const t of T4){const r=t==-1.5?.9:1;tube(FINGER.map(([x,y])=>at(x*r,y*r,t)),t==-1.5?.76:.86,at(-.45,1.25,t*.95))}
-  tube(THUMB.map(v=>at(...v)),1.02,at(-1.4,.1,.75));
+  for(const t of T4){const r=t==-1.5?.9:1;tube(FINGER.map((p,i)=>{const[x,y]=mx3(p,FLAT[i]);return at(x*r,y*r,t*(1+.05*o*i))}),t==-1.5?.76:.86,at(-.45,1.25,t*.95))}
+  tube(THUMB.map((v,i)=>at(...mx3(v,THUMBO[i]))),1.02,at(-1.4,.1,.75));
   const f=nrm(sub(a.F,a.E)),w0=eye(sub(a.F,mul(f,2.3))),w1=at(-.6,.35,0);
   L.push([[...back,heel].reduce((z,[A,B])=>z+A[2]+B[2],0)/10,()=>{for(const[w,col]of[[1.86,INK],[1.3,skin]])for(const[A,B]of all)bar(A,B,w,col);c.lineCap='butt';bar(w0,w1,2.4,skin);c.lineCap='round';for(const[A,B,w]of roots)bar(A,B,w,skin)}]);      // palm, opened toward the wrist and toward each finger
   L.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]())}
@@ -126,7 +128,7 @@ function drawBody(J,trail,L,cloth){
     else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>flush(cu,F,1.35,1.45,SKIN));put(z2,()=>cuffed(E,cu,2.3,1.75,NAVY,DARK));
     put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
     put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});}
-    if(!a.T||a.away){put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));if(!a.T)continue}      // away: the other hand is holding this one's stick
+    if(!a.T||a.away){put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(a,s,SKIN));if(!a.T)continue}      // away: the other hand is holding this one's stick
     const d=mul(sub(a.T,a.B),1/STICK);
     if(!a.away)put(F[2]+1.3,()=>fist(a,d,s,SKIN));
     const N=20,[from,to]=section(s);for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
@@ -140,7 +142,7 @@ function hands(J,L){                            // your own arms and sticks, see
   for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.76)),F=eye(a.F),d=a.T&&mul(sub(a.T,a.B),1/STICK),[from,to]=section(s);
     if(own.short){const h=add(a.S,mul(sub(a.E,a.S),.64)),up=cut(a.S,h),mi=cut(h,a.E),fo=cut(a.E,a.F),E=eye(a.E);if(up)put((up[0][2]+up[1][2])/2+.02,()=>cuffed(up[0],up[1],2.7,2.55,NAVY,DARK));if(mi)put((up?(up[0][2]+up[1][2])/2:(mi[0][2]+mi[1][2])/2),()=>sleeve(mi[0],mi[1],1.95,1.85,SKIN));if(fo){const z=(fo[0][2]+fo[1][2])/2+.4;const el=-E[2]>near;put(z,()=>{if(el){knob(E,2.06);fill(INK)}flush(fo[0],fo[1],1.85,1.4,SKIN)});if(el&&mi)put(z+.01,()=>crook(mi[0],E,fo[1]))}}
     const up=!own.short&&cut(a.S,a.E),fo=!own.short&&cut(a.E,w),wr=!own.short&&cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>(bot?sleeve:cuffed)(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put(fo&&!bot?(fo[0][2]+fo[1][2])/2+.49:(wr[0][2]+wr[1][2])/2+.4,()=>{flush(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
-    if(!d||a.away){if(-F[2]>near)put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));if(!d)continue}
+    if(!d||a.away){if(-F[2]>near)put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(a,s,SKIN));if(!d)continue}
     for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
       const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
       put((A[2]+B[2])/2,()=>{if(i==0||i==19){const q=i?B:A;c.beginPath();c.arc(q[0],q[1],.875*q[3],0,7);fill(INK);c.beginPath();c.arc(q[0],q[1],.575*q[3],0,7);fill(col)}bar(.875,INK,.3);bar(.575,col,1)})}

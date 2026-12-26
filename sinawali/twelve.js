@@ -10,7 +10,7 @@ const ANG=[null,
   {w:.75,sec:[.6,.9],lead:'L',rock:4},{w:.75,sec:[.6,.9],lead:'L',rock:-4},{w:.85,sec:[.7,1],lead:'L',rock:4},{w:.8,sec:[.65,.95],lead:'L',rock:4},
   {w:.8,sec:[.65,.95],rock:2,name:'palm up'},{w:.8,sec:[.65,.95],rock:2,name:'palm down'}];      // 13 and 14, the horizontal abanico: right side of the target, then left
 // Flow through the 12 angles: short combinations in any order, 4-8-4-2-12 among them, turning a little as he goes
-const COMBO=[[1,2],[1,2,3,4],[9,10],[8,9],[8,9,10],[4,8,4,2,12],[11,12],[5,6,7],[1,2,5],[3,4,6],[13,14,13,14]];
+const COMBO=[[1,2],[1,2,3,4],[9,10],[8,9],[8,9,10],[4,8,4,2,12],[11,12],[5,6,7],[9,10,11,12],[3,4,1,2],[5,6,7,8],[1,2,5],[3,4,6],[13,14,13,14]];
 function flow12(T){if(!T.line||!T.line.length){let q;do q=COMBO[floor(Math.random()*COMBO.length)];while(q[0]==T.at||q==T.last);T.last=q;T.line=[...q];T.turn=coin(.6)?pick(-.32,.32):0}return T.line.shift()}
 function steps(n,R,L){                        // John's footwork. Takes and returns how far forward each foot is, and whether both hop
   const lead=R>L+4?'R':L>R+4?'L':'E';let r=R,l=L,hop=false;
@@ -58,21 +58,34 @@ body=function(a){
     const T=G.twelve,go=G.moving,p=go?a.plan:null,u=go?G.u:0,uf=T.uf??u,w=smooth(uf),h=go?mix(p.h0,p.h1,w):a.h,gap=k=>abs(dot(sub(a.feet.R.p,a.feet.L.p),fwd(a.h))),g=go?mix(p.g0,p.g1,w):gap(),rock=go?mix(p.r0,p.r1,w):T.rock,P=go?add(p.P0,mul(sub(p.P1,p.P0),w)):a.P;
     const near=u<.5?u:1-u,air=go&&p.hop?sin(PI*clamp((uf-.2)/.75,0,1)):0,up=add(V(0,tall()-crouch(g)-.8*exp(-((near/.16)**2))+1.3*air,0),mul(fwd(h),rock)),U=hold12(T.clip,u,R=>turn12(T.clip,u,R,max(T.loose||0,readyW(u))),T.mod||(o=>o)),W=v=>add(add(ry(v,h),P),up);
     J={feet:{},h,tw:h+U.yaw,P,gaze:null,at:v=>add(add(ry(ry(v,U.yaw),h),P),up)};
-    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,k=='bare'?v:k=='D'||k=='N'?ry(v,h):W(v)]));
+    for(const s of'RL')J[s]=Object.fromEntries(Object.entries(U[s]).map(([k,v])=>[k,typeof v!='object'?v:k=='D'||k=='N'?ry(v,h):W(v)]));
     J.eye=add(add(ry(V(0,68,-9),h),P),V(up[0],up[1]*.6,up[2]));J.look=h;
     const zf={},legs={};for(const s of'RL'){let F=a.feet[s].p,fh=a.feet[s].h,lift=0;if(go){const to=p.moves[s];if(to){const e=p.through?clamp((uf-.12)/.6,0,1):clamp((uf-.2)/.75,0,1),k=smooth(e);lift=(p.hop?2:3.4)*sin(PI*e);F=add(p.from[s].p,mul(sub(to,p.from[s].p),k))}fh=mix(a.feet[s].h,p.h1,w)}legs[s]={F,fh,lift};zf[s]=dot(F,fwd(h))}
     const hip=clamp((zf.R-zf.L)/16,-1,1)*.26+U.yaw*.35;
     for(const s of'RL'){const{F,fh,lift}=legs[s],H=add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hip),P),up);let K=add(F,V(0,3.2+lift,0));const x=K[0]-H[0],z=K[2]-H[2],q=hypot(x,z),r=sqrt(max(34.5**2-(K[1]-H[1])**2,1));if(q>r)K=V(H[0]+x*r/q,K[1],H[2]+z*r/q);
       const v=sub(K,H),n=min(len(v),34.7),d=nrm(v),b=sqrt(max(17.4**2-n*n/4,0));let k=ry(V(s=='L'?.25:-.25,0,1),fh);k=nrm(sub(k,mul(d,dot(k,d))));J.feet[s]={H,K:add(add(H,mul(d,n/2)),mul(k,b)),A:K,h:fh+(s=='L'?.24:-.24)}}}
-  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&k!='bare'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
+  const f=a===G.me&&G.fade;if(f){const e=smooth(clamp((G.clock-f.t)/.45,0,1));if(e>=1)G.fade=null;else for(const s of'RL')for(const k in J[s])if(k!='D'&&k!='N'&&typeof J[s][k]=='object'&&f.J[s][k])J[s][k]=add(mul(f.J[s][k],1-e),mul(J[s][k],e))}
   return J}}
 const sinSec=s=>{const a=G.me,h=G.moving&&s==striker(G.count+1)?a.B:s==striker(G.count)?a.A:null;return h&&h.lo&&h.w>.62?[h.w-.16,min(1,h.w+.1)]:RANGE[G.aim.r].sec};      // a low strike lands nearer the tip
 let THEIRS=false;                             // while the partner is being drawn. In the game only the stick that is coming at you wears colour
 const section=s=>THEIRS&&G.play&&s!=striker(G.count+1)?[2,2]:G.twelve?s=='L'?[2,2]:ANG[G.moving&&G.u>.5?G.twelve.to:G.twelve.at].sec:sinSec(s);     // the part of the stick that is meant to land
-function openHand(c,a,F,skin){                // hooked, not grabbing: palm, three fingers curling over, thumb
-  const flat=a.flat||0,f=mul(nrm(sub(a.F,a.E)),1),o0=cross(a.D,f),out=nrm(flat?add(mul(o0,1-flat),mul(a.out,flat)):o0),long=1+.32*flat,side_=1-.42*flat,k=F[3],p=eye(add(a.F,mul(a.D,2.2)));c.lineCap='round';
-  const tips=[-.9,0,.9].map(o=>[eye(add(a.F,add(mul(a.D,2),mul(out,o*1.1)))),eye(add(a.F,add(mul(a.D,4*long),mul(out,o*1.35)))),eye(add(a.F,add(add(mul(a.D,4.7*long),mul(f,1.1*(1-flat))),mul(out,o*1.35*(1-.15*flat)))))]),th=[eye(add(a.F,mul(a.D,.8))),eye(add(a.F,add(mul(a.D,2),mul(out,-2.5*side_)))),eye(add(a.F,add(mul(a.D,3),mul(out,-2.6*side_))))];
-  for(const[w,s]of[[1.75,INK],[1.05,skin]]){for(const t of[...tips,th]){c.beginPath();c.moveTo(t[0][0],t[0][1]);c.quadraticCurveTo(t[1][0],t[1][1],t[2][0],t[2][1]);line(s,w*k)}limb(F,p,(w==1.75?2:1.65)*k,(w==1.75?1.95:1.6)*k);fill(s)}const q=eye(sub(a.F,mul(f,2.3)));c.lineCap='butt';c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(mix(F[0],p[0],.3),mix(F[1],p[1],.3));line(skin,2.3*k);c.lineCap='round'}
+// an open hand given by where its fingers point (D). flat: laid against something, with the little finger toward out. Otherwise the fingers are a little hooked
+function openHand(a,s,skin){const w=a.flat||0,f=nrm(sub(a.F,a.E)),D=nrm(a.D),o0=nrm(cross(D,f)),o1=nrm(w?add(mul(o0,1-w),mul(a.out,w)):o0),o=nrm(sub(o1,mul(D,dot(o1,D)))),d=mul(o,-1);
+  fist({...a,F:add(a.F,mul(D,1.2)),N:s=='R'?cross(D,d):cross(d,D),open:mix(.72,1,w)},d,s,skin)}
+// ---- the off hand in the 12 angles (John, 2026-12-25). For each angle: on the way in, at the hit, after it. Which way the palm faces, how open the hand is, how far it is cocked back to push
+const GUARD=[V(-1,.1,.25),.75,0],PALMUP=V(-.1,1,-.15),UP=[PALMUP,.9,0],OFFH=[null,[UP,UP,UP],[UP,UP,UP],
+  [UP,[PALMUP,.7,0],[PALMUP,.55,0]],[[V(0,-1,.1),.6,0],[V(0,-1,.1),.8,0],[V(0,-1,.2),.9,0]],          // 3 and 4: it catches going one way, turns over, and catches going back
+  [[V(0,-.4,-1),0,0],[V(0,-.4,-1),0,0],[V(0,.1,1),1,.95]],                                             // 5: a fistful of shirt, pulled in; then the palm pushes away
+  [GUARD,GUARD,GUARD],[GUARD,GUARD,GUARD],[GUARD,GUARD,GUARD],
+  [[V(0,-1,.2),.9,0],[V(0,-1,.1),.9,0],[V(0,-1,0),.7,0]],[[V(-.3,-1,0),.6,0],GUARD,[V(-.2,-1,.2),.8,0]],
+  [[V(0,-1,0),.95,0],[V(0,-1,0),.95,0],[V(0,-1,0),.95,0]],[[V(0,-.7,-.5),.5,0],[V(-.8,-.2,.4),.7,0],[V(0,-1,.25),1,.2]],      // 11: a flat palm on his own wrist. 12: hooked fingers rake down, then the palm pushes off
+  [GUARD,GUARD,GUARD],[GUARD,GUARD,GUARD]],GRABS=[V(0,-.8,.6),1,.25],GRAB=[.56,.4],HIGH12=[V(0,-.1,1),1,.45];                    // 5: open while it reaches, closed this long before the stab lands
+function offWish(c,u){const x=u*c.D,A=OFFH[c.a],B=OFFH[c.b],K=[[0,A[1]],[c.t[2],A[2]]],n=c.t.length;if(c.b==5)K.push([c.D-GRAB[0]-.16,GRABS],[c.D-GRAB[0],GRABS],[c.D-GRAB[1],B[0]]);else{if(c.b==12&&c.D-.84>c.t[2])K.push([c.D-.84,HIGH12]);K.push([c.t[n-3],B[0]])}K.push([c.D,B[1]]);
+  let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const[t0,p]=K[i],[t1,q]=K[i+1],w=smooth(clamp((x-t0)/max(t1-t0,.01),0,1));return{palm:add(mul(nrm(p[0]),1-w),mul(nrm(q[0]),w)),open:mix(p[1],q[1],w),cock:mix(p[2],q[2],w)}}
+// the hand on arm L: N and D as for a fist, turned back at the wrist by cock
+function handOn(L,n,w){const f=nrm(sub(L.F,L.E));n=nrm(sub(n,mul(f,dot(n,f))));const s=sin(w.cock),k=cos(w.cock);return{S:L.S,E:L.E,F:L.F,D:cross(f,n),N:nrm(sub(mul(n,k),mul(f,s))),open:w.open,bare:true}}
+const offWant=(L,palm,w)=>wantBare(flip({S:L.S,E:L.E,F:L.F}),V(palm[0],-palm[1],-palm[2]),w);         // mirrored, like every left hand: the back of the hand is opposite the palm
+function offHand(c,u,L){c.off||=planTurn(u=>offWant(arms12(pose12(c,u)).L,offWish(c,u).palm,3),4);const m=flip({S:L.S,E:L.E,F:L.F}),f=nrm(sub(m.F,m.E));return handOn(L,mx(c.off(u,f)),offWish(c,u))}
 // the abanico needs something to bounce off: a ball on a stand, straight ahead at head height
 function fanBall(){const T=G.twelve;if(!T||(T.at<13&&!(G.moving&&T.to>12)))return;const h=G.me.h,P=G.moving?G.me.plan.P1:G.me.P,o=add(add(P,mul(fwd(h),42.5)),V(0,58,0)),q=eye(o),g=eye(V(o[0],0,o[2])),k=q[3];if(q[2]>-7)return;
   c.lineCap='round';for(const[w,s]of[[1.9,INK],[1.1,'#8a5a34']]){c.beginPath();c.moveTo(g[0],g[1]);c.lineTo(q[0],q[1]);line(s,w*k)}c.beginPath();c.ellipse(g[0],g[1],6*g[3],1.8*g[3],0,0,7);fill('#8a5a34');line(INK,.4*g[3]);

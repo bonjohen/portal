@@ -17,7 +17,7 @@ function bared(o,c,u){const a=mul(empty(c.a),1-smooth(min(1,u/.45))),b=mul(empty
 const LDIR=[];for(let i=0;i<260;i++){const y=1-1.6*(i+.5)/260,r=sqrt(1-y*y),g=i*2.399963;LDIR.push(V(r*cos(g),y,r*sin(g)))}
 const CROWD=30,TURN=1.5;
 // a few moves have no clear path with the left hand still: there it gives way for a moment. Place it goes to, when (0 to 1), and for how long. Found by solver/give.py
-const GIVE={'8>9':[0,34,17,0.42,0.45],'1>8':[3,34,11,0.62,0.4],'2>8':[6,34,16,0.5,0.6],'3>1':[3,52,6,0.75,0.4],'3>8':[6,34,11,0.62,0.25],'4>2':[3,40,11,0.5,0.6],'4>8':[3,34,11,0.5,0.6],'5>8':[3,34,11,0.5,0.4],'6>2':[3,46,11,0.62,0.4],'6>8':[3,34,11,0.5,0.4],'7>8':[3,60,11,0.62,0.6],'9>8':[10,34,11,0.5,0.25],'10>8':[6,40,16,0.5,0.4],'11>2':[3,46,11,0.5,0.4],'11>8':[6,40,11,0.5,0.4],'12>8':[3,34,11,0.5,0.4],'13>8':[3,34,11,0.5,0.4],'13>14':[3,40,11,0.5,0.6],'14>2':[3,46,11,0.5,0.4],'14>8':[3,34,11,0.5,0.4],'14>13':[3,46,11,0.5,0.4]};
+const GIVE={'1>2':[6,60,11,0.62,0.6],'2>8':[3,34,16,0.62,0.4],'3>13':[10,60,6,0.62,0.4],'4>7':[3,34,11,0.62,0.4],'4>8':[3,34,16,0.62,0.4],'4>14':[3,40,11,0.5,0.6],'5>2':[3,40,16,0.5,0.4],'5>8':[6,34,16,0.5,0.4],'5>14':[6,60,6,0.35,0.4],'6>2':[3,34,11,0.5,0.4],'6>8':[3,34,11,0.5,0.4],'6>14':[10,34,11,0.5,0.6],'7>2':[3,46,11,0.35,0.4],'7>8':[3,34,11,0.35,0.4],'8>2':[6,46,6,0.35,0.4],'8>9':[10,34,6,0.35,0.6],'9>1':[3,52,11,0.62,0.4],'9>8':[10,46,16,0.5,0.4],'10>14':[3,46,11,0.62,0.4],'11>7':[10,52,11,0.5,0.4],'11>8':[3,34,11,0.5,0.4],'12>2':[3,34,11,0.5,0.6],'12>8':[6,34,11,0.62,0.4],'12>14':[3,40,6,0.5,0.25],'13>8':[6,34,16,0.5,0.4],'13>10':[10,60,6,0.5,0.4],'13>14':[3,40,11,0.5,0.6],'14>2':[3,46,11,0.35,0.4],'14>8':[3,34,11,0.5,0.4],'14>12':[3,52,6,0.5,0.6],'14>13':[3,46,11,0.5,0.4]};
 const give=(o,c,u)=>{const g=GIVE[c.a+'>'+c.b];if(!g)return o;const x=clamp((u-g[3]+g[4])/(2*g[4]),0,1),lim=min(1,u/.12,(1-u)/.12),k=smooth(clamp(2.6*min(x,1-x),0,1))*smooth(max(0,lim)),q=[...o];q[7]=mix(o[7],-g[0],k);q[8]=mix(o[8],g[1],k);q[9]=mix(o[9],g[2],k);return q};
 const LIKE=nrm(V(.3,.85,.45));
 function gap(p,q,a,b){                        // shortest distance between two segments
@@ -42,12 +42,12 @@ const readyW=u=>G.twelve&&G.twelve.ready?(G.moving&&!G.kick?1-smooth(min(1,u/.55
 function hold12(c,u,R,mod){                   // R: turn12, for the hand with a stick
   const w=readyW(u);let o=mod(pose12(c,u));const k=holding();if(k)o=ready(o,w);if(k)return hold1(c,u,o,R,k);
   o=ready(bared(o,c,u),w);const U=arms12(o),hint=u=>{const x=u*c.D,a=nearHit(x),b=nearHit(c.D-x),q=bared(pose12(c,u),c,u);return wantBare(arm(q,q[11]),add(mul(nrm(PALM[c.a]),a),mul(nrm(PALM[c.b]),b)),max(a,b)*5)};
-  c.bare||=planTurn(hint,1);const f=nrm(sub(U.R.F,U.R.E));let n=c.bare(u,f);if(w)n=nrm(add(mul(n,1-w),mul(nrm(wantBare(U.R,V(0,0,0),0).n),w)));U.R=bareArm(U.R,nrm(sub(n,mul(f,dot(n,f)))));return U}
-function hold1(c,u,o,R,k){const U=arms12(k==2?give(o,c,u):o);U.R.N=R(U.R);if(k==2){const p=leftPath(c),d=p.dir(u);U.L=armed(U.L,d,mx(p.turn(u,mx(d))))}return U}
+  c.bare||=planTurn(hint,1);const f=nrm(sub(U.R.F,U.R.E));let n=c.bare(u,f);if(w)n=nrm(add(mul(n,1-w),mul(nrm(wantBare(U.R,V(0,0,0),0).n),w)));U.R=bareArm(U.R,nrm(sub(n,mul(f,dot(n,f)))));U.L=offHand(c,u,U.L);return U}
+function hold1(c,u,o,R,k){const U=arms12(k==2?give(o,c,u):o);U.R.N=R(U.R);if(k==2){const p=leftPath(c),d=p.dir(u);U.L=armed(U.L,d,mx(p.turn(u,mx(d))))}else U.L=offHand(c,u,U.L);return U}
 // ---- and while he kicks inside a form: w is 0 at the last angle, 1 on guard
 function holdForm(o,at,w,turn){const k=holding(),rd=G.twelve.ready;if(!k&&!rd){const p=empty(at);o=[...o];for(let i=0;i<3;i++)o[i]+=p[i]*(1-w)}
   const U=arms12(o);if(k)U.R.N=turn(U.R);else U.R=bareArm(U.R,nrm(wantBare(U.R,nrm(PALM[at]),rd?0:5*(1-w)).n));
-  if(k==2){const d=nrm(add(mul(LDIR[leftRest(at)],1-w),mul(V(-.05,.84,.54),w)));U.L=armed(U.L,d,mx(nrm(leftWant(U.L,d).n)))}return U}
+  if(k==2){const d=nrm(add(mul(LDIR[leftRest(at)],1-w),mul(V(-.05,.84,.54),w)));U.L=armed(U.L,d,mx(nrm(leftWant(U.L,d).n)))}else{const A=OFFH[at][1],g=q=>mix(A[q],GUARD[q],w);U.L=handOn(U.L,mx(nrm(offWant(U.L,add(mul(nrm(A[0]),1-w),mul(nrm(GUARD[0]),w)),3).n)),{open:g(1),cock:g(2)})}return U}
 const openD=(a,tw)=>nrm(add(mul(nrm(sub(a.F,a.E)),.75),ry(V(-.1,.55,.25),tw)));
 function holdKick(J){const k=G.hold.kick;for(const s of'RL'){if(k>(s=='L'?1:0))continue;const a=J[s];if(k){J[s]={S:a.S,E:a.E,F:a.F,D:openD(a,J.tw)};continue}
     const f=nrm(sub(a.F,a.E)),h=nrm(cross(sub(a.E,a.S),f)),n=nrm(s=='R'?h:mul(h,-1));J[s]={S:a.S,E:a.E,F:a.F,N:n,D:s=='R'?cross(n,f):cross(f,n),bare:true}}}

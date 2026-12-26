@@ -68,7 +68,7 @@ function kickBody(a){
   const bow=v=>{const c=cos(b.lean),s=sin(b.lean),y=v[1]*c+v[2]*s,z=v[2]*c-v[1]*s,C=cos(b.tip),S=sin(b.tip);return V(v[0]*C+y*S,y*C-v[0]*S,z)},turn=v=>ry(bow(v),b.h),W=v=>add(add(turn(sub(v,V(0,35,0))),b.P),V(0,35-b.crouch,0));      // leans back, and tips away from the kicking leg
   const J={feet:{},h:b.h,tw:b.h+b.yaw,P:b.P,gaze:null,at:v=>W(ry(v,b.yaw))};
   for(const s of'RL'){const o=guard(s,.35*sin(G.clock*2.2)),n=wantTurn(s=='R'?o:flip(o),V(-1,-.1,.3),1).n,N=s=='R'?nrm(n):flip({n:nrm(n)}).n;J[s]={N:turn(ry(N,b.yaw))};for(const k in o)J[s][k]=J.at(o[k])}
-  if(K.form){const U=formArms(K,go,u),q=b.yaw-(K.home.yaw||0)*(1-U.w),t=q+U.yaw;J.tw=b.h+t;J.at=v=>W(ry(v,t));for(const s of'RL'){J[s]={};for(const k in U[s])J[s][k]=k=='bare'?true:k=='D'||k=='N'?turn(ry(U[s][k],q)):W(ry(U[s][k],q))}}
+  if(K.form){const U=formArms(K,go,u),q=b.yaw-(K.home.yaw||0)*(1-U.w),t=q+U.yaw;J.tw=b.h+t;J.at=v=>W(ry(v,t));for(const s of'RL'){J[s]={};for(const k in U[s])J[s][k]=typeof U[s][k]!='object'?U[s][k]:k=='D'||k=='N'?turn(ry(U[s][k],q)):W(ry(U[s][k],q))}}
   J.eye=W(V(0,68,-9));J.look=b.h;
   for(const s of'RL'){const H=hipOf(b,s),foot=a.feet[s];
     if(walk){const e=clamp(s==walk.first?u/.55:(u-.45)/.55,0,1),t=walk.feet[s],w=smooth(e);J.feet[s]=stand(H,add(add(foot.p,mul(sub(t.p,foot.p),w)),V(0,3.2+2.8*sin(PI*e),0)),foot.h+(t.h-foot.h)*w,s);continue}
