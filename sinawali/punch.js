@@ -6,7 +6,7 @@ const CHAMBER=[-8.8,47.6,2.6];                // fist beside the ribs, palm up, 
 const PASS=[V(-.6,1.6,0),V(-1.6,-3.2,0)];      // the hand coming home passes under the one going out
 const REST=.3;                                // the part of each beat the punch stays out, so it is seen to stop
 const goOut=v=>.12*v+.88*v**2.3,hipGo=v=>{const x=clamp(v/.86,0,1);return x**2.4*(3.4-2.4*x)-.1*sin(PI*clamp(v/.45,0,1))},shoulderGo=v=>v**1.9*(1.9-.9*v**1.9);      // the hips load a touch the other way, then whip round ahead of the shoulders
-const stanceFeet=(P,h,s='L')=>{const o=other(s),k=s=='L'?1:-1;return{[s]:{p:add(P,ry(V(4.9*k,0,8.5),h)),h:h+.08*k},[o]:{p:add(P,ry(V(-4.9*k,0,-8.5),h)),h:h-.55*k}}};      // John's triangle: half a meter, 30 degrees off the line to the opponent
+const stanceFeet=(P,h,s='R')=>{const o=other(s),k=s=='L'?1:-1;return{[s]:{p:add(P,ry(V(4.9*k,0,8.5),h)),h:h+.08*k},[o]:{p:add(P,ry(V(-4.9*k,0,-8.5),h)),h:h-.55*k}}};      // John's triangle: half a meter, 30 degrees off the line to the opponent
 function setPunch(on){const a=G.me;if(!!on==!!G.punch)return;G.blend={t:G.clock,J:body(a)};G.moving=false;G.u=0;G.hits=[];a.trail={R:[],L:[]};
   if(on){if(G.foe)setPartner(false);a.feet=stanceFeet(a.P,a.h);G.punch={};const q=planPunch('L');G.punch={s:'L',now:q,next:q};G.dur=1}
   else{G.punch=null;G.dur=1;a.plan=null;a.lead='L';a.feet=Object.fromEntries([...'RL'].map(s=>[s,{p:slot(a.P,a.h,s,s=='L'),h:a.h}]));reset()}}
@@ -27,7 +27,7 @@ function punchBody(a){
   J.eye=add(add(ry(V(0,68,-9),h),P),up);
   for(const s of'RL')J.feet[s]=stand(add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+hips),P),up),add(a.feet[s].p,V(0,3.2,0)),a.feet[s].h,s);
   return J}
-body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=punchBody(a),B=G.blend;if(G.salute&&G.salute.t>=0)bow(J,a);
+body=function(a){if(!G.punch||a!==G.me)return body0(a);const J=punchBody(a),B=G.blend;if(bowing())bow(J,a);
   if(B){const e=smooth(clamp((G.clock-B.t)/.45,0,1));if(e>=1)G.blend=null;else for(const s of'RL'){for(const k of'SEF')J[s][k]=add(mul(B.J[s][k],1-e),mul(J[s][k],e));for(const k of'HKA')J.feet[s][k]=add(mul(B.J.feet[s][k],1-e),mul(J.feet[s][k],e))}}
   return J};
 spots=function(){if(!G.punch)return spots0();const a=G.me,o=[];PREACH.forEach(([d,w],r)=>HEIGHT.forEach(([,y],h)=>SIDE.forEach(([,x],s)=>o.push({h,s,r,q:eye(add(add(add(a.P,mul(fwd(a.h),d)),mul(side(a.h),x*w)),V(0,y,0)))}))));return o}}

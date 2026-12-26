@@ -126,7 +126,7 @@ function body(a){
     // long range: lunge with the side that strikes, then bring the foot home. Backing up, the other foot goes behind
     const at=dot(sub(F,P),fwd(h)),go1=(hit,count,w)=>{const o=hit.o[2],mine=s==striker(count);if(hit.r<2||abs(o)<3||w<=0||(o>0)!=mine)return 0;
       const e=o>0?max(0,D/2+o-at):min(0,-D/2+o-at);if(abs(e)>1)lift=max(lift,3*sin(PI*w));return e*w};
-    const e=go1(A,G.count,out)+(go?go1(B,G.count+1,inn):0);if(abs(e)>.05)F=add(F,mul(fwd(h),e));
+    const e=(go1(A,G.count,out)+(go?go1(B,G.count+1,inn):0))*rel;if(abs(e)>.05)F=add(F,mul(fwd(h),e));
     const H=add(add(ry(V(s=='R'?-3.7:3.7,35,0),h+U.yaw*.35+hip),P),up);let K=add(F,V(0,3.2+lift,0));
     {const x=K[0]-H[0],z=K[2]-H[2],g=hypot(x,z),r=sqrt(max(34.5**2-(K[1]-H[1])**2,1));if(g>r)K=V(H[0]+x*r/g,K[1],H[2]+z*r/g)}      // the back foot drags in a long lunge
     const q=sub(K,H),n=min(len(q),34.7),d=nrm(q),b=sqrt(max(17.4**2-n*n/4,0));

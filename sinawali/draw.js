@@ -90,7 +90,7 @@ function head(J){
   if(a<near&&away){n='q';if(abs(turned)>.06?turned<0:floor(beat)%2){if(WHO.head.ql)n='ql';else f=true}}else if(a<near)n='front';else if(a<q){n='q';if(g<0){if(WHO.head.ql)n='ql';else f=true}}else if(a<(J.gaze!=null?135:128))n=g>0?'right':'left';else{n='back';f=john&&g<0}
   if(away&&n[0]=='q'&&WHO.head[n+'a'])n+='a';      // in some of these pictures the eyes were on the camera as well
   if(WHO.id=='chip')antenna(J,dir);
-  const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
+  const h=WHO.head[n],v=eye(J.at(V(0,WHO.y,.3))),s=h.s*v[3];if(!h.i.naturalWidth)return;c.save();c.translate(v[0],v[1]);if(J.nod){const r=g*PI/180;c.translate(sin(r)*J.nod*2.2*v[3],cos(r)*J.nod*3.4*v[3]);c.rotate(J.nod*sin(r));c.scale(1,1-.2*J.nod*max(0,cos(r)))}c.scale(f?-s:s,s);c.drawImage(h.i,-h.x,-h.y);if(J.face){c.translate(-h.x,-h.y);J.face(n)}c.restore()}
 const FINGER=[[.3,1.5],[1.3,1.12],[1.72,.05],[1.25,-1.15],[.3,-1.62],[-.5,-1.45]],THUMB=[[-1.55,-.35,1.2],[-.75,-1.75,1.8],[.95,-2.15,1.15]];      // across the palm, toward the back of the hand (and along the stick for the thumb), in inches from the middle of the grip
 // Where two parts meet, the one on top has no outline: its lines stop short and its skin runs on into the other (John, 2026-12-25)
 const sides=(A,B,ra,rb,w,from=0,to=1)=>{      // just the two long edges of a part, with soft pen ends
@@ -126,9 +126,9 @@ function drawBody(J,trail,L,cloth){
     else{put(z1,()=>sleeve(S,E,2.75,2.3,NAVY,DARK));put(z2-.3,()=>flush(cu,F,1.35,1.45,SKIN));put(z2,()=>cuffed(E,cu,2.3,1.75,NAVY,DARK));
     put(max(z1,z2)+.01,()=>{c.beginPath();c.arc(E[0],E[1],2.02*E[3],0,7);fill(NAVY);const p=atan2(S[1]-E[1],S[0]-E[0]),q=wrap(atan2(cu[1]-E[1],cu[0]-E[0])-p),g=p+q/2;if(1-abs(q)/PI>.12)for(const o of[-.42,.42]){c.beginPath();c.moveTo(E[0]+cos(g+o)*2*E[3],E[1]+sin(g+o)*2*E[3]);c.lineTo(E[0]+cos(g+o*1.9)*.55*E[3],E[1]+sin(g+o*1.9)*.55*E[3]);line(INK,.33*E[3])}});
     put(z2+.02,()=>{const x=cu[0]-cb[0],y=cu[1]-cb[1],n=hypot(x,y);if(n>.3*cb[3]){const r=1.75*cb[3];c.beginPath();c.moveTo(cb[0]-y/n*r,cb[1]+x/n*r);c.quadraticCurveTo(cb[0]+x/n*.7*cb[3],cb[1]+y/n*.7*cb[3],cb[0]+y/n*r,cb[1]-x/n*r);line(INK,.32*cb[3])}});}
-    if(!a.T){put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));continue}
+    if(!a.T||a.away){put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));if(!a.T)continue}      // away: the other hand is holding this one's stick
     const d=mul(sub(a.T,a.B),1/STICK);
-    put(F[2]+1.3,()=>fist(a,d,s,SKIN));
+    if(!a.away)put(F[2]+1.3,()=>fist(a,d,s,SKIN));
     const N=20,[from,to]=section(s);for(let i=0;i<N;i++){const A=eye(add(a.B,mul(d,STICK*i/N))),B=eye(add(a.B,mul(d,STICK*(i+1)/N))),k=(A[3]+B[3])/2,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,end=i==0||i==N-1,col=(i+.5)/N>from&&(i+.5)/N<to?COL[s]:i==0?'#7a4b22':WOOD;       // the section that is meant to land wears the hand's colour
       put((A[2]+B[2])/2,()=>{c.lineCap=end?'round':'butt';for(const[w,q,e]of[[1.75*k,INK,end?0:.2],[1.15*k,col,.8]]){c.beginPath();c.moveTo(A[0]-x*e,A[1]-y*e);c.lineTo(B[0]+x*e,B[1]+y*e);line(q,w)}if((i==6||i==11||i==16)&&col==WOOD){c.lineCap='butt';c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0]+x*.35*k,A[1]+y*.35*k);line('#b98a3e',1.15*k)}c.lineCap='round'})}
     const T=trail[s];for(let i=1;i<T.length;i++){const A=eye(T[i-1].p),B=eye(T[i].p),f=1-(G.clock-T[i].t)/.22;if(f>0)put((A[2]+B[2])/2-.6,()=>{c.lineCap='butt';c.globalAlpha=.45*f;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);line(COL[s],1.6*f*A[3]);c.globalAlpha=1;c.lineCap='round'})}}
@@ -140,11 +140,11 @@ function hands(J,L){                            // your own arms and sticks, see
   for(const s of'RL'){const a=J[s],w=add(a.E,mul(sub(a.F,a.E),.76)),F=eye(a.F),d=a.T&&mul(sub(a.T,a.B),1/STICK),[from,to]=section(s);
     if(own.short){const h=add(a.S,mul(sub(a.E,a.S),.64)),up=cut(a.S,h),mi=cut(h,a.E),fo=cut(a.E,a.F),E=eye(a.E);if(up)put((up[0][2]+up[1][2])/2+.02,()=>cuffed(up[0],up[1],2.7,2.55,NAVY,DARK));if(mi)put((up?(up[0][2]+up[1][2])/2:(mi[0][2]+mi[1][2])/2),()=>sleeve(mi[0],mi[1],1.95,1.85,SKIN));if(fo){const z=(fo[0][2]+fo[1][2])/2+.4;const el=-E[2]>near;put(z,()=>{if(el){knob(E,2.06);fill(INK)}flush(fo[0],fo[1],1.85,1.4,SKIN)});if(el&&mi)put(z+.01,()=>crook(mi[0],E,fo[1]))}}
     const up=!own.short&&cut(a.S,a.E),fo=!own.short&&cut(a.E,w),wr=!own.short&&cut(w,a.F);if(up)put((up[0][2]+up[1][2])/2,()=>sleeve(up[0],up[1],bot?1.9:2.6,bot?1.7:2.3,bot?SKIN:NAVY,bot?'':DARK));if(fo)put((fo[0][2]+fo[1][2])/2+.5,()=>(bot?sleeve:cuffed)(fo[0],fo[1],bot?1.75:2.3,bot?1.5:1.75,bot?SKIN:NAVY,bot?'':DARK));if(wr)put(fo&&!bot?(fo[0][2]+fo[1][2])/2+.49:(wr[0][2]+wr[1][2])/2+.4,()=>{flush(wr[0],wr[1],1.35,1.45,SKIN);if(bot)sleeve(wr[0],[mix(wr[0][0],wr[1][0],.4),mix(wr[0][1],wr[1][1],.4),wr[0][2],wr[0][3]],1.65,1.65,WHO.joint)});
-    if(!d){if(-F[2]>near)put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));continue}
+    if(!d||a.away){if(-F[2]>near)put(F[2]+1.3,()=>a.bare?fist(a,a.D,s,SKIN):openHand(c,a,F,SKIN));if(!d)continue}
     for(let i=0;i<20;i++){const g=cut(add(a.B,mul(d,STICK*i/20)),add(a.B,mul(d,STICK*(i+1)/20)));if(!g)continue;const[A,B]=g,n=hypot(B[0]-A[0],B[1]-A[1])||1,x=(B[0]-A[0])/n,y=(B[1]-A[1])/n,k=(A[3]+B[3])/2,col=(i+.5)/20>from&&(i+.5)/20<to?COL[s]:i==0?'#7a4b22':WOOD;
       const bar=(t,col,e)=>{c.beginPath();c.moveTo(A[0]-x*e-y*t*A[3],A[1]-y*e+x*t*A[3]);c.lineTo(B[0]+x*e-y*t*B[3],B[1]+y*e+x*t*B[3]);c.lineTo(B[0]+x*e+y*t*B[3],B[1]+y*e-x*t*B[3]);c.lineTo(A[0]-x*e+y*t*A[3],A[1]-y*e-x*t*A[3]);c.closePath();fill(col)};
       put((A[2]+B[2])/2,()=>{if(i==0||i==19){const q=i?B:A;c.beginPath();c.arc(q[0],q[1],.875*q[3],0,7);fill(INK);c.beginPath();c.arc(q[0],q[1],.575*q[3],0,7);fill(col)}bar(.875,INK,.3);bar(.575,col,1)})}
-    if(-F[2]>near)put(F[2]+1.3,()=>fist(a,d,s,SKIN))}}
+    if(-F[2]>near&&!a.away)put(F[2]+1.3,()=>fist(a,d,s,SKIN))}}
 function room(){
   const hz=C.hz;c.fillStyle='#f3e6cd';c.fillRect(0,0,W,H);            // wall with a row of capiz-shell windows that slides as the view turns
   const w=17*K,off=(((-C.h*120-C.at[0]*cos(C.h)*.3+C.at[2]*sin(C.h)*.3)*K*.45)%w+w)%w,base=hz-80*K;
