@@ -37,28 +37,28 @@
 <div class="wrap"><article class="paper">
 <section class="abstract">
 <h2>Abstract</h2>
-<p>AI agents can now carry out much of a job on their own, and it is tempting to assume that more agents mean more output. This paper models the part of the work that stays with the person. I assume an agent does 60 percent of one person’s work. The person does the other 40 percent and spends 10 percent managing the agent, so each agent takes half of a person’s week. One person can run two agents, with no time to spare. Faster agents do not move that limit, because it depends only on the person’s share of each job. Raising the agent’s share does. At 80 percent one person can run three agents, and at 90 percent, five. Past that point, managing costs more than the remaining work. The paper gives strategies for each step, starting with a move from conversation to written goals, and recalls how recently AI could not do half of a job.</p>
+<p>More AI agents ought to mean more output, but part of every job stays with a person. This paper models that part. I assume an agent does 60 percent of a job. The person does the other 40 percent and spends 10 percent managing the agent, so each agent takes half of that person’s week. One person can run two agents, however fast they are. If agents did 80 percent the limit would be three, and at 90 percent, five. The paper offers strategies for each step, starting with a move from conversation to written goals.</p>
 <p><b>Keywords:</b> AI agents, fan-out, human oversight, attention, productivity</p>
 </section>
 <h2>1. Introduction</h2>
 <p>An AI agent is a program that can carry out a whole job instead of just answering questions. One person can start several of them at once. How many can that person keep up with? I think the future of AI will be governed by how much AI a person can use, and that is really the number of agents the person can coordinate at the same time.</p>
 <p>I started from experience. I have had a hard time keeping up with one agent. While it runs I start on something else, and when it comes back with a question I have to work out what we were doing. The agent is fast enough. The delay is mine.</p>
-<p>Two changes make the question worth asking. AI reasoning has become good enough for many kinds of work, and its cost has dropped dramatically. Section 2 tests both claims against published measurements, starting from a time when AI could not do half of a job. Section 3 introduces fan-out, a measure from earlier research on robots. Section 4 gives a simple model of a person’s week, and Section 5 applies it to between one and ten agents. Section 6 offers strategies for raising the agent’s share from 60 percent to 80, 90 and beyond. The rest of the paper covers what the model leaves out and what an employer should expect.</p>
+<p>Two changes make the question worth asking. AI reasoning has become good enough for many kinds of work, and its cost has dropped dramatically. I test both claims first. Then I model a person’s week and look for ways to fit more agents into it.</p>
 <h2>2. What has changed</h2>
 <h3>2.1 When AI could not do half</h3>
 <p>In October 2023, researchers gave AI models 2,294 real problems from software projects. The best model solved 2 percent of them <a class="cite" href="#ref-1">[1]</a>.</p>
-<p>Two years later, AI was close to half on some kinds of work. OpenAI’s GDPval test gives AI models tasks from 44 occupations, and professionals compare the results with an expert’s work. In October 2025, the best model matched or beat the expert 47.6 percent of the time <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>OpenAI’s GDPval test gives AI models tasks from 44 occupations, and professionals compare the results with an expert’s work. In October 2025, the best model matched or beat the expert 47.6 percent of the time <a class="cite" href="#ref-2">[2]</a>.</p>
 <p>AI could also cost more time than it saved. In the first half of 2025, METR, a group that tests AI models, ran a trial with 16 experienced software developers. They took 19 percent longer when they could use AI <a class="cite" href="#ref-3">[3]</a>. By February 2026, METR believed that newer tools were probably speeding developers up, though it called its new evidence weak <a class="cite" href="#ref-4">[4]</a>.</p>
-<p>The change came quickly. OpenAI reported 70.9 percent on GDPval in December 2025 and 84.9 percent in April 2026 <a class="cite" href="#ref-5">[5]</a> <a class="cite" href="#ref-6">[6]</a>. On that test, AI went from under half to well over it in about six months.</p>
+<p>The change came quickly. OpenAI reported 70.9 percent on GDPval in December 2025 and 84.9 percent in April 2026 <a class="cite" href="#ref-5">[5]</a> <a class="cite" href="#ref-6">[6]</a>.</p>
 <h3>2.2 Capability today</h3>
 <p>GDPval hands the model a clear assignment. Whole projects are harder. The Remote Labor Index gives AI agents real freelance projects, and people judge the results against a professional’s work. In October 2025, the best agent matched or beat the professional on 2.5 percent of projects <a class="cite" href="#ref-7">[7]</a>. The best result on the current leaderboard is 52.9 percent <a class="cite" href="#ref-8">[8]</a>.</p>
 <p>METR also measures the length of task an agent can finish, going by how long the task takes a skilled person. Its November 2026 update puts the best public models near 40 hours at a 50 percent success rate, and finds that the length doubles about every 3.6 months <a class="cite" href="#ref-9">[9]</a>. The uncertainty is large. For the top model, the 95 percent interval runs from 13 hours to more than 2,600.</p>
-<p>These results support “good enough” for many jobs and not for all of them. A model that succeeds on half of the projects also fails on the other half, and somebody has to know which half is which.</p>
+<p>A model that succeeds on half of the projects also fails on the other half, and somebody has to know which half is which.</p>
 <h3>2.3 Cost</h3>
-<p>Epoch AI estimates that the price of a given level of AI performance fell by an average factor of 13 per year between 2023 and 2026 <a class="cite" href="#ref-10">[10]</a>. That is an average over three years and not a fixed rate. Prices fell faster when a level of ability was new, by a factor of 75 per year, and slowed to 4.7 two years later. The authors call their figures rough and give no confidence interval. I would not use them to predict the next three years.</p>
+<p>Epoch AI estimates that the price of a given level of AI performance fell by an average factor of 13 per year between 2023 and 2026 <a class="cite" href="#ref-10">[10]</a>. The rate was not steady. Prices fell by a factor of 75 per year when a level of ability was new, and by 4.7 two years later. The authors call their figures rough, and I would not use them to predict the next three years.</p>
 <p>The cost of a finished task has fallen more slowly, because agents use more computing than a conversation does. One study found that agents doing coding tasks used about 1,000 times as many tokens, the units of text that AI services charge for, as a coding chat did <a class="cite" href="#ref-11">[11]</a>. Agent Arena, a public service that records how agents perform, reported on more than 5.3 million tasks that ran between July and November 2026. Its average cost per task fell 18 percent, while tokens per task rose by a factor of 1.4 <a class="cite" href="#ref-12">[12]</a>.</p>
 <h3>2.4 Assessment</h3>
-<p>Both claims hold, with limits. A fixed level of ability has become much cheaper, but the bill for a finished job depends on how much work the agent does to get there. Neither trend changes the price of the person’s hour. As the other costs fall, the person’s attention becomes the most expensive part of the system.</p>
+<p>Both claims hold, with limits. Neither trend changes the price of the person’s hour, so as the other costs fall, the person’s attention becomes the most expensive part of the system.</p>
 <h2>3. Fan-out</h2>
 <p>Robot researchers have a name for the number of robots one person can operate at once: <i>fan-out</i>. Olsen and Goodrich estimate it from two times <a class="cite" href="#ref-13">[13]</a>. Neglect time, <i>NT</i>, is how long a robot works acceptably without attention. Interaction time, <i>IT</i>, is how long it needs from the person. Divide the first by the second and add one.</p>
 <p class="equation"><span><i>FO</i> = <i>NT</i> / <i>IT</i> + 1</span><span>(1)</span></p>
@@ -76,13 +76,13 @@
 <p class="equation"><span><i>L</i>(<i>N</i>) = <i>N</i> (<i>s</i> + <i>m</i>)</span><span>(2)</span></p>
 <p>A person can keep up only while the load is no more than the whole week. The largest number of agents one person can run is</p>
 <p class="equation"><span><i>N</i><sub>max</sub> = floor( 1 / (<i>s</i> + <i>m</i>) )</span><span>(3)</span></p>
-<p>I assume the agent does 60 percent of the job, so <i>s</i> = 0.40. I use <i>m</i> = 0.10. Each agent then takes 50 percent of the week, and <i>N</i><sub>max</sub> is 2.</p>
+<p>I assume the agent does 60 percent of the job, so <i>s</i> = 0.40, and I use <i>m</i> = 0.10. Each agent then takes 50 percent of the week, and <i>N</i><sub>max</sub> is 2.</p>
 <p>This agrees with fan-out. Equation 1 is the same as (<i>NT</i> + <i>IT</i>) / <i>IT</i>, which is one divided by the share of time each agent needs from the person. With a 50 percent share, both give 2.</p>
 <p>Neither Equation 2 nor Equation 3 includes the speed of the agent. A faster agent finishes its 60 percent sooner and then waits for the person. Give it more jobs to fill the time, and each one brings its own 50 percent.</p>
 <h3>4.2 Why 60 percent</h3>
 <p>No study I found measures the share of a whole job that an agent completes. The published results fall on both sides of 60.</p>
-<p>Clear assignments score above it. On GDPval, GPT-5.5 matched or beat the expert 84.9 percent of the time, and Claude Opus 4.7, from a competitor, reached 80.3 percent <a class="cite" href="#ref-6">[6]</a>. Anthropic studied 100,000 conversations with its Claude models and estimated that Claude cut the time to finish a task by about 80 percent. Claude itself made the time estimates, and they leave out the time people spend checking the result <a class="cite" href="#ref-15">[15]</a>.</p>
-<p>Whole projects and controlled trials score below it. The best result on the Remote Labor Index is 52.9 percent <a class="cite" href="#ref-8">[8]</a>. On a harder set of 1,490 assignments from the University of California, Berkeley, the best agent finished 26.2 percent in August 2026 <a class="cite" href="#ref-16">[16]</a>. The randomized trials that Anthropic cites found time savings from 14 to 56 percent, and one found a loss <a class="cite" href="#ref-15">[15]</a>.</p>
+<p>Clear assignments score above it. On GDPval, models from two competing companies passed 80 percent <a class="cite" href="#ref-6">[6]</a>. Anthropic studied 100,000 conversations with its Claude models and estimated that Claude cut the time to finish a task by about 80 percent. Claude itself made the time estimates, and they leave out the time people spend checking the result <a class="cite" href="#ref-15">[15]</a>.</p>
+<p>Whole projects and controlled trials score below it. The Remote Labor Index is one example. On a harder set of 1,490 assignments from the University of California, Berkeley, the best agent finished 26.2 percent in August 2026 <a class="cite" href="#ref-16">[16]</a>. The randomized trials that Anthropic cites found time savings from 14 to 56 percent, and one found a loss <a class="cite" href="#ref-15">[15]</a>.</p>
 <p>I chose 60 as a fair starting point for ordinary work. A vague job starts lower, and a well-defined one starts higher.</p>
 <h2>5. Results for one to ten agents</h2>
 <p>Table 1 applies the model to between one and ten agents. The last column is the share of the person’s part that doesn’t fit in the week.</p>
@@ -102,7 +102,7 @@
 <tr><td>10</td><td>500%</td><td>25.0</td><td>2</td><td>80%</td></tr>
 </tbody>
 </table></div>
-<p>One agent takes half of the week. Two agents take all of it and leave nothing for surprises. The third requires seven and a half days. From there, more agents add unfinished work and no output. Ten agents would need five people doing the person’s part.</p>
+<p>The third agent already needs more days than a week has. From there, more agents add unfinished work and no output. Ten agents would need five people doing the person’s part.</p>
 <p>Readers can replace my estimates with their own in Figure 1.</p>
 <figure class="figure" id="limit">
 <div class="figure-out"><span class="big" id="limit-n">2</span><span id="limit-says">agents, at 50% of the week each</span></div>
@@ -139,7 +139,7 @@
 </script>
 </figure>
 <h2>6. From 60 percent to 80, 90 and beyond</h2>
-<p>One person can run more agents in two ways. The agent can do more of the job and leave less of it for the person, or the person can spend less time managing. In Equation 3, the first lowers <i>s</i> and the second lowers <i>m</i>. Table 2 shows what each step is worth.</p>
+<p>One person can run more agents in two ways. The agent can do more of the job, which lowers <i>s</i>, or the person can spend less time managing, which lowers <i>m</i>. Table 2 shows what each step is worth.</p>
 <div class="table" role="group" tabindex="0"><table>
 <caption><b>Table 2.</b> The largest number of agents one person can run, by the share of the job the agent does. The person spends 10 percent of the week managing each agent. The last column cuts that to 5 percent.</caption>
 <thead><tr><th>Agent does</th><th>Person’s share, <i>s</i></th><th>Load each</th><th>Most agents</th><th>With half the managing</th></tr></thead>
@@ -156,32 +156,31 @@
 <p>When the agent does half of the job or less, one person can’t run a second one. Between 60 and 90 percent, every gain in the agent’s share pays well. Past 90, the time spent managing sets the limit. If agents did the whole job and managing still took 10 percent, one person could run ten and no more.</p>
 <p>The percentages below are targets. No study I found measures how much each strategy adds.</p>
 <h3>6.1 Start with one agent</h3>
-<p>Managing is a skill. Someone with practice might spend 10 percent of the week managing one agent, and a beginner might spend 25. At 60 percent, the beginner’s single agent takes 65 percent of the week, and there is no room for a second. The first gain comes from practice, before the agent improves at all.</p>
+<p>Managing is a skill. Someone with practice might spend 10 percent of the week managing one agent, and a beginner might spend 25. The beginner’s single agent then takes 65 percent of the week, and there is no room for a second. The first gain comes from practice, before the agent improves at all.</p>
 <h3>6.2 From conversation to goals</h3>
 <p>Many of us work with an agent the way we talk to a chatbot. We send a message, wait, read the answer and send the next one. During that exchange a person is running one agent, however capable it is.</p>
-<p>A goal works differently. The person writes down what the finished result looks like, what the agent has to work with, and how to check the result. The agent then works until the result passes, and the person is free to start another.</p>
+<p>A goal works differently. The person writes down the result, and the agent works until it gets there. Meanwhile the person is free to start another.</p>
 <p>I wrote this paper as a conversation. A written goal would have saved several of my messages, including the ones that asked for the active voice and for the style of a published paper. Other messages could not have come first. I lowered the agent’s share from 80 percent to 60 after I read a draft with 80 in it.</p>
-<p>I suggest using both. Write the goal for what you already know, and keep the conversation for what you find out along the way. What you find out can then go into the next goal.</p>
+<p>I suggest using both. Write the goal for what you already know, and keep the conversation for what you find out along the way.</p>
 <h3>6.3 From 60 to 80: give the agent what it needs</h3>
-<p>At this level, the assignment is often the problem. The GDPval authors found that models did better with more context about the task, and that vague instructions made GPT-5 worse. Three of the four model families they studied lost most often because they failed to follow instructions <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>The assignment is often the problem. The GDPval authors found that models did better with more context about the task, and that vague instructions made GPT-5 worse. Three of the four model families they studied lost most often because they failed to follow instructions <a class="cite" href="#ref-2">[2]</a>.</p>
 <ul>
 <li><b>Define the finish.</b> Say what the result must contain and how somebody will judge it.</li>
 <li><b>Supply the material.</b> Attach the files, the background and an example of good work.</li>
 <li><b>Split the vague job.</b> Give the agent the parts with a clear answer, and keep the open question.</li>
 <li><b>Collect questions early.</b> Have the agent ask everything before it starts, so it stops once and not all week.</li>
 </ul>
-<p>At 80 percent, each agent takes 30 percent of the week and one person can run three.</p>
 <h3>6.4 From 80 to 90: make each correction last</h3>
-<p>At this level the agent repeats a small set of mistakes and questions. I expect answering them again and again to be much of the person’s 20 percent.</p>
+<p>By now the agent repeats a small set of mistakes and questions. I expect answering them again and again to be much of the person’s 20 percent.</p>
 <ul>
 <li><b>Turn answers into rules.</b> Write each answer where the agent will read it next time. The rule takes longer the first time, and then no agent needs to ask again.</li>
 <li><b>Turn checks into tests.</b> If a script can tell right from wrong, let the script do it.</li>
 <li><b>Have the agent check its own work before it hands over.</b> On GDPval, a prompt that told GPT-5 to inspect its own files raised its score by 5 percentage points <a class="cite" href="#ref-2">[2]</a>.</li>
 </ul>
 <p>Another AI can also do the checking, with care. METR found that AI judges agree well with human graders on work from weaker models and give too much credit to work from stronger ones <a class="cite" href="#ref-9">[9]</a>.</p>
-<p>At 90 percent, each agent takes 20 percent of the week and one person can run five, with nothing left over. Keeping half a day for surprises makes it four.</p>
+<p>Five agents at this level fill the week. Keeping half a day for surprises makes it four.</p>
 <h3>6.5 Beyond 90: spend less time managing</h3>
-<p>At 90 percent, managing takes as long as the work that remains. Improving the agent further helps less than improving how the person works with it.</p>
+<p>From here, the person’s own habits matter more than the agent’s ability.</p>
 <ul>
 <li><b>Keep the state in the record.</b> A useful handoff states the goal, what changed, how the agent checked it, and the one decision the person has to make. The person can then come back without having to remember the project.</li>
 <li><b>Decide in batches.</b> Answer the questions from every agent in one sitting.</li>
@@ -193,20 +192,19 @@
 <h2>7. Limitations</h2>
 <p>I kept the model simple on purpose, and its inputs are one person’s estimates.</p>
 <ul>
-<li><b>Nobody has measured the 60 percent figure.</b> Section 4.2 explains why I chose it.</li>
 <li><b>I assume that managing grows with the number of jobs.</b> If it were a fixed cost per agent instead, a faster agent doing several jobs would raise output. The gain would still stop at 1/<i>s</i>, which is two and a half jobs a week when <i>s</i> is 0.40.</li>
 <li><b>The model treats every job the same.</b> Real jobs differ in how much of a person they need, and an agent’s questions don’t arrive evenly through the week.</li>
 <li><b>Equation 2 gives switching no cost.</b> Section 3 suggests that it has one, so these limits are probably high.</li>
 </ul>
 <h2>8. Implications for employers</h2>
 <p>An employer who gives a good employee three agents is asking for a week and a half of work every week. Start with one agent on work that somebody can check. Add a second once the first stops interrupting, and a third once the agents do 80 percent of the job.</p>
-<p>Absence changes as well. When the person is away, the agents can keep running, but the human steps stop. If the person has written those steps down with what somebody needs to know, a colleague can take them. If the steps exist only in one person’s memory, the work waits.</p>
+<p>Absence changes as well. When the person is away, the agents can keep running, but the human steps stop. A colleague can take those steps only if the person has written them down with what somebody needs to know.</p>
 <p>The number of agents says little about results. A better measure is the amount of finished work per hour of a person’s attention, month after month.</p>
 <h2>9. Outlook</h2>
 <p>I expect agents to go from about twice human speed to about ten times within two years, and the share of the job they complete to rise from 60 percent toward 99.5. The second figure needs progress to hold its present pace. The part left undone has to fall from 40 percent to 0.5 percent, so it has to halve a little more than six times. If each halving takes the 3.6 months METR reports for its doubling, that is about 23 months. METR measures the length of tasks and not the share of a job, so I am assuming that the two move together.</p>
 <p>By the end of 2028, I expect the people who get the most from agents to be the ones whose agents rarely need to ask, whatever number they run.</p>
 <h2>10. Conclusion</h2>
-<p>When an agent does 60 percent of a job, the other 40 percent and the managing still belong to a person. At half of a week per agent, that person can keep up with two. Better instructions can take the agent to 80 percent, and lasting corrections can take it to 90. Beyond that, the gains come from how the person spends attention. Three years ago the best AI solved 2 percent of the software problems researchers gave it, so the share is worth measuring again soon.</p>
+<p>The number of agents one person can run depends on how much of each job comes back to that person. Faster agents don’t change that, and neither do cheaper ones. Written goals and lasting corrections do. Measure your own share with one agent before you add a second. Then measure it again soon, because the agents are changing quickly.</p>
 <h2>Disclosure</h2>
 <p>Claude, an AI model from Anthropic, drafted this paper with me. The central ideas and the estimates are mine. Claude also holds the top result I cite from reference <a class="cite" href="#ref-8">[8]</a>. Scale AI runs that leaderboard. Reference <a class="cite" href="#ref-15">[15]</a> is Anthropic’s own research.</p>
 <h2>References</h2>

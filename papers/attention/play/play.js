@@ -104,7 +104,37 @@ const Play = (() => {
       }).join('');
       const past = s.past ? group(on('past') * (1 - on('now', .4)), text(W / 2, 640, 330, s.past.figure, {serif: 1}) + s.past.lines.map((l, i) => text(W / 2, 760 + i * 60, 46, l)).join('')
         + text(W / 2, 960, 34, s.past.note, {fill: C.muted})) : '';
-      return past + group(1 - end, talk) + group(end, text(W / 2, 740, 420, '1', {serif: 1}) + text(W / 2, 850, 56, 'agent at a time'));
+      return past + group(1 - end, talk) + group(end, s.finish ? s.finish.map((l, i) => text(W / 2, 640 + i * 128, 116, l, {serif: 1})).join('')
+        : text(W / 2, 740, 420, '1', {serif: 1}) + text(W / 2, 850, 56, 'agent at a time'));
+    },
+
+    // Questions to ask before starting, each with what to do if the answer is no. "lead" shows until the first one.
+    ask(s, t) {
+      const on = cuesOf(s, t);
+      return group(1 - on('ask1', .3), s.lead.map((l, i) => text(W / 2, 640 + i * 128, 116, l, {serif: 1})).join(''))
+        + s.asks.map((a, i) => { const y = 400 + i * 360; return group(on(`ask${i + 1}`), a.question.map((l, j) => text(90, y + j * 84, 76, l, {anchor: 'start', serif: 1})).join(''))
+          + group(on(`no${i + 1}`), rect(90, y + 124, 900, 96, C.signal) + text(125, y + 187, 46, a.no, {anchor: 'start'})); }).join('');
+    },
+
+    // A goal on one page, filled in part by part. Each row is the part's name and what this goal says there.
+    card(s, t) {
+      const on = cuesOf(s, t);
+      return group(on('card'), rect(90, 310, 900, 750, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 410, 76, s.card, {anchor: 'start', serif: 1})
+        + s.rows.map(([part, line], i) => { const y = 484 + i * 114, k = on(`line${i + 1}`, .4); return rect(140, y - 4, 50, 50, 'none', `stroke="${C.ink}" stroke-width="5"`)
+          + text(225, y - 1, 37, part, {anchor: 'start', fill: C.muted}) + group(k, rect(150, y + 6, 30, 30, C.signal) + text(225, y + 48, 46, line, {anchor: 'start'})); }).join(''));
+    },
+
+    // An agent that can't pass a check shrinks the check. The rule puts it back, and the goal keeps the rule.
+    cheat(s, t) {
+      const on = cuesOf(s, t), gone = on('change') * (1 - on('rule')), found = s.found;
+      let a = text(90, 380, 40, s.what, {anchor: 'start', fill: C.muted});
+      for (let i = 0; i < 10; i++) a += i < found ? slot(90 + i * 91, 410, 81) + group(ease((t - s.start - .4 - i * .12) / .2), rect(90 + i * 91, 410, 81, 81, C.ink)) : group(1 - gone, slot(90 + i * 91, 410, 81));
+      const score = (n, k, says, fill) => group(k, text(W / 2, 740, 200, `${found} of ${n}`, {serif: 1, fill}) + text(W / 2, 830, 50, says, {fill}));
+      a += score(10, 1 - gone, 'not finished', C.ink) + score(found, gone, '\u201cfinished\u201d', '#B23C0E');
+      a += group(on('rule'), rect(90, 900, 900, 110, C.signal) + text(W / 2, 972, 52, s.rule));
+      const b = rect(90, 380, 900, 560, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 490, 76, s.card, {anchor: 'start', serif: 1})
+        + s.kept.map((l, i) => { const y = 630 + i * 140; return group(i ? on(`kept${i}`, .4) : 1, rect(140, y - 38, 46, 46, C.signal) + text(225, y, 48, l, {anchor: 'start'})); }).join('');
+      return group(1 - on('keep', .3), a) + group(on('keep'), b);
     },
 
     // A goal written down, then more agents fitting in the same week as each one does more.
