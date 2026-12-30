@@ -359,6 +359,15 @@ Required links:
 
 - Live site: https://johnboen.com/model-analysis/
 
+### 9.17 Your Attention Is the Expensive Part
+
+A paper and its narrated slides on how many AI agents one person can keep up with, served from this repo at `/papers/attention/`. The first card under More projects (2026-12-29). Source: bonjohen/papers.
+
+Required links:
+
+- Paper: https://johnboen.com/papers/attention/
+- Slides: https://johnboen.com/papers/attention/play/
+
 ## 10. Functional Requirements
 
 The site must be delivered as a static site suitable for GitHub Pages hosting.

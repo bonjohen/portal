@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Attention Is the Expensive Part | John Boen</title>
+<meta name="description" content="An AI agent that does 60 percent of a job still takes half of a person’s week, so one person can run two. The paper shows how to raise that share, and the number of agents with it.">
+<link rel="canonical" href="https://johnboen.com/papers/attention/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Your Attention Is the Expensive Part">
+<meta property="og:description" content="An AI agent that does 60 percent of a job still takes half of a person’s week, so one person can run two. The paper shows how to raise that share, and the number of agents with it.">
+<meta property="og:url" content="https://johnboen.com/papers/attention/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap top"><a class="brand" href="https://johnboen.com/"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="line" d="M6 19H18M30 19H42"/><path class="letter" d="M18 18V22A6 6 0 0 0 30 22V2"/></svg>John Boen</a></header>
+<main id="main">
+<div class="wrap"><div class="head plain">
+<div class="head-text">
+<h1>Your Attention Is the Expensive Part</h1>
+<p class="lead">A model of how many AI agents one person can manage</p>
+<p class="by">John Boen, <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="slides"><a href="play/index.html">Play the slides</a></p>
+</div>
+<img class="portrait" src="john-thinking.webp" alt="" width="279" height="496">
+</div></div>
+<div class="wrap"><article class="paper">
+<section class="abstract">
+<h2>Abstract</h2>
+<p>AI agents can now carry out much of a job on their own, and it is tempting to assume that more agents mean more output. This paper models the part of the work that stays with the person. I assume an agent does 60 percent of one person’s work. The person does the other 40 percent and spends 10 percent managing the agent, so each agent takes half of a person’s week. One person can run two agents, with no time to spare. Faster agents do not move that limit, because it depends only on the person’s share of each job. Raising the agent’s share does. At 80 percent one person can run three agents, and at 90 percent, five. Past that point, managing costs more than the remaining work. The paper gives strategies for each step, starting with a move from conversation to written goals, and recalls how recently AI could not do half of a job.</p>
+<p><b>Keywords:</b> AI agents, fan-out, human oversight, attention, productivity</p>
+</section>
+<h2>1. Introduction</h2>
+<p>An AI agent is a program that can carry out a whole job instead of just answering questions. One person can start several of them at once. How many can that person keep up with? I think the future of AI will be governed by how much AI a person can use, and that is really the number of agents the person can coordinate at the same time.</p>
+<p>I started from experience. I have had a hard time keeping up with one agent. While it runs I start on something else, and when it comes back with a question I have to work out what we were doing. The agent is fast enough. The delay is mine.</p>
+<p>Two changes make the question worth asking. AI reasoning has become good enough for many kinds of work, and its cost has dropped dramatically. Section 2 tests both claims against published measurements, starting from a time when AI could not do half of a job. Section 3 introduces fan-out, a measure from earlier research on robots. Section 4 gives a simple model of a person’s week, and Section 5 applies it to between one and ten agents. Section 6 offers strategies for raising the agent’s share from 60 percent to 80, 90 and beyond. The rest of the paper covers what the model leaves out and what an employer should expect.</p>
+<h2>2. What has changed</h2>
+<h3>2.1 When AI could not do half</h3>
+<p>In October 2023, researchers gave AI models 2,294 real problems from software projects. The best model solved 2 percent of them <a class="cite" href="#ref-1">[1]</a>.</p>
+<p>Two years later, AI was close to half on some kinds of work. OpenAI’s GDPval test gives AI models tasks from 44 occupations, and professionals compare the results with an expert’s work. In October 2025, the best model matched or beat the expert 47.6 percent of the time <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>AI could also cost more time than it saved. In the first half of 2025, METR, a group that tests AI models, ran a trial with 16 experienced software developers. They took 19 percent longer when they could use AI <a class="cite" href="#ref-3">[3]</a>. By February 2026, METR believed that newer tools were probably speeding developers up, though it called its new evidence weak <a class="cite" href="#ref-4">[4]</a>.</p>
+<p>The change came quickly. OpenAI reported 70.9 percent on GDPval in December 2025 and 84.9 percent in April 2026 <a class="cite" href="#ref-5">[5]</a> <a class="cite" href="#ref-6">[6]</a>. On that test, AI went from under half to well over it in about six months.</p>
+<h3>2.2 Capability today</h3>
+<p>GDPval hands the model a clear assignment. Whole projects are harder. The Remote Labor Index gives AI agents real freelance projects, and people judge the results against a professional’s work. In October 2025, the best agent matched or beat the professional on 2.5 percent of projects <a class="cite" href="#ref-7">[7]</a>. The best result on the current leaderboard is 52.9 percent <a class="cite" href="#ref-8">[8]</a>.</p>
+<p>METR also measures the length of task an agent can finish, going by how long the task takes a skilled person. Its November 2026 update puts the best public models near 40 hours at a 50 percent success rate, and finds that the length doubles about every 3.6 months <a class="cite" href="#ref-9">[9]</a>. The uncertainty is large. For the top model, the 95 percent interval runs from 13 hours to more than 2,600.</p>
+<p>These results support “good enough” for many jobs and not for all of them. A model that succeeds on half of the projects also fails on the other half, and somebody has to know which half is which.</p>
+<h3>2.3 Cost</h3>
+<p>Epoch AI estimates that the price of a given level of AI performance fell by an average factor of 13 per year between 2023 and 2026 <a class="cite" href="#ref-10">[10]</a>. That is an average over three years and not a fixed rate. Prices fell faster when a level of ability was new, by a factor of 75 per year, and slowed to 4.7 two years later. The authors call their figures rough and give no confidence interval. I would not use them to predict the next three years.</p>
+<p>The cost of a finished task has fallen more slowly, because agents use more computing than a conversation does. One study found that agents doing coding tasks used about 1,000 times as many tokens, the units of text that AI services charge for, as a coding chat did <a class="cite" href="#ref-11">[11]</a>. Agent Arena, a public service that records how agents perform, reported on more than 5.3 million tasks that ran between July and November 2026. Its average cost per task fell 18 percent, while tokens per task rose by a factor of 1.4 <a class="cite" href="#ref-12">[12]</a>.</p>
+<h3>2.4 Assessment</h3>
+<p>Both claims hold, with limits. A fixed level of ability has become much cheaper, but the bill for a finished job depends on how much work the agent does to get there. Neither trend changes the price of the person’s hour. As the other costs fall, the person’s attention becomes the most expensive part of the system.</p>
+<h2>3. Fan-out</h2>
+<p>Robot researchers have a name for the number of robots one person can operate at once: <i>fan-out</i>. Olsen and Goodrich estimate it from two times <a class="cite" href="#ref-13">[13]</a>. Neglect time, <i>NT</i>, is how long a robot works acceptably without attention. Interaction time, <i>IT</i>, is how long it needs from the person. Divide the first by the second and add one.</p>
+<p class="equation"><span><i>FO</i> = <i>NT</i> / <i>IT</i> + 1</span><span>(1)</span></p>
+<p>Put an AI agent in place of the robot. If it runs for 10 minutes and then needs 5 minutes of attention, the fan-out is 3.</p>
+<p>The formula also shows the cost of losing track. If the person needs another 10 minutes to remember what the agent was doing, each stop costs 15 minutes and the fan-out drops to 1.7.</p>
+<p>Cummings and Mitchell found the same effect in a simulation of drone operators. When they added waiting time to the model, the number of drones one operator could handle fell by up to 67 percent. The largest cause was operators losing track of the situation <a class="cite" href="#ref-14">[14]</a>.</p>
+<h2>4. A model of the week</h2>
+<h3>4.1 The person’s load</h3>
+<p>Define a <i>job</i> as the work one person would finish in a week without help. Each agent takes one job per week. Two numbers describe what it still needs from a person, both as a share of that person’s week.</p>
+<ul>
+<li><i>s</i> is the share of the job the agent can’t do, which the person does.</li>
+<li><i>m</i> is the time the person spends managing the agent: assigning the work, answering questions and checking the result.</li>
+</ul>
+<p>The person’s load with <i>N</i> agents is then</p>
+<p class="equation"><span><i>L</i>(<i>N</i>) = <i>N</i> (<i>s</i> + <i>m</i>)</span><span>(2)</span></p>
+<p>A person can keep up only while the load is no more than the whole week. The largest number of agents one person can run is</p>
+<p class="equation"><span><i>N</i><sub>max</sub> = floor( 1 / (<i>s</i> + <i>m</i>) )</span><span>(3)</span></p>
+<p>I assume the agent does 60 percent of the job, so <i>s</i> = 0.40. I use <i>m</i> = 0.10. Each agent then takes 50 percent of the week, and <i>N</i><sub>max</sub> is 2.</p>
+<p>This agrees with fan-out. Equation 1 is the same as (<i>NT</i> + <i>IT</i>) / <i>IT</i>, which is one divided by the share of time each agent needs from the person. With a 50 percent share, both give 2.</p>
+<p>Neither Equation 2 nor Equation 3 includes the speed of the agent. A faster agent finishes its 60 percent sooner and then waits for the person. Give it more jobs to fill the time, and each one brings its own 50 percent.</p>
+<h3>4.2 Why 60 percent</h3>
+<p>No study I found measures the share of a whole job that an agent completes. The published results fall on both sides of 60.</p>
+<p>Clear assignments score above it. On GDPval, GPT-5.5 matched or beat the expert 84.9 percent of the time, and Claude Opus 4.7, from a competitor, reached 80.3 percent <a class="cite" href="#ref-6">[6]</a>. Anthropic studied 100,000 conversations with its Claude models and estimated that Claude cut the time to finish a task by about 80 percent. Claude itself made the time estimates, and they leave out the time people spend checking the result <a class="cite" href="#ref-15">[15]</a>.</p>
+<p>Whole projects and controlled trials score below it. The best result on the Remote Labor Index is 52.9 percent <a class="cite" href="#ref-8">[8]</a>. On a harder set of 1,490 assignments from the University of California, Berkeley, the best agent finished 26.2 percent in August 2026 <a class="cite" href="#ref-16">[16]</a>. The randomized trials that Anthropic cites found time savings from 14 to 56 percent, and one found a loss <a class="cite" href="#ref-15">[15]</a>.</p>
+<p>I chose 60 as a fair starting point for ordinary work. A vague job starts lower, and a well-defined one starts higher.</p>
+<h2>5. Results for one to ten agents</h2>
+<p>Table 1 applies the model to between one and ten agents. The last column is the share of the person’s part that doesn’t fit in the week.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 1.</b> The person’s load by number of agents, with <i>s</i> = 0.40 and <i>m</i> = 0.10. A week is five days.</caption>
+<thead><tr><th>Agents</th><th>Load</th><th>Days of the person’s work</th><th>Jobs finished, at most</th><th>Person’s part left undone</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>50%</td><td>2.5</td><td>1</td><td>0%</td></tr>
+<tr><td>2</td><td>100%</td><td>5.0</td><td>2</td><td>0%</td></tr>
+<tr><td>3</td><td>150%</td><td>7.5</td><td>2</td><td>33%</td></tr>
+<tr><td>4</td><td>200%</td><td>10.0</td><td>2</td><td>50%</td></tr>
+<tr><td>5</td><td>250%</td><td>12.5</td><td>2</td><td>60%</td></tr>
+<tr><td>6</td><td>300%</td><td>15.0</td><td>2</td><td>67%</td></tr>
+<tr><td>7</td><td>350%</td><td>17.5</td><td>2</td><td>71%</td></tr>
+<tr><td>8</td><td>400%</td><td>20.0</td><td>2</td><td>75%</td></tr>
+<tr><td>9</td><td>450%</td><td>22.5</td><td>2</td><td>78%</td></tr>
+<tr><td>10</td><td>500%</td><td>25.0</td><td>2</td><td>80%</td></tr>
+</tbody>
+</table></div>
+<p>One agent takes half of the week. Two agents take all of it and leave nothing for surprises. The third requires seven and a half days. From there, more agents add unfinished work and no output. Ten agents would need five people doing the person’s part.</p>
+<p>Readers can replace my estimates with their own in Figure 1.</p>
+<figure class="figure" id="limit">
+<div class="figure-out"><span class="big" id="limit-n">2</span><span id="limit-says">agents, at 50% of the week each</span></div>
+<svg viewBox="0 0 440 250" role="img" aria-labelledby="limit-cap"><g id="limit-bars"></g></svg>
+<div class="figure-in">
+<label for="limit-s"><span>The person’s share of each job, <i>s</i></span> <output id="limit-s-o">40%</output></label>
+<input id="limit-s" type="range" min="1" max="70" step="1" value="40">
+<label for="limit-m"><span>Managing each agent, <i>m</i></span> <output id="limit-m-o">10%</output></label>
+<input id="limit-m" type="range" min="1" max="30" step="1" value="10">
+</div>
+<figcaption id="limit-cap"><b>Figure 1.</b> Load on one person by number of agents, from Equation 2. The line marks a full week. Bars that cross it don’t fit.</figcaption>
+<script>
+(() => {
+  const $ = id => document.getElementById('limit-' + id);
+  function draw() {
+    const s = +$('s').value, m = +$('m').value, each = s + m, most = Math.floor(100 / each);
+    $('n').textContent = most;
+    $('says').textContent = `${most === 1 ? 'agent' : 'agents'}, at ${each}% of the week each`;
+    $('s-o').textContent = s + '%';
+    $('m-o').textContent = m + '%';
+    const top = Math.max(150, each * 10), y = v => 214 - v / top * 184, line = y(100);
+    let bars = '', labels = '';
+    for (let n = 1; n <= 10; n++) {
+      const x = 50 + (n - 1) * 39, load = n * each;
+      bars += `<rect x="${x}" y="${y(load)}" width="30" height="${214 - y(load)}" class="${load > 100 ? 'over' : 'fill'}"/>`;
+      labels += `<text x="${x + 15}" y="${y(load) - 7}">${load}%</text><text x="${x + 15}" y="236">${n}</text>`;
+    }
+    $('bars').innerHTML = bars + `<path class="axis" d="M44 214H436"/><path class="week" d="M44 ${line}H436"/>`
+      + labels + `<text x="40" y="${line + 5}" class="end">100%</text>`;
+  }
+  $('s').oninput = $('m').oninput = draw;
+  draw();
+})();
+</script>
+</figure>
+<h2>6. From 60 percent to 80, 90 and beyond</h2>
+<p>One person can run more agents in two ways. The agent can do more of the job and leave less of it for the person, or the person can spend less time managing. In Equation 3, the first lowers <i>s</i> and the second lowers <i>m</i>. Table 2 shows what each step is worth.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 2.</b> The largest number of agents one person can run, by the share of the job the agent does. The person spends 10 percent of the week managing each agent. The last column cuts that to 5 percent.</caption>
+<thead><tr><th>Agent does</th><th>Person’s share, <i>s</i></th><th>Load each</th><th>Most agents</th><th>With half the managing</th></tr></thead>
+<tbody>
+<tr><td>40%</td><td>0.60</td><td>70%</td><td>1</td><td>1</td></tr>
+<tr><td>50%</td><td>0.50</td><td>60%</td><td>1</td><td>1</td></tr>
+<tr><td>60%</td><td>0.40</td><td>50%</td><td>2</td><td>2</td></tr>
+<tr><td>80%</td><td>0.20</td><td>30%</td><td>3</td><td>4</td></tr>
+<tr><td>90%</td><td>0.10</td><td>20%</td><td>5</td><td>6</td></tr>
+<tr><td>95%</td><td>0.05</td><td>15%</td><td>6</td><td>10</td></tr>
+<tr><td>99%</td><td>0.01</td><td>11%</td><td>9</td><td>16</td></tr>
+</tbody>
+</table></div>
+<p>When the agent does half of the job or less, one person can’t run a second one. Between 60 and 90 percent, every gain in the agent’s share pays well. Past 90, the time spent managing sets the limit. If agents did the whole job and managing still took 10 percent, one person could run ten and no more.</p>
+<p>The percentages below are targets. No study I found measures how much each strategy adds.</p>
+<h3>6.1 Start with one agent</h3>
+<p>Managing is a skill. Someone with practice might spend 10 percent of the week managing one agent, and a beginner might spend 25. At 60 percent, the beginner’s single agent takes 65 percent of the week, and there is no room for a second. The first gain comes from practice, before the agent improves at all.</p>
+<h3>6.2 From conversation to goals</h3>
+<p>Many of us work with an agent the way we talk to a chatbot. We send a message, wait, read the answer and send the next one. During that exchange a person is running one agent, however capable it is.</p>
+<p>A goal works differently. The person writes down what the finished result looks like, what the agent has to work with, and how to check the result. The agent then works until the result passes, and the person is free to start another.</p>
+<p>I wrote this paper as a conversation. A written goal would have saved several of my messages, including the ones that asked for the active voice and for the style of a published paper. Other messages could not have come first. I lowered the agent’s share from 80 percent to 60 after I read a draft with 80 in it.</p>
+<p>I suggest using both. Write the goal for what you already know, and keep the conversation for what you find out along the way. What you find out can then go into the next goal.</p>
+<h3>6.3 From 60 to 80: give the agent what it needs</h3>
+<p>At this level, the assignment is often the problem. The GDPval authors found that models did better with more context about the task, and that vague instructions made GPT-5 worse. Three of the four model families they studied lost most often because they failed to follow instructions <a class="cite" href="#ref-2">[2]</a>.</p>
+<ul>
+<li><b>Define the finish.</b> Say what the result must contain and how somebody will judge it.</li>
+<li><b>Supply the material.</b> Attach the files, the background and an example of good work.</li>
+<li><b>Split the vague job.</b> Give the agent the parts with a clear answer, and keep the open question.</li>
+<li><b>Collect questions early.</b> Have the agent ask everything before it starts, so it stops once and not all week.</li>
+</ul>
+<p>At 80 percent, each agent takes 30 percent of the week and one person can run three.</p>
+<h3>6.4 From 80 to 90: make each correction last</h3>
+<p>At this level the agent repeats a small set of mistakes and questions. I expect answering them again and again to be much of the person’s 20 percent.</p>
+<ul>
+<li><b>Turn answers into rules.</b> Write each answer where the agent will read it next time. The rule takes longer the first time, and then no agent needs to ask again.</li>
+<li><b>Turn checks into tests.</b> If a script can tell right from wrong, let the script do it.</li>
+<li><b>Have the agent check its own work before it hands over.</b> On GDPval, a prompt that told GPT-5 to inspect its own files raised its score by 5 percentage points <a class="cite" href="#ref-2">[2]</a>.</li>
+</ul>
+<p>Another AI can also do the checking, with care. METR found that AI judges agree well with human graders on work from weaker models and give too much credit to work from stronger ones <a class="cite" href="#ref-9">[9]</a>.</p>
+<p>At 90 percent, each agent takes 20 percent of the week and one person can run five, with nothing left over. Keeping half a day for surprises makes it four.</p>
+<h3>6.5 Beyond 90: spend less time managing</h3>
+<p>At 90 percent, managing takes as long as the work that remains. Improving the agent further helps less than improving how the person works with it.</p>
+<ul>
+<li><b>Keep the state in the record.</b> A useful handoff states the goal, what changed, how the agent checked it, and the one decision the person has to make. The person can then come back without having to remember the project.</li>
+<li><b>Decide in batches.</b> Answer the questions from every agent in one sitting.</li>
+<li><b>Review by exception.</b> Look closely at what is risky or new, and at a sample of the rest.</li>
+<li><b>Redesign the job.</b> Remove the steps that exist only because a person used to do the work.</li>
+</ul>
+<p>Review by exception has a cost. In the drone simulation, operators who stepped in only for exceptions still lost 36 percent of their capacity to losing track <a class="cite" href="#ref-14">[14]</a>. Rare mistakes are also hard to see. In a study of 36 people supervising a coding agent, participants often felt confident while missing defects that gave no visible sign <a class="cite" href="#ref-17">[17]</a>.</p>
+<p>Some of the last few percent should stay with a person. Somebody has to choose the goal, answer for the result and keep the trust of the people it affects.</p>
+<h2>7. Limitations</h2>
+<p>I kept the model simple on purpose, and its inputs are one person’s estimates.</p>
+<ul>
+<li><b>Nobody has measured the 60 percent figure.</b> Section 4.2 explains why I chose it.</li>
+<li><b>I assume that managing grows with the number of jobs.</b> If it were a fixed cost per agent instead, a faster agent doing several jobs would raise output. The gain would still stop at 1/<i>s</i>, which is two and a half jobs a week when <i>s</i> is 0.40.</li>
+<li><b>The model treats every job the same.</b> Real jobs differ in how much of a person they need, and an agent’s questions don’t arrive evenly through the week.</li>
+<li><b>Equation 2 gives switching no cost.</b> Section 3 suggests that it has one, so these limits are probably high.</li>
+</ul>
+<h2>8. Implications for employers</h2>
+<p>An employer who gives a good employee three agents is asking for a week and a half of work every week. Start with one agent on work that somebody can check. Add a second once the first stops interrupting, and a third once the agents do 80 percent of the job.</p>
+<p>Absence changes as well. When the person is away, the agents can keep running, but the human steps stop. If the person has written those steps down with what somebody needs to know, a colleague can take them. If the steps exist only in one person’s memory, the work waits.</p>
+<p>The number of agents says little about results. A better measure is the amount of finished work per hour of a person’s attention, month after month.</p>
+<h2>9. Outlook</h2>
+<p>I expect agents to go from about twice human speed to about ten times within two years, and the share of the job they complete to rise from 60 percent toward 99.5. The second figure needs progress to hold its present pace. The part left undone has to fall from 40 percent to 0.5 percent, so it has to halve a little more than six times. If each halving takes the 3.6 months METR reports for its doubling, that is about 23 months. METR measures the length of tasks and not the share of a job, so I am assuming that the two move together.</p>
+<p>By the end of 2028, I expect the people who get the most from agents to be the ones whose agents rarely need to ask, whatever number they run.</p>
+<h2>10. Conclusion</h2>
+<p>When an agent does 60 percent of a job, the other 40 percent and the managing still belong to a person. At half of a week per agent, that person can keep up with two. Better instructions can take the agent to 80 percent, and lasting corrections can take it to 90. Beyond that, the gains come from how the person spends attention. Three years ago the best AI solved 2 percent of the software problems researchers gave it, so the share is worth measuring again soon.</p>
+<h2>Disclosure</h2>
+<p>Claude, an AI model from Anthropic, drafted this paper with me. The central ideas and the estimates are mine. Claude also holds the top result I cite from reference <a class="cite" href="#ref-8">[8]</a>. Scale AI runs that leaderboard. Reference <a class="cite" href="#ref-15">[15]</a> is Anthropic’s own research.</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref-1"><span class="n">[1]</span>C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? arXiv:2310.06770, 2023. <a href="https://arxiv.org/abs/2310.06770">https://arxiv.org/abs/2310.06770</a></li>
+<li id="ref-2"><span class="n">[2]</span>T. Patwardhan, R. Dias, E. Proehl, and others. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. arXiv:2510.04374, 2025. <a href="https://arxiv.org/abs/2510.04374">https://arxiv.org/abs/2510.04374</a></li>
+<li id="ref-3"><span class="n">[3]</span>J. Becker, N. Rush, B. Barnes, and D. Rein. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089, 2025. <a href="https://arxiv.org/abs/2507.09089">https://arxiv.org/abs/2507.09089</a></li>
+<li id="ref-4"><span class="n">[4]</span>METR. We are Changing our Developer Productivity Experiment Design. February 24, 2026. <a href="https://metr.org/blog/2026-02-24-uplift-update/">https://metr.org/blog/2026-02-24-uplift-update/</a></li>
+<li id="ref-5"><span class="n">[5]</span>OpenAI. Introducing GPT-5.2. December 11, 2025. <a href="https://openai.com/index/introducing-gpt-5-2/">https://openai.com/index/introducing-gpt-5-2/</a></li>
+<li id="ref-6"><span class="n">[6]</span>OpenAI. Introducing GPT-5.5. April 23, 2026. <a href="https://openai.com/index/introducing-gpt-5-5/">https://openai.com/index/introducing-gpt-5-5/</a></li>
+<li id="ref-7"><span class="n">[7]</span>M. Mazeika, A. Gatti, C. Menghini, and others. Remote Labor Index: Measuring AI Automation of Remote Work. arXiv:2510.26787, 2025. <a href="https://arxiv.org/abs/2510.26787">https://arxiv.org/abs/2510.26787</a></li>
+<li id="ref-8"><span class="n">[8]</span>Scale AI and Center for AI Safety. Remote Labor Index leaderboard. Accessed December 29, 2026. <a href="https://labs.scale.com/leaderboard/rli">https://labs.scale.com/leaderboard/rli</a></li>
+<li id="ref-9"><span class="n">[9]</span>METR. Capability update for the fourth quarter of 2026. November 20, 2026. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+<li id="ref-10"><span class="n">[10]</span>L. Emberson and D. Roodman. The plunging price of thought. Epoch AI, September 22, 2026. <a href="https://epoch.ai/publications/the-plunging-price-of-thought">https://epoch.ai/publications/the-plunging-price-of-thought</a></li>
+<li id="ref-11"><span class="n">[11]</span>L. Bai, Z. Huang, X. Wang, J. Sun, R. Mihalcea, E. Brynjolfsson, S. Pentland, and J. Pei. How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks. Stanford Digital Economy Lab, April 2026. <a href="https://digitaleconomy.stanford.edu/publication/how-do-ai-agents-spend-your-money">https://digitaleconomy.stanford.edu/publication/how-do-ai-agents-spend-your-money</a></li>
+<li id="ref-12"><span class="n">[12]</span>D. Almada Lopez. Agent Arena says effective token cost fell roughly 40% as tokens per task rose. Crypto Briefing, December 11, 2026, reporting figures posted by Arena. <a href="https://cryptobriefing.com/agent-arena-token-cost-jevons-paradox/">https://cryptobriefing.com/agent-arena-token-cost-jevons-paradox/</a></li>
+<li id="ref-13"><span class="n">[13]</span>D. R. Olsen and M. A. Goodrich. Metrics for Evaluating Human-Robot Interactions. PERMIS, 2003. <a href="https://faculty.cs.byu.edu/~mike/mikeg/papers/OlsenGoodrichPERMIS2003.pdf">https://faculty.cs.byu.edu/~mike/mikeg/papers/OlsenGoodrichPERMIS2003.pdf</a></li>
+<li id="ref-14"><span class="n">[14]</span>M. L. Cummings and P. J. Mitchell. Predicting Controller Capacity in Remote Supervision of Multiple Unmanned Vehicles. IEEE Transactions on Systems, Man, and Cybernetics, Part A, 38(2), 451–460, 2008. <a href="https://dspace.mit.edu/handle/1721.1/90280">https://dspace.mit.edu/handle/1721.1/90280</a></li>
+<li id="ref-15"><span class="n">[15]</span>A. Tamkin and P. McCrory. Estimating AI productivity gains from Claude conversations. Anthropic, November 2025. <a href="https://www.anthropic.com/research/estimating-productivity-gains">https://www.anthropic.com/research/estimating-productivity-gains</a></li>
+<li id="ref-16"><span class="n">[16]</span>F. Diekmann. Study finds most AI agents successfully complete only about one-quarter of work assignments. Credit Union Daily, August 4, 2026, reporting work from the University of California, Berkeley. <a href="https://thecudaily.com/study-finds-most-ai-agents-successfully-complete-about-one-quarter-of-work-assignments/">https://thecudaily.com/study-finds-most-ai-agents-successfully-complete-about-one-quarter-of-work-assignments/</a></li>
+<li id="ref-17"><span class="n">[17]</span>D. Dissanayake, Y. Samaradivakara, H. W. Lee, Y. Weerasinghe, S. Saha, P. Maes, and S. Nanayakkara. Looks Fine to Me: Understanding Oversight in Agentic Interactions. arXiv:2610.27801, 2026. <a href="https://arxiv.org/abs/2610.27801">https://arxiv.org/abs/2610.27801</a></li>
+</ol>
+</article></div>
+</main>
+<div class="wrap"><footer><p>By <a href="https://johnboen.com/">John Boen</a>.</p></footer></div>
+</body>
+</html>

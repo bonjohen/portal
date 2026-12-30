@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Attention Is the Expensive Part: the slides | John Boen</title>
+<meta name="description" content="An AI agent that does 60 percent of a job still takes half of a person’s week, so one person can run two. The paper shows how to raise that share, and the number of agents with it.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main>
+<h1><a href="../index.html">Your Attention Is the Expensive Part</a></h1>
+<div class="show">
+<svg id="stage" role="img" aria-label="Slides, presented by a cartoon of John Boen"></svg>
+<div class="controls">
+<input id="slider" type="range" min="0" step="0.01" value="0" aria-label="Time">
+<p class="at"><span id="where"></span><span id="time"></span></p>
+<div class="buttons">
+<button id="prev" type="button" aria-label="Previous slide">&#9198;&#xFE0E;</button>
+<button id="back" type="button" aria-label="Back a tenth of a second">&minus;1</button>
+<button id="play" type="button">Play</button>
+<button id="ahead" type="button" aria-label="Ahead a tenth of a second">+1</button>
+<button id="next" type="button" aria-label="Next slide">&#9197;&#xFE0E;</button>
+</div>
+<p id="note" role="status"></p>
+</div>
+<ol id="slides"></ol>
+</div>
+<section class="counts">
+<h2>One to ten agents</h2>
+<ol>
+<li><h3>1 agent<span>50%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i></i><i></i><i></i><i></i><i></i></div><p>One agent takes 50 percent of my week, or two and a half days. One person's work gets finished, and I have the other half of the week for my own.</p></li>
+<li><h3>2 agents<span>100%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i></div><p>Two agents take 100 percent. That's all five days, with nothing left for surprises. This is the most I can run.</p></li>
+<li><h3>3 agents<span>150%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i></i><i></i><i></i><i></i><i></i></div><p>Three agents take 150 percent. That's seven and a half days, and there are only seven in a week.</p></li>
+<li><h3>4 agents<span>200%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i></div><p>Four agents take 200 percent. The agents finish their part, and half of my part is still sitting there.</p></li>
+<li><h3>5 agents<span>250%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i></i><i></i><i></i><i></i><i></i></div><p>Five agents take 250 percent, or twelve and a half days. I finish as much as I did with two, and a lot more is half done.</p></li>
+<li><h3>6 agents<span>300%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i></div><p>Six agents take 300 percent. I'd need three of me to keep up.</p></li>
+<li><h3>7 agents<span>350%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i></i><i></i><i></i><i></i><i></i></div><p>Seven agents take 350 percent. When I get back to the first one, I've forgotten what it was doing.</p></li>
+<li><h3>8 agents<span>400%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i></div><p>Eight agents take 400 percent, which is a month of my work every week.</p></li>
+<li><h3>9 agents<span>450%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i></i><i></i><i></i><i></i><i></i></div><p>Nine agents take 450 percent. More than three quarters of my part doesn't get done, so most of what the agents start never gets finished.</p></li>
+<li><h3>10 agents<span>500%</span></h3><div class="cells" aria-hidden="true"><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="do"></i><i class="manage"></i></div><p>Ten agents take 500 percent. I'd need five of me, and I only have the one.</p></li>
+</ol>
+<p class="key"><i class="do"></i>my part of the work <i class="manage"></i>managing the agent</p>
+</section>
+<details><summary>Read the words</summary>
+<p>How many AI agents can you keep up with? I think the future of AI will be governed by how much AI you can use, and that's really how many agents you can coordinate at the same time.</p>
+<p>Three years ago, the best AI solved two percent of the real software problems in one test. This year we got agents (programs that can carry out a whole job instead of just answering questions), and I think most of us still talk to them one message at a time. I do it too. I made this video that way. While I'm in that conversation, I'm running one agent.</p>
+<p>Say an agent does sixty percent of one person's work. I do the other forty, plus ten to manage it. That's half my week, so two agents is all I can run. Three need a week and a half. Four, five, six, seven, eight, nine, and by ten I'd need five of me. Faster agents won't help, because the slow part is me. The price of the same AI ability has dropped fast, but my hour hasn't.</p>
+<p>So I'm learning to write down the goal instead. I say what finished looks like and how to check it, I give it a good example, and then I let it work. Now it might do eighty percent, and I can run three. When it gets something wrong, I write a rule instead of a reply. At ninety percent, I can run five.</p>
+<p>I still need the conversation, for the things I don't know yet. I'm John Boen. How many AI agents can you keep up with?</p>
+</details>
+<audio id="audio" src="voice.mp3" preload="metadata"></audio>
+</main>
+<script src="play-data.js"></script>
+<script src="play.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

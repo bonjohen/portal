@@ -32,6 +32,8 @@ Navigation: Home, Projects, Process, About, GitHub. `/portfolio/` was merged int
 
 `ai-map/`, `inks-berry/`, `lorekiln/`, `aml-trial/`, `model-analysis/`, `sinawali/` and `ten-day-diff/` are separate pages served under johnboen.com. `ai-map/` is generated: its source is `bonjohen/inspector` (`ai-role/`), published with `python ai-role/tools/sync_to_portal.py --portal <this repo>`. Don't hand-edit it here.
 
+`papers/` is generated too: its source is `bonjohen/papers`, published with `python tools/publish_paper.py <paper folder> --portal <this repo>` in `bonjohen/ramblereels`. Don't hand-edit it here.
+
 ## Project Card Data
 
 Each project card needs: name, value statement, description, live site link, and repository link. All URLs and content requirements are specified in `docs/project_design.md` section 9. Always reference that document when updating project content.

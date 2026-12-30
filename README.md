@@ -8,7 +8,7 @@ The front door to a collection of GitHub Pages projects by John Boen.
 
 ## What This Is
 
-A single-page site that introduces John Boen as an AI engineer and sixteen of his projects, from AI engineering reference sheets and a leukemia trial watch to certification study, labor market analysis, markdown tooling, document-scale RAG and story structure. Each project started as a personal tool to answer a real question, then grew into something others can use. Several of them are served from this repository as sub-sites (see Repository Structure).
+A single-page site that introduces John Boen as an AI engineer and seventeen of his projects, from AI engineering reference sheets and a leukemia trial watch to certification study, labor market analysis, markdown tooling, document-scale RAG and story structure. Each project started as a personal tool to answer a real question, then grew into something others can use. Several of them are served from this repository as sub-sites (see Repository Structure).
 
 The portal communicates what was built, why it was built, and how it was built â€” serving as both a personal resource hub and a professional technology portfolio.
 
@@ -18,6 +18,7 @@ The portal communicates what was built, why it was built, and how it was built â
 |---|---|---|
 | **The Builder's Map of AI** | Nine two-sided, print-ready reference sheets for people who build AI pipelines; every claim linked to its source | [Live](https://johnboen.com/ai-map/) / [PDF](https://johnboen.com/ai-map/pdf/00-overview.pdf) |
 | **AI Map Playbooks** | Step-by-step routes for putting AI to work, layer by layer, pointing into the Builder's Map; first is O4, back office to pipeline | [Live](https://johnboen.com/ai-map/p-o4-back-office.html) |
+| **Your Attention Is the Expensive Part** | Short paper and narrated slides on how many AI agents one person can keep up with | [Paper](https://johnboen.com/papers/attention/) / [Slides](https://johnboen.com/papers/attention/play/) |
 | **Inks&Berry** | Storefront for a small Pacific Northwest maker of soaps, candles, sewing and crafts | [Live](https://johnboen.com/inks-berry/) |
 | **LoreKiln** | Sixty-second guided tour of story archetypes as emotional shapes across six dimensions | [Live](https://johnboen.com/lorekiln/) / [Player](https://johnboen.com/lorekiln/player/) |
 | **AML-TRIAL** | Leukemia trial watch ranked for one patient, with the open questions for her care team | [Live](https://johnboen.com/aml-trial/) |
@@ -69,6 +70,8 @@ aml-trial/              AML Trial Watch
 portfolio/              Redirect to /#projects (merged into Projects)
 model-analysis/         Model analysis page and data (More projects card)
 sinawali/               Sinawali player: real-time Eskrima stick patterns (engine.js motion, draw.js picture, motion.js stored poses; not linked from the homepage)
+papers/                 Papers and their slides. Generated: source is bonjohen/papers; publish with
+                        tools/publish_paper.py in bonjohen/ramblereels
 ten-day-diff/           The Ten-Day Diff news brief (episodes, scripts, tools; not linked from the homepage)
 docs/
   project_design.md     Authoritative design document (content, URLs, visual direction)
