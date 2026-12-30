@@ -49,3 +49,22 @@ summary{cursor:pointer;font-weight:500;min-height:32px}
 .key i{width:16px;margin-left:8px}
 .key i:first-child{margin-left:0}
 .record .counts{display:none}
+
+/* The wide cut: the stage takes the full width, with everything else under it */
+.wide .show{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "controls" "slides";grid-template-rows:none}
+.wide #stage{width:100%;height:auto;aspect-ratio:16/9}
+.wide #slides{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.wide #slides svg{aspect-ratio:16/9}
+@media (max-width:720px){.wide #slides li{flex-basis:200px}}
+.record.wide #stage{height:100vh}
+.record .watch,.record .series{display:none}
+.watch{margin:0 0 var(--space-1);font-size:16px;line-height:24px}
+
+/* The series, at the foot of every page */
+.series{max-width:760px;margin:var(--space-6) 0 0;border-top:1px solid var(--ink);padding-top:var(--space-3)}
+.series h2{font:600 26px/32px var(--font-serif);letter-spacing:-.01em;margin:0 0 var(--space-2)}
+.series ol{margin:0;padding:0 0 0 1.4em}
+.series li{margin:0 0 var(--space-3);font:600 20px/26px var(--font-serif)}
+.series p{margin:4px 0 0;font:400 16px/24px var(--font-sans)}
+.watch a,.watch b{display:inline-block;margin-right:var(--space-2);padding:9px 0;font-weight:500}
+.watch b{border-bottom:3px solid var(--signal);padding-bottom:6px}

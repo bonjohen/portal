@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="wide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Long Can You Leave an Agent Alone?: the slides | John Boen</title>
+<meta name="description" content="An agent that gets each step right 99 percent of the time finishes 100 steps without a mistake 37 percent of the time. The paper shows what checking along the way changes, and how good the check has to be.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="How Long Can You Leave an Agent Alone?">
+<meta property="og:description" content="An agent that gets each step right 99 percent of the time finishes 100 steps without a mistake 37 percent of the time. The paper shows what checking along the way changes, and how good the check has to be.">
+<meta property="og:url" content="https://johnboen.com/papers/alone/long/">
+<meta property="og:image" content="https://johnboen.com/papers/alone/share.png?v=2fec1b1e9a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Long Can You Leave an Agent Alone?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="play.css?v=187ff46b70">
+</head>
+<body>
+<main>
+<h1><a href="../index.html">How Long Can You Leave an Agent Alone?</a></h1>
+<p class="watch"><a href="../index.html">The paper</a> <a href="../play/index.html">The video, 1:33.7</a> <a href="../teaser/index.html">The teaser, 0:30</a> <b aria-current="page">The long video, 4:05</b></p>
+<div class="show">
+<svg id="stage" role="img" aria-label="Slides, presented by a cartoon of John Boen"></svg>
+<div class="controls">
+<input id="slider" type="range" min="0" step="0.01" value="0" aria-label="Time">
+<p class="at"><span id="where"></span><span id="time"></span></p>
+<div class="buttons">
+<button id="prev" type="button" aria-label="Previous slide">&#9198;&#xFE0E;</button>
+<button id="back" type="button" aria-label="Back a tenth of a second">&minus;1</button>
+<button id="play" type="button">Play</button>
+<button id="ahead" type="button" aria-label="Ahead a tenth of a second">+1</button>
+<button id="next" type="button" aria-label="Next slide">&#9197;&#xFE0E;</button>
+</div>
+<p id="note" role="status"></p>
+</div>
+<ol id="slides"></ol>
+</div>
+
+<details><summary>Read the words</summary>
+<p>How long can you leave an AI agent alone? An hour? A week? It depends on two things: how often it makes a mistake, and how often it checks.</p>
+<p>I got interested in this because I wanted to know when an AI could keep going almost indefinitely. To do that, it has to get one step right, and then the next one, and then the one after that. Say your agent gets each step right ninety-nine percent of the time. That sounds great. But the odds multiply.</p>
+<p>After ten steps, there's a ninety percent chance that nothing has gone wrong. After fifty steps, it's sixty-one percent. After a hundred, it's thirty-seven. And one early mistake matters, because everything after it is built on top of it.</p>
+<p>You could wait for a better agent. At ninety-nine point five percent, a hundred steps come out clean sixty-one percent of the time. At ninety-nine point nine, it's ninety percent. That agent makes one tenth of the mistakes, and you still lose one job in ten. Then somebody hands it a thousand steps, and you're back to thirty-seven.</p>
+<p>Here's how that looks in real work. A group called METR measures the longest job an agent can finish, going by how long the job takes a skilled person. That length has been doubling about every three point six months. But look at what they count as finishing. It's the length where the agent succeeds half the time. That's a coin flip.</p>
+<p>So change the job instead of the agent. Split the hundred steps into ten stretches, and check the work after each one. When a stretch fails, the agent goes back to the last good check and does that stretch again. On average, it takes about a hundred and eleven steps to finish a hundred. That's a small price to get from thirty-seven percent to a finished job.</p>
+<p>Researchers have pushed this idea a long way. In one study, they had AI models solve a puzzle that takes more than a million moves in a row. They cut the job down to single moves, and had the models vote on every one. It finished with zero errors.</p>
+<p>That worked because they could catch a wrong move. What if you can't? If your check catches every mistake, the hundred steps come out clean. If it catches nine out of ten, you're at ninety percent. If it catches half, sixty. And with no check at all, you're back at thirty-seven.</p>
+<p>How often should it check? If a check costs as much as one step, every ten steps is about right. If a check costs as much as four steps, stretch it to about eighteen. Check more often than that, and you're paying for checks. Check less often, and you're paying to do the work again.</p>
+<p>So before you walk away, write down four things. How the work splits into stretches. What proves that each stretch is right. Where it goes back to when a check fails. And how many failures in a row mean it should stop and ask you. That last one matters. If a stretch fails three times, a fourth try probably won't fix it. Something is wrong with the job, and that's worth your attention.</p>
+<p>Here's how that works on this series. When an agent makes one of these videos, it has to pass checks as it goes. The words have to fit the time. Every slide has to match something I say. And every picture has to draw without an error. On the last video, the words ran fourteen seconds short. The build stopped, the agent fixed the script, and it went on. I only heard about it afterward.</p>
+<p>How long can you leave it alone? Until the first check you don't trust. When it does come back, you'll have to remember what it was doing. For that, watch Where Were We. I'm John Boen. How long can you leave your agent alone?</p>
+</details>
+<nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../../attention/index.html">The paper</a> <a href="../../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../../goals/index.html">The paper</a> <a href="../../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><b aria-current="true">How Long Can You Leave an Agent Alone?</b><p>Check the work along the way.</p><p class="watch"><a href="../../alone/index.html">The paper</a> <a href="../../alone/play/index.html">The video, 1:33.7</a> <a href="../../alone/teaser/index.html">The teaser, 0:30</a> <a href="../../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><a href="../../handoff/index.html">Where Were We?</a><p>Come back without losing your place.</p><p class="watch"><a href="../../handoff/index.html">The paper</a> <a href="../../handoff/play/index.html">The video, 1:33.7</a> <a href="../../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../../once/index.html">The paper</a> <a href="../../once/play/index.html">The video, 1:33.7</a> <a href="../../once/teaser/index.html">The teaser, 0:30</a> <a href="../../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p><a href="../../index.html">All the papers</a></p></nav>
+<audio id="audio" src="voice.mp3?v=187ff46b70" preload="metadata"></audio>
+</main>
+<script src="play-data.js?v=187ff46b70"></script>
+<script src="play.js?v=187ff46b70"></script>
+<script src="player.js?v=187ff46b70"></script>
+</body>
+</html>

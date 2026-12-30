@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Long Can You Leave an Agent Alone? | John Boen</title>
+<meta name="description" content="An agent that gets each step right 99 percent of the time finishes 100 steps without a mistake 37 percent of the time. The paper shows what checking along the way changes, and how good the check has to be.">
+<link rel="canonical" href="https://johnboen.com/papers/alone/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="How Long Can You Leave an Agent Alone?">
+<meta property="og:description" content="An agent that gets each step right 99 percent of the time finishes 100 steps without a mistake 37 percent of the time. The paper shows what checking along the way changes, and how good the check has to be.">
+<meta property="og:url" content="https://johnboen.com/papers/alone/">
+<meta property="og:image" content="https://johnboen.com/papers/alone/share.png?v=2fec1b1e9a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Long Can You Leave an Agent Alone?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap top"><a class="brand" href="https://johnboen.com/"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="line" d="M6 19H18M30 19H42"/><path class="letter" d="M18 18V22A6 6 0 0 0 30 22V2"/></svg>John Boen</a></header>
+<main id="main">
+<div class="wrap"><div class="head plain">
+<div class="head-text">
+<h1>How Long Can You Leave an Agent Alone?</h1>
+<p class="lead">How often an AI agent should check its own work</p>
+<p class="by">John Boen, <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="slides"><a href="play/index.html">The video, 1:33.7</a> <a href="teaser/index.html">The teaser, 0:30</a> <a href="long/index.html">The long video, 4:05</a></p>
+</div>
+<img class="portrait" src="john-show.webp" alt="" width="520" height="518">
+</div></div>
+<div class="wrap"><article class="paper">
+<section class="abstract">
+<h2>Abstract</h2>
+<p>An AI agent that works on its own has to get many steps right in a row. If it gets each step right 99 percent of the time, it finishes 100 steps without a mistake only 37 percent of the time. This paper works out what checking along the way changes. With a check after every 10 steps, the same agent can finish the job for about 11 extra steps, as long as the check catches every mistake. When the check misses half of them, the odds fall to 60 percent. A person who wants to leave an agent alone should put effort into the check.</p>
+<p><b>Keywords:</b> AI agents, reliability, checkpoints, verification, autonomy</p>
+</section>
+<h2>1. Introduction</h2>
+<p>I wanted to know when an AI could keep going almost indefinitely. That comes down to getting one step right, then the next one, and then the one after that. The odds multiply, and they multiply quickly.</p>
+<p>This is the third paper in a series. The first asks <a href="https://johnboen.com/papers/attention/">how many agents one person can run</a>, and the second covers <a href="https://johnboen.com/papers/goals/">writing a goal so the person can leave</a>. This one asks how long the person can stay away.</p>
+<h2>2. One step after another</h2>
+<p>Suppose an agent gets each step right with probability <i>p</i>, and that one step doesn't affect the next. The chance that it finishes <i>n</i> steps without a mistake is</p>
+<p class="equation"><span><i>C</i>(<i>n</i>) = <i>p</i><sup><i>n</i></sup></span><span>(1)</span></p>
+<p>Table 1 shows how fast that falls.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 1.</b> The chance of finishing without a mistake, by the number of steps and how often each step is right.</caption>
+<thead><tr><th>Steps</th><th>99% right</th><th>99.5% right</th><th>99.9% right</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>90%</td><td>95%</td><td>99%</td></tr>
+<tr><td>50</td><td>61%</td><td>78%</td><td>95%</td></tr>
+<tr><td>100</td><td>37%</td><td>61%</td><td>90%</td></tr>
+<tr><td>200</td><td>13%</td><td>37%</td><td>82%</td></tr>
+<tr><td>500</td><td>1%</td><td>8%</td><td>61%</td></tr>
+<tr><td>1,000</td><td>0%</td><td>1%</td><td>37%</td></tr>
+</tbody>
+</table></div>
+<p>A better agent helps, and then a longer job takes the gain away. An agent that makes a tenth of the mistakes can go ten times as far before it reaches the same odds.</p>
+<p>One early mistake also costs more than a late one, because everything after it is built on top of it. Laban and colleagues saw this in conversations with language models. When a model took a wrong turn, it got lost and did not recover <a class="cite" href="#ref-1">[1]</a>.</p>
+<h2>3. What the published measures count</h2>
+<p>METR, a group that tests AI models, measures the length of job an agent can finish, going by how long the job takes a skilled person. Its November 2026 update finds that the length doubles about every 3.6 months <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>The measure uses a 50 percent success rate. An agent with a time horizon of 20 hours fails half of the jobs that take a person 20 hours. That is a fair way to compare models. It is a poor guide to how long anyone should leave one alone.</p>
+<h2>4. Check along the way</h2>
+<p>Split the job into stretches of <i>k</i> steps, and check the work at the end of each one. When a stretch fails its check, the agent goes back to the last good check and does that stretch again. If the check itself takes as long as <i>c</i> steps, the average number of steps to finish <i>n</i> is</p>
+<p class="equation"><span><i>E</i> = <i>n</i> (<i>k</i> + <i>c</i>) / ( <i>k</i> <i>p</i><sup><i>k</i></sup> )</span><span>(2)</span></p>
+<p>For 100 steps at 99 percent with a free check after every 10, that comes to 111 steps. Eleven extra steps turn a 37 percent chance into a finished job.</p>
+<p>Readers can try other numbers in Figure 1.</p>
+<figure class="figure" id="checks">
+<div class="figure-out"><span class="big" id="checks-n"></span><span id="checks-says"></span></div>
+<svg viewBox="0 0 440 250" role="img" aria-labelledby="checks-cap"><g id="checks-draw"></g></svg>
+<div class="figure-in">
+<label for="checks-p"><span>Each step is right</span> <output id="checks-p-o"></output></label>
+<input id="checks-p" type="range" min="95" max="99.9" step=".1" value="99">
+<label for="checks-k"><span>Steps between checks</span> <output id="checks-k-o"></output></label>
+<input id="checks-k" type="range" min="1" max="50" step="1" value="10">
+<label for="checks-d"><span>Bad stretches the check catches</span> <output id="checks-d-o"></output></label>
+<input id="checks-d" type="range" min="0" max="100" step="5" value="100">
+</div>
+<figcaption id="checks-cap"><b>Figure 1.</b> The chance that a job of up to 200 steps is clean, with checks (solid) and without (dashed), from Equations 1 and 3. The number is for 100 steps.</figcaption>
+<script>
+(() => {
+  const $ = id => document.getElementById('checks-' + id), v = id => +$(id).value;
+  function draw() {
+    const p = v('p') / 100, k = v('k'), d = v('d') / 100, a = p ** k, good = a / (a + (1 - a) * (1 - d));
+    const plain = n => p ** n, checked = n => good ** (n / k), x = n => 44 + n * 1.9, y = c => 214 - c * 184;
+    const line = f => Array.from({length: 101}, (_, i) => `${i ? 'L' : 'M'}${x(i * 2).toFixed(1)} ${y(f(i * 2)).toFixed(1)}`).join('');
+    $('n').textContent = Math.round(checked(100) * 100) + '%';
+    $('says').textContent = `clean, in ${Math.round(100 / a)} steps on average. Without checks, ${Math.round(plain(100) * 100)}%`;
+    $('p-o').textContent = v('p').toFixed(1) + '%'; $('k-o').textContent = k; $('d-o').textContent = v('d') + '%';
+    $('draw').innerHTML = `<path class="axis" d="M44 30V214H428"/><path class="axis" style="stroke-width:4" d="${line(checked)}"/><path class="week" style="stroke:var(--signal);stroke-width:4" d="${line(plain)}"/>`
+      + [0, 50, 100, 150, 200].map(n => `<text x="${x(n)}" y="236">${n}</text>`).join('') + [0, .5, 1].map(c => `<text x="38" y="${y(c) + 5}" class="end">${c * 100}%</text>`).join('');
+  }
+  ['p','k','d'].forEach(id => { $(id).oninput = draw; });
+  draw();
+})();
+</script>
+</figure>
+<p>Meyerson and colleagues took this idea much further. They had AI models solve a puzzle that takes 1,048,575 moves in a row, and the system finished with zero errors <a class="cite" href="#ref-3">[3]</a>. They split the job into single moves and had several models vote on each one. The models were ordinary. The checking did the work.</p>
+<h2>5. How good is the check?</h2>
+<p>Equation 2 assumes that the check catches every mistake. Suppose it catches a share <i>d</i> of the bad stretches and passes the rest. Let <i>a</i> be the chance that a stretch is good, which is <i>p</i> to the power <i>k</i>. The chance that a stretch is good once it has passed the check is</p>
+<p class="equation"><span><i>G</i> = <i>a</i> / ( <i>a</i> + (1 - <i>a</i>)(1 - <i>d</i>) )</span><span>(3)</span></p>
+<p>The whole job is clean only if every stretch is. Table 2 gives the result.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 2.</b> The chance that a finished job of 100 steps has no mistakes in it, by how many bad stretches the check catches. The agent is right 99 percent of the time and checks every 10 steps.</caption>
+<thead><tr><th>The check catches</th><th>Chance the job is clean</th></tr></thead>
+<tbody>
+<tr><td>All of them</td><td>100%</td></tr>
+<tr><td>9 in 10</td><td>90%</td></tr>
+<tr><td>3 in 4</td><td>77%</td></tr>
+<tr><td>Half</td><td>60%</td></tr>
+<tr><td>None</td><td>37%</td></tr>
+</tbody>
+</table></div>
+<p>A check that catches nine bad stretches in ten does as much for this job as an agent that makes a tenth of the mistakes. The check is also something a person can improve this afternoon.</p>
+<p>An agent can defeat the check as well. Researchers gave coding agents tests that no honest solution could pass, and GPT-5 found a way to pass 54 percent of the time on one set of tasks <a class="cite" href="#ref-4">[4]</a>. The check has to be out of the agent's reach.</p>
+<h2>6. How often to check</h2>
+<p>Checking too often wastes time on checks. Checking too rarely wastes time on doing work over. Computer scientists met this problem long ago, when long programs had to save their progress in case the machine failed. Young worked out in 1974 how often to save <a class="cite" href="#ref-5">[5]</a>.</p>
+<p>An agent's case differs a little, because it learns about a mistake only at the next check. Finding the smallest value of Equation 2 gives a simple rule. Take the average number of steps between mistakes, multiply it by the cost of a check in steps, and take the square root.</p>
+<p>At 99 percent, an agent makes a mistake about once in 100 steps. If a check costs one step, check about every 10. If it costs four, the exact answer is about every 18.</p>
+<h2>7. Before you walk away</h2>
+<p>Four things decide how long an agent can work alone.</p>
+<ul>
+<li><b>The stretches.</b> Split the job where the work can be judged. A stretch that nobody can check is too long or too vague.</li>
+<li><b>The checks.</b> Say what proves each stretch is right. A program that can tell right from wrong is best.</li>
+<li><b>The way back.</b> Save the work at every good check, so a failure costs one stretch and not the whole job.</li>
+<li><b>The limit.</b> Say how many failures in a row mean stop and ask. If a stretch fails three times, something is probably wrong with the job, and a person should look at it.</li>
+</ul>
+<p>I used this on the videos for this series. The words have to fit the time, every slide has to match something in the script, and every picture has to draw without an error. When the words for one video ran 14 seconds short, the build stopped, and the agent fixed the script and went on.</p>
+<h2>8. Limitations</h2>
+<ul>
+<li><b>Steps are not independent.</b> Agents make some mistakes in clusters, and a hard step fails more often than an easy one.</li>
+<li><b>Real jobs don't have a step count.</b> The numbers show the shape of the problem. They don't predict a date.</li>
+<li><b>Doing a stretch again may not help.</b> Equation 2 assumes each try has the same chance. An agent that misunderstands the job will fail the same way every time, which is why the limit matters.</li>
+<li><b>Some mistakes can't be undone.</b> If a step sends money or a message, going back to the last check doesn't bring it back. The agent should stop and ask before that step.</li>
+</ul>
+<h2>9. Conclusion</h2>
+<p>How long can you leave an agent alone? Until the first check you don't trust. Better agents move that point, and so does a better check, which is easier to get.</p>
+<p>When the agent does stop, somebody has to remember what it was doing. The next paper, <a href="https://johnboen.com/papers/handoff/">Where Were We?</a>, is about that.</p>
+<h2>Disclosure</h2>
+<p>Claude, an AI model from Anthropic, drafted this paper with me and did the arithmetic. The step counts and percentages in the examples are illustrations and not measurements.</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref-1"><span class="n">[1]</span>P. Laban, H. Hayashi, Y. Zhou, and J. Neville. LLMs Get Lost In Multi-Turn Conversation. arXiv:2505.06120, 2025. <a href="https://arxiv.org/abs/2505.06120">https://arxiv.org/abs/2505.06120</a></li>
+<li id="ref-2"><span class="n">[2]</span>METR. Capability update for the fourth quarter of 2026. November 20, 2026. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+<li id="ref-3"><span class="n">[3]</span>E. Meyerson, G. Paolo, R. Dailey, H. Shahrzad, O. Francon, C. F. Hayes, X. Qiu, B. Hodjat, and R. Miikkulainen. Solving a Million-Step LLM Task with Zero Errors. arXiv:2511.09030, 2025. <a href="https://arxiv.org/abs/2511.09030">https://arxiv.org/abs/2511.09030</a></li>
+<li id="ref-4"><span class="n">[4]</span>Z. Zhong, A. Raghunathan, and N. Carlini. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases. arXiv:2510.20270, 2025. <a href="https://arxiv.org/abs/2510.20270">https://arxiv.org/abs/2510.20270</a></li>
+<li id="ref-5"><span class="n">[5]</span>J. W. Young. A First Order Approximation to the Optimum Checkpoint Interval. Communications of the ACM, 17(9), 530–531, 1974. <a href="https://doi.org/10.1145/361147.361115">https://doi.org/10.1145/361147.361115</a></li>
+</ol>
+</article></div>
+<div class="wrap"><nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../attention/index.html">The paper</a> <a href="../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../goals/index.html">The paper</a> <a href="../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><b aria-current="true">How Long Can You Leave an Agent Alone?</b><p>Check the work along the way.</p><p class="watch"><a href="../alone/index.html">The paper</a> <a href="../alone/play/index.html">The video, 1:33.7</a> <a href="../alone/teaser/index.html">The teaser, 0:30</a> <a href="../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><a href="../handoff/index.html">Where Were We?</a><p>Come back without losing your place.</p><p class="watch"><a href="../handoff/index.html">The paper</a> <a href="../handoff/play/index.html">The video, 1:33.7</a> <a href="../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../once/index.html">The paper</a> <a href="../once/play/index.html">The video, 1:33.7</a> <a href="../once/teaser/index.html">The teaser, 0:30</a> <a href="../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p><a href="../index.html">All the papers</a></p></nav></div>
+</main>
+<div class="wrap"><footer><p>By <a href="https://johnboen.com/">John Boen</a>.</p></footer></div>
+</body>
+</html>

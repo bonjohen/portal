@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="upright">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Were We?: the slides | John Boen</title>
+<meta name="description" content="When an agent stops with a question, the person has to remember what it was doing. The paper works out what that costs, and gives a four-line note that agents can leave.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Where Were We?">
+<meta property="og:description" content="When an agent stops with a question, the person has to remember what it was doing. The paper works out what that costs, and gives a four-line note that agents can leave.">
+<meta property="og:url" content="https://johnboen.com/papers/handoff/teaser/">
+<meta property="og:image" content="https://johnboen.com/papers/handoff/share.png?v=7e94c6ec3c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where Were We?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="play.css?v=6487ee042b">
+</head>
+<body>
+<main>
+<h1><a href="../index.html">Where Were We?</a></h1>
+<p class="watch"><a href="../index.html">The paper</a> <a href="../play/index.html">The video, 1:33.7</a> <b aria-current="page">The teaser, 0:30</b> <a href="../long/index.html">The long video, 3:54</a></p>
+<div class="show">
+<svg id="stage" role="img" aria-label="Slides, presented by a cartoon of John Boen"></svg>
+<div class="controls">
+<input id="slider" type="range" min="0" step="0.01" value="0" aria-label="Time">
+<p class="at"><span id="where"></span><span id="time"></span></p>
+<div class="buttons">
+<button id="prev" type="button" aria-label="Previous slide">&#9198;&#xFE0E;</button>
+<button id="back" type="button" aria-label="Back a tenth of a second">&minus;1</button>
+<button id="play" type="button">Play</button>
+<button id="ahead" type="button" aria-label="Ahead a tenth of a second">+1</button>
+<button id="next" type="button" aria-label="Next slide">&#9197;&#xFE0E;</button>
+</div>
+<p id="note" role="status"></p>
+</div>
+<ol id="slides"></ol>
+</div>
+
+<details><summary>Read the words</summary>
+<p>Your AI agent just came back with a question. It's been running for an hour, and you've been doing something else. What was it working on? You could read all of this to find out. Or you could ask it for four lines: the goal, what changed, how it checked, and the one decision it needs from you. You can read that in a few seconds. And if there's no decision, it didn't need to stop.</p>
+<p>So, where were we? That's what the note is for.</p>
+</details>
+<nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../../attention/index.html">The paper</a> <a href="../../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../../goals/index.html">The paper</a> <a href="../../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../../alone/index.html">How Long Can You Leave an Agent Alone?</a><p>Check the work along the way.</p><p class="watch"><a href="../../alone/index.html">The paper</a> <a href="../../alone/play/index.html">The video, 1:33.7</a> <a href="../../alone/teaser/index.html">The teaser, 0:30</a> <a href="../../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><b aria-current="true">Where Were We?</b><p>Come back without losing your place.</p><p class="watch"><a href="../../handoff/index.html">The paper</a> <a href="../../handoff/play/index.html">The video, 1:33.7</a> <a href="../../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../../once/index.html">The paper</a> <a href="../../once/play/index.html">The video, 1:33.7</a> <a href="../../once/teaser/index.html">The teaser, 0:30</a> <a href="../../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p><a href="../../index.html">All the papers</a></p></nav>
+<audio id="audio" src="voice.mp3?v=6487ee042b" preload="metadata"></audio>
+</main>
+<script src="play-data.js?v=6487ee042b"></script>
+<script src="play.js?v=6487ee042b"></script>
+<script src="player.js?v=6487ee042b"></script>
+</body>
+</html>

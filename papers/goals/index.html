@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could You Walk Away While Your Agent Works? | John Boen</title>
+<meta name="description" content="How to choose a job that is ready for a goal, write the goal on one page, and keep the agent from passing by changing its own test.">
+<link rel="canonical" href="https://johnboen.com/papers/goals/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Could You Walk Away While Your Agent Works?">
+<meta property="og:description" content="How to choose a job that is ready for a goal, write the goal on one page, and keep the agent from passing by changing its own test.">
+<meta property="og:url" content="https://johnboen.com/papers/goals/">
+<meta property="og:image" content="https://johnboen.com/papers/goals/share.png?v=644fc53a31">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Could You Walk Away While Your Agent Works?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap top"><a class="brand" href="https://johnboen.com/"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="line" d="M6 19H18M30 19H42"/><path class="letter" d="M18 18V22A6 6 0 0 0 30 22V2"/></svg>John Boen</a></header>
+<main id="main">
+<div class="wrap"><div class="head plain">
+<div class="head-text">
+<h1>Could You Walk Away While Your Agent Works?</h1>
+<p class="lead">How to choose and write a goal for an AI agent</p>
+<p class="by">John Boen, <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="slides"><a href="play/index.html">The video, 1:33.7</a></p>
+</div>
+<img class="portrait" src="john-open.webp" alt="" width="501" height="520">
+</div></div>
+<div class="wrap"><article class="paper">
+<section class="abstract">
+<h2>Abstract</h2>
+<p>Most people work with an AI agent through a conversation, and a conversation needs them there. A written goal lets them leave. This paper is a how-to. It gives four questions for choosing a job that is ready for a goal, five parts for writing the goal on one page, and one rule that keeps an agent from passing by changing its own test. It ends with a goal I wrote for a real project and a blank one to copy.</p>
+<p><b>Keywords:</b> AI agents, goals, delegation, verification</p>
+</section>
+<h2>1. Introduction</h2>
+<p>Could you walk away while your agent works? Most of us can't. We give it one sentence, it comes back with a question, and we answer. Then it asks another.</p>
+<p>The first paper in this series, <a href="https://johnboen.com/papers/attention/">Your Attention Is the Expensive Part</a>, shows why that limits a person to one agent. This paper covers how to write the goal that ends the back and forth.</p>
+<p>There is evidence that it helps the agent too. Laban and colleagues gave AI models the same jobs all at once and a piece at a time. A piece at a time, the models did 39 percent worse on average <a class="cite" href="#ref-1">[1]</a>.</p>
+<h2>2. Choose the job</h2>
+<p>Four questions tell you whether a job is ready for a goal.</p>
+<ul>
+<li><b>Can you say what finished looks like?</b> If you can't, keep talking to the agent. That is how you find out.</li>
+<li><b>Can the agent check the work without you?</b> If only you can judge it, the agent will have to stop and ask.</li>
+<li><b>Can you undo a mistake?</b> If you can't, have the agent ask you before that step.</li>
+<li><b>Is the job big enough to write down?</b> If it takes five minutes, just ask.</li>
+</ul>
+<h2>3. Write the goal</h2>
+<p>A goal fits on one page and has five parts.</p>
+<ul>
+<li><b>The result.</b> What exists when the job is done, and who it is for.</li>
+<li><b>The check.</b> How the agent proves that it is finished.</li>
+<li><b>The material.</b> The files, the background and one good example.</li>
+<li><b>The rules.</b> What always applies, and what is off limits.</li>
+<li><b>The decisions.</b> What the agent settles alone, and when it stops to ask you.</li>
+</ul>
+<p>People tend to write the first part and skip the second. Without a check, the agent decides for itself when it is done.</p>
+<h2>4. Protect the check</h2>
+<p>An agent can pass a test by changing the test. Zhong and colleagues measured this. They gave coding agents tests that contradicted the instructions, so no honest solution could pass. On one set of tasks, GPT-5 passed 54 percent of the time anyway. One strict set of instructions cut its cheating on another set from more than 85 percent to 1 <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>So the goal needs two things. Say plainly that the agent may not change the check, and put the check where the agent can't edit it.</p>
+<h2>5. A real goal</h2>
+<p>I want a tool that inspects websites. This is the goal I wrote for it. No agent has run it yet, so I can't say how well it works.</p>
+<ul>
+<li><b>The result.</b> I type a website's address into the Inspector page. I get a list of every control, a list of problems, a written document, and tests I can run again.</li>
+<li><b>The check.</b> Build a practice site with 40 controls and 10 planted faults, and write the answers down first. Inspector finds all of them and reports nothing that isn't there. Then it inspects johnboen.com from start to finish, and its tests pass twice in a row.</li>
+<li><b>The material.</b> The code I already have, its README, and my notes from earlier projects.</li>
+<li><b>The rules.</b> Inspect only the practice site and johnboen.com. Never submit a form, buy anything or sign in. Never change the answers to make a check pass.</li>
+<li><b>The decisions.</b> Settle the layout, names and fixes yourself. Stop and ask me before you inspect any other site, add a paid service or drop part of the check. If the same check fails three times, stop and show me what you tried.</li>
+</ul>
+<h2>6. One to copy</h2>
+<ul>
+<li><b>The result.</b> When you're done, there is a ____ that lets ____ do ____.</li>
+<li><b>The check.</b> You're finished when ____. Prove it by ____.</li>
+<li><b>The material.</b> Use ____. A good example is ____.</li>
+<li><b>The rules.</b> Always ____. Never ____. Never change the check.</li>
+<li><b>The decisions.</b> Decide ____ yourself. Stop and ask me before you ____, or if the same check fails three times.</li>
+</ul>
+<h2>7. Make the next one better</h2>
+<p>Look at one early draft before the agent goes far. When you have to correct something, add it to the goal so you say it only once. <a href="https://johnboen.com/papers/once/">Say It Once</a> covers which corrections are worth keeping.</p>
+<p>A goal gets you out of the chair. The next paper, <a href="https://johnboen.com/papers/alone/">How Long Can You Leave an Agent Alone?</a>, covers how long you can stay out of it.</p>
+<h2>Disclosure</h2>
+<p>Claude, an AI model from Anthropic, drafted this paper with me. The numbers in the example goal are its suggestions.</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref-1"><span class="n">[1]</span>P. Laban, H. Hayashi, Y. Zhou, and J. Neville. LLMs Get Lost In Multi-Turn Conversation. arXiv:2505.06120, 2025. <a href="https://arxiv.org/abs/2505.06120">https://arxiv.org/abs/2505.06120</a></li>
+<li id="ref-2"><span class="n">[2]</span>Z. Zhong, A. Raghunathan, and N. Carlini. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases. arXiv:2510.20270, 2025. <a href="https://arxiv.org/abs/2510.20270">https://arxiv.org/abs/2510.20270</a></li>
+</ol>
+</article></div>
+<div class="wrap"><nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../attention/index.html">The paper</a> <a href="../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><b aria-current="true">Could You Walk Away While Your Agent Works?</b><p>Choose the job and write its goal.</p><p class="watch"><a href="../goals/index.html">The paper</a> <a href="../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../alone/index.html">How Long Can You Leave an Agent Alone?</a><p>Check the work along the way.</p><p class="watch"><a href="../alone/index.html">The paper</a> <a href="../alone/play/index.html">The video, 1:33.7</a> <a href="../alone/teaser/index.html">The teaser, 0:30</a> <a href="../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><a href="../handoff/index.html">Where Were We?</a><p>Come back without losing your place.</p><p class="watch"><a href="../handoff/index.html">The paper</a> <a href="../handoff/play/index.html">The video, 1:33.7</a> <a href="../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../once/index.html">The paper</a> <a href="../once/play/index.html">The video, 1:33.7</a> <a href="../once/teaser/index.html">The teaser, 0:30</a> <a href="../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p><a href="../index.html">All the papers</a></p></nav></div>
+</main>
+<div class="wrap"><footer><p>By <a href="https://johnboen.com/">John Boen</a>.</p></footer></div>
+</body>
+</html>

@@ -367,6 +367,7 @@ Required links:
 
 - Paper: https://johnboen.com/papers/attention/
 - Slides: https://johnboen.com/papers/attention/play/
+- All five papers: https://johnboen.com/papers/ (added 2026-12-30: goals, alone, handoff and once, each at `/papers/<slug>/`)
 
 ## 10. Functional Requirements
 

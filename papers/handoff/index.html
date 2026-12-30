@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Were We? | John Boen</title>
+<meta name="description" content="When an agent stops with a question, the person has to remember what it was doing. The paper works out what that costs, and gives a four-line note that agents can leave.">
+<link rel="canonical" href="https://johnboen.com/papers/handoff/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Where Were We?">
+<meta property="og:description" content="When an agent stops with a question, the person has to remember what it was doing. The paper works out what that costs, and gives a four-line note that agents can leave.">
+<meta property="og:url" content="https://johnboen.com/papers/handoff/">
+<meta property="og:image" content="https://johnboen.com/papers/handoff/share.png?v=7e94c6ec3c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where Were We?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap top"><a class="brand" href="https://johnboen.com/"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="line" d="M6 19H18M30 19H42"/><path class="letter" d="M18 18V22A6 6 0 0 0 30 22V2"/></svg>John Boen</a></header>
+<main id="main">
+<div class="wrap"><div class="head plain">
+<div class="head-text">
+<h1>Where Were We?</h1>
+<p class="lead">What it costs to come back to an AI agent, and a note that lowers the cost</p>
+<p class="by">John Boen, <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="slides"><a href="play/index.html">The video, 1:33.7</a> <a href="teaser/index.html">The teaser, 0:30</a> <a href="long/index.html">The long video, 3:54</a></p>
+</div>
+<img class="portrait" src="john-shrug.webp" alt="" width="490" height="520">
+</div></div>
+<div class="wrap"><article class="paper">
+<section class="abstract">
+<h2>Abstract</h2>
+<p>An agent stops with a question, and the person has to remember what it was doing. This paper puts a price on that. An agent that runs for 10 minutes and needs 5 minutes of a person's time lets that person keep three going. If the person also needs 10 minutes to remember, the number drops to 1.7. The cost grows as agents run longer. I suggest a handoff note with four lines: the goal, what changed, how the agent checked it, and the decision it needs. Research on programmers and on hospital handoffs supports the idea.</p>
+<p><b>Keywords:</b> AI agents, handoff, interruption, attention, fan-out</p>
+</section>
+<h2>1. Introduction</h2>
+<p>I start an agent, and while it runs I work on something else. Then it comes back with a question, and I have to figure out what we were doing. The agent is ready to go on. I'm the one who is catching up.</p>
+<p>The first paper in this series, <a href="https://johnboen.com/papers/attention/">Your Attention Is the Expensive Part</a>, treats a person's attention as the limit on how many agents that person can run. This one looks at a part of that attention that nobody has to spend.</p>
+<h2>2. What remembering costs</h2>
+<p>Robot researchers call the number of robots one person can operate <i>fan-out</i> <a class="cite" href="#ref-1">[1]</a>. An agent runs for a time <i>NT</i> without help, and then needs a time <i>IT</i> from the person. Add a time <i>R</i> for the person to remember what it was doing. The number of agents one person can run becomes</p>
+<p class="equation"><span><i>FO</i> = <i>NT</i> / (<i>IT</i> + <i>R</i>) + 1</span><span>(1)</span></p>
+<p>Table 1 uses an agent that needs 5 minutes from the person each time it stops.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 1.</b> How many agents one person can keep going, by the time it takes to remember. Each stop also needs 5 minutes of the person's time.</caption>
+<thead><tr><th>Time to remember</th><th>Runs 10 minutes</th><th>Runs 30 minutes</th><th>Runs 60 minutes</th></tr></thead>
+<tbody>
+<tr><td>None</td><td>3.0</td><td>7.0</td><td>13.0</td></tr>
+<tr><td>1 minute</td><td>2.7</td><td>6.0</td><td>11.0</td></tr>
+<tr><td>5 minutes</td><td>2.0</td><td>4.0</td><td>7.0</td></tr>
+<tr><td>10 minutes</td><td>1.7</td><td>3.0</td><td>5.0</td></tr>
+<tr><td>20 minutes</td><td>1.4</td><td>2.2</td><td>3.4</td></tr>
+</tbody>
+</table></div>
+<p>Read the last column. As agents get better they run longer before they stop, and forgetting costs more. Ten minutes of remembering takes away about one agent when they run for 10 minutes. It takes away eight when they run for an hour.</p>
+<figure class="figure" id="recall">
+<div class="figure-out"><span class="big" id="recall-n"></span><span id="recall-says"></span></div>
+<svg viewBox="0 0 440 250" role="img" aria-labelledby="recall-cap"><g id="recall-draw"></g></svg>
+<div class="figure-in">
+<label for="recall-nt"><span>Minutes an agent runs alone</span> <output id="recall-nt-o"></output></label>
+<input id="recall-nt" type="range" min="5" max="120" step="5" value="10">
+<label for="recall-it"><span>Minutes it needs from me</span> <output id="recall-it-o"></output></label>
+<input id="recall-it" type="range" min="1" max="30" step="1" value="5">
+<label for="recall-r"><span>Minutes to remember</span> <output id="recall-r-o"></output></label>
+<input id="recall-r" type="range" min="0" max="30" step="1" value="10">
+</div>
+<figcaption id="recall-cap"><b>Figure 1.</b> Agents one person can keep going, by the minutes it takes to remember, from Equation 1. The number uses the third slider.</figcaption>
+<script>
+(() => {
+  const $ = id => document.getElementById('recall-' + id), v = id => +$(id).value;
+  function draw() {
+    const nt = v('nt'), it = v('it'), many = r => nt / (it + r) + 1, list = [0, 1, 2, 5, 10, 20, 30], top = Math.max(4, many(0)), y = n => 200 - n / top * 170;
+    $('n').textContent = many(v('r')).toFixed(1);
+    $('says').textContent = `agents. With nothing to remember, ${many(0).toFixed(1)}`;
+    $('nt-o').textContent = nt; $('it-o').textContent = it; $('r-o').textContent = v('r');
+    $('draw').innerHTML = list.map((r, i) => { const x = 30 + i * 58, n = many(r); return `<rect x="${x}" y="${y(n)}" width="44" height="${200 - y(n)}" class="${r ? 'fill' : 'over'}"/><text x="${x + 22}" y="${y(n) - 7}">${n.toFixed(1)}</text><text x="${x + 22}" y="221">${r}</text>`; }).join('')
+      + '<path class="axis" d="M22 200H432"/><text x="227" y="243">minutes to remember</text>';
+  }
+  ['nt','it','r'].forEach(id => { $(id).oninput = draw; });
+  draw();
+})();
+</script>
+</figure>
+<h2>3. The evidence</h2>
+<p><b>Programmers lose their place.</b> Parnin and Rugaber studied 10,000 recorded programming sessions. In only 10 percent did the programmer start changing code within a minute. In only 7 percent did they start without looking around first <a class="cite" href="#ref-2">[2]</a>.</p>
+<p><b>People who run several machines lose track.</b> Cummings and Mitchell modeled one person controlling several drones. When they added the time each drone spends waiting, the number one person could handle fell by up to 67 percent. The largest cause was losing track of the situation <a class="cite" href="#ref-3">[3]</a>.</p>
+<p><b>A standard handoff helps.</b> Nine hospitals taught doctors one way to hand over patients at the end of a shift. Medical errors fell 23 percent, from 24.5 to 18.8 for every 100 admissions. The spoken handoff took 2.4 minutes per patient before and 2.5 after <a class="cite" href="#ref-4">[4]</a>. The program included training as well as a format, so the format alone may not deserve all of the credit.</p>
+<p><b>A record beats notes alone.</b> Parnin and DeLine had programmers go back to work they had left. Those who got an automatic record of what they had been doing succeeded twice as often as those who had only their own notes <a class="cite" href="#ref-5">[5]</a>.</p>
+<h2>4. A note with four lines</h2>
+<p>The agent should leave this note every time it stops.</p>
+<ul>
+<li><b>The goal.</b> One sentence on what we set out to do. The person may have three other jobs in mind.</li>
+<li><b>What changed.</b> What is different since the person last looked. Leave out what the agent tried and dropped.</li>
+<li><b>The check.</b> How the agent knows the work is right, and what it couldn't check.</li>
+<li><b>The decision.</b> The one thing it needs, with the choices and the one it would pick. If there is no decision, it didn't need to stop.</li>
+</ul>
+<p>This is not a report. A report says everything the agent did, and none of that helps the person answer. The whole record can sit under the note for anyone who needs it.</p>
+<p>The study of programmers suggests one more thing. The note should show the actual changes, in order, as well as describe them.</p>
+<h3>4.1 A real one</h3>
+<p>This note comes from the work on this series.</p>
+<ul>
+<li><b>The goal.</b> A video about writing goals that runs 1:33.7.</li>
+<li><b>What changed.</b> The script ran 14 seconds short, so I added four lines. Here they are.</li>
+<li><b>The check.</b> The length is right, and I looked at the pictures. I can't hear the sound.</li>
+<li><b>The decision.</b> Are those four lines okay?</li>
+</ul>
+<p>A person can answer that without reading anything else.</p>
+<h3>4.2 One to copy</h3>
+<ul>
+<li><b>The goal.</b> We set out to ____.</li>
+<li><b>What changed.</b> Since you last looked, ____.</li>
+<li><b>The check.</b> I know it's right because ____. I couldn't check ____.</li>
+<li><b>The decision.</b> Should I ____ or ____? I would pick ____.</li>
+</ul>
+<h2>5. Is the note any good?</h2>
+<p>Hand it to somebody who wasn't there. If that person could answer the question, so can you after a week away. It also means a colleague can step in when you're sick or on a plane.</p>
+<p>The person has a part in this too.</p>
+<ul>
+<li><b>Read when you're ready.</b> An agent's question can wait until you finish a thought.</li>
+<li><b>Answer in one sitting.</b> Five notes read together cost less than five interruptions.</li>
+<li><b>Save the answer.</b> Put it where the agent can find it next time.</li>
+</ul>
+<h2>6. Limitations</h2>
+<ul>
+<li><b>The times are examples.</b> I haven't measured how long I take to remember. Try your own numbers in Figure 1.</li>
+<li><b>The research is about people.</b> The studies cover programmers, drone operators and doctors. I found none that measures a handoff note from an AI agent to a person.</li>
+<li><b>A note can be wrong.</b> An agent can write a confident note about work that failed. The check line helps only if the check is honest, which is the subject of <a href="https://johnboen.com/papers/alone/">How Long Can You Leave an Agent Alone?</a></li>
+</ul>
+<h2>7. Conclusion</h2>
+<p>An agent that stops well gives back most of the time a person spends remembering. It takes four lines. The longer agents run, the more those lines are worth.</p>
+<p>If the answer you give is the same one you gave last week, the next paper, <a href="https://johnboen.com/papers/once/">Say It Once</a>, is for you.</p>
+<h2>Disclosure</h2>
+<p>Claude, an AI model from Anthropic, drafted this paper with me. It also wrote the note in Section 4.1, in a longer form.</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref-1"><span class="n">[1]</span>D. R. Olsen and M. A. Goodrich. Metrics for Evaluating Human-Robot Interactions. PERMIS, 2003. <a href="https://faculty.cs.byu.edu/~mike/mikeg/papers/OlsenGoodrichPERMIS2003.pdf">https://faculty.cs.byu.edu/~mike/mikeg/papers/OlsenGoodrichPERMIS2003.pdf</a></li>
+<li id="ref-2"><span class="n">[2]</span>C. Parnin and S. Rugaber. Resumption Strategies for Interrupted Programming Tasks. Software Quality Journal, 19, 5–34, 2011. <a href="https://doi.org/10.1007/s11219-010-9104-9">https://doi.org/10.1007/s11219-010-9104-9</a></li>
+<li id="ref-3"><span class="n">[3]</span>M. L. Cummings and P. J. Mitchell. Predicting Controller Capacity in Remote Supervision of Multiple Unmanned Vehicles. IEEE Transactions on Systems, Man, and Cybernetics, Part A, 38(2), 451–460, 2008. <a href="https://dspace.mit.edu/handle/1721.1/90280">https://dspace.mit.edu/handle/1721.1/90280</a></li>
+<li id="ref-4"><span class="n">[4]</span>A. J. Starmer, N. D. Spector, R. Srivastava, and others. Changes in Medical Errors after Implementation of a Handoff Program. New England Journal of Medicine, 371(19), 1803–1812, 2014. <a href="https://pubmed.ncbi.nlm.nih.gov/25372088/">https://pubmed.ncbi.nlm.nih.gov/25372088/</a></li>
+<li id="ref-5"><span class="n">[5]</span>C. Parnin and R. DeLine. Evaluating Cues for Resuming Interrupted Programming Tasks. CHI, 2010. <a href="https://www.microsoft.com/en-us/research/publication/evaluating-cues-for-resuming-interrupted-programming-tasks/">https://www.microsoft.com/en-us/research/publication/evaluating-cues-for-resuming-interrupted-programming-tasks/</a></li>
+</ol>
+</article></div>
+<div class="wrap"><nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../attention/index.html">The paper</a> <a href="../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../goals/index.html">The paper</a> <a href="../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../alone/index.html">How Long Can You Leave an Agent Alone?</a><p>Check the work along the way.</p><p class="watch"><a href="../alone/index.html">The paper</a> <a href="../alone/play/index.html">The video, 1:33.7</a> <a href="../alone/teaser/index.html">The teaser, 0:30</a> <a href="../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><b aria-current="true">Where Were We?</b><p>Come back without losing your place.</p><p class="watch"><a href="../handoff/index.html">The paper</a> <a href="../handoff/play/index.html">The video, 1:33.7</a> <a href="../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../once/index.html">The paper</a> <a href="../once/play/index.html">The video, 1:33.7</a> <a href="../once/teaser/index.html">The teaser, 0:30</a> <a href="../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p><a href="../index.html">All the papers</a></p></nav></div>
+</main>
+<div class="wrap"><footer><p>By <a href="https://johnboen.com/">John Boen</a>.</p></footer></div>
+</body>
+</html>

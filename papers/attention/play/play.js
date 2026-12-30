@@ -6,6 +6,8 @@
 'use strict';
 const Play = (() => {
   const D = window.PLAY, W = D.size[0], H = D.size[1];
+  // Upright: the picture is above the avatar. Wide: beside him. CX is the middle of the picture area, 1080 wide in both.
+  const WIDE = W > H, CX = 540, AX = WIDE ? 330 : 480, PIC = WIDE ? 'translate(810 -165)' : 'translate(0 0)', CAP = WIDE ? [1350, 1004] : [W / 2, 1190];
   const C = {paper: '#F4F1EA', raised: '#FBF9F4', ink: '#14161A', muted: '#62666D', signal: '#E0531F', rule: '#D9D4C7', manage: '#7A2A0E'};
   const SERIF = 'font-family="Newsreader, Georgia, serif" font-weight="600"';
   const SANS = 'font-family="Geist, system-ui, sans-serif" font-weight="500"';
@@ -41,7 +43,7 @@ const Play = (() => {
       a += group(on('rest'), text(990, 550, 40, `${pct(s.share)} me`, {anchor: 'end', fill: C.signal}));
       for (let i = 0; i < Math.round(s.managing * 10); i++) a += group(on('managing'), rect(909 - i * 91, 610, 81, 81, C.manage));
       a += group(on('managing'), text(885, 664, 40, `+ ${pct(s.managing)} managing it`, {anchor: 'end', fill: C.manage}));
-      a += group(on('sum'), text(W / 2, 910, 210, pct(s.share + s.managing), {serif: 1}) + text(W / 2, 990, 44, 'of my week, for every agent'), 30 * (1 - on('sum')));
+      a += group(on('sum'), text(CX, 910, 210, pct(s.share + s.managing), {serif: 1}) + text(CX, 990, 44, 'of my week, for every agent'), 30 * (1 - on('sum')));
       const counts = Object.keys(s.cues).filter(k => /^\d+$/.test(k)).map(Number).sort((x, y) => x - y);
       const n = counts.filter(k => t >= s.cues[k]).pop() || 0, over = n > s.most;
       let b = '';
@@ -62,7 +64,7 @@ const Play = (() => {
 
     // One person, several agents. The lines carry questions; the ones he loses track of go quiet.
     fanout(s, t) {
-      const on = cuesOf(s, t), n = s.agents, cx = W / 2, cy = 900, left = Math.round(n * (1 - s.drop)), lost = on('lost', 1.2);
+      const on = cuesOf(s, t), n = s.agents, cx = CX, cy = 900, left = Math.round(n * (1 - s.drop)), lost = on('lost', 1.2);
       let lines = '', dots = '', nodes = '';
       for (let i = 0; i < n; i++) {
         const a = Math.PI * (1 + (i + .5) / n), x = cx + Math.cos(a) * 400, y = cy + Math.sin(a) * 440, show = ease((t - s.start - .3 - i * .12) / .4);
@@ -102,16 +104,16 @@ const Play = (() => {
         const w = 90 + line.length * 24, x = me ? 990 - w : 90, y = 380 + i * 140 - up;
         return group(at[i] * ease((y - 300) / 60), rect(x, y, w, 104, me ? C.signal : C.ink) + text(x + w / 2, y + 67, 46, line, {fill: me ? C.ink : C.paper}));
       }).join('');
-      const past = s.past ? group(on('past') * (1 - on('now', .4)), text(W / 2, 640, 330, s.past.figure, {serif: 1}) + s.past.lines.map((l, i) => text(W / 2, 760 + i * 60, 46, l)).join('')
-        + text(W / 2, 960, 34, s.past.note, {fill: C.muted})) : '';
-      return past + group(1 - end, talk) + group(end, s.finish ? s.finish.map((l, i) => text(W / 2, 640 + i * 128, 116, l, {serif: 1})).join('')
-        : text(W / 2, 740, 420, '1', {serif: 1}) + text(W / 2, 850, 56, 'agent at a time'));
+      const past = s.past ? group(on('past') * (1 - on('now', .4)), text(CX, 640, 330, s.past.figure, {serif: 1}) + s.past.lines.map((l, i) => text(CX, 760 + i * 60, 46, l)).join('')
+        + text(CX, 960, 34, s.past.note, {fill: C.muted})) : '';
+      return past + group(1 - end, talk) + group(end, s.finish ? s.finish.map((l, i) => text(CX, 640 + i * 128, 116, l, {serif: 1})).join('')
+        : text(CX, 740, 420, '1', {serif: 1}) + text(CX, 850, 56, 'agent at a time'));
     },
 
     // Questions to ask before starting, each with what to do if the answer is no. "lead" shows until the first one.
     ask(s, t) {
       const on = cuesOf(s, t);
-      return group(1 - on('ask1', .3), s.lead.map((l, i) => text(W / 2, 640 + i * 128, 116, l, {serif: 1})).join(''))
+      return group(1 - on('ask1', .3), s.lead.map((l, i) => text(CX, 640 + i * 128, 116, l, {serif: 1})).join(''))
         + s.asks.map((a, i) => { const y = 400 + i * 360; return group(on(`ask${i + 1}`), a.question.map((l, j) => text(90, y + j * 84, 76, l, {anchor: 'start', serif: 1})).join(''))
           + group(on(`no${i + 1}`), rect(90, y + 124, 900, 96, C.signal) + text(125, y + 187, 46, a.no, {anchor: 'start'})); }).join('');
     },
@@ -119,9 +121,9 @@ const Play = (() => {
     // A goal on one page, filled in part by part. Each row is the part's name and what this goal says there.
     card(s, t) {
       const on = cuesOf(s, t);
-      return group(on('card'), rect(90, 310, 900, 750, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 410, 76, s.card, {anchor: 'start', serif: 1})
+      return group(on('card'), rect(90, 310, 900, 180 + 114 * s.rows.length, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 410, 76, s.card, {anchor: 'start', serif: 1})
         + s.rows.map(([part, line], i) => { const y = 484 + i * 114, k = on(`line${i + 1}`, .4); return rect(140, y - 4, 50, 50, 'none', `stroke="${C.ink}" stroke-width="5"`)
-          + text(225, y - 1, 37, part, {anchor: 'start', fill: C.muted}) + group(k, rect(150, y + 6, 30, 30, C.signal) + text(225, y + 48, 46, line, {anchor: 'start'})); }).join(''));
+          + text(225, y - 1, 37, part, {anchor: 'start', fill: C.muted}) + group(k, rect(150, y + 6, 30, 30, C.signal) + text(225, y + 48, Math.min(46, 1500 / line.length), line, {anchor: 'start'})); }).join(''));
     },
 
     // An agent that can't pass a check shrinks the check. The rule puts it back, and the goal keeps the rule.
@@ -129,9 +131,9 @@ const Play = (() => {
       const on = cuesOf(s, t), gone = on('change') * (1 - on('rule')), found = s.found;
       let a = text(90, 380, 40, s.what, {anchor: 'start', fill: C.muted});
       for (let i = 0; i < 10; i++) a += i < found ? slot(90 + i * 91, 410, 81) + group(ease((t - s.start - .4 - i * .12) / .2), rect(90 + i * 91, 410, 81, 81, C.ink)) : group(1 - gone, slot(90 + i * 91, 410, 81));
-      const score = (n, k, says, fill) => group(k, text(W / 2, 740, 200, `${found} of ${n}`, {serif: 1, fill}) + text(W / 2, 830, 50, says, {fill}));
+      const score = (n, k, says, fill) => group(k, text(CX, 740, 200, `${found} of ${n}`, {serif: 1, fill}) + text(CX, 830, 50, says, {fill}));
       a += score(10, 1 - gone, 'not finished', C.ink) + score(found, gone, '\u201cfinished\u201d', '#B23C0E');
-      a += group(on('rule'), rect(90, 900, 900, 110, C.signal) + text(W / 2, 972, 52, s.rule));
+      a += group(on('rule'), rect(90, 900, 900, 110, C.signal) + text(CX, 972, 52, s.rule));
       const b = rect(90, 380, 900, 560, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 490, 76, s.card, {anchor: 'start', serif: 1})
         + s.kept.map((l, i) => { const y = 630 + i * 140; return group(i ? on(`kept${i}`, .4) : 1, rect(140, y - 38, 46, 46, C.signal) + text(225, y, 48, l, {anchor: 'start'})); }).join('');
       return group(1 - on('keep', .3), a) + group(on('keep'), b);
@@ -155,12 +157,102 @@ const Play = (() => {
       return group(on('card') * (1 - on('step1', .3)), a) + s.steps.map((w, i) => group(on(`step${i + 1}`, .3), week(450 + i * 245, w, on(`step${i + 1}`, 1.2)))).join('');
     },
 
+    // One big figure at a time, each with a line or two under it.
+    big(s, t) {
+      const on = cuesOf(s, t);
+      return s.items.map((it, i) => { const last = i === s.items.length - 1, k = on(`i${i + 1}`) * (last ? 1 : 1 - on(`i${i + 2}`, .3));
+        return group(k, text(CX, 640, Math.min(330, 1500 / it.figure.length), it.figure, {serif: 1, fill: it.hot ? '#B23C0E' : C.ink}) + it.lines.map((l, j) => text(CX, 760 + j * 62, Math.min(48, 1700 / l.length), l)).join('')
+          + (it.note ? text(CX, 990, 34, it.note, {fill: C.muted}) : ''), 20 * (1 - on(`i${i + 1}`))); }).join('');
+    },
+
+    // Bars that arrive one at a time. rows: [label, value], and a third item, 1, for a bar to notice.
+    bars(s, t) {
+      const on = cuesOf(s, t), n = s.rows.length, step = Math.min(170, 620 / n), top = Math.max(...s.rows.map(x => x[1]), s.max || 0);
+      return text(90, 350, 40, s.head, {anchor: 'start', fill: C.muted}) + s.rows.map(([label, v, hot], i) => {
+        const y = 440 + i * step, k = on(`b${i + 1}`, .3), grow = on(`b${i + 1}`, .8);
+        return group(k, text(90, y, 46, label, {anchor: 'start'}) + text(990, y + 6, 78, `${s.before || ''}${v}${s.unit ?? '%'}`, {anchor: 'end', serif: 1, fill: hot ? '#B23C0E' : C.ink})
+          + rect(90, y + 24, 900, 34, 'none', `stroke="${C.rule}" stroke-width="3"`) + rect(90, y + 24, 900 * v / top * grow, 34, hot ? C.signal : C.ink)); }).join('')
+        + (s.note ? text(990, 1055, 32, s.note, {anchor: 'end', fill: C.muted}) : '');
+    },
+
+    // A hundred steps in a row. marks: [step, chance that nothing has gone wrong]. At "fail" one step goes wrong, and so does all that follows.
+    steps(s, t) {
+      const on = cuesOf(s, t), bad = s.cues.fail === undefined ? 0 : on('fail', .3);
+      let o = '', from = 0;
+      s.marks.forEach(([to], m) => {
+        for (let i = from; i < to; i++) {
+          const x = 90 + (i % 10) * 57, y = 330 + Math.floor(i / 10) * 70, k = ease((t - s.cues[`m${m + 1}`] - (i - from) / (to - from) * .9) / .15), after = bad * ease((t - (s.cues.fail || 0) - (i - s.bad) * .02) / .2);
+          o += slot(x, y, 48) + group(k, rect(x, y, 48, 48, C.ink)) + (i >= s.bad - 1 ? group(after, rect(x, y, 48, 48, i === s.bad - 1 ? C.signal : C.manage)) : '');
+        }
+        from = to;
+        const last = m === s.marks.length - 1, k = on(`m${m + 1}`) * (last ? 1 : 1 - on(`m${m + 2}`, .3));
+        o += group(k, text(990, 560, 150, `${s.marks[m][1]}%`, {anchor: 'end', serif: 1, fill: last ? '#B23C0E' : C.ink}) + text(990, 630, 40, `after ${to} steps`, {anchor: 'end'}));
+      });
+      return o;
+    },
+
+    // The same hundred steps with a check after every ten. One stretch fails its check and is done again.
+    checks(s, t) {
+      const on = cuesOf(s, t), row = s.fail - 1, pace = (s.cues.fail - s.cues.go) / (row + 1);
+      let o = '';
+      for (let r = 0; r < 10; r++) {
+        const y = 330 + r * 70, at = r <= row ? s.cues.go + r * pace : s.cues.rest + (r - row - 1) * .35, ok = r === row ? on('redo', .3) * ease((t - s.cues.redo - .7) / .2) : ease((t - at - .4) / .2);
+        for (let i = 0; i < 10; i++) {
+          const x = 90 + i * 57, k = ease((t - at - i * .03) / .15), wrong = r === row ? on('fail', .3) * (1 - ease((t - s.cues.redo - i * .06) / .15)) : 0;
+          o += slot(x, y, 48) + group(k, rect(x, y, 48, 48, C.ink)) + group(wrong, rect(x, y, 48, 48, C.signal));
+        }
+        o += group(ok, `<path d="M672 ${y + 25}l14 15 26-32" fill="none" stroke="${C.ink}" stroke-width="8"/>`);
+        if (r === row) o += group(on('fail', .3) * (1 - on('redo', .3)), `<path d="M675 ${y + 9}l30 30m0-30l-30 30" stroke="${C.signal}" stroke-width="8"/>`);
+      }
+      return o + group(on('total'), text(990, 700, 140, s.total, {anchor: 'end', serif: 1}) + s.says.map((l, i) => text(990, 764 + i * 48, 38, l, {anchor: 'end'})).join(''));
+    },
+
+    // Where the minutes go. rows: a label, parts as [minutes, "run" | "recall" | "me"], and how many agents that allows.
+    share(s, t) {
+      const on = cuesOf(s, t), most = Math.max(...s.rows.map(x => x.parts.reduce((a, p) => a + p[0], 0))), INK = {run: C.ink, recall: C.manage, me: C.signal}, step = Math.min(240, 700 / s.rows.length);
+      return s.rows.map((row, i) => {
+        const y = 370 + i * step, k = on(`r${i + 1}`, .3), grow = on(`r${i + 1}`, 1);
+        let x = 90, o = text(90, y, 42, row.label, {anchor: 'start'});
+        for (const [m, kind] of row.parts) {
+          const w = 640 * m / most * grow, says = `${{run: 'it runs', recall: 'I remember', me: 'me'}[kind]} ${m}`;
+          o += rect(x, y + 28, w, 84, INK[kind]) + (w > says.length * 17 + 12 ? text(x + w / 2, y + 82, 32, says, {fill: kind === 'me' ? C.ink : C.paper}) : '');
+          x += w;
+        }
+        return group(k, o) + group(ease((t - s.cues[`r${i + 1}`] - .9) / .4), text(990, y + 96, 130, row.agents, {anchor: 'end', serif: 1, fill: row.hot ? '#B23C0E' : C.ink}) + text(990, y + 142, 36, 'agents', {anchor: 'end'}));
+      }).join('');
+    },
+
+    // Everything the agent wrote, scrolling by. With "rows" it becomes a short note at the cue "card".
+    wall(s, t) {
+      const up = ((t - s.start) * 46) % 104, gone = s.rows ? cuesOf(s, t)('card', .4) : 0;
+      let o = '';
+      for (let i = 0; i < 16; i++) {
+        const n = i + Math.floor((t - s.start) * 46 / 104) * 2, y = 330 + i * 52 - up, w = 560 + ((n * 7919) % 340), show = ease((y - 300) / 50) * ease((1062 - y) / 50);
+        o += group(show, rect(90, y, n % 6 === 5 ? w * .45 : w, 24, C.rule));
+      }
+      return group(1 - gone, o) + (s.rows ? KINDS.card(s, t) : '');
+    },
+
+    // The same correction again and again, then written once where every agent reads it.
+    repeat(s, t) {
+      const on = cuesOf(s, t), said = Object.keys(s.cues).filter(k => /^s\d+$/.test(k)).length, w = 90 + s.says.length * 25, rule = s.cues.rule === undefined ? 0 : on('rule', .4);
+      const talk = Array.from({length: said}, (_, i) => { const y = 350 + i * 170; return group(on(`s${i + 1}`, .3), text(90, y + 66, 40, `agent ${i + 1}`, {anchor: 'start', fill: C.muted}) + rect(990 - w, y, w, 104, C.signal) + text(990 - w / 2, y + 67, 46, s.says)); }).join('');
+      if (!rule) return talk;
+      const n = s.agents, one = 900 / n;
+      let who = '';
+      for (let i = 0; i < n; i++) {
+        const k = ease((t - s.cues.read - i * .18) / .3), x = 90 + one * (i + .5);
+        who += group(k, `<path d="M${x} 640V${640 + 130 * k}" stroke="${C.ink}" stroke-width="5"/>` + rect(x - one / 2 + 10, 770, one - 20, 100, C.ink) + text(x, 832, 36, `agent ${i + 1}`, {fill: C.paper}));
+      }
+      return group(1 - rule, talk) + group(rule, rect(90, 400, 900, 240, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 470, 36, s.where, {anchor: 'start', fill: C.muted}) + text(140, 565, Math.min(70, 1650 / s.says.length), s.says, {anchor: 'start', serif: 1}) + who);
+    },
+
     close(s, t) {
       const on = cuesOf(s, t);
       // the longest line sets the size, so it always fits
-      const block = ls => { const size = Math.min(116, 1750 / Math.max(...ls.map(l => l.length))); return ls.map((l, i) => text(W / 2, 520 + i * 128, size, l, {serif: 1})).join(''); };
+      const block = ls => { const size = Math.min(116, 1750 / Math.max(...ls.map(l => l.length))); return ls.map((l, i) => text(CX, 520 + i * 128, size, l, {serif: 1})).join(''); };
       const lines = block(s.question), first = s.first ? group(ease((t - s.start - .3) / .5) * (1 - on('ask', .3)), block(s.first)) : '';
-      return first + group(on('ask'), lines, 24 * (1 - on('ask'))) + (s.link ? group(ease((t - s.cues.ask - .8) / .5), rect(140, 900, 800, 100, C.signal) + text(W / 2, 966, 44, s.link)) : '');
+      return first + group(on('ask'), lines, 24 * (1 - on('ask'))) + (s.link ? group(ease((t - s.cues.ask - .8) / .5), rect(140, 900, 800, 100, C.signal) + text(CX, 966, 44, s.link)) : '');
     },
   };
 
@@ -174,8 +266,8 @@ const Play = (() => {
     const [x0, y0, x1, y1] = D.avatar[name].box, k = 680 / 500, w = (x1 - x0) * k, h = (y1 - y0) * k;
     const head = {open: 190, shrug: 725, think: 225, point: 690, show: 1140}[name] ?? (x0 + x1) / 2;
     const since = t - poseAt(t)[0], hop = since < .35 && poseAt(t)[0] > 0 ? Math.sin(Math.PI * since / .35) * 10 : 0;
-    const x = 480 - (head - x0) * k, y = H - h + 4 - hop, lean = Math.sin(t * 1.7) * .5 + Math.sin(t * .73) * .4;
-    return {x, y, w, h, k, x0, y0, move: `rotate(${lean.toFixed(3)} 480 ${H})`};
+    const x = AX - (head - x0) * k, y = H - h + 4 - hop, lean = Math.sin(t * 1.7) * .5 + Math.sin(t * .73) * .4;
+    return {x, y, w, h, k, x0, y0, move: `rotate(${lean.toFixed(3)} ${AX} ${H})`};
   };
   function face(name, t) {
     const A = D.avatar[name], [[lx, ly], [mx, my], [rx, ry]] = A.mouth, [wd, op, teeth] = mouthAt(t);
@@ -204,20 +296,25 @@ const Play = (() => {
   function caption(t) {
     const g = GROUPS[findLast(GROUPS, t + .05, x => x.start)];
     if (!g || t > g.words[g.words.length - 1][2] + 1.2) return '';
-    return `<text x="${W / 2}" y="1190" font-size="66" text-anchor="middle" ${SANS} fill="${C.ink}">` + g.words.map((w, i) => {
+    return `<text x="${CAP[0]}" y="${CAP[1]}" font-size="66" text-anchor="middle" ${SANS} fill="${C.ink}">` + g.words.map((w, i) => {
       const said = t >= w[1] - .02 && (i === g.words.length - 1 || t < g.words[i + 1][1] - .02);
       return `<tspan${said ? ` fill="#B23C0E"` : ''}>${esc(w[0])}</tspan>`;
     }).join(' ') + '</text>';
   }
 
   const sceneAt = t => D.scenes[Math.max(0, findLast(D.scenes, t, s => s.start))];
+  const titleLines = s => {     // the wide stage has a narrow column for the title, so a long one takes two lines
+    if (!WIDE || s.length < 20) return [s];
+    const w = s.split(' '), at = w.map((_, i) => Math.abs(w.slice(0, i).join(' ').length - s.length / 2)), i = at.indexOf(Math.min(...at));
+    return [w.slice(0, i).join(' '), w.slice(i).join(' ')];
+  };
   function back(t) {
     const s = sceneAt(t), title = ease((t - s.start) / .4);
     return rect(0, 0, W, H, C.paper)
       + `<g transform="translate(72 70) scale(1.7)" fill="none"><path d="M6 19H18M30 19H42" stroke="${C.ink}" stroke-width="2"/><path d="M18 18V22A6 6 0 0 0 30 22V2" stroke="${C.signal}" stroke-width="4.5"/></g>`
       + text(172, 114, 40, 'John Boen', {anchor: 'start', serif: 1})
-      + group(title, text(82, 240, 76, s.title, {anchor: 'start', serif: 1}), 14 * (1 - title))
-      + KINDS[s.kind](s, t);
+      + group(title, titleLines(s.title).map((l, i) => text(82, 240 + i * 80, 76, l, {anchor: 'start', serif: 1})).join(''), 14 * (1 - title))
+      + `<g transform="${PIC}">${KINDS[s.kind](s, t)}</g>`;
   }
   const front = (t, name = poseAt(t)[1], p = place(name, t)) => `<g transform="${p.move}"><g transform="translate(${p.x} ${p.y}) scale(${p.k}) translate(${-p.x0} ${-p.y0})">${face(name, t)}</g></g>`
     + rect(0, H - 14, W, 14, C.rule) + rect(0, H - 14, W * t / D.duration, 14, C.signal) + caption(t);
