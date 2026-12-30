@@ -19,6 +19,8 @@ const Play = (() => {
   const group = (opacity, inner, move = 0) => opacity <= .001 ? '' : `<g opacity="${opacity.toFixed(3)}" transform="translate(0 ${move.toFixed(1)})">${inner}</g>`;
   const rect = (x, y, w, h, fill, more = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" fill="${fill}" ${more}/>`;
   const slot = (x, y, s, tall = s) => rect(x, y, s, tall, 'none', `stroke="${C.rule}" stroke-width="3"`);
+  // About how wide serif text is, in ems: enough to keep a big figure inside the picture area
+  const wide = s => [...String(s)].reduce((a, c) => a + (/[MW%−½]/.test(c) ? .95 : /[A-Z+×]/.test(c) ? .74 : /[0-9]/.test(c) ? .57 : /[ .,:]/.test(c) ? .27 : .53), 0);
   const near = n => String(Math.round(n * 10) / 10);
 
   // on('cue') is how far along a change is, 0 to 1, that starts at that cue. Text fades in quickly.
@@ -161,7 +163,7 @@ const Play = (() => {
     big(s, t) {
       const on = cuesOf(s, t);
       return s.items.map((it, i) => { const last = i === s.items.length - 1, k = on(`i${i + 1}`) * (last ? 1 : 1 - on(`i${i + 2}`, .3));
-        return group(k, text(CX, 640, Math.min(330, 1500 / it.figure.length), it.figure, {serif: 1, fill: it.hot ? '#B23C0E' : C.ink}) + it.lines.map((l, j) => text(CX, 760 + j * 62, Math.min(48, 1700 / l.length), l)).join('')
+        return group(k, text(CX, 640, Math.min(330, 1500 / it.figure.length, 900 / wide(it.figure)), it.figure, {serif: 1, fill: it.hot ? '#B23C0E' : C.ink}) + it.lines.map((l, j) => text(CX, 760 + j * 62, Math.min(48, 1700 / l.length), l)).join('')
           + (it.note ? text(CX, 990, 34, it.note, {fill: C.muted}) : ''), 20 * (1 - on(`i${i + 1}`))); }).join('');
     },
 
