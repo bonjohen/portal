@@ -34,6 +34,8 @@ Navigation: Home, Projects, Process, About, GitHub. `/portfolio/` was merged int
 
 `papers/` is generated too: its source is `bonjohen/papers`, published with `python tools/publish_paper.py <paper folder> --portal <this repo>` in `bonjohen/ramblereels`. Don't hand-edit it here.
 
+`prototype/` is generated too: its source is `bonjohen/prototype`, built with `python tools/build_site.py <this repo>/prototype`. Do not hand-edit it here.
+
 ## Project Card Data
 
 Each project card needs: name, value statement, description, live site link, and repository link. All URLs and content requirements are specified in `docs/project_design.md` section 9. Always reference that document when updating project content.

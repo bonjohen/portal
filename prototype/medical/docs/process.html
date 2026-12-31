@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process: getting one child&#x27;s treatment approved and paid | John Boen</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/papers/tokens.css"><style>body{max-width:760px;margin:0 auto;padding:24px 16px 64px;background:var(--surface);color:var(--ink);font:17px/1.6 var(--font-sans);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--font-serif);line-height:1.15;margin:1.6em 0 .5em}h1{font-size:38px;margin-top:.8em}h2{font-size:27px}
+a{color:var(--signal-text)}img{max-width:100%;height:auto}.t{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:480px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 12px 8px 0}</style></head>
+<body><nav><a href="/prototype/">Prototypes</a> / <a href="/prototype/medical/">Medical</a></nav><main><h1>Process: getting one child's treatment approved and paid</h1>
+<p><strong>Status: guess.</strong> This comes from general knowledge of how clinics like this work. The interview corrects it.</p>
+<p><strong>The job in one sentence:</strong> she gets the yes before a child is seen, keeps it from expiring, and fights for the money when the yes gets ignored.</p>
+<p><img alt="Flowchart from referral to payment" src="../flowchart/flow.svg" /></p>
+<p>Black is the job moving forward. Orange is work sent back to an earlier step. build.py draws the chart, so change it there. It also writes a phone-size page, <a href="../flowchart/index.html">index.html</a>.</p>
+<h2>Steps</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Who hands it over</th>
+<th>Sent back when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>A referral arrives, usually by fax</td>
+<td>Doctor's office</td>
+<td>Something is missing (R1)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>She checks coverage and works out who pays first</td>
+<td>Insurer website</td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>She gets the evaluation approved, if the plan needs it</td>
+<td>Insurer</td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td>The child is evaluated and the therapist writes a report</td>
+<td>Therapist</td>
+<td>The report doesn't say enough (R2)</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>She asks for treatment: therapy, visits, dates</td>
+<td>Coordinator</td>
+<td></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>She chases the answer</td>
+<td>Insurer</td>
+<td>Denied or cut (R3)</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Treatment starts and she counts the visits</td>
+<td>Therapist</td>
+<td></td>
+</tr>
+<tr>
+<td>P8</td>
+<td>The claim goes out with the approval number</td>
+<td>Billing system</td>
+<td>Not paid (R4)</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>She asks again before the approval runs out</td>
+<td>Coordinator</td>
+<td>Always, while treatment continues (R5)</td>
+</tr>
+</tbody>
+</table></div>
+<p>She also explains each delay to the parents, all the way through.</p>
+<h2>Rework loops</h2>
+<p>R1 to R4 are fixes. R5 is renewal. These five loops are the first places to look for work that disappears by 2031.</p>
+<h2>What the insurer does with what she collects</h2>
+<p>The person doing this job often knows what to collect without being told what the next system does with it. This is our guess.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>She collects</th>
+<th>The insurer probably</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member ID and birth date</td>
+<td>Matches them exactly to find the child</td>
+</tr>
+<tr>
+<td>Diagnosis code</td>
+<td>Checks it against the list that justifies the treatment</td>
+</tr>
+<tr>
+<td>Test scores and goals</td>
+<td>Compares them with its rules for "medically necessary"</td>
+</tr>
+<tr>
+<td>Visits and dates</td>
+<td>Counts them down as each claim arrives</td>
+</tr>
+<tr>
+<td>Approval number</td>
+<td>Looks for it on the claim, and may stop payment if it's wrong</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Guesses to check</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Guess</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Referrals usually arrive with something missing (P1)</td>
+<td>High</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>She chases answers through websites and phone calls (P6)</td>
+<td>High</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>She counts visits in her own spreadsheet (P7)</td>
+<td>High</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>She spends more time finding out where things stand than acting on it</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>She calls favorite people at certain insurers</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Approvals lapse when she's on vacation</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>About a third of her work is redoing something that was right the first time</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div></main></body></html>

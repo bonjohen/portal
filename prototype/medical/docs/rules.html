@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules that shape the job | John Boen</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/papers/tokens.css"><style>body{max-width:760px;margin:0 auto;padding:24px 16px 64px;background:var(--surface);color:var(--ink);font:17px/1.6 var(--font-sans);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--font-serif);line-height:1.15;margin:1.6em 0 .5em}h1{font-size:38px;margin-top:.8em}h2{font-size:27px}
+a{color:var(--signal-text)}img{max-width:100%;height:auto}.t{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:480px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 12px 8px 0}</style></head>
+<body><nav><a href="/prototype/">Prototypes</a> / <a href="/prototype/medical/">Medical</a></nav><main><h1>Rules that shape the job</h1>
+<p>We opened each source on 2026-12-31 and read it through a summarizing tool. This is background, not legal advice. Read the source before relying on a date.</p>
+<p><strong>Prior authorization</strong> means getting an insurer's approval before treatment.</p>
+<h2>How long the insurer gets</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Who pays</th>
+<th>Standard request</th>
+<th>Urgent request</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medicaid managed care (federal rule)</td>
+<td>7 calendar days</td>
+<td>72 hours</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>Washington Apple Health managed care</td>
+<td>7 calendar days</td>
+<td>72 hours</td>
+<td>[2]</td>
+</tr>
+<tr>
+<td>Washington state-regulated plans, sent electronically</td>
+<td>3 calendar days, not counting holidays</td>
+<td>1 calendar day</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>Washington state-regulated plans, sent another way</td>
+<td>5 calendar days</td>
+<td>2 calendar days</td>
+<td>[3]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The clinic has a deadline too.</strong> Since January 1, 2026, a provider has 4 calendar days to answer an Apple Health plan's request for more information, down from 7. For urgent requests it's 24 hours [2].</p>
+<h2>What changes on January 1, 2027</h2>
+<ul>
+<li>Federal rules start requiring covered insurers to run a prior authorization API. It has to say what needs approval, what documents to send, and what the decision was. The federal page says exact dates vary by type of payer [1].</li>
+<li>A secondary source says Medicaid managed care plans start with their first rating period on or after that date, so some start later in 2027 [4].</li>
+<li>Washington enforces its own API requirement for state-regulated plans from the same day, whatever happens to the federal rule [3].</li>
+</ul>
+<p>This is the biggest near-term change to steps P5 and P6 in the <a href="process.html">process</a>. It lets software ask and get an answer without a website or a phone call.</p>
+<h2>Denials and AI</h2>
+<ul>
+<li>Since 2026, insurers under the federal rule have to give a specific reason for a denial [1].</li>
+<li>Washington's 2026 law says AI can't be the only means of denying care. A licensed physician or health professional has to make a medical necessity denial [3].</li>
+<li>That law doesn't clearly cover Medicaid managed care. The legislature says it intends to add it later [3].</li>
+</ul>
+<h2>Idaho</h2>
+<p>Idaho Medicaid has required approval after 20 sessions each of speech, occupational and physical therapy since January 1, 2026. The source doesn't say whether that applies to children [5]. Ask in the interview.</p>
+<h2>What the industry reports</h2>
+<ul>
+<li>48% of medical group leaders named denials and appeals as their biggest revenue leak (MGMA poll, January 6, 2026, 288 responses) [6].</li>
+<li>AI use in claims fell from 14% to 9% in a year, though 64% plan to invest in it (Experian Health survey, August 2026, 204 respondents) [7]. Both are small samples, and the survey isn't limited to small clinics.</li>
+</ul>
+<h2>Sources</h2>
+<ol>
+<li><a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f</a></li>
+<li><a href="https://content.govdelivery.com/accounts/WAHCA/bulletins/404195c">https://content.govdelivery.com/accounts/WAHCA/bulletins/404195c</a> (January 14, 2026)</li>
+<li><a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm">https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm</a> (Chapter 157, Laws of 2026)</li>
+<li><a href="https://pepinc.io/blog/cms-0057-f-guide">https://pepinc.io/blog/cms-0057-f-guide</a> (search excerpt only)</li>
+<li><a href="https://www.asha.org/news/2026/idaho-medicaid-announces-new-prior-authorization-policy-as-state-budget-proposes-to-eliminate-medicaid-coverage-of-essential-services/">https://www.asha.org/news/2026/idaho-medicaid-announces-new-prior-authorization-policy-as-state-budget-proposes-to-eliminate-medicaid-coverage-of-essential-services/</a></li>
+<li><a href="https://www.mgma.com/mgma-stat/detecting-and-fixing-leaks-across-the-revenue-cycle">https://www.mgma.com/mgma-stat/detecting-and-fixing-leaks-across-the-revenue-cycle</a></li>
+<li><a href="https://www.medicaleconomics.com/view/why-are-claims-being-denied-in-2026-services-not-covered-now-tops-the-list">https://www.medicaleconomics.com/view/why-are-claims-being-denied-in-2026-services-not-covered-now-tops-the-list</a></li>
+</ol></main></body></html>
