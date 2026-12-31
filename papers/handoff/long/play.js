@@ -392,24 +392,6 @@ const Play = (() => {
     }
     return group(k, o);
   }
-  // /whack chip: he pops up a second early, so the mallet lands on the word. a is seconds from the hit.
-  const whack = t => D.commands.filter(c => c[1] === 'whack' && t >= c[0] - 1.1 && t < c[0] + 1.5).map(c => [c[2], t - c[0]]).pop();
-  const CAST_X = WIDE ? 760 : 850, CAST_H = 330;
-  function struck(who, a) {     // where the head is, and how squashed
-    const tall = CAST_H, up = ease((a + 1.1) / .3) * (1 - ease((a - 1.1) / .3));
-    const bounce = a < 0 ? 0 : Math.exp(-a * 5) * Math.cos(a * 22), sy = 1 - .5 * bounce, sx = 1 + .28 * bounce;
-    return {move: `translate(${CAST_X} ${(H + 6 + (1 - up) * (tall + 40)).toFixed(1)}) rotate(${(a < 0 ? 0 : Math.exp(-a * 3) * Math.sin(a * 16) * 9).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})`};
-  }
-  function mallet(a) {
-    const show = ease((a + .85) / .2) * (1 - ease((a - .45) / .25)), top = H - CAST_H + 14 + (a > 0 ? CAST_H * .5 * Math.exp(-a * 5) * Math.max(0, Math.cos(a * 22)) : 0);
-    const turn = a < -.16 ? 78 + 8 * ease((a + .6) / .4) : a < 0 ? 86 * (1 - Math.pow((a + .16) / .16, 2)) : 34 * ease((a - .1) / .35);
-    let o = `<g opacity="${show.toFixed(3)}" transform="translate(${CAST_X + 205} ${top - 52}) rotate(${turn.toFixed(2)})"><rect x="-215" y="-13" width="235" height="26" rx="12" fill="#B9834A" stroke="${C.ink}" stroke-width="6"/><rect x="-262" y="-98" width="116" height="152" rx="26" fill="${C.signal}" stroke="${C.ink}" stroke-width="7"/><path d="M-262 -66h116M-262 22h116" stroke="${C.ink}" stroke-width="6"/></g>`;
-    if (a >= 0 && a < 1) for (let i = 0; i < 7; i++) {
-      const way = Math.PI * (1.08 + i * .14), far = 90 + 190 * ease(a / .5), x = CAST_X + Math.cos(way) * far, y = H - CAST_H + 60 + Math.sin(way) * far;
-      o += `<path d="M0-24L7-7L24 0L7 7L0 24L-7 7L-24 0L-7-7Z" fill="#E8B83A" stroke="${C.ink}" stroke-width="4" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 200 + i * 30).toFixed(1)})" opacity="${(1 - ease((a - .5) / .5)).toFixed(3)}"/>`;
-    }
-    return o;
-  }
   function caption(t) {
     const g = GROUPS[findLast(GROUPS, t + .05, x => x.start)];
     if (!g || t > g.words[g.words.length - 1][2] + 1.2) return '';
@@ -444,10 +426,9 @@ const Play = (() => {
   // The stage keeps its pictures of the avatar loaded and only moves them
   function stage(svg) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = '<g></g><g></g><g></g><g></g>';
+    svg.innerHTML = '<g></g><g></g><g></g>';
     svg.style.background = C.paper;
-    const [a, b, c, d] = svg.children;
-    d.innerHTML = '<g>' + Object.entries(D.cast || {}).flatMap(([who, x]) => ['before', 'after'].map(f => `<image data-who="${who}-${f}" href="${x[f]}" x="${-x.w * CAST_H / x.h / 2}" y="${-CAST_H}" width="${x.w * CAST_H / x.h}" height="${CAST_H}"/>`)).join('') + '</g><g></g>';
+    const [a, b, c] = svg.children;
     b.innerHTML = Object.keys(D.avatar).map(n => image(n, 0, D.avatar[n].src).replace('<image', `<image data-pose="${n}"`)).join('');
     return t => {
       t = clamp(t, 0, D.duration);
@@ -458,11 +439,8 @@ const Play = (() => {
         if (live) { im.setAttribute('y', p.y); im.setAttribute('transform', p.move); }
       }
       c.innerHTML = front(t);
-      const hit = whack(t), face = hit && `${hit[0]}-${hit[1] < 0 ? 'before' : 'after'}`;
-      for (const im of d.children[0].children) { im.style.display = im.dataset.who === face ? '' : 'none'; if (im.dataset.who === face) im.setAttribute('transform', struck(...hit).move); }
-      d.children[1].innerHTML = hit ? mallet(hit[1]) : '';
       const move = moved(t);
-      for (const g of [a, b, c, d]) if (move) g.setAttribute('transform', move); else g.removeAttribute('transform');
+      for (const g of [a, b, c]) if (move) g.setAttribute('transform', move); else g.removeAttribute('transform');
       const gone = drained(t);
       svg.style.filter = gone ? `grayscale(${gone.toFixed(3)})` : '';
     };
