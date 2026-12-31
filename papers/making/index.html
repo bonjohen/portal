@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Animated This Video | John Boen</title>
+<meta name="description" content="How a text file becomes a talking cartoon: the voice, the nine mouth shapes, and a timing file that ties each event to a word.">
+<link rel="canonical" href="https://johnboen.com/papers/making/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Nobody Animated This Video">
+<meta property="og:description" content="How a text file becomes a talking cartoon: the voice, the nine mouth shapes, and a timing file that ties each event to a word.">
+<meta property="og:url" content="https://johnboen.com/papers/making/">
+<meta property="og:image" content="https://johnboen.com/papers/making/share.png?v=2e1a96f181">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nobody Animated This Video">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap top"><a class="brand" href="https://johnboen.com/"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="line" d="M6 19H18M30 19H42"/><path class="letter" d="M18 18V22A6 6 0 0 0 30 22V2"/></svg>John Boen</a></header>
+<main id="main">
+<div class="wrap"><div class="head">
+<div class="head-text">
+<h1>Nobody Animated This Video</h1>
+<p class="lead">How a text file becomes a talking cartoon</p>
+<p class="by">John Boen, <time datetime="2026-12-31">December 31, 2026</time></p>
+<p class="slides"><a href="play/index.html">The video, 1:33.7</a> <a href="teaser/index.html">The teaser, 0:30</a></p>
+</div>
+
+</div></div>
+<div class="wrap"><article>
+<p>The cartoon in these videos is five still drawings of me. Nobody moves them by hand, and no video AI makes them move. The whole thing starts as a text file.</p>
+<h2>From text to video</h2>
+<ul>
+<li><b>The words.</b> I work out a script with Claude and save it as plain text.</li>
+<li><b>The voice.</b> Kokoro, a free text-to-speech program, reads the script out loud and reports the moment each word starts. The voice is a computer's. We had to teach it how to say my name.</li>
+<li><b>The mouth.</b> A second free program, Rhubarb Lip Sync, listens to that sound and picks one of nine mouth shapes for every moment.</li>
+<li><b>The timing file.</b> Every word and mouth shape is in it, along with its time. A slide can wait for a word, and so can a change of pose.</li>
+<li><b>The pictures.</b> A web page draws any moment you ask for. Another program asks for 30 of them for every second, and turns them into a video.</li>
+</ul>
+<p>The slides on this site are that same web page playing live, which is why you can drag the slider and stop anywhere.</p>
+<h2>Commands in the script</h2>
+<p>A command starts with a slash and goes right in front of a word. When the voice gets to that word, the command runs. You never hear it.</p>
+<p>You just see it <b>/screen orange</b> happen.</p>
+<div class="table" role="group" tabindex="0"><table>
+<caption><b>Table 1.</b> Some of the commands.</caption>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>/avatar chip</td><td>Chip does the talking. Nora can too</td></tr>
+<tr><td>/pose point</td><td>changes my pose</td></tr>
+<tr><td>/screen blue</td><td>fills the screen with a color</td></tr>
+<tr><td>/shake, /zoom, /tilt, /spin</td><td>moves the whole picture</td></tr>
+<tr><td>/gray</td><td>drains the color</td></tr>
+<tr><td>/confetti</td><td>throws confetti</td></tr>
+<tr><td>/whack chip</td><td>a mallet lands on Chip</td></tr>
+</tbody>
+</table></div>
+<p>The command belongs to its word. If I rewrite the sentence and make the voice again, the word lands at a different time and the command goes with it.</p>
+<h2>What stops a bad one</h2>
+<p>The program refuses to build a video when something doesn't fit. A command it doesn't know will stop it, and so will a script that runs too long or too short for its time. The finished pictures get compared with saved ones, so a change to one video can't quietly break another.</p>
+<p>It can't tell whether the voice sounds right. I still have to listen.</p>
+</article></div>
+<div class="wrap"><nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../attention/index.html">The paper</a> <a href="../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../goals/index.html">The paper</a> <a href="../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../alone/index.html">How Long Can You Leave an Agent Alone?</a><p>Check the work along the way.</p><p class="watch"><a href="../alone/index.html">The paper</a> <a href="../alone/play/index.html">The video, 1:33.7</a> <a href="../alone/teaser/index.html">The teaser, 0:30</a> <a href="../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><a href="../handoff/index.html">Where Were We?</a><p>Come back without losing your place.</p><p class="watch"><a href="../handoff/index.html">The paper</a> <a href="../handoff/play/index.html">The video, 1:33.7</a> <a href="../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../once/index.html">The paper</a> <a href="../once/play/index.html">The video, 1:33.7</a> <a href="../once/teaser/index.html">The teaser, 0:30</a> <a href="../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p>How the videos are made: <b aria-current="true">Nobody Animated This Video</b></p>
+<p><a href="../index.html">All the papers</a></p></nav></div>
+</main>
+<div class="wrap"><footer><p>By <a href="https://johnboen.com/">John Boen</a>. Written with AI, from my own words and estimates.</p></footer></div>
+</body>
+</html>

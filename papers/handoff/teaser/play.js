@@ -21,6 +21,8 @@ const Play = (() => {
   const slot = (x, y, s, tall = s) => rect(x, y, s, tall, 'none', `stroke="${C.rule}" stroke-width="3"`);
   // About how wide serif text is, in ems: enough to keep a big figure inside the picture area
   const wide = s => [...String(s)].reduce((a, c) => a + (/[MW%−½]/.test(c) ? .95 : /[A-Z+×]/.test(c) ? .74 : /[0-9]/.test(c) ? .57 : /[ .,:]/.test(c) ? .27 : .53), 0);
+  // The same for the plain type, one word at a time
+  const across = word => [...word].reduce((a, c) => a + (/[mw]/.test(c) ? .84 : /[A-Z]/.test(c) ? .68 : /[iljI.,'/\u2019 ]/.test(c) ? .29 : /[tfr]/.test(c) ? .38 : .58), 0);
   const near = n => String(Math.round(n * 10) / 10);
 
   // on('cue') is how far along a change is, 0 to 1, that starts at that cue. Text fades in quickly.
@@ -249,6 +251,71 @@ const Play = (() => {
       return group(1 - rule, talk) + group(rule, rect(90, 400, 900, 240, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(140, 470, 36, s.where, {anchor: 'start', fill: C.muted}) + text(140, 565, Math.min(70, 1650 / s.says.length), s.says, {anchor: 'start', serif: 1}) + who);
     },
 
+    // What is said on this slide, word by word, over the real sound wave. At the cue "times", each word gets its time.
+    file(s, t) {
+      const on = cuesOf(s, t), said = D.words.filter(w => w[3] === s.id), size = 42;
+      let x = 130, y = 430, o = rect(90, 310, 900, 580, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(130, 372, 32, s.name, {anchor: 'start', fill: C.muted});
+      for (const [word, a, b] of said) {
+        const w = Math.max(56, across(word) * size) + 14;
+        if (x + w > 975) { x = 130; y += 82; }
+        o += group(t >= a ? 1 : .35, text(x, y, size, word, {anchor: 'start', fill: t >= a && t < b ? '#B23C0E' : C.ink})) + group(on('times') * (t >= a ? 1 : 0), text(x, y + 26, 21, a.toFixed(2), {anchor: 'start', fill: C.muted}));
+        x += w;
+      }
+      const from = Math.floor(s.start * 50), n = Math.floor((s.end - s.start) * 50), at = (t - s.start) / (s.end - s.start);
+      let past = '', next = '';
+      for (let i = 0; i < n; i += 2) { const h = 3 + (D.wave[from + i] || 0) * .72, d = `M${(90 + 900 * i / n).toFixed(1)} ${(980 - h).toFixed(1)}v${(2 * h).toFixed(1)}`; if (i / n < at) past += d; else next += d; }
+      return o + `<path d="${next || 'M0 0'}" stroke="${C.rule}" stroke-width="2.4"/><path d="${past || 'M0 0'}" stroke="${C.signal}" stroke-width="2.4"/>`;
+    },
+
+    // The nine mouth shapes, with the one in use lit. At the cue "word" it slows one word down: its real shapes, one at a time.
+    mouths(s, t) {
+      const on = cuesOf(s, t), now = (D.mouth[findLast(D.mouth, t, m => m[0])] || [0, 'X'])[1], NAMES = {X: 'resting', A: 'M, B, P', B: 'EE, S, T', C: 'EH', D: 'AH', E: 'ER', F: 'OO', G: 'F, V', H: 'L'};
+      const tiles = Object.keys(NAMES).map((k, i) => { const x = 90 + (i % 3) * 306, y = 320 + Math.floor(i / 3) * 246, lit = k === now;
+        return rect(x, y, 288, 228, lit ? C.signal : C.raised, `stroke="${C.ink}" stroke-width="${lit ? 6 : 3}"`) + `<g transform="translate(${x + 144} ${y + 84})">${lips(78, SHAPE[k], 'm' + k)}</g>` + text(x + 144, y + 200, 32, NAMES[k]); }).join('');
+      const word = D.words.find(w => w[1] >= s.cues.word - .01), inside = D.mouth.filter((m, i) => m[0] < word[2] && (D.mouth[i + 1] || [1e9])[0] > word[1] + .02 && m[1] !== 'X');
+      const open = inside.reduce((b, m, i) => SHAPE[m[1]][1] > SHAPE[inside[b][1]][1] ? i : b, 0), stops = [[s.cues.word, 0], [s.cues.shut, 0], [s.cues.open, open], [s.cues.end, inside.length - 1]];
+      let at = 0;
+      for (const [c, i] of stops) at = mix(at, i, ease((t - c) / .5));
+      const lo = SHAPE[inside[Math.floor(at)][1]], hi = SHAPE[inside[Math.ceil(at)][1]], sh = lo.map((v, i) => mix(v, hi[i], at % 1)), step = 900 / inside.length;
+      const slow = text(CX, 430, 150, s.slow, {serif: 1}) + `<g transform="translate(${CX} 590)">${lips(210, sh, 'big')}</g>`
+        + inside.map((m, i) => { const x = 90 + step * i + 8, lit = Math.round(at) === i; return rect(x, 860, step - 16, 150, lit ? C.signal : C.raised, `stroke="${C.ink}" stroke-width="${lit ? 6 : 3}"`) + `<g transform="translate(${x + step / 2 - 8} 920)">${lips(Math.min(60, step * .3), SHAPE[m[1]], 'w' + i)}</g>`; }).join('');
+      return group(1 - on('word', .3), tiles) + group(on('word', .3), slow);
+    },
+
+    // The timing file, scrolling by. At the cue "script" it becomes the script itself, with its /commands where they were typed.
+    timing(s, t) {
+      const on = cuesOf(s, t), step = 88, said = D.words.filter(w => w[3] === s.id), i = Math.max(0, findLast(said, t, w => w[1])), at = i ? mix(i - 1, i, ease((t - said[i][1]) / .18)) : 0;
+      const list = rect(90, 606, 900, 80, 'none', `stroke="${C.signal}" stroke-width="5"`) + said.map(([word, when], j) => { const y = 660 + (j - at) * step;
+        return group(ease((y - 330) / 60) * ease((980 - y) / 60), text(130, y, 52, word, {anchor: 'start'}) + text(950, y, 44, `${when.toFixed(2)} s`, {anchor: 'end', fill: C.muted})); }).join('');
+      const size = 58, tokens = said.filter(w => w[1] >= s.cues.from - .01).flatMap(w => [...D.commands.filter(c => Math.abs(c[0] - w[1]) < .005).map(c => [`/${c[1]}${c[2] ? ' ' + c[2] : ''}`, c[0], 1]), [w[0], w[1], 0]]);
+      let x = 135, y = 440, page = '', up = 0;      // up: how far the page has scrolled, a line at a time once five are showing
+      for (const [word, when, command] of tokens) {
+        const w = across(word) * size + (command ? 34 : 0);
+        if (x + w > 960) { x = 135; y += 98; if (y > 900) up += 98 * ease((t - when + .25) / .3); }
+        const done = command ? ease((t - when) / .15) : 0;
+        page += command ? rect(x, y - 54, w, 74, done ? C.ink : C.paper, `stroke="${C.ink}" stroke-width="4"`) + text(x + w / 2, y, size * .92, word, {fill: done ? C.paper : '#B23C0E'}) : text(x, y, size, word, {anchor: 'start'});
+        x += w + 18;
+      }
+      return group(1 - on('script', .3), list) + group(on('script', .3), rect(90, 310, 900, 640, C.raised, `stroke="${C.ink}" stroke-width="5"`) + text(135, 362, 32, 'the script', {anchor: 'start', fill: C.muted})
+        + `<clipPath id="page"><path d="M93 380H987V947H93Z"/></clipPath><g clip-path="url(#page)"><g transform="translate(0 ${-up.toFixed(1)})">${page}</g></g>`);
+    },
+
+    // The commands a script can use, each lit when it runs
+    commands(s, t) {
+      const step = 730 / s.rows.length, last = D.commands.filter(c => c[3] === s.id && t >= c[0]).pop();
+      return s.rows.map(([command, what], i) => {
+        const y = 362 + i * step, lit = last && command === `/${last[1]}${last[2] ? ' ' + last[2] : ''}` && t < last[0] + 1.8;
+        return group(ease((t - s.start - .15 - i * .07) / .25), (lit ? rect(80, y - 54, 920, step - 6, C.signal) : '') + text(100, y, 54, command, {anchor: 'start', serif: 1}) + text(980, y, 42, what, {anchor: 'end', fill: lit ? C.ink : C.muted})); }).join('');
+    },
+
+    // Every frame of this video as a small box, counted up to the cue "all"
+    frames(s, t) {
+      const on = cuesOf(s, t), total = Math.round(D.duration * 30), n = Math.round(total * ease((t - s.start - .3) / (s.cues.all - s.start - .3)));
+      let d = '', rest = '';
+      for (let i = 0; i < total; i++) { const box = `M${(90 + (i % 71) * 12.7).toFixed(1)} ${320 + Math.floor(i / 71) * 13}h9.7v10h-9.7z`; if (i < n) d += box; else rest += box; }
+      return `<path d="${rest || 'M0 0'}" fill="${C.rule}"/><path d="${d || 'M0 0'}" fill="${C.ink}"/>` + text(CX, 1000, 150, n.toLocaleString('en-US'), {serif: 1}) + text(CX, 1055, 38, 'pictures, 30 for every second');
+    },
+
     close(s, t) {
       const on = cuesOf(s, t);
       // the longest line sets the size, so it always fits
@@ -271,20 +338,28 @@ const Play = (() => {
     const x = AX - (head - x0) * k, y = H - h + 4 - hop, lean = Math.sin(t * 1.7) * .5 + Math.sin(t * .73) * .4;
     return {x, y, w, h, k, x0, y0, move: `rotate(${lean.toFixed(3)} ${AX} ${H})`};
   };
+  // A mouth around 0 0, hw wide to each side. id names its clip, so every mouth in one picture needs its own
+  function lips(hw, [wd, op, teeth], id, light) {
+    const k = hw / 27, w = hw * wd, d = op * 1.25 * k, th = 3.4 * k * teeth, y = -3 * k;
+    if (light) return op <= .8 ? `<path d="M${-hw * .8} 0Q0 ${11 * k} ${hw * .8} 0" fill="none" stroke="${light}" stroke-width="${6 * k}" stroke-linecap="round"/>`     // a mouth on a screen
+      : `<path d="M${-w * .85} 0Q0 ${3 * k} ${w * .85} 0C${w * .7} ${d * 1.3 + 4 * k} ${-w * .7} ${d * 1.3 + 4 * k} ${-w * .85} 0Z" fill="${light}" stroke="${light}" stroke-width="${4 * k}" stroke-linejoin="round"/>`;
+    if (op <= .8) return `<path d="M${-hw * .8} 0Q0 ${4 * k} ${hw * .8} 0" fill="none" stroke="#1a0c08" stroke-width="${2.6 * k}" stroke-linecap="round"/>`;
+    const lip = `M${-w} ${-2.5 * k}Q0 ${1.5 * k} ${w} ${-2.5 * k}C${w * .8} ${d * 1.05} ${-w * .8} ${d * 1.05} ${-w} ${-2.5 * k}Z`;
+    return `<clipPath id="${id}"><path d="${lip}"/></clipPath><path d="${lip}" fill="#3a0f10"/><g clip-path="url(#${id})"><ellipse cy="${d * 1.02}" rx="${w * .55}" ry="${d * .4}" fill="#d2605a"/>`
+      + (teeth > .2 ? `<path d="M${-w} ${y}Q0 ${1.5 * k} ${w} ${y}V${y + th + 1}Q0 ${1.5 * k + th} ${-w} ${y + th + 1}Z" fill="#fff"/>` : '') + `</g><path d="${lip}" fill="none" stroke="#1a0c08" stroke-width="${2.6 * k}" stroke-linejoin="round"/>`;
+  }
   function face(name, t) {
     const A = D.avatar[name], [[lx, ly], [mx, my], [rx, ry]] = A.mouth, [wd, op, teeth] = mouthAt(t);
     let o = '';
-    if (op > .8) {
-      const hw = Math.hypot(rx - lx, ry - ly) / 2, k = hw / 27, w = hw * wd, d = op * 1.25 * k, turn = Math.atan2(ry - ly, rx - lx) * 180 / Math.PI;
-      const lip = `M${-w} ${-2.5 * k}Q0 ${1.5 * k} ${w} ${-2.5 * k}C${w * .8} ${d * 1.05} ${-w * .8} ${d * 1.05} ${-w} ${-2.5 * k}Z`;
-      const th = 3.4 * k * teeth, y = -3 * k;
-      o += `<g transform="translate(${(lx + rx) / 2} ${(ly + ry) / 2 + 2 * k}) rotate(${turn.toFixed(2)})"><clipPath id="lip"><path d="${lip}"/></clipPath><path d="${lip}" fill="#3a0f10"/><g clip-path="url(#lip)"><ellipse cy="${d * 1.02}" rx="${w * .55}" ry="${d * .4}" fill="#d2605a"/>`
-        + (teeth > .2 ? `<path d="M${-w} ${y}Q0 ${1.5 * k} ${w} ${y}V${y + th + 1}Q0 ${1.5 * k + th} ${-w} ${y + th + 1}Z" fill="#fff"/>` : '') + `</g><path d="${lip}" fill="none" stroke="#1a0c08" stroke-width="${2.6 * k}" stroke-linejoin="round"/></g>`;
+    if (op > .8 || A.light) {
+      const hw = Math.hypot(rx - lx, ry - ly) / 2, turn = Math.atan2(ry - ly, rx - lx) * 180 / Math.PI;
+      o += `<g transform="translate(${(lx + rx) / 2} ${(ly + ry) / 2 + 2 * hw / 27}) rotate(${turn.toFixed(2)})">${lips(hw, [wd, op, teeth], 'lip', A.light)}</g>`;
     } else {
       o += `<path d="M${lx} ${ly}Q${2 * mx - (lx + rx) / 2} ${2 * my - (ly + ry) / 2} ${rx} ${ry}" fill="none" stroke="#1a0c08" stroke-width="2.4" stroke-linecap="round"/>`;
     }
     const blink = [1.9, 5.2, 9.1, 12, 16.4].some(v => Math.abs((t % 17.3) - v) < .08);
-    if (blink) for (const [x, y, a, b] of A.eyes) o += `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#f9aa78"/><path d="M${x - a * .95} ${y + 1}Q${x} ${y + b * .9} ${x + a * .95} ${y + 1}" fill="none" stroke="#1a0c08" stroke-width="2.2" stroke-linecap="round"/>`;
+    if (blink && A.light) for (const [x, y, a, b] of A.eyes) o += `<rect x="${x - a - 3}" y="${y - b - 3}" width="${2 * a + 6}" height="${2 * b + 6}" fill="#212121"/><path d="M${x - a} ${y}h${2 * a}" stroke="${A.light}" stroke-width="6" stroke-linecap="round"/>`;
+    else if (blink) for (const [x, y, a, b] of A.eyes) o += `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${A.skin || '#f9aa78'}"/><path d="M${x - a * .95} ${y + 1}Q${x} ${y + b * .9} ${x + a * .95} ${y + 1}" fill="none" stroke="#1a0c08" stroke-width="2.2" stroke-linecap="round"/>`;
     return o;
   }
 
@@ -295,12 +370,52 @@ const Play = (() => {
     if (!g || g.scene !== w[3] || /[.?!,][")]*$|\)$/.test(before[0]) || w[0][0] === '(' || g.words.map(x => x[0]).join(' ').length + w[0].length > 25) GROUPS.push({scene: w[3], start: w[1], words: [w]});
     else g.words.push(w);
   });
+  // ---- commands typed in the script: /screen blue runs on the word after it. How far along one is: 0, up to 1, and back to 0.
+  const running = (name, t, hold, inn = .12, out = .4) => D.commands.filter(c => c[1] === name && t >= c[0] && t < c[0] + hold + out)
+    .map(c => [Math.min(ease((t - c[0]) / inn), 1 - ease((t - c[0] - hold) / out)), c[2], t - c[0]]).pop() || [0, '', 0];
+  const COLORS = {orange: '#E0531F', blue: '#4E8FD0', green: '#4F9D69', yellow: '#E8B83A'};
+  const flash = t => { const [k, color] = running('screen', t, 1.4); return [COLORS[color], k]; };
+  const drained = t => running('gray', t, 2, .5)[0];
+  function moved(t) {       // what shake, zoom, tilt and spin do to the whole picture
+    const [shake, , since] = running('shake', t, .5, .05, .3), [zoom] = running('zoom', t, 1.4, .4), [tilt] = running('tilt', t, 1.2, .3), spin = running('spin', t, .9, .01, .01)[2];
+    const x = Math.sin(since * 55) * 26 * shake, y = Math.sin(since * 41) * 14 * shake, turn = tilt * -7 + (spin ? 360 * ease(spin / .9) : 0), size = 1 + zoom * .45;
+    return shake || zoom || tilt || spin ? `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(2)} ${W / 2} ${H / 2}) translate(${AX} ${H - 480}) scale(${size.toFixed(4)}) translate(${-AX} ${480 - H})` : '';
+  }
+  function confetti(t) {
+    const [k, , since] = running('confetti', t, 2.2, .05, .5);
+    if (!k) return '';
+    const rnd = (i, n) => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v); };
+    let o = '';
+    for (let i = 0; i < 110; i++) {
+      const x = rnd(i, 1) * W + Math.sin(since * 3 + i) * 34, y = -60 - rnd(i, 2) * 700 + since * (620 + rnd(i, 3) * 420), turn = since * (120 + rnd(i, 4) * 300);
+      o += `<rect x="-13" y="-8" width="26" height="16" fill="${Object.values(COLORS)[i % 4]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})"/>`;
+    }
+    return group(k, o);
+  }
+  // /whack chip: he pops up a second early, so the mallet lands on the word. a is seconds from the hit.
+  const whack = t => D.commands.filter(c => c[1] === 'whack' && t >= c[0] - 1.1 && t < c[0] + 1.5).map(c => [c[2], t - c[0]]).pop();
+  const CAST_X = WIDE ? 760 : 850, CAST_H = 330;
+  function struck(who, a) {     // where the head is, and how squashed
+    const tall = CAST_H, up = ease((a + 1.1) / .3) * (1 - ease((a - 1.1) / .3));
+    const bounce = a < 0 ? 0 : Math.exp(-a * 5) * Math.cos(a * 22), sy = 1 - .5 * bounce, sx = 1 + .28 * bounce;
+    return {move: `translate(${CAST_X} ${(H + 6 + (1 - up) * (tall + 40)).toFixed(1)}) rotate(${(a < 0 ? 0 : Math.exp(-a * 3) * Math.sin(a * 16) * 9).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})`};
+  }
+  function mallet(a) {
+    const show = ease((a + .85) / .2) * (1 - ease((a - .45) / .25)), top = H - CAST_H + 14 + (a > 0 ? CAST_H * .5 * Math.exp(-a * 5) * Math.max(0, Math.cos(a * 22)) : 0);
+    const turn = a < -.16 ? 78 + 8 * ease((a + .6) / .4) : a < 0 ? 86 * (1 - Math.pow((a + .16) / .16, 2)) : 34 * ease((a - .1) / .35);
+    let o = `<g opacity="${show.toFixed(3)}" transform="translate(${CAST_X + 205} ${top - 52}) rotate(${turn.toFixed(2)})"><rect x="-215" y="-13" width="235" height="26" rx="12" fill="#B9834A" stroke="${C.ink}" stroke-width="6"/><rect x="-262" y="-98" width="116" height="152" rx="26" fill="${C.signal}" stroke="${C.ink}" stroke-width="7"/><path d="M-262 -66h116M-262 22h116" stroke="${C.ink}" stroke-width="6"/></g>`;
+    if (a >= 0 && a < 1) for (let i = 0; i < 7; i++) {
+      const way = Math.PI * (1.08 + i * .14), far = 90 + 190 * ease(a / .5), x = CAST_X + Math.cos(way) * far, y = H - CAST_H + 60 + Math.sin(way) * far;
+      o += `<path d="M0-24L7-7L24 0L7 7L0 24L-7 7L-24 0L-7-7Z" fill="#E8B83A" stroke="${C.ink}" stroke-width="4" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 200 + i * 30).toFixed(1)})" opacity="${(1 - ease((a - .5) / .5)).toFixed(3)}"/>`;
+    }
+    return o;
+  }
   function caption(t) {
     const g = GROUPS[findLast(GROUPS, t + .05, x => x.start)];
     if (!g || t > g.words[g.words.length - 1][2] + 1.2) return '';
     return `<text x="${CAP[0]}" y="${CAP[1]}" font-size="66" text-anchor="middle" ${SANS} fill="${C.ink}">` + g.words.map((w, i) => {
       const said = t >= w[1] - .02 && (i === g.words.length - 1 || t < g.words[i + 1][1] - .02);
-      return `<tspan${said ? ` fill="#B23C0E"` : ''}>${esc(w[0])}</tspan>`;
+      return `<tspan${said ? ` fill="${flash(t)[1] > .5 ? '#FFFFFF' : '#B23C0E'}"` : ''}>${esc(w[0])}</tspan>`;
     }).join(' ') + '</text>';
   }
 
@@ -312,14 +427,15 @@ const Play = (() => {
   };
   function back(t) {
     const s = sceneAt(t), title = ease((t - s.start) / .4);
-    return rect(0, 0, W, H, C.paper)
+    const [color, k] = flash(t);
+    return rect(0, 0, W, H, C.paper) + (k ? group(k, rect(0, 0, W, H, color)) : '')
       + `<g transform="translate(72 70) scale(1.7)" fill="none"><path d="M6 19H18M30 19H42" stroke="${C.ink}" stroke-width="2"/><path d="M18 18V22A6 6 0 0 0 30 22V2" stroke="${C.signal}" stroke-width="4.5"/></g>`
       + text(172, 114, 40, 'John Boen', {anchor: 'start', serif: 1})
       + group(title, titleLines(s.title).map((l, i) => text(82, 240 + i * 80, 76, l, {anchor: 'start', serif: 1})).join(''), 14 * (1 - title))
       + `<g transform="${PIC}">${KINDS[s.kind](s, t)}</g>`;
   }
   const front = (t, name = poseAt(t)[1], p = place(name, t)) => `<g transform="${p.move}"><g transform="translate(${p.x} ${p.y}) scale(${p.k}) translate(${-p.x0} ${-p.y0})">${face(name, t)}</g></g>`
-    + rect(0, H - 14, W, 14, C.rule) + rect(0, H - 14, W * t / D.duration, 14, C.signal) + caption(t);
+    + rect(0, H - 14, W, 14, C.rule) + rect(0, H - 14, W * t / D.duration, 14, C.signal) + caption(t) + confetti(t);
   const image = (name, t, src) => { const p = place(name, t); return `<image href="${src}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" transform="${p.move}"/>`; };
 
   // One whole picture as text, for the slide list
@@ -328,8 +444,10 @@ const Play = (() => {
   // The stage keeps its pictures of the avatar loaded and only moves them
   function stage(svg) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = '<g></g><g></g><g></g>';
-    const [a, b, c] = svg.children;
+    svg.innerHTML = '<g></g><g></g><g></g><g></g>';
+    svg.style.background = C.paper;
+    const [a, b, c, d] = svg.children;
+    d.innerHTML = '<g>' + Object.entries(D.cast || {}).flatMap(([who, x]) => ['before', 'after'].map(f => `<image data-who="${who}-${f}" href="${x[f]}" x="${-x.w * CAST_H / x.h / 2}" y="${-CAST_H}" width="${x.w * CAST_H / x.h}" height="${CAST_H}"/>`)).join('') + '</g><g></g>';
     b.innerHTML = Object.keys(D.avatar).map(n => image(n, 0, D.avatar[n].src).replace('<image', `<image data-pose="${n}"`)).join('');
     return t => {
       t = clamp(t, 0, D.duration);
@@ -340,7 +458,15 @@ const Play = (() => {
         if (live) { im.setAttribute('y', p.y); im.setAttribute('transform', p.move); }
       }
       c.innerHTML = front(t);
+      const hit = whack(t), face = hit && `${hit[0]}-${hit[1] < 0 ? 'before' : 'after'}`;
+      for (const im of d.children[0].children) { im.style.display = im.dataset.who === face ? '' : 'none'; if (im.dataset.who === face) im.setAttribute('transform', struck(...hit).move); }
+      d.children[1].innerHTML = hit ? mallet(hit[1]) : '';
+      const move = moved(t);
+      for (const g of [a, b, c, d]) if (move) g.setAttribute('transform', move); else g.removeAttribute('transform');
+      const gone = drained(t);
+      svg.style.filter = gone ? `grayscale(${gone.toFixed(3)})` : '';
     };
   }
-  return {data: D, stage, picture, sceneAt};
+  // flow.js, loaded next, adds its kinds with the same tools
+  return {data: D, stage, picture, sceneAt, kinds: KINDS, C, clamp, ease, mix, text, group, rect, cuesOf};
 })();

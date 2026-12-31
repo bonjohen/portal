@@ -57,7 +57,7 @@
   $('stage').onclick = () => $('play').click();
   $('back').onclick = () => step(-.1); $('ahead').onclick = () => step(.1);
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
-  $('slides').innerHTML = D.scenes.map((s, i) => `<li><button type="button" data-i="${i}"><svg viewBox="0 0 ${D.size[0]} ${D.size[1]}" aria-hidden="true">${Play.picture(s.end - .35).replaceAll('id="lip"', `id="lip${i}"`).replaceAll('#lip)', `#lip${i})`)}</svg><span></span></button></li>`).join('');
+  $('slides').innerHTML = D.scenes.map((s, i) => `<li><button type="button" data-i="${i}"><svg viewBox="0 0 ${D.size[0]} ${D.size[1]}" aria-hidden="true">${Play.picture(s.end - .35).replace(/id="(\w+)"/g, `id="$1-${i}"`).replace(/url\(#(\w+)\)/g, `url(#$1-${i})`)}</svg><span></span></button></li>`).join('');
   [...$('slides').children].forEach((li, i) => { li.querySelector('span').textContent = `${i + 1}. ${D.scenes[i].title}`; });
   $('slides').onclick = e => { const b = e.target.closest('button'); if (b) { seek(D.scenes[+b.dataset.i].start + .01); $('stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'}); } };
   document.addEventListener('keydown', e => {
@@ -73,6 +73,7 @@
   // For recording: index.html?record draws only the stage, and seek(t) sets the picture
   if (new URLSearchParams(location.search).has('record')) document.documentElement.classList.add('record');
   window.player = {duration: D.duration, seek};
+  window.Film = {size: D.size, duration: D.duration, draw: seek, ready: Promise.all([...$('stage').querySelectorAll('image')].map(i => i.decode()))};
   show(); fromAddress();
   document.fonts.ready.then(show);
 })();

@@ -1,0 +1,70 @@
+/* The slide player's page. Colors and type come from the brand's tokens.css. */
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Geist";src:url("../fonts/geist-400-500.woff2") format("woff2");font-weight:400 500;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 17px/26px var(--font-sans)}
+main{max-width:980px;margin:0 auto;padding:var(--space-2) var(--space-2) var(--space-8)}
+h1{font:600 22px/28px var(--font-serif);letter-spacing:-.01em;margin:0 0 var(--space-2)}
+a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.show{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-areas:"stage controls" "stage slides";grid-template-rows:auto 1fr;gap:var(--space-3) var(--space-4)}
+#stage{grid-area:stage;display:block;height:min(84vh,860px);aspect-ratio:9/16;border:1px solid var(--rule);cursor:pointer;user-select:none}
+.controls{grid-area:controls}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--signal)}
+.at{display:flex;justify-content:space-between;margin:0 0 var(--space-1);font-weight:500;font-variant-numeric:tabular-nums}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)) minmax(88px,2fr) repeat(2,minmax(44px,1fr));gap:8px}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:1px solid var(--ink-muted);min-height:48px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+#play{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+#note{margin:0}
+#note:not(:empty){margin-top:var(--space-1)}
+#slides{grid-area:slides;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-2);align-content:start}
+#slides button{display:block;width:100%;padding:0;border:0;text-align:left;font-size:15px;line-height:20px}
+#slides svg{display:block;width:100%;aspect-ratio:9/16;border:1px solid var(--rule);margin-bottom:6px}
+#slides [aria-current=true] svg{outline:3px solid var(--signal);outline-offset:0}
+details{margin-top:var(--space-4);border-top:1px solid var(--rule);padding-top:var(--space-2);max-width:660px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+@media (max-width:720px){
+  .show{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "controls" "slides";grid-template-rows:none;gap:var(--space-1)}
+  #stage{height:auto;width:min(100%,calc(66vh*9/16));margin:0 auto}
+  #slides{display:flex;overflow-x:auto;margin-top:var(--space-2);padding:4px 4px var(--space-2)}
+  #slides li{flex:0 0 116px}
+}
+.record body,.record main{margin:0;padding:0;max-width:none}
+.record h1,.record .controls,.record #slides,.record details{display:none}
+.record .show{display:block}
+.record #stage{width:100vw;height:100vh;border:0}
+
+.counts{margin-top:var(--space-6);border-top:1px solid var(--rule);padding-top:var(--space-3)}
+.counts h2{font:600 32px/38px var(--font-serif);letter-spacing:-.015em;margin:0 0 var(--space-3)}
+.counts ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-4)}
+.counts h3{display:flex;justify-content:space-between;font:600 22px/28px var(--font-serif);margin:0 0 var(--space-1)}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.counts i{display:block;aspect-ratio:1;border:1px solid var(--rule)}
+.counts .do{background:#E0531F;border-color:#E0531F}
+.counts .manage{background:#7A2A0E;border-color:#7A2A0E}
+.counts p{margin:var(--space-1) 0 0}
+.counts .key{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:var(--space-3);font-size:15px}
+.key i{width:16px;margin-left:8px}
+.key i:first-child{margin-left:0}
+.record .counts{display:none}
+
+/* The wide cut: the stage takes the full width, with everything else under it */
+.wide .show{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "controls" "slides";grid-template-rows:none}
+.wide #stage{width:100%;height:auto;aspect-ratio:16/9}
+.wide #slides{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.wide #slides svg{aspect-ratio:16/9}
+@media (max-width:720px){.wide #slides li{flex-basis:200px}}
+.record.wide #stage{height:100vh}
+.record .watch,.record .series{display:none}
+.watch{margin:0 0 var(--space-1);font-size:16px;line-height:24px}
+
+/* The series, at the foot of every page */
+.series{max-width:760px;margin:var(--space-6) 0 0;border-top:1px solid var(--ink);padding-top:var(--space-3)}
+.series h2{font:600 26px/32px var(--font-serif);letter-spacing:-.01em;margin:0 0 var(--space-2)}
+.series ol{margin:0;padding:0 0 0 1.4em}
+.series li{margin:0 0 var(--space-3);font:600 20px/26px var(--font-serif)}
+.series p{margin:4px 0 0;font:400 16px/24px var(--font-sans)}
+.watch a,.watch b{display:inline-block;margin-right:var(--space-2);padding:9px 0;font-weight:500}
+.watch b{border-bottom:3px solid var(--signal);padding-bottom:6px}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="upright">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Animated This Video: the slides | John Boen</title>
+<meta name="description" content="How a text file becomes a talking cartoon: the voice, the nine mouth shapes, and a timing file that ties each event to a word.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Boen">
+<meta property="og:title" content="Nobody Animated This Video">
+<meta property="og:description" content="How a text file becomes a talking cartoon: the voice, the nine mouth shapes, and a timing file that ties each event to a word.">
+<meta property="og:url" content="https://johnboen.com/papers/making/play/">
+<meta property="og:image" content="https://johnboen.com/papers/making/share.png?v=2e1a96f181">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nobody Animated This Video">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="play.css?v=0c5aed0190">
+</head>
+<body>
+<main>
+<h1><a href="../index.html">Nobody Animated This Video</a></h1>
+<p class="watch"><a href="../index.html">How it works</a> <b aria-current="page">The video, 1:33.7</b> <a href="../teaser/index.html">The teaser, 0:30</a></p>
+<div class="show">
+<svg id="stage" role="img" aria-label="Slides, presented by a cartoon of John Boen"></svg>
+<div class="controls">
+<input id="slider" type="range" min="0" step="0.01" value="0" aria-label="Time">
+<p class="at"><span id="where"></span><span id="time"></span></p>
+<div class="buttons">
+<button id="prev" type="button" aria-label="Previous slide">&#9198;&#xFE0E;</button>
+<button id="back" type="button" aria-label="Back a tenth of a second">&minus;1</button>
+<button id="play" type="button">Play</button>
+<button id="ahead" type="button" aria-label="Ahead a tenth of a second">+1</button>
+<button id="next" type="button" aria-label="Next slide">&#9197;&#xFE0E;</button>
+</div>
+<p id="note" role="status"></p>
+</div>
+<ol id="slides"></ol>
+</div>
+
+<details><summary>Read the words</summary>
+<p>I'm a cartoon made from a few still drawings. No video AI made me move. I started as a text file.</p>
+<p>First, a program reads the words out loud, and it writes down the moment each one starts. So this isn't me talking, it's a computer reading what we wrote. We had to teach it how to say my name.</p>
+<p>Another program listens to that sound and picks a mouth shape for every moment. It only needs nine. Take the word mouth. My lips close for the M, open in the middle, and come almost shut at the end.</p>
+<p>So now there's a timing file. It has every word in it, and the time I say it. That means I can put a command in the script, right in front of a word. You never hear it, you just see it happen. I can use one on me, or on the whole picture. I can even put Chip in my place, or Nora, and then come back.</p>
+<p>These are some of the commands. A few are useful. Some are just for fun, and I promise that nobody gets hurt. If I rewrite a sentence, the command moves with its word. I never have to go back and line things up. And when I want something new, we add a command for it.</p>
+<p>Then the computer takes thirty pictures for every second you watch. It draws each one from scratch: the background, then me, then the right mouth on top. This video is two thousand, eight hundred and eleven of them, and nobody drew any by hand.</p>
+<p>I'm John Boen. What should I have it say next?</p>
+</details>
+<nav class="series" aria-labelledby="series"><h2 id="series">The series</h2>
+<ol>
+<li><a href="../../attention/index.html">Your Attention Is the Expensive Part</a><p>How many AI agents can you keep up with?</p><p class="watch"><a href="../../attention/index.html">The paper</a> <a href="../../attention/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../../goals/index.html">Could You Walk Away While Your Agent Works?</a><p>Choose the job and write its goal.</p><p class="watch"><a href="../../goals/index.html">The paper</a> <a href="../../goals/play/index.html">The video, 1:33.7</a></p></li>
+<li><a href="../../alone/index.html">How Long Can You Leave an Agent Alone?</a><p>Check the work along the way.</p><p class="watch"><a href="../../alone/index.html">The paper</a> <a href="../../alone/play/index.html">The video, 1:33.7</a> <a href="../../alone/teaser/index.html">The teaser, 0:30</a> <a href="../../alone/long/index.html">The long video, 4:05</a></p></li>
+<li><a href="../../handoff/index.html">Where Were We?</a><p>Come back without losing your place.</p><p class="watch"><a href="../../handoff/index.html">The paper</a> <a href="../../handoff/play/index.html">The video, 1:33.7</a> <a href="../../handoff/teaser/index.html">The teaser, 0:30</a> <a href="../../handoff/long/index.html">The long video, 3:54</a></p></li>
+<li><a href="../../once/index.html">Say It Once</a><p>Make each correction last.</p><p class="watch"><a href="../../once/index.html">The paper</a> <a href="../../once/play/index.html">The video, 1:33.7</a> <a href="../../once/teaser/index.html">The teaser, 0:30</a> <a href="../../once/long/index.html">The long video, 3:56</a></p></li>
+</ol>
+<p>How the videos are made: <b aria-current="true">Nobody Animated This Video</b></p>
+<p><a href="../../index.html">All the papers</a></p></nav>
+<audio id="audio" src="voice.mp3?v=0c5aed0190" preload="metadata"></audio>
+</main>
+<script src="play-data.js?v=0c5aed0190"></script>
+<script src="play.js?v=0c5aed0190"></script>
+<script src="flow.js?v=0c5aed0190"></script>
+<script src="player.js?v=0c5aed0190"></script>
+</body>
+</html>
