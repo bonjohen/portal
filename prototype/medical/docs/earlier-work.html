@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earlier work: gtm-medical | John Boen</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/papers/tokens.css"><style>body{max-width:760px;margin:0 auto;padding:24px 16px 64px;background:var(--surface);color:var(--ink);font:17px/1.6 var(--font-sans);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--font-serif);line-height:1.15;margin:1.6em 0 .5em}h1{font-size:38px;margin-top:.8em}h2{font-size:27px}
+a{color:var(--signal-text)}img{max-width:100%;height:auto}.t{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:480px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 12px 8px 0}</style></head>
+<body><nav><a href="/prototype/">Prototypes</a> / <a href="/prototype/medical/">Medical</a></nav><main><h1>Earlier work: gtm-medical</h1>
+<p><strong>Repo:</strong> <a href="https://github.com/bonjohen/gtm-medical">https://github.com/bonjohen/gtm-medical</a> (last changed June 2026)</p>
+<p>This is a medical office web app built before this project: a FastAPI and PostgreSQL backend, an Astro and React frontend, and about 450 test functions. Its sixth sprint added billing, insurance, claims, approvals and referrals, which is the job this project follows.</p>
+<p>We link to it and don't copy it. We read the code for this comparison and didn't run it.</p>
+<h2>What it covers</h2>
+<p>The IDs come from the <a href="process.html">process</a>.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>In gtm-medical</th>
+<th>What's missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 Referral arrives</td>
+<td>Referral requests, with a packet for diagnosis, notes and insurance</td>
+<td>It handles referrals the office sends out. This clinic receives them</td>
+</tr>
+<tr>
+<td>P2 Coverage and who pays first</td>
+<td>Insurers, coverage with member ID and dates, eligibility checks</td>
+<td>Staff enter each result by hand</td>
+</tr>
+<tr>
+<td>P3 Evaluation approval</td>
+<td>Approval records</td>
+<td>Same gaps as P6</td>
+</tr>
+<tr>
+<td>P4 Evaluation and report</td>
+<td>Documents, plus AI output that a person has to review</td>
+<td>Nothing checks a report against what the insurer needs</td>
+</tr>
+<tr>
+<td>P5 Ask for treatment</td>
+<td>An approval with a description, number and dates</td>
+<td>No field for the number of visits</td>
+</tr>
+<tr>
+<td>P6 Chase the answer</td>
+<td>A status of requested, pending, approved or denied</td>
+<td>Staff update it by hand. We found no connection to an insurer</td>
+</tr>
+<tr>
+<td>P7 Count the visits</td>
+<td></td>
+<td>Not covered</td>
+</tr>
+<tr>
+<td>P8 Claim goes out</td>
+<td>Claims, from draft to paid</td>
+<td>A claim doesn't record which approval it belongs to</td>
+</tr>
+<tr>
+<td>P9 Ask again in time</td>
+<td>An expiration date</td>
+<td>No reminder and no renewal</td>
+</tr>
+<tr>
+<td>Explaining to parents</td>
+<td>Secure messages, and family access for a patient</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>It also has staff work queues, routing rules and an audit log, which cut across every step.</p>
+<h2>What the comparison shows</h2>
+<p>The app models the black lines on the flowchart better than the orange ones.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Loop</th>
+<th>In gtm-medical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 Something is missing</td>
+<td>No status for it</td>
+</tr>
+<tr>
+<td>R2 The report doesn't say enough</td>
+<td>No status for it</td>
+</tr>
+<tr>
+<td>R3 Denied or cut</td>
+<td><strong>Dead end.</strong> A denied approval can't move to any other status</td>
+</tr>
+<tr>
+<td>R4 Claim not paid</td>
+<td>Covered. A denied claim can be appealed</td>
+</tr>
+<tr>
+<td>R5 Renewal</td>
+<td><strong>Dead end.</strong> An expired approval can't move to any other status</td>
+</tr>
+</tbody>
+</table></div>
+<p>This was partly a choice. The design document leaves recovery from a denial as an open gap, and says every status change is made by hand in the first version.</p>
+<p>That supports the <a href="thesis.html">thesis</a>: software for this job records the steps, and the person carries the rework.</p>
+<h2>What to reuse</h2>
+<ul>
+<li>The data model for coverage, insurers, approvals and claims</li>
+<li>Work queues and routing rules</li>
+<li>The rule that a person reviews AI output before it counts</li>
+</ul>
+<p>If this project builds something, the first additions would be a visit count, a link from each claim to its approval, and a way back from denied and expired. Decide that after the interview.</p></main></body></html>
